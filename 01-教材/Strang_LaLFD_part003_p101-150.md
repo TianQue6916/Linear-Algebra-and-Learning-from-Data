@@ -129,11 +129,11 @@ The rescaling by those square roots gives a true matrix norm.
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span> 这一小节的呈现方式是把"目标 + 约束"浓缩成并列的公式；OCR 中的三行小标题 Nonnegative Matrices（非负矩阵）、Sparse and Nonnegative（稀疏且非负）、CP Tensor Decomposition 原为并列的三组分解，具体排版无法从 OCR 恢复，译文按"名称 + 优化问题"列表给出。
 >
-> 这个列表是同一个模板的三次填表：先定 loss（损失函数），再定 feasible set（可行域）或 惩 penalty（罚项），然后求两者之和最小的 factor（因子）。三行并列，是因为骨架相同、只换了约束的形状。
+> 这个列表是同一个模板的三次填表：先定 loss（损失函数），再定 feasible set（可行域）或 penalty（罚项），然后求两者之和最小的 factor（因子）。三行并列，是因为骨架相同、只换了约束的形状。
 >
 > 先问 SVD（奇异值分解）凭什么给出 perfect factors（完美因子）。依据是 Eckart-Young 定理：rank（秩）不超过 r 的 matrix（矩阵）里，截断的前 r 个 singular triple（奇异三元组）使平方 residual（残差）最小，最小值等于第 r+1 到末尾的 singular value（奇异值）平方和。证明只用一句话：最优点处 residual（残差）与候选集合垂直。而垂直要有意义，集合必须容纳任意方向的扰动，即必须是 linear subspace（线性子空间）。问题恰在这里：rank（秩）不超过 r 的 matrix（矩阵）不构成子空间，两个 rank（秩）为 r 的 matrix（矩阵）相加，rank（秩）可以变成 2r，它只是一张曲面。Eckart-Young 还能成立，是无约束时切空间允许任意符号，垂直条件退化成 eigenvalue equation（特征值方程）。
 >
-> 换成 nonnegative orthant（非负象限）后，要求 $U \ge 0$、$V \ge 0$，允许的扰动少了一半，垂直条件不再是 eigenvalue equation（特征值方程），而变成"residual（残差）与每个可行方向的内积不超过零"，即 projection（投影）到 convex set（凸集）上的判据：最优点通常落在边界上，factor（因子）里出现真正的零。把 feasible set（可行域）换成 $\ell_1$ 惩 penalty（罚项），就是第二行公式。
+> 换成 nonnegative orthant（非负象限）后，要求 $U \ge 0$、$V \ge 0$，允许的扰动少了一半，垂直条件不再是 eigenvalue equation（特征值方程），而变成"residual（残差）与每个可行方向的内积不超过零"，即 projection（投影）到 convex set（凸集）上的判据：最优点通常落在边界上，factor（因子）里出现真正的零。把 feasible set（可行域）换成 $\ell_1$ penalty（罚项），就是第二行公式。
 >
 > 精细处在于约束并非每步都咬人。对 $A \ge 0$ 和固定的 $v \ge 0$，无约束 least squares（最小二乘）解 $u = Av/(v^{T}v)$ 自动非负。代入数字：取第一行 $v = (1,1,0,0)^{T}$，得 $Av = (2,1,0,1)^{T}$、$v^{T}v = 2$，于是 $u = (1,0.5,0,0.5)^{T}$，四个分量无需截断。正文说"半迭代很快，因为它实际上是线性的"，含义就在这里：固定一个 factor（因子）后双线性退化为普通 least squares（最小二乘），代价不在单步，而在项数 r 变大后的边界结构。
 >
@@ -143,7 +143,7 @@ The rescaling by those square roots gives a true matrix norm.
 >
 > 跨课程连接之一，6.042J 图论：把 support（支撑）看成 bipartite graph（二部图）的边集，全一矩形就是 complete bipartite subgraph（完全二部子图），"最少矩形覆盖"即 biclique cover（完全二部子图覆盖），下界同样靠数边除以块容量。区别是图论只问盖不盖得住，matrix（矩阵）还要问数值逼得多近，所以 boolean rank（布尔秩）只是 nonnegative rank（非负秩）的下界。
 >
-> 连接之二，概率论与凸优化：$\ell_1$ 惩 penalty（罚项）换成概率语言就是先验，噪声取 Gaussian（高斯）、entry（元素）取 Laplace（拉普拉斯分布）时，负对数后验正好是平方 loss（损失函数）加绝对值之和。不用"数非零个数"，是因为它连 norm（范数）都不是：homogeneity（齐次性）失效，$x$ 只有一个非零分量时 $2x$ 的非零个数仍是 1，不等于 2 倍。$\ell_1$ 是单位球上与它一致的最紧 convex function（凸函数），于是成为可算替身。
+> 连接之二，概率论与凸优化：$\ell_1$ penalty（罚项）换成概率语言就是先验，噪声取 Gaussian（高斯）、entry（元素）取 Laplace（拉普拉斯分布）时，负对数后验正好是平方 loss（损失函数）加绝对值之和。不用"数非零个数"，是因为它连 norm（范数）都不是：homogeneity（齐次性）失效，$x$ 只有一个非零分量时 $2x$ 的非零个数仍是 1，不等于 2 倍。$\ell_1$ 是单位球上与它一致的最紧 convex function（凸函数），于是成为可算替身。
 >
 > 连接之三，CSAPP 浮点：支撑论证依赖"恰好为零"，而 floating point（浮点数）里本该为 0 的位置常落在 $10^{-17}$，用 `==` 判零会算错 boolean rank（布尔秩），与比较浮点须写差值小于阈值是同一条纪律；落码前先定 threshold（阈值）。
 >
@@ -1469,7 +1469,7 @@ backslash command（反斜杠命令）$A\backslash b$ 被设计成：只要可�
 
 **5.** 假设 $A$ 近似奇异（nearly singular（奇异），如同情形 4）。
 此时 $A^T A$ 会有非常大的逆，格拉姆-施密特可能失效。
-另一条路子是加入惩penalty term（罚项）：求解 $(A^T A + \delta^2 I)\hat x = A^T b$，即最小化 $\|Ax - b\|^2 + \delta^2\|x\|^2$。
+另一条路子是加入penalty term（罚项）：求解 $(A^T A + \delta^2 I)\hat x = A^T b$，即最小化 $\|Ax - b\|^2 + \delta^2\|x\|^2$。
 当惩罚参数 $\delta^2$ 趋于零时，$(A^T A + \delta^2 I)^{-1}A^T$ 趋于伪逆 $A^+$（见 §II.2）。
 我们通过加上 $\delta^2 I$ 使 $A^T A$ 更positive definite（正定），从而保证可逆。
 这与统计学中的ridge regression（岭回归）联系在一起。
@@ -2227,7 +2227,7 @@ Kaczmarz iteration（Kaczmarz 迭代）是stochastic gradient descent（随机�
 1. 对 $A$ 作奇异值分解（SVD of $A$）可得其pseudoinverse（伪逆）$A^+$；于是 $x = A^+b$——一条简洁的公式（one short formula）。
 2. 当 $A$ 具有independent columns（独立列）时，$A^TAx = A^Tb$ 可直接求解。
 3. Gram-Schmidt（格拉姆-施密特）思想把 $A$ 的列正交化为orthogonal matrix（正交矩阵）$Q$ 中的正交列，于是 $A = QR$。
-4. 极小化 $\|b - Ax\|_2^2 + \|x\|_2^2$（即加上惩罚项 $\lambda\|x\|^2$，weights）。该惩 penalty（罚项）把正规方程改为 $(A^TA + \lambda I)x = A^Tb$。
+4. 极小化 $\|b - Ax\|_2^2 + \|x\|_2^2$（即加上惩罚项 $\lambda\|x\|^2$，weights）。该penalty（罚项）把正规方程改为 $(A^TA + \lambda I)x = A^Tb$。
 
 <span style="color:#1e8449;">**[note] 译者注（OCR 修正）:**</span> 第 4 种方法中 OCR 的「日 2 + 日」与「硭」按ridge regression（岭回归）的语境重建为 $\|b - Ax\|_2^2 + \lambda\|x\|_2^2$ 与 $(A^TA + \lambda I)$；原文末句「goes to $A^TA$ as $\lambda \to 0$」依「goes t0」与极限记号重建。
 
@@ -3001,7 +3001,7 @@ H=I-\frac{2uu^{\top}}{u^{\top}u}
 若矩阵 $A$ 有 dependent columns（相关列），且 $Ax=0$ 存在非零解，则 $A^{\top}A$ 不可能可逆——这正是需要 $\delta$ 之处。一种温和的处理将"正则化"最小二乘：
 
 <span style="color:#2471a3;">**[definition]**</span>
-**惩 Penalty term（罚项）**：极小化残差平方加惩罚平方项：
+**Penalty term（罚项）**：极小化残差平方加惩罚平方项：
 
 > <span style="color:#1e8449;">**[note] Note（译者注：岭回归的谱滤波器——从 $1/\sigma$ 到 $\sigma/(\sigma^{2}+\delta^{2})$，并改正一处旧说法）:**</span> 这就是统计学与机器学习里的 ridge regression（岭回归），也是 Boyd 的 convex optimization（凸优化）教材 §6.3 的 regularized least squares（正则化最小二乘）。它和前面学过的无约束最小二乘只差一个 $\delta^{2}I$：$A^{\top}A$ 奇异或近奇异时（相关列、欠定、病态），$A^{\top}A+\delta^{2}I$ 的每个 eigenvalue（特征值）都被抬高至少 $\delta^{2}$，全部为正，于是 positive definite（正定）可逆——与 page_118 情形 5 的补救遥相呼应。目标函数 $\|Ax-b\|_{2}^{2}+\delta^{2}\|x\|_{2}^{2}$ 求导得到 normal equation（正规方程）$(A^{\top}A+\delta^{2}I)x=A^{\top}b$，形式与普通最小二乘一模一样，只是矩阵换了。
 >

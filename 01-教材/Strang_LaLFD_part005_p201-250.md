@@ -8,7 +8,7 @@
 ---
 
 <!-- page 201: 书页 198, §III.5 -->
-> <span style="color:#7f8c8d;">**本节页范围**：§III.5 · 书页 198–203（PDF 页 201–205）</span>
+> <span style="color:#7f8c8d;">**p.201** ｜ 书页 198 ｜ §III.5</span>
 > <span style="color:#7f8c8d;">本页为书页 198，属 §III.5 Compressed Sensing and Matrix Completion（压缩感知与矩阵补全）之末段与算法规整部分；页眉与印页码为重复元素，不译。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：**</span> 本页 OCR 噪声中的 `蓋` 依语境为待补全矩阵 $X$，`儿` 为矩阵 $A$，`舻 / 4` 为 $n^{5/4}$ 一类幂次碎片（即 $K > C\,n^{5/4}r\log n$），`UEVT` 为 $U\Sigma V^{T}$，`血`／`处` 为 $X^{(k+1)}$。式（3）中 $A_k$ 的定义、式（4）整式在本页 OCR 中脱落，凡不可复原者不作臆造，只保留残存符号并就地标出。（原书此处 OCR 残缺）$A_k$ 的定义（依式（5）的残差形状，疑为「已知位置上取 $X^{(k)}$、其余位置取零」的矩阵）需回原书核对。
 这个数学问题是：已知一个 $n \times n$、秩为 $r$ 的矩阵中 $K$ 个元素，我们能否期望完美恢复出整个矩阵？
@@ -79,6 +79,7 @@ A_{k+1}\ \text{minimizes}\quad \tfrac{1}{2}\left\| (A - B_k)_{\text{known}} \rig
 ---
 
 <!-- page 202: 书页 199, §III.5 -->
+> <span style="color:#7f8c8d;">**p.202** ｜ 书页 199 ｜ §III.5</span>
 > <span style="color:#7f8c8d;">本页为书页 199，为 §III.5 Compressed Sensing and Matrix Completion（压缩感知与矩阵补全）中矩阵补全算法的续页，属 Part III 的收尾；页眉与印页码为重复元素，不译。</span>
 > <span style="color:#7f8c8d;">Strang LaLFD §III.5, p.199</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：**</span> 本页 OCR 噪声中的 `乥`／`囡`／`刎`／`刁`／`毋` 等残码均按数学语境重建为矩阵 $A$、$C$、$R$ 或 $\Sigma$、$U$、$V$；`什 om` 为 from，`山`／`纪` 为 $C$ 的残码，`咒`／`月`／`刀`／`叻` 为 $R$，`0` 常为 $C$ 或 $O$ 之误；页眉残片 `田 5` 为节号 §III.5。
@@ -152,6 +153,7 @@ Hastie 等人分析了它的收敛性与数值稳定性。
 ---
 
 <!-- page 203: 书页 200（原书 Problem Set III.5，按铁律 9 未译） -->
+> <span style="color:#7f8c8d;">**p.203** ｜ 书页 200（原书 Problem Set III.5，按铁律 9 未译）</span>
 > <span style="color:#7f8c8d;">本页为书页 200，Problem Set III.5（习题集 III.5），是 §III.5 Compressed Sensing and Matrix Completion（压缩感知与矩阵补全）的收尾习题页；页眉 “Low Rank and Compressed Sensing” 与印页码为重复元素，不译。按体例，习题题干保留英文原文。</span>
 
 > <span style="color:#7f8c8d;">本页（书页见页首说明）原书为 Problem Set III.5，共 7 道习题。按技能**铁律 9**（非必要习题不收录），此处不保留习题原文。</span>
@@ -159,6 +161,7 @@ Hastie 等人分析了它的收敛性与数值稳定性。
 ---
 
 <!-- page 204: 书页 201, §III.5 -->
+> <span style="color:#7f8c8d;">**p.204** ｜ 书页 201 ｜ §III.5</span>
 > <span style="color:#7f8c8d;">本页为书页 201，是 Part IV（第四部分）Special Matrices（特殊矩阵）的目录页；页眉、印页码为重复元素，不译。章节编号与页码按原文保留。</span>
 ## Part IV Special Matrices（第四部分 特殊矩阵）
 > <span style="color:#7f8c8d;">Strang LaLFD Part IV, p.201</span>
@@ -176,11 +179,13 @@ Hastie 等人分析了它的收敛性与数值稳定性。
 > <span style="color:#1e8449;">**[note] 译者注（目录说明）：**</span> 本批正文只覆盖 IV.1–IV.7；IV.8–IV.10 三章属本部分其余内容，此处仅照录目录，供交叉引用时核对章号。
 
 <!-- page 204: 书页 202（同页续片段：原书为 Part IV 目录页的 blank verso，扫描件缺此页）, §III.5 -->
+> <span style="color:#7f8c8d;">**p.204** ｜ 书页 202（同页续片段：原书为 Part IV 目录页的 blank verso，扫描件缺此页） ｜ §III.5</span>
 > <span style="color:#7f8c8d;">本页为书页 202，原书是书页 201（Part IV 目录页）背面的 blank verso（空白页），无正文、无图表；扫描件在 PDF p.204 与 p.205 之间跳过了这一空白页，偏移由 +3 变为 +2，故本页没有独立 PDF 页可标，按同页续片段记在 PDF p.204 之后。页眉与印页码不译。</span>
 
 ---
 
 <!-- page 205: 书页 203, §III.5 -->
+> <span style="color:#7f8c8d;">**p.205** ｜ 书页 203 ｜ §III.5</span>
 > <span style="color:#7f8c8d;">本页为书页 203，是 Part IV（Special Matrices，特殊矩阵）的章首导言页；页眉与页脚印页码为重复元素，不译、不收录。</span>
 ## Part IV Special Matrices（特殊矩阵）
 > <span style="color:#7f8c8d;">Strang LaLFD Part IV, p.203</span>
@@ -214,7 +219,7 @@ Graphs（图）具有另一种结构。
 ---
 
 <!-- page 206: 书页 204, §IV.1 -->
-> <span style="color:#7f8c8d;">**本节页范围**：§IV.1 · 书页 204–211（PDF 页 206–213）</span>
+> <span style="color:#7f8c8d;">**p.206** ｜ 书页 204 ｜ §IV.1</span>
 > <span style="color:#7f8c8d;">本页为书页 204，是 §IV.1 的开篇正文页；页眉与印页码为重复元素，不译、不收录。</span>
 ## §IV.1 Fourier Transforms: Discrete and Continuous（傅里叶变换：离散与连续）
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.1, p.204</span>
@@ -254,6 +259,7 @@ Discrete series（离散级数）
 ---
 
 <!-- page 207: 书页 205, §IV.1 -->
+> <span style="color:#7f8c8d;">**p.207** ｜ 书页 205 ｜ §IV.1</span>
 > <span style="color:#7f8c8d;">本页为书页 205，属 §IV.1 Fourier Transforms: Discrete and Continuous（傅里叶变换：离散与连续）；页眉与页码为重复元素，不译。</span>
 ### Orthogonality（正交性）
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.1, p.205</span>
@@ -303,6 +309,7 @@ $\Omega$ 乘以 $f$ 得到 discrete Fourier coefficients（离散傅里叶系数
 ---
 
 <!-- page 208: 书页 206, §IV.1 -->
+> <span style="color:#7f8c8d;">**p.208** ｜ 书页 206 ｜ §IV.1</span>
 > <span style="color:#7f8c8d;">本页为书页 206，是 §IV.1 的续页；页眉“Special Matrices”与页码为重复元素，不译。</span>
 ### $F_N \Omega_N = NI$（傅里叶矩阵与 DFT 矩阵的乘积）
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.1, p.206</span>
@@ -341,6 +348,7 @@ w = e^{2\pi i/8} = e^{i(\pi/4)}
 ---
 
 <!-- page 209: 书页 207, §IV.1 -->
+> <span style="color:#7f8c8d;">**p.209** ｜ 书页 207 ｜ §IV.1</span>
 > <span style="color:#7f8c8d;">本页为书页 207，属 Part IV Special Matrices（特殊矩阵）之 §IV.1 Fourier Transforms: Discrete and Continuous（傅里叶变换：离散与连续）；页眉与页码为重复元素，不译。</span>
 ### The DFT Matrix $\Omega$ is a Permutation of the Fourier Matrix $F$（DFT 矩阵 $\Omega$ 是傅里叶矩阵 $F$ 的一个置换）
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.1, p.207</span>
@@ -373,6 +381,7 @@ F^2 P = F\Omega = NI \quad \text{so} \quad P F^2 = NI \quad \text{and} \quad F^4
 ---
 
 <!-- page 210: 书页 208, §IV.1 -->
+> <span style="color:#7f8c8d;">**p.210** ｜ 书页 208 ｜ §IV.1</span>
 > <span style="color:#7f8c8d;">本页为书页 208，承接书页 207 的 §IV.1（傅里叶变换：离散与连续）；页眉与页码为重复元素，不译。</span>
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.1, p.208</span>
 合成步骤（synthesis step）就是逆变换 $f = \text{ifft}(c) = Fc$。它从那些系数 $(c_0, c_1, \ldots, c_{N-1})$ 出发，执行矩阵-向量乘法 $Fc$，从而恢复出 $f$。于是 $\text{ifft}(\text{fft}(f)) = f$。例子会让 $f$ 与 $c$ 这两个向量更清楚。
@@ -404,6 +413,7 @@ c = \frac{1}{N} \Omega_N f = \frac{1}{N} \begin{bmatrix} 1 \\ \omega \\ \cdot \\
 ---
 
 <!-- page 211: 书页 209, §IV.1 -->
+> <span style="color:#7f8c8d;">**p.211** ｜ 书页 209 ｜ §IV.1</span>
 > <span style="color:#7f8c8d;">本页为书页 209，属 §IV.1 Fourier Transforms: Discrete and Continuous（傅里叶变换：离散与连续）；页眉与印页码为重复元素，不译、不收录。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：</span> 本页 OCR 噪声说明：`忉`／`僦` 为 $w$（旋转因子），`馬` 为 $F_2$，`刀 512` 为 $D_{512}$，`12` 为 $I_{512}$，`C001ey` 为 Cooley，`w9 and k` 为 $w^{jk}$，`2 丌 讠 / 1024` 为 $2\pi i/1024$。对照原书：本页的两个展示式**没有编号**（式 (9) 在书页 208，本页编号只有 (10) 与 (11)），先前的 (9) 标签已按原书撤除；式 (10) 是 $F_4$ 的三矩阵分解，式 (11) 是 $F_{1024}$ 的第一步分解，两者的矩阵元素均按原书以 $i$ 的幂（$N=4$ 时 $w=i$）印出。
 ### One Step of the Fast Fourier Transform（快速傅里叶变换的一步）
@@ -463,6 +473,7 @@ $D_{512}$ 是对角矩阵，其对角元为 $(1, w, \dots, w^{511})$。
 ---
 
 <!-- page 212: 书页 210, §IV.1 -->
+> <span style="color:#7f8c8d;">**p.212** ｜ 书页 210 ｜ §IV.1</span>
 > <span style="color:#7f8c8d;">本页为书页 210，属 §IV.1 Fourier Transforms: Discrete and Continuous（傅里叶变换：离散与连续），是 FFT 一步分解的续页；页眉与印页码为重复元素，不译、不收录。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：</span> 本页 OCR 噪声说明：`乥` 为 $\tfrac{1}{2}$，`仞`／`忉`／`細` 为 $w$，`什 om` 为 from，`刀` 为 $D$，`丆` 为 $F$；对照原书：(12) 是 $y'_j \pm (w_N)^jy''_j$ 两式，(13) 是三重求和恒等式，(14) 是 Rewrite (13) 的 $y'_j+(w_N)^jy''_j$ 形式；MATLAB 伪代码框已按原书三列内容（even/odd 的 ifft、向量 $d = w.^(0:N/2-1)$、合并 $y = [y'+d.*y''; y'-d.*y'']$）重写。
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.1, p.210</span>
@@ -520,6 +531,7 @@ $50\%$ 的缩减虽然不错，但算不上了不起。
 ---
 
 <!-- page 213: 书页 211, §IV.1 -->
+> <span style="color:#7f8c8d;">**p.213** ｜ 书页 211 ｜ §IV.1</span>
 > <span style="color:#7f8c8d;">本页为书页 211，属 §IV.1 Fourier Transforms: Discrete and Continuous（傅里叶变换：离散与连续）；页眉与印页码为重复元素，不译、不收录。左栏顶部残余的 `00 / C / 10 / 01 / evens − odds` 是上一页蝶形流程图的碎片，不单独成句翻译。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：</span> 本页 OCR 噪声极重：`Founer` 即 Fourier，`艹` 指 $F$（傅里叶矩阵），`丆` 指 $\bar{F}$，`办`／`仞` 为 $w$，`什 0 m` 为 from，`coples` 为 copies，`mvente d` 为 invented，`乙` 为乘法计数，`圭` 为 $\tfrac{1}{2}$，`砒` 为 that，`2 =` 为 $N^2$，`0 一 1` 为 $0$ 到 $N-1$。末句 `O = 丆` 依本书 $\Omega=\bar F$ 的约定（书页 205 定义 $\Omega$ 为 $F$ 的复共轭）还原为 $\Omega=\bar{F}$，（原书此处 OCR 残缺）原文末句是否写作 $\Omega=\bar F$ 而非 $\Omega=F/\sqrt N$。
 ### The Full FFT by Recursion（完整的 FFT：用递归实现）
@@ -560,6 +572,7 @@ $50\%$ 的缩减虽然不错，但算不上了不起。
 ---
 
 <!-- page 214: 书页 212（原书 Problem Set IV.1，按铁律 9 未译） -->
+> <span style="color:#7f8c8d;">**p.214** ｜ 书页 212（原书 Problem Set IV.1，按铁律 9 未译）</span>
 > <span style="color:#7f8c8d;">本页为书页 212，属 Problem Set IV.1（习题集 IV.1）；页眉 `Special Matrices`（Part IV 的篇名）与印页码为重复元素，不译、不收录。习题题干按本系列先例保留英文原文，仅把被 OCR 打散的公式还原为 LaTeX。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：</span> 本页 OCR 噪声说明：`FnON` 为 $F_N\Omega_N$（$\Omega$ 被读成 $O$、下标被吞），`O`／`03` 为 $\Omega$／$\Omega_3$，`讠 关 j` 为 $i \neq j$，`仞`／`WN` 为 $w$／$w_N$，`2 丌 3` 为 $2\pi i/3$，`歹` 为 $f$，`山 at 皿 ula` 为 that formula，`0 hogonal` 为 orthogonal；第 1、3、4、8、9 题中被打散的符号（复内积的两个因子、$w_N^{N/2} = -1$、$P$ 为 $3\times3$ 时的 $\Omega_3$、以及按列向量写出的秩一表示）均依数学语境还原。页边题号在 OCR 中只读出 1–9 共九个数字，而正文可归并出的题目块恰好也是九块，故把 `You must use the dot product for complex vectors, not $|f_1| + \cdots + |f_N|$` 一句并回第 1 题（它是对第 1 题的提示，本身不含提问），全页共 9 题，（原书此处 OCR 残缺）纸书是否实为 10 题（若如此，则本句为独立的第 2 题，其后各题号依次加 1）。
 
@@ -568,7 +581,7 @@ $50\%$ 的缩减虽然不错，但算不上了不起。
 ---
 
 <!-- page 215: 书页 213, §IV.2 -->
-> <span style="color:#7f8c8d;">**本节页范围**：§IV.2 · 书页 213–219（PDF 页 215–221）</span>
+> <span style="color:#7f8c8d;">**p.215** ｜ 书页 213 ｜ §IV.2</span>
 > <span style="color:#7f8c8d;">本页为书页 213，属 §IV.2 Shift Matrices and Circulant Matrices（移位矩阵与循环矩阵）；页眉与印页码为重复元素，不译、不收录。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：</span> 本页 OCR 中 `¯I` 为上标 $-1$，`尹 4`／`五` 为 $P^4$／$I$，`訂` 为 $5I$，`@` 为 $I$，`131` 为 $13I$，`什 0 m` 为 from，`lmp 0 皿 t` 为 Important；例子的规模 OCR 读作 $N = 3$ 与 $P^3 = I$，故式 (4) 的各矩阵均为 $3\times3$，并由此得到 $13I + 22P + 19P^2$；公式编号照原文保留，其中多项式乘法那一行原文未编号（下一页的普通卷积才是式 (5)）。
 ## IV.2 Shift Matrices and Circulant Matrices（移位矩阵与循环矩阵）
@@ -616,6 +629,7 @@ CD = \begin{bmatrix} 1 & 2 & 3 \\ 3 & 1 & 2 \\ 2 & 3 & 1 \end{bmatrix} \begin{bm
 ---
 
 <!-- page 216: 书页 214, §IV.2 -->
+> <span style="color:#7f8c8d;">**p.216** ｜ 书页 214 ｜ §IV.2</span>
 > <span style="color:#7f8c8d;">本页为书页 214，属 §IV.2 Shift Matrices and Circulant Matrices（移位矩阵与循环矩阵）的续页；页眉与印页码为重复元素，不译、不收录。</span>
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.2, p.214</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：</span> 本页 OCR 中的 `山 at` 为 that，`an d` 为 and，`什 om` 为 from，`皑` 类噪声为矩阵本体；普通卷积在原文中编号为 $(5)$、循环卷积编号为 $(6)$（OCR 已读出的两个编号即为此），`P3 = I` 与 `P4 = P` 是 $N=3$ 情形的正确读法，（原书此处 OCR 残缺）本页 $D$ 的顶行向量是 $(5,0,4)$（三元），不是 $(5,0,4,0)$。
@@ -657,6 +671,7 @@ $c_i$ 之和乘以 $d_j$ 之和，等于输出之和。这是因为在 $c * d$ �
 ---
 
 <!-- page 217: 书页 215, §IV.2 -->
+> <span style="color:#7f8c8d;">**p.217** ｜ 书页 215 ｜ §IV.2</span>
 > <span style="color:#7f8c8d;">本页为书页 215，属 §IV.2 Shift Matrices and Circulant Matrices（移位矩阵与循环矩阵）；页眉与印页码为重复元素，不译、不收录。</span>
 ### Eigenvalues and Eigenvectors of $P$（$P$ 的特征值与特征向量）
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.2, p.215</span>
@@ -690,6 +705,7 @@ Px = \begin{bmatrix} 0 & 1 & 0 & 0\\ 0 & 0 & 1 & 0\\ 0 & 0 & 0 & 1\\ 1 & 0 & 0 &
 ---
 
 <!-- page 218: 书页 216, §IV.2 -->
+> <span style="color:#7f8c8d;">**p.218** ｜ 书页 216 ｜ §IV.2</span>
 > <span style="color:#7f8c8d;">本页为书页 216，属 §IV.2 Shift Matrices and Circulant Matrices（移位矩阵与循环矩阵）的续页；页眉与印页码为重复元素，不译、不收录。</span>
 ### Eigenvectors of $P$ and the Fourier Matrix（$P$ 的特征向量与傅里叶矩阵）
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.2, p.216</span>
@@ -776,6 +792,7 @@ F_N =
 ---
 
 <!-- page 219: 书页 217, §IV.2 -->
+> <span style="color:#7f8c8d;">**p.219** ｜ 书页 217 ｜ §IV.2</span>
 > <span style="color:#7f8c8d;">本页为书页 217，属 §IV.2 Shift Matrices and Circulant Matrices（移位矩阵与循环矩阵）的续页；页眉与印页码为重复元素，不译、不收录。</span>
 ### Eigenvalues and Eigenvectors of a Circulant $C$（循环矩阵 $C$ 的特征值与特征向量）
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.2, p.217</span>
@@ -854,6 +871,7 @@ $P$ 的特征值就在列向量 $Fc$ 之中，而 $Fc$ 正是傅里叶矩阵 $F$
 ---
 
 <!-- page 220: 书页 218, §IV.2 -->
+> <span style="color:#7f8c8d;">**p.220** ｜ 书页 218 ｜ §IV.2</span>
 > <span style="color:#7f8c8d;">本页为书页 218，属 §IV.2 Shift Matrices and Circulant Matrices（移位矩阵与循环矩阵）的续页；页眉与印页码为重复元素，不译、不收录。</span>
 ### The Convolution Rule（卷积法则）
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.2, p.218</span>
@@ -927,6 +945,7 @@ c_0 d_0 + c_1 d_1 - c_0 d_1 - c_1 d_0
 ---
 
 <!-- page 221: 书页 219, §IV.2 -->
+> <span style="color:#7f8c8d;">**p.221** ｜ 书页 219 ｜ §IV.2</span>
 > <span style="color:#7f8c8d;">本页为书页 219，属 §IV.2 Shift Matrices and Circulant Matrices（移位矩阵与循环矩阵）的正文收尾（函数相乘、卷积、互相关与自相关）；页眉与印页码为重复元素，不译、不收录。</span>
 ## IV.2 Shift Matrices and Circulant Matrices（移位矩阵与循环矩阵）
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.2, p.219</span>
@@ -985,6 +1004,7 @@ $\delta$ 函数（delta function）是卷积的恒等元——就像乘法中的
 ---
 
 <!-- page 222: 书页 220（原书 Problem Set IV.2，按铁律 9 未译） -->
+> <span style="color:#7f8c8d;">**p.222** ｜ 书页 220（原书 Problem Set IV.2，按铁律 9 未译）</span>
 > <span style="color:#7f8c8d;">本页为书页 220，属 §IV.2 正文收尾与 Problem Set IV.2（习题集 IV.2）；页眉「Special Matrices」与印页码为重复元素，不译、不收录。</span>
 <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：**</span> 本页 `CTD`、`AT`、`Sn`、`C¯IE` 分别按语境重建为矩阵乘积 $C^{T}D$、$A^{T}A$、移位向量 $S^{n}c$、解式 $C^{-1}E$，`c ． d` 为循环卷积 $c \circledast d$；页边题号的 OCR 输出夹带 `0`、`9` 噪声，题号依正文顺序排定。
 特例 $c = d$ 与 $f = g$ 最为重要，而且无疑是对齐得最好的。
@@ -1002,7 +1022,7 @@ $\delta$ 函数（delta function）是卷积的恒等元——就像乘法中的
 ---
 
 <!-- page 223: 书页 221, §IV.3 -->
-> <span style="color:#7f8c8d;">**本节页范围**：§IV.3 · 书页 221–226（PDF 页 223–228）</span>
+> <span style="color:#7f8c8d;">**p.223** ｜ 书页 221 ｜ §IV.3</span>
 > <span style="color:#7f8c8d;">本页为书页 221，属 §IV.3 The Kronecker Product（克罗内克积）的正文首页；页眉与印页码为重复元素，不译、不收录。</span>
 ## （首节）The Kronecker Product $A \otimes B$（克罗内克积 $A \otimes B$）
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.3, p.221</span>
@@ -1076,6 +1096,7 @@ $I \otimes I$ 是规模 $nN$ 的单位矩阵。
 ---
 
 <!-- page 224: 书页 222, §IV.3 -->
+> <span style="color:#7f8c8d;">**p.224** ｜ 书页 222 ｜ §IV.3</span>
 > <span style="color:#7f8c8d;">本页为书页 222，属 §IV.3 的正文续页，末尾进入 Two-dimensional Discrete Fourier Transforms（二维离散傅里叶变换）；页眉与印页码为重复元素，不译、不收录。</span>
 <span style="color:#2471a3;">**[proof]**</span>
 方程 (3) 的证明来自 Kronecker 积的 block multiplication（分块乘法）：
@@ -1149,6 +1170,7 @@ $I \otimes I$ 是规模 $nN$ 的单位矩阵。
 ---
 
 <!-- page 225: 书页 223, §IV.3 -->
+> <span style="color:#7f8c8d;">**p.225** ｜ 书页 223 ｜ §IV.3</span>
 > <span style="color:#7f8c8d;">本页为书页 223，属 §IV.3（Kronecker 积）的正文续页；页眉与印页码为重复元素，不译、不收录。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：**</span> 本页 OCR 中的 `04` 为 $\Omega_4$，`蓋`、`C` 为克罗内克和记号 $\oplus$，`厶` 为矩阵 $A$，`孓` 为 $\le$，`刀` 为 $D$ 或 $N$，`行 om`、`什 om` 为 from；残缺的分块矩阵按书页 205（page_207）确立的记号补全为 $\bigl[\bar w^{\,jk}\Omega_4\bigr]$（$\bar w = w^{-1} = -i$，行与列的编号都从 $0$ 起），OCR 残存的 $(\text{—}i)^4$、$(\text{—}i)^6$、$(\text{—}i)^9$ 与这一读法一致。
 ## （续）The Kronecker Product $A \otimes B$（克罗内克积 $A \otimes B$）
@@ -1218,6 +1240,7 @@ $I \otimes I$ 是规模 $nN$ 的单位矩阵。
 ---
 
 <!-- page 226: 书页 224, §IV.3 -->
+> <span style="color:#7f8c8d;">**p.226** ｜ 书页 224 ｜ §IV.3</span>
 > <span style="color:#7f8c8d;">本页为书页 224，属 §IV.3 The Kronecker Product（克罗内克积）的续页；页眉「Special Matrices」与印页码为重复元素，不译、不收录。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：**</span> 本页 OCR 中的 `^ 5`、`厶` 为矩阵 $\Delta_5$，`蓋`、`S` 为克罗内克和记号 $\oplus$，`IAT` 为 $A^{T}A$，`皿` 为不定冠词 an，`02` 为编号 $(12)$；`A5 ． 15` 与 `厶 5 ． 15` 依上下文读作 $I_5 \otimes \Delta_5$ 与 $\Delta_5 \otimes I_5$；末段「eigenvalue umes 1」按数学语境读作「eigenvalue $\lambda$ times $1$」，行末残缺的编号按前后引用补为 $(11)$、$(12)$、$(13)$。
 second difference matrix（二阶差分矩阵）$\Delta_5$ 是 positive semidefinite（半正定）的。
@@ -1289,6 +1312,7 @@ $A \otimes I_N$ 的 eigenvalue（特征值） 是 $\lambda$ 乘 $1$，而 $I_n \
 ---
 
 <!-- page 227: 书页 225, §IV.3 -->
+> <span style="color:#7f8c8d;">**p.227** ｜ 书页 225 ｜ §IV.3</span>
 > <span style="color:#7f8c8d;">本页为书页 225，属 §IV.3 The Kronecker Product（克罗内克积）；页眉「§IV.3 The Kronecker Product $A \otimes B$」与印页码为重复元素，不译、不收录。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：**</span> 本页 OCR 噪声较重：`刊 1 e` 为 The，`lt is` 为 it is，`e qu atio n` 为 equation，`c-derivatives`、`Dc2`、`D2/Dc2` 分别为 $x$-derivatives、$\partial x^2$、$\partial^2/\partial x^2$，`锐`、`鬱`、`屿 处` 为 $u$，`仞`、`忉` 为 $w$，`04` 为编号 $(14)$，`襯` 为 $m$，`刀` 为 $n$；公式均按数学语境重建。
 ### Separation of Variables（分离变量法）
@@ -1346,6 +1370,7 @@ $(14)$ 左端的 Laplacian（拉普拉斯算子）正是 $A = \partial^2/\partia
 ---
 
 <!-- page 228: 书页 226, §IV.3 -->
+> <span style="color:#7f8c8d;">**p.228** ｜ 书页 226 ｜ §IV.3</span>
 > <span style="color:#7f8c8d;">本页为书页 226，属 §IV.3 The Kronecker Product（克罗内克积）的续页，含 Reference（参考文献）；页眉与印页码为重复元素，不译、不收录。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：**</span> 本页 `2 6` 为印页码 226，`2 刀 Fourier matnx` 依上下文读作 2D Fourier matrix（二维傅里叶矩阵，即 $\Omega_N \otimes \Omega_N$），`0f 2 Fourier coefficients` 为 $N^2$ 个 Fourier coefficients，`mafrix` 为 matrix，`Kro necker` 为 Kronecker，`G00 法` 为 Good，`operati 0 n`、`multiplicaüon` 分别为 operation、multiplication，`p d 张`、`张 q Kmnecker p d` 为 product，`A is m × “ and rnn = MN` 依上下文读作 $A$ 是 $m \times n$ 且 $mn = MN$。
 这个长度为 $N^2$ 的向量，被二维 Fourier matrix（傅里叶矩阵）——一个规模为 $N^2 \times N^2$ 的 Kronecker product（克罗内克积） $\Omega_N \otimes \Omega_N$——相乘，从而产生由 $N^2$ 个 Fourier coefficients（傅里叶系数）构成的向量。
@@ -1398,6 +1423,7 @@ Also The Kronecker Product（克罗内克积）, https://www.cs.cornell.edu/cv/R
 ---
 
 <!-- page 229: 书页 227（原书 Problem Set IV.3，按铁律 9 未译） -->
+> <span style="color:#7f8c8d;">**p.229** ｜ 书页 227（原书 Problem Set IV.3，按铁律 9 未译）</span>
 > <span style="color:#7f8c8d;">本页为书页 227，属 §IV.3 The Kronecker Product（克罗内克积）的习题页 Problem Set IV.3；题干保留英文原文，题号与原文一致，OCR 乱码按数学语境修正为 LaTeX；页眉与印页码为重复元素，不译、不收录。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：**</span> 本页 `蓋`、`月`、`风` 均为矩阵 $A$，`．`（原 OCR 读作 `@`）为 Kronecker product（克罗内克积）记号 $\otimes$，`丫` 为 $Y$，`入` 为 $\lambda$，`闺` 为 $\mu$，`什 om`、`0 “` 分别为 from、of，`（ 尹 ． G)` 中的 `尹` 为 $F$，`皿` 为 $N$，`0 3 ）`、`0 6 ）` 为 $O(m^3+n^3)$、$O((mn)^3)$ 的残缺写法；代码行中混入的噪声记号按 MATLAB 语境重建。
 
@@ -1413,7 +1439,7 @@ y = \mathrm{reshape}(Y,\ mp,\ 1)
 ---
 
 <!-- page 230: 书页 228, §IV.4 -->
-> <span style="color:#7f8c8d;">**本节页范围**：§IV.4 · 书页 228–230（PDF 页 230–232）</span>
+> <span style="color:#7f8c8d;">**p.230** ｜ 书页 228 ｜ §IV.4</span>
 > <span style="color:#7f8c8d;">本页为书页 228，属 §IV.4 Sine and Cosine Transforms from Kronecker Sums（由克罗内克和得到的正弦与余弦变换）的开篇；页眉与印页码为重复元素，不译、不收录。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：**</span> 本页 `．` 为 Kronecker 积记号 $\otimes$，`刀` 为二阶差分矩阵 $D$（有时为维数 $N$），`IC` 为大矩阵 $K$，`鬱`、`屿 处` 为特征向量 $\varphi$ 与 $\varphi_{jk}$，`尹` 为右端项 $F$，`什 om` 为 from，`0 “` 为 of，`九`、`力` 为 $h$，`山 culty` 为 difficulty，`OW` 为 know，`Ä`、`入` 为特征值 $\lambda$，`Un` 为 in，`rnafrix`、`rna }` 为 matrix；方程 $(4)$ 的编号依上下文补齐。
 ## （首节）Sine and Cosine Transforms from Kronecker Sums（由克罗内克和得到的正弦与余弦变换）
@@ -1463,6 +1489,7 @@ $v_{jk}$ 的分量等于 $u_j$ 的分量乘以 $u_k$ 的分量。
 ---
 
 <!-- page 231: 书页 229, §IV.4 -->
+> <span style="color:#7f8c8d;">**p.231** ｜ 书页 229 ｜ §IV.4</span>
 > <span style="color:#1e8449;">[note] 本页为书页 229，是 §IV.4 Sine and Cosine Transforms from Kronecker Sums（由克罗内克和得到的正弦与余弦变换）的续页；书眉（重复的节标题）不收录。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：本页 OCR 噪声较多：`Th e` → the、`P art` → part、`2 log2 阅` → $O(N^2\log_2 N)$、`九 2F` → $h^2F$、`入` → $\lambda$、`tran s 皿`／`皿 s 皿`／`transmlt` → transform／transmit、`U 什 0 m` → from、`Pois s on` → Poisson、`Dinchlet` → Dirichlet、`K = 刀 刀` → 克罗内克和 $K = D \oplus D$、`E嵬0@冈e` → Example、`JPg`／`61e` → JPG／file、`intere s 卜 mg` → interesting。其中 “That DST matrix contains” 之后的宾语被 OCR 吞掉，`Th e 艹` 一词亦残缺，此处按上一页“用 FFT 计算这些特征向量”的上下文重建为「$D_{\text{fixed}}$ 的特征向量（离散正弦向量）」；源项一式的 $\partial$ 亦按同一页（书页 228）的 Laplacian 记号统一还原。（原书此处 OCR 残缺）`That DST matrix contains` 的宾语在纸书上究竟是“离散正弦向量”还是别的对象，请复核。</span>
 ## （续）Sine and Cosine Transforms from Kronecker Sums（由克罗内克和得到的正弦与余弦变换）
@@ -1498,6 +1525,7 @@ $D_{\text{free}}$ 的特征向量则会把我们引向 Discrete Cosine Transform
 ---
 
 <!-- page 232: 书页 230, §IV.4 -->
+> <span style="color:#7f8c8d;">**p.232** ｜ 书页 230 ｜ §IV.4</span>
 > <span style="color:#1e8449;">[note] 本页为书页 230，是 §IV.4 的续页；书眉（重复的节标题）不收录。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：本页 OCR 噪声：`compressron` → compression、`山 at` → that、`inverung` → inverting、`quanUze` → quantize、`竹 sforms` → Transforms、`0 直 hogonal` → orthogonal、`0f` → of、`pro duct` → product、`coeffcients` → coefficients、`e rob erts` → eroberts、`0 n` → Now、`JPEG2000`（OCR 作 `EG2000`）；示例网址中的空格与字符噪声按 URL 路径结构还原。zig-zag 顺序图 OCR 只识别出开头的 `1 2 6 7 3`，其余编号按 JPEG 标准的 zig-zag 顺序补全为完整的 $8 \times 8$ 编号表。（原书此处 OCR 残缺）还原后的完整网址（本译文作 https://cs.stanford.edu/people/eroberts/courses/soco/projects/data-compression/lossy/jpeg）请与纸书核对。（原书此处 OCR 残缺）补全后的编号表请与纸书插图逐一对照（本译文采用的是标准 zig-zag 扫描次序）。</span>
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.4, p.230</span>
@@ -1570,6 +1598,7 @@ q_{jk}=\frac{c_{jk}}{j+k+3}\quad \text{rounded to nearest integer}
 ---
 
 <!-- page 233: 书页 231（原书 Problem Set IV.4，按铁律 9 未译） -->
+> <span style="color:#7f8c8d;">**p.233** ｜ 书页 231（原书 Problem Set IV.4，按铁律 9 未译）</span>
 > <span style="color:#1e8449;">[note] 本页为书页 231：上半页是 §IV.4 Sine and Cosine Transforms from Kronecker Sums（由克罗内克和得到的正弦与余弦变换）的收尾，下半页是 Problem Set IV.4（习题集 IV.4）；书眉与页码为重复元素，不收录。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：本页 `Th e`／`tO`／`arti fac t`／`blockmg`／`nnging`／`compresslon` 等均为字符切分噪声，已按词义还原；`64 i ntegers qjkø` 中的 `ø` 为句点噪声，还原为 $q_{jk}$ 之后的句号。</span>
 ## （续）Sine and Cosine Transforms from Kronecker Sums（由克罗内克和得到的正弦与余弦变换）
@@ -1599,7 +1628,7 @@ q_{jk}=\frac{c_{jk}}{j+k+3}\quad \text{rounded to nearest integer}
 ---
 
 <!-- page 234: 书页 232, §IV.5 -->
-> <span style="color:#7f8c8d;">**本节页范围**：§IV.5 · 书页 232–237（PDF 页 234–239）</span>
+> <span style="color:#7f8c8d;">**p.234** ｜ 书页 232 ｜ §IV.5</span>
 > <span style="color:#1e8449;">[note] 本页为书页 232，是 §IV.5 Toeplitz Matrices and Shift Invariant Filters（托普利茨矩阵与平移不变滤波器）的开篇页；书眉与页码为重复元素，不收录。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：本页 OCR 噪声：`Matnces` → Matrices、`penodic` → periodic、`Effectrvely` → Effectively、`Founer` → Fourier、`polynomal` → polynomial、`coeffcients` → coefficients、`symmetnc` → symmetric、`tnangular` → triangular、`s ep arate` → separate、`O`／`0` 混用；`a—l`／`01` → $a_{-1}$／$a_1$，矩阵记号 `蓋` → $T$／$C$。句中 `Section 2` 按本书内部引用体例补全为 §IV.2；`(where` 之后 OCR 截断，等距角度公式中的矩阵阶数 $N$ 按上下文补出。（原书此处 OCR 残缺）等距角度公式中被截断的收尾语与节号 §IV.2 的还原是否与纸书一致，请复核。</span>
 ## IV.5 Toeplitz Matrices and Shift Invariant Filters（托普利茨矩阵与平移不变滤波器）
@@ -1672,6 +1701,7 @@ a_1 & a_0 & a_{-1} & \\
 ---
 
 <!-- page 235: 书页 233, §IV.5 -->
+> <span style="color:#7f8c8d;">**p.235** ｜ 书页 233 ｜ §IV.5</span>
 > <span style="color:#1e8449;">[note] 本页为书页 233，是 §IV.5 Toeplitz Matrices and Shift Invariant Filters（托普利茨矩阵与平移不变滤波器）的续页；书眉与页码为重复元素，不收录。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：本页 OCR 噪声较重：`mafrix`／`m atnx`／`matnces` → matrix／matrices、`ln`／`lt` → In／It、`ndamental` → fundamental、`Foun er` → Fourier、`desff0Y` → destroys、`s ep arate` → separate、`symmetnc` → symmetric、`epli tz` → Toeplitz、`0 3 ）` → $O(n^3)$、`0 2 ）` → $O(n^2)$、`什 0 m` → from、`ro padding` → zero padding；符号记号 `蓋` 一律还原为 $C(\theta)$，被破坏的公式按数学语境重建。（原书此处 OCR 残缺）`is assuming = 0 and + 1` 一句中被吞掉的角标，本译文按 0 基下标（信号为 $c_0,\ldots,c_{n-1}$）还原为 $c_{-1}=0$ 与 $c_n=0$，纸书若作 $c_{n+1}=0$ 请改正。</span>
 ## （续）Toeplitz Matrices and Shift Invariant Filters（托普利茨矩阵与平移不变滤波器）
@@ -1724,6 +1754,7 @@ A^{-1} = \begin{bmatrix} 2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2 \end{bmatrix}^{
 ---
 
 <!-- page 236: 书页 234, §IV.5 -->
+> <span style="color:#7f8c8d;">**p.236** ｜ 书页 234 ｜ §IV.5</span>
 > <span style="color:#1e8449;">[note] 本页为书页 234，是 §IV.5 Toeplitz Matrices and Shift Invariant Filters（托普利茨矩阵与平移不变滤波器）的续页；书眉与页码为重复元素，不收录。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：本页 OCR 噪声严重：`Matnces` → Matrices，`tndiagonal` → tridiagonal，`th e` → the，`th at` → that，`Fo urier` → Fourier（傅里叶），`eplitz` → Toeplitz，`CycIic`／`Cyc lic` → Cyclic，`t0` → to，`0f` → of；`0-space`、`ln O-space` 依数学语境重建为 $\theta$-space（$\theta$ 空间，即频域，因为该处讨论的正是以 $\theta$ 为变量的频域乘法），`一 1` → $-1$，`size 2 + 1` → $2n-1$（与下文第 1 步中向量 $X$ 的大小 $2n-1$ 相互印证）；被破坏的算式与矩阵一律按数学语境重建。（原书此处 OCR 残缺）本页 `they are equal at every 9 = 2 丌 /` 依上下文重建为 $\theta = 2\pi k/n$，`(Also 1 and ... + 1)` 依上下文重建为 $e^{in\theta}$ 与 $1$ 在 $\theta = 2\pi k/n$ 处相等，`Higher frequencies in ） 可 9 ）` 的记号取其作 $C(\theta)X(\theta)$——三处均请以纸书复核。</span>
 ### Fast Multiplication by the FFT（用 FFT 快速乘法）
@@ -1799,6 +1830,7 @@ $C$ 的 eigenvalues（特征值） 就是向量 $Fc$ 的各分量。
 ---
 
 <!-- page 237: 书页 235, §IV.5 -->
+> <span style="color:#7f8c8d;">**p.237** ｜ 书页 235 ｜ §IV.5</span>
 > <span style="color:#1e8449;">[note] 本页为书页 235，是 §IV.5 的续页；书眉与页码为重复元素，不收录。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：本页 OCR 噪声较多，均已按数学语境重建：`1V5` 即 §IV.5，`孟@）` 为 $\hat{c}(\theta)$，`乪` 为 $\theta$，`心 刀 巳`／`−+` 为 $n \to \infty$，`什 om` 为 from，`@剧` 为 $\sum |c_k| < \infty$，`COV 了 忉 刀 ce` 为 covariance，`0 况 驷 况` 为 the signals，`0 纱` 为 only，`一 1` 为 $A^{-1}$，`AOO(O)` 为 $\hat{A}_\infty(\theta)$，`lt` 为 It，`l's` 为 1's，`S （ £ 0 ， 1 ，` 为 $S = (0, 1, \ldots)$，`Sc` 依 OCR 保留为 $S_c$；完整定理的编号 (3) 在 OCR 中丢失，但由书页 238 习题 1、2 对「(2) 与 (3)」「Szegő's Theorem (3)」的引用可以确证，故补为 (3)。另：本书自本页起把 symbol 记作 $\hat{c}(\theta)$（前几页记作 $C(\theta)$），二者是同一个频率响应函数，译文照原文记号保留。（原书此处 OCR 残缺）`An infinite one-step shift models the difficulties that come with` 之后的宾语被 OCR 吞掉（本译文按 $n \to \infty$ 重建），且末尾 `S = (0,1,0,\ldots)` 与 `S_c = (0,1,0,\ldots)` 两个序列在 OCR 中完全相同，$S_c$ 的确切形式请以纸书复核。</span>
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.5, p.235</span>
@@ -1854,6 +1886,7 @@ S(x_0, x_1, \ldots) = (x_1, x_2, \ldots) \quad \text{or} \quad Sx = (0, x_0, x_1
 ---
 
 <!-- page 238: 书页 236, §IV.5 -->
+> <span style="color:#7f8c8d;">**p.238** ｜ 书页 236 ｜ §IV.5</span>
 > <span style="color:#1e8449;">[note] 本页为书页 236，含 §IV.5 的 Lowpass Filters in Signal Processing（信号处理中的低通滤波器）与 Averages and Differences and Wavelets（平均、差分与小波）两小节正文及图 IV.3；书眉与页码为重复元素，不收录。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：`Matnces` → Matrices，`avera ging` → averaging，`entnes` → entries，`re al` → real，`mnus` → minus，`Ä(9)` → $\hat{A}(\theta)$，`C08` → $\cos$，`力 方 e`／`劍 r` → filter，`行 0 m` → from，`ru g`／`rll 靴` → running，`山 at` → that，`ghp ass` → highpass；频响公式依数学语境重建为 $\hat{c}(\theta) = \frac{1+\cos\theta}{2}$（它才等于 $\frac{1}{2} + \frac{1}{4}e^{i\theta} + \frac{1}{4}e^{-i\theta}$，且在 $\theta = 0$ 处为 $1$、在 $\theta = \pi$ 处为 $0$）；带状的 $C$ 依「对称、三条对角线元素为 $\frac14, \frac24, \frac14$」重建为 $\frac14\,\mathrm{tridiag}(1,2,1)$。（原书此处 OCR 残缺）`Equiripple 力 方 e` 一句中被 OCR 吞掉的冠词与复数形式，本译文按 equiripple filters（等波纹滤波器）重建，请以纸书复核。</span>
 ### Lowpass Filters in Signal Processing（信号处理中的低通滤波器）
@@ -1905,6 +1938,7 @@ $Ay$ 的典型分量是 $-\frac{1}{4} + \frac{1}{2} - \frac{1}{4} = 0$。
 ---
 
 <!-- page 239: 书页 237, §IV.5 -->
+> <span style="color:#7f8c8d;">**p.239** ｜ 书页 237 ｜ §IV.5</span>
 > <span style="color:#1e8449;">[note] 本页为书页 237，是 §IV.5 的续页；书眉与页码为重复元素，不收录。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：本页 OCR 文本损坏严重：`蓋` 依语境分别为矩阵 $A$ 或运算符 $A$（averaging，取平均），`D` 为 difference operator（差分算子）；`Ы`、`@)`、`æ`、`讹` 为被破坏的记号；`№ w frequencies` 应为 low frequencies；`：1 十 3 + 3 一 1` 与 `一 1 3 一 一 3 一 + 1` 依上下文重建为滤波器系数 $a_k = 1, 3, 3, 1$ 与 $d_k = 1, -3, 3, -1$（高通系数即低通系数的符号交替，且两者内积为 $1-9+9-1=0$，与正交性相容）；$(Ac)_n$ 的展开式依「窗口只让 3 个分量透出、系数为 $\frac14, \frac12, \frac14$」重建为三项；小波变换的流程图按数学语境重建，未能确定处保留结构而不臆造数值。（原书此处 OCR 残缺）重建后的滤波器系数与流程图结构请与纸书复核。</span>
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.5, p.237</span>
@@ -1960,6 +1994,7 @@ a_k = 1+\sqrt{3},\quad 3+\sqrt{3},\quad 3-\sqrt{3},\quad 1-\sqrt{3} \qquad d_k =
 ---
 
 <!-- page 240: 书页 238（原书 Problem Set IV.5，按铁律 9 未译） -->
+> <span style="color:#7f8c8d;">**p.240** ｜ 书页 238（原书 Problem Set IV.5，按铁律 9 未译）</span>
 > <span style="color:#1e8449;">[note] 本页为书页 238，是 Problem Set IV.5（习题集 IV.5）；书眉与页码为重复元素，不收录。本页为习题页，题干保留英文原文，仅把 OCR 乱码修正为 LaTeX。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：`丸`、`Ä`、`儿` 等为 $\lambda$、$A$、$T$ 等记号被破坏后的残留；`Ch 01e sky` 即 Cholesky（乔列斯基）；`冚 angular` 即 triangular（三角）；`风` 为 $T^{T}$；`−+ ？` 为 $n \to \infty$；`det = 5 = + 1` 依渲染页读作 $\det A = 5 = n + 1$（$n=4$ 时 $-1,2,-1$ 的行列式确实是 $n+1=5$）；习题 3 的 $L$、$U$ 依「$U$ 的对角元之积等于 $\det = 6$」且 $(LU)_{44} = 2$ 重建为 $L$ 的下对角线 $-\frac{1}{2}, -\frac{2}{3}, -\frac{3}{4}, -\frac{4}{5}$ 与 $U$ 的对角元 $2, \frac{3}{2}, \frac{4}{3}, \frac{5}{4}, \frac{6}{5}$；习题 5 的符号依 $(2-e^{i\theta})(2-e^{-i\theta}) = 5 - 2e^{i\theta} - 2e^{-i\theta}$ 修正为 $5 - 2e^{i\theta} - 2e^{-i\theta}$（OCR 首项误作 4）；习题 2 的符号依 OCR 的双层括号取 $(A(\theta))^2$。（原书此处 OCR 残缺）习题 5 中 $S$ 的首项系数与习题 3 中 $L$、$U$ 的角标还原请与纸书复核。</span>
 
@@ -1975,7 +2010,7 @@ a_k = 1+\sqrt{3},\quad 3+\sqrt{3},\quad 3-\sqrt{3},\quad 1-\sqrt{3} \qquad d_k =
 ---
 
 <!-- page 241: 书页 239, §IV.6 -->
-> <span style="color:#7f8c8d;">**本节页范围**：§IV.6 · 书页 239–243（PDF 页 241–245）</span>
+> <span style="color:#7f8c8d;">**p.241** ｜ 书页 239 ｜ §IV.6</span>
 > <span style="color:#7f8c8d;">本页为书页 239，§IV.6 Graphs and Laplacians and Kirchhoff's Laws（图、拉普拉斯矩阵与基尔霍夫定律）开篇；页眉与页码为重复元素，不译。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：** 本页 OCR 噪声密集：`蓋`／`风` 重建为关联矩阵 $A$，`饶`／`况` 为节点数 $n$，`什 om`／`t0` 为 from／to，`co 襯`／`c 况 况 m` 为 column（列），`po 豆 咖 e d` 为 positive semidefinite（半正定），`AI = 0` 与 `AT 蓋` 分别重建为 $A\mathbf{1} = \mathbf{0}$ 与 $A^{T}A$；被 OCR 拆散的句子 `一 1 co 襯 and + 1 c 况 况 m k` 按「第 $j$ 列取 $-1$、第 $k$ 列取 $+1$」重建。页内 $5 \times 4$ 矩阵在 OCR 中只留下散落的 $0$／$1$，故按 $m = 5$、$n = 4$ 与本页给出的 $L = A^{T}A = D - B$（即 $D = \operatorname{diag}(2,3,3,2)$、节点 $1$ 与节点 $4$ 之间缺一条边）反推重建，并把原书版式标注 `one missing edge` 还原到公式右侧。四项基清单中第 2 条 OCR 只剩 `the first −1 columns of … or a −1 columns of`，此处按「$C(A)$ 由 $A$ 的 $n-1$ 个线性无关的列张成」重建。（原书此处 OCR 残缺）该条后半句原文究竟指「$A$ 的任意 $n-1$ 列」还是「$A^{T}$ 的 $n-1$ 列」，OCR 无法判定。</span>
 §IV.6 Graphs and Laplacians and Kirchhoff's Laws（图、拉普拉斯矩阵与基尔霍夫定律）
@@ -2042,6 +2077,7 @@ A^{T}A =
 ---
 
 <!-- page 242: 书页 240, §IV.6 -->
+> <span style="color:#7f8c8d;">**p.242** ｜ 书页 240 ｜ §IV.6</span>
 > <span style="color:#7f8c8d;">本页为书页 240，是 §IV.6 的续页；页眉 “Special Matrices” 与印页码为重复元素，不译。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：** 本页 `一 一 1 ） edges` 与 `（ 一 1` 重建为 $n(n-1)/2$ 条边与 $D = (n-1)I$；`觐 0 0 s`（loops，回路）、`巳`（tree，树）、`蓋`（$A$）依上下文修正；`Fie dler` 等页内噪声同前。页首 OCR 把「完全图」的定义重复读出两次，已按原文合并为一句，未删任何信息；三张图的关联矩阵按「每行 $-1$ 在 $+1$ 之前」与两棵 $4$ 节点 $3$ 边生成树重建，其中完全图关联矩阵与书页 241（page_243）公式 (2) 的 $A^{T}$ 互为转置，可交叉核对。</span>
 度矩阵（degree matrix）是 $D = \operatorname{diag}(2, 3, 3, 2)$：它数出汇集在 node（节点）$1, 2, 3, 4$ 上的边数。
@@ -2122,6 +2158,7 @@ Ax = \mathbf{0}\qquad -x_1 + x_4 = 0 \tag{1}
 ---
 
 <!-- page 243: 书页 241, §IV.6 -->
+> <span style="color:#7f8c8d;">**p.243** ｜ 书页 241 ｜ §IV.6</span>
 > <span style="color:#7f8c8d;">本页为书页 241，§IV.6 Graphs and Laplacians and Kirchhoff's Laws（图、拉普拉斯矩阵与基尔霍夫定律）正文；页眉与页码为重复元素，不译。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：** 本页 OCR 噪声严重：`蓋`／`风` 为 $A$，`刊` 为 the，`AT` 依上下文为 $A^{T}$，`T = 0` 为 $A^{T}y = 0$，`1V.6` 为 IV.6，`一 襯 + 1` 为 $m - n + 1$，`（ 2 ）` 为公式编号 (2)，`鼐 ow`／`且 ow`／`FIow` 为 flow，`100p`／`op`／`№ op`／`0 砒记纱` 为 loop，`p 佣 谳 里 e definite` 为 positive definite。电流向量的字母取自本页 `6 unknown y's` 一句，全书（含书页 243 的 $A^{T}y = 0$ 与 Problem Set IV.6 第 5、7 题）一致记作 $y$；公式 (2) 的碎片按 $A^{T}$ 为 $4 \times 6$（节点 × 边）重建，最后一个方程（节点 $4$）恰为 $y_4 + y_5 + y_6 = 0$。公式 (3) 的三个向量 OCR 只剩孤立数字，按 $A^{T}y = 0$ 的独立解重建；回路 1 的走法 OCR 词序已乱（`Forw ard on edge 2 ， b ackward 0n edges 3 and 1`），依 (3) 的第一列修正为「沿边 $1$ 与边 $2$ 正向走、沿边 $3$ 反向走」（三条回路分别是三角形 $1$-$2$-$3$、$1$-$3$-$4$、$2$-$3$-$4$，三者之和正是外回路 $1$-$2$-$4$）。页末外回路向量的 OCR 首项 `一 1` 为噪点：三条回路解之和为 $(1, 0, 0, -1, 0, 1)$，且它才是 $A^{T}y = 0$ 的解（$(-1,0,0,-1,0,1)$ 不满足节点 $1$ 的方程）。（原书此处 OCR 残缺）本批 notes_n3b.md 的同页译者注沿用 `$f$` 作为电流向量记号，本页与 page_244、page_245 均用 `$y$`，此处依译文正文统一为 `$y$`。</span>
 Kirchhoff's Current Law（基尔霍夫电流定律）
@@ -2184,6 +2221,7 @@ A^{\mathrm{T}}y = 0 \quad \text{for} \quad y_1 = \begin{bmatrix} -1 \\ 1 \\ -1 \
 ---
 
 <!-- page 244: 书页 242, §IV.6 -->
+> <span style="color:#7f8c8d;">**p.244** ｜ 书页 242 ｜ §IV.6</span>
 > <span style="color:#7f8c8d;">本页为书页 242，§IV.6 正文续页；页眉 “Special Matrices” 与页码为重复元素，不译。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：** 本页 `a42` 为页码噪声，`蓋` 为 $A$，`AT` 为 $A^{T}$，`rc 0 ， s Law` 为 Kirchhoff（基尔霍夫）'s Law，`T = 0` 为 $A^{T}y = 0$，`山 at` 为 that，`ÄTCA` 为 $\hat{A}^{T}C\hat{A}$，`p 佣 谳 里 e definite` 为 positive definite（正定），`一 1 = 3` 为 $n - 1 = 3$；OCR 的 `Ac = 0` 与 `(Ac)TC(Ac)` 依上下文重建为 $Au = \mathbf{0}$ 与 $(Au)^{T}C(Au)$（电压向量在本页记作 $u$，与 `04 = 0` 即 $u_4 = 0$ 一致）。Euler 恒等式的三项顺序按子空间维数关系重建：$\dim N(A^{T}) = m - n + 1$ 与 $n - 1 = m - \dim N(A^{T})$ 给出「节点数 $-$ 边数 $+$ 回路数 $= 1$」。第三个方程的 OCR 只留下 `f =`，按「三式合并为 $A^{T}CAu = f$」重建为 $A^{T}w = f$（$w$ 为各边电流，$f$ 为注入节点的电流源）。</span>
 子空间的维数导出了拓扑学中一个基本恒等式（由 Euler 发现）：
@@ -2240,6 +2278,7 @@ $A^{\mathrm{T}}CA$ 是 positive semidefinite（半正定）的，因为 $Ax = \m
 ---
 
 <!-- page 245: 书页 243, §IV.6 -->
+> <span style="color:#7f8c8d;">**p.245** ｜ 书页 243 ｜ §IV.6</span>
 > <span style="color:#7f8c8d;">本页为书页 243，续 §IV.6 Graphs and Laplacians and Kirchhoff's Laws（图、拉普拉斯矩阵与基尔霍夫定律）正文；页眉与页码为重复元素，不译。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：** 本页 OCR 噪声较重：`蓋` 依语境修正为 $A$，`AT`／`儿`／`A丁` 为 $A^{T}$，`Tlus` 为 This，`1V.6` 为 IV.6，`ln`／`山 at`／`宙 at` 为 in／that，`CO 沅 况 0 况 s` 为 continuous；被破坏的公式均按数学语境重建，例如 `ATCAG = ATCb` 依正规方程重建为 $A^{T}CA\,\hat{x} = A^{T}Cb$，事实 1 与事实 5 中的 `= 0` 重建为 $A\mathbf{1} = \mathbf{0}$（$A^{T}\mathbf{1} = \mathbf{0}$ 在数学上不成立）。`AT y = 0` 依 OCR 保留为 $A^{T}y = 0$：它与书页 241（page_243）的基尔霍夫电流定律同为 $A^{T}y = 0$，电流向量记作 $y$；而书页 242（page_244）的 $A^{T}CA$ 框架把边上的电流记作 $w$、把注入节点的电流源记作 $f$——这是原书在不同小节的记号，译文一律照原书保留。同理，原书在书页 239（page_241）把 $A^{T}A$ 记作 $L$，本页把单位权重的拉普拉斯记作 $G$、把加权拉普拉斯记作 $K$，§IV.7 又把归一化的 $D^{-1/2}A^{T}CAD^{-1/2}$ 记作 $L$；$G$ 的用法可由 Problem Set IV.6 第 9 题（page_246）“$G = A^{T}A$”交叉核对。本页无图，故无图注。</span>
 这个 $A^{T}CA$ 框架是我在 MIT 开设的 18.085 Computational Science and Engineering（计算科学与工程）课程的基石。
@@ -2294,13 +2333,14 @@ A^{T}A = \text{diagonal} + \text{off-diagonal} = \text{degree matrix} - \text{ad
 ---
 
 <!-- page 246: 书页 244（原书 Problem Set IV.6，按铁律 9 未译） -->
+> <span style="color:#7f8c8d;">**p.246** ｜ 书页 244（原书 Problem Set IV.6，按铁律 9 未译）</span>
 
 > <span style="color:#7f8c8d;">本页原书为 Problem Set IV.6，共 9 道习题。按技能**铁律 9**（非必要习题不收录），此处不保留习题原文（正文未引用本页任何题）。</span>
 
 ---
 
 <!-- page 247: 书页 245, §IV.7 -->
-> <span style="color:#7f8c8d;">**本节页范围**：§IV.7 · 书页 245–248（PDF 页 247–250）</span>
+> <span style="color:#7f8c8d;">**p.247** ｜ 书页 245 ｜ §IV.7</span>
 > <span style="color:#7f8c8d;">本页为书页 245，是 §IV.7 Clustering by Spectral Methods and k-means（谱方法与 k-means 聚类）的开篇页；页眉与印页码为重复元素，不收录。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：** 本页 OCR 噪声极重：`Clustenng`→Clustering、`S Methods`→Spectral Methods、`means`→k-means、`℃`→to、`酣`→all、`starnng pornt`→starting point、`sep arate`→separate、`fnends`→friends、`山`→than／and（依语境）、`s i 皿 I`→similar、`什`→of、`ldentlfying`→identifying、`glve`→give、`0 ur`→our、`decodmg`→decoding、`gen`→genes、`someumes`→sometimes、`llul pathway`→cellular pathway、`gre at achlevement`→great achievement、`fitung`→fitting、`creatm g`→creating、`犭`→$\frac{1}{3}$、`丐`→$x_i$、`0 y`→only、`娓`→$R$、`丿`→$R_{ij}$、`CO 廓 s`→columns、`咒 h as`→$k$ has。图中的节点次序在 OCR 中不可完全辨读，下面的 $C$、$R$ 依文中两个质心的均值与指示含义重建：$C$ 为 $2\times2$（两列质心），$R$ 为 $2\times5$（两行指示），与 $CR=(m\times k)(k\times n)$ 中 $m=2$、$k=2$、$n=5$ 相符（原稿曾把维数写成 $5\times2$ 与 $2\times5$，与之不符，已改正）。</span>
 如何理解一个拥有许多节点（且并非所有可能的边都存在）的 graph（图）？
@@ -2369,6 +2409,7 @@ A \approx CR =
 ---
 
 <!-- page 248: 书页 246, §IV.7 -->
+> <span style="color:#7f8c8d;">**p.248** ｜ 书页 246 ｜ §IV.7</span>
 > <span style="color:#7f8c8d;">本页为书页 246，续 §IV.7 Clustering by Spectral Methods and k-means 正文；页眉 “Special Matrices” 与印页码为重复元素，不收录。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：** 本页 OCR 噪声：`asslgning`→assigning、`c 0 mmunic atio n`→communication、`sparsee`→sparse、`p artition`→partition、`ÄDz`→$\lambda Dz$、`刀`→$D$、`讫`→normalizes、`Fie dler`→Fiedler、`/\=Ä2`→$\lambda=\lambda_2$、`CO 0 e 0 歹 括`→components、`加 0 c 豆 e 可 刀 Od`→two clusters of the graph、`ILaplacian`→Laplacian、`忉`→$w_{ij}$、`乥`→$\sum w_{ij}$、`rmnimum`→minimum、`刀 orm 磊 五 ze`→normalize、`尸`→$P$、`0 f`→of、`1 〗`／`1 ·`／`2 ·` 为条目编号。方法编号依原文补回（OCR 漏掉 `II.`）。另：`刀 orm 讫 “ the Laplacian` 依上下文为 “$D$ normalizes the Laplacian”，原稿误作 $\frac{1}{2}D$，已改正。公式 (2) 左侧依 (5) 式统一记作 $\text{links}(P)$（即“跨越该割的权重之和”）。</span>
 Four Methods for Clustering（聚类的四种方法）
@@ -2421,6 +2462,7 @@ Mark Newman 在 *PNAS* **103** (2006) 8577–8582 上的文章，为用模块度
 ---
 
 <!-- page 249: 书页 247, §IV.7 -->
+> <span style="color:#7f8c8d;">**p.249** ｜ 书页 247 ｜ §IV.7</span>
 > <span style="color:#7f8c8d;">本页为书页 247，续 §IV.7 Clustering by Spectral Methods and k-means 正文（方法 III 收尾、方法 IV 与归一化拉普拉斯矩阵）；页眉 “IV.7. Clustering by Spectral Methods and k-means” 与印页码为重复元素，不收录。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：** 本页 OCR 噪声：`clustenng`→clustering、`minimzing`→minimizing、`lcmeans`→k-means、`nuninuze`→minimize、`algo 山 m`→algorithm、`matnx`→matrix、`什 om`→from、`01`→$v_1$、`Kt 丿`→$K_{ij}$、`‰ 与`→$v_i \cdot v_j$、`S hl`→Shi、`(E ） 刀 P`→簇 $P$ 中各向量的平均、`ma t 血`→matrix。公式 (4)(5)(6) 依上下文与谱聚类、k 均值的标准定义重建；`Iinks(Pt)` 依原文保留为 $\text{links}(P_t)$。`th e m by “ incidence m atri x` 中的 `“` 即 $n$：关联矩阵是 $m \times n$（$m$ 条边、$n$ 个节点，见 bookmap 与书页 239），原稿误作 $n\times m$，已改正。$A$ 的列数即节点数、行数即边数，故 $A^{T}A$ 为 $n\times n$。</span>
 注意，位于 $P$ 内部的一条边被计了两次，即分别计为 $w_{ij}$ 与 $w_{ji}$。
@@ -2466,6 +2508,7 @@ $C$ 中的 edge weights（边权重）可以是 conductance（电导）、弹簧
 ---
 
 <!-- page 250: 书页 248, §IV.7 -->
+> <span style="color:#7f8c8d;">**p.250** ｜ 书页 248 ｜ §IV.7</span>
 > <span style="color:#7f8c8d;">本页为书页 248，续 §IV.7（归一化拉普拉斯矩阵的三条性质、归一化与非归一化的对比）；页眉 “Special Matrices” 与印页码为重复元素，不收录。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：** 本页 OCR 噪声：`云 1 = 0`→$A\mathbf{1}=\mathbf{0}$、`l 0`／`vibratl 0 n`→vibration、`dru m`→drum、`muluply`→multiply、`symmeü•y`→symmetry、`耐 皿 gle`→triangle、`忉`→$w_{ij}$、`鬱`→第二个特征向量（OCR 残损，暂记作 $v$，以区别于第 2 条中 $\lambda=0$ 的特征向量 $u$）、`山 z`→with $z$、`0 hogonal`→orthogonal、`go 山 ms`→goals、`re sults`→results、`cor 五 O ma t 冂`→correlation matrix。`The next eigenvector is 1 e the lowest vibration mode of a drum` 中的 `1 e` 无法辨读，此处按「第二个特征向量与 $\mathbf{1}$ 正交、是鼓面最低振动模态的类比」重建，未强加公式。`Lv = D 一 1/2 … 山 z = …` 一句缺少把 $L$ 的特征方程接到 $A^{T}CAz=\lambda Dz$ 的那一步，译文补出「若 $Lv=\lambda v$ 且 $z=D^{-1/2}v$」，以补上原稿的逻辑缺口；第 3 条与 (9) 式中试验向量的记号在原文中为 $c$（见 `The quoüent cTLc/cTc`），与特征向量 $v$ 区分。公式 (8)(9)(10) 中 $L$ 的矩阵元素依上下文重建。</span>
 全 $1$ 向量 $\mathbf{1}=(1,\dots,1)$ 位于 $A^{T}CA$ 的 nullspace（零空间）中，因为 $A\mathbf{1}=\mathbf{0}$。

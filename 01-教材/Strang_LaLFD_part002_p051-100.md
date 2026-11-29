@@ -1,5 +1,5 @@
 <!-- page 051: 书页 46, §I.7 Symmetric Positive Definite Matrices（对称正定矩阵） -->
-> <span style="color:#7f8c8d;">**p.051** ｜ 书页 46 ｜ §I.7 Symmetric Positive Definite Matrices（对称正定矩阵）</span>
+> <span style="color:#7f8c8d;"> p 46 ｜ §I.7 Symmetric Positive Definite Matrices（对称正定矩阵）</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -70,7 +70,7 @@ c^T S c = 2c_1^2 + 8c_1c_2 + 9c_2^2 = 2(c_1 + 2c_2)^2 + c_2^2 > 0
 ---
 
 <!-- page 052: 书页 47, §I.7 Symmetric Positive Definite Matrices（对称正定矩阵） -->
-> <span style="color:#7f8c8d;">**p.052** ｜ 书页 47 ｜ §I.7 Symmetric Positive Definite Matrices（对称正定矩阵）</span>
+> <span style="color:#7f8c8d;"> p 47 ｜ §I.7 Symmetric Positive Definite Matrices（对称正定矩阵）</span>
 
 把 $c = c_1x_1 + \cdots + c_nx_n$ 代入 energy（能量），并利用 $Sx_i = \lambda_ix_i$，就完成了上一页的证明：
 
@@ -140,7 +140,7 @@ S = A^T A = \begin{bmatrix}2&3&4\\3&5&7\\4&7&10\end{bmatrix}
 ---
 
 <!-- page 053: 书页 48, §I.7 Symmetric Positive Definite Matrices -->
-> <span style="color:#7f8c8d;">**p.053** ｜ 书页 48 ｜ §I.7 Symmetric Positive Definite Matrices</span>
+> <span style="color:#7f8c8d;"> p 48 ｜ §I.7 Symmetric Positive Definite Matrices</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -225,7 +225,7 @@ S = LU
 ---
 
 <!-- page 054: 书页 49, §I.7 Symmetric Positive Definite Matrices -->
-> <span style="color:#7f8c8d;">**p.054** ｜ 书页 49 ｜ §I.7 Symmetric Positive Definite Matrices</span>
+> <span style="color:#7f8c8d;"> p 49 ｜ §I.7 Symmetric Positive Definite Matrices</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.7 对称正定矩阵（Symmetric Positive Definite Matrices）（续）</span>
 
@@ -333,7 +333,7 @@ S = LU
 ---
 
 <!-- page 055: 书页 50, §I.7 结尾 — Optimization and Machine Learning / The Ellipse x^TAx = 1 -->
-> <span style="color:#7f8c8d;">**p.055** ｜ 书页 50 ｜ §I.7 结尾 — Optimization and Machine Learning / The Ellipse x^TAx = 1</span>
+> <span style="color:#7f8c8d;"> p 50 ｜ §I.7 结尾 — Optimization and Machine Learning / The Ellipse x^TAx = 1</span>
 
 ### Highlights of Linear Algebra（线性代数要点）
 
@@ -382,7 +382,7 @@ S = LU
 ---
 
 <!-- page 056: 书页 51, §I.7 结尾 — The Ellipse x^TAx = 1 与主轴定理 -->
-> <span style="color:#7f8c8d;">**p.056** ｜ 书页 51 ｜ §I.7 结尾 — The Ellipse x^TAx = 1 与主轴定理</span>
+> <span style="color:#7f8c8d;"> p 51 ｜ §I.7 结尾 — The Ellipse x^TAx = 1 与主轴定理</span>
 
 <!-- 页眉: 1.7 Symmetric Positive Definite Matrices（对称正定矩阵） -->
 
@@ -434,7 +434,7 @@ $X^2$ 的最大值是 $1/9$。shorter axis（较短轴）的端点处有 $X = 1/
 ---
 
 <!-- page 057: 书页 52, Problem Set 1.7（习题 1-7，保留英文原文） -->
-> <span style="color:#7f8c8d;">**p.057** ｜ 书页 52, Problem Set 1.7（习题 1-7，保留英文原文）</span>
+> <span style="color:#7f8c8d;"> p 52, Problem Set 1.7（习题 1-7，保留英文原文）</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -519,7 +519,7 @@ It is not even diagonalizable: eigenvalues = $0$ and $0$. $A^T = A$ is not such 
 ---
 
 <!-- page 058: 书页 53, Problem Set 1.7 续（习题 8-14，保留英文原文） -->
-> <span style="color:#7f8c8d;">**p.058** ｜ 书页 53, Problem Set 1.7 续（习题 8-14，保留英文原文）</span>
+> <span style="color:#7f8c8d;"> p 53, Problem Set 1.7 续（习题 8-14，保留英文原文）</span>
 
 > 本页为 **Problem Set 1.7（习题集 1.7）** 的延续（习题 8-14），按习题页规范保留英文原文，仅补结构标签与题号；OCR 乱码已按数学上下文修正。
 
@@ -593,7 +593,7 @@ S = 4x_1^2 + 2x_2^2 + x_3^2 + 2x_1x_2
 ---
 
 <!-- page 059: 书页 54, Problem Set 1.7 续（习题 15-23，保留英文原文） -->
-> <span style="color:#7f8c8d;">**p.059** ｜ 书页 54, Problem Set 1.7 续（习题 15-23，保留英文原文）</span>
+> <span style="color:#7f8c8d;"> p 54, Problem Set 1.7 续（习题 15-23，保留英文原文）</span>
 
 > 本页为 Problem Set 1.7 的延续（习题 15-23），按习题页规范保留英文原文，仅补结构标签与题号；OCR 乱码已按数学上下文修正。
 
@@ -670,7 +670,7 @@ S = \begin{bmatrix} 1 & 1 & 1 \\ 1 & 2 & 2 \\ 1 & 2 & 7 \end{bmatrix}
 ---
 
 <!-- page 060: 书页 55, §I.7 结尾 The Minimum of Function F(c1,c2)（正文，完整翻译）+ Problem Set 1.7 续（习题 24-28，保留英文） -->
-> <span style="color:#7f8c8d;">**p.060** ｜ 书页 55 ｜ §I.7 结尾 The Minimum of Function F(c1,c2)（正文，完整翻译）+ Problem Set 1.7 续（习题 24-28，保留英文）</span>
+> <span style="color:#7f8c8d;"> p 55 ｜ §I.7 结尾 The Minimum of Function F(c1,c2)（正文，完整翻译）+ Problem Set 1.7 续（习题 24-28，保留英文）</span>
 
 ### The Minimum of Function $F(c_1, c_2)$（函数 $F(c_1, c_2)$ 的最小值）
 
@@ -747,7 +747,7 @@ Another way to 28(c): Maximize $c^T S c$ subject to the condition $c^T c = 1$. T
 ---
 
 <!-- page 061: 书页 56, §I.8 The Singular Value Decomposition（奇异值分解）—— 为什么需要 SVD、data matrix、AV=UΣ -->
-> <span style="color:#7f8c8d;">**p.061** ｜ 书页 56 ｜ §I.8 The Singular Value Decomposition（奇异值分解）—— 为什么需要 SVD、data matrix、AV=UΣ</span>
+> <span style="color:#7f8c8d;"> p 56 ｜ §I.8 The Singular Value Decomposition（奇异值分解）—— 为什么需要 SVD、data matrix、AV=UΣ</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -818,7 +818,7 @@ AV = U\Sigma \tag{2}
 ---
 
 <!-- page 062: 书页 57, §I.8 SVD（续）—— Example 1、A=UΣV^T、Pieces of the SVD、Reduced Form -->
-> <span style="color:#7f8c8d;">**p.062** ｜ 书页 57 ｜ §I.8 SVD（续）—— Example 1、A=UΣV^T、Pieces of the SVD、Reduced Form</span>
+> <span style="color:#7f8c8d;"> p 57 ｜ §I.8 SVD（续）—— Example 1、A=UΣV^T、Pieces of the SVD、Reduced Form</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -890,7 +890,7 @@ A = U_r \Sigma_r V_r^T \tag{5}
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
 <!-- page 063: 书页 58, §1.8 奇异值与奇异向量（SVD 续）, §I.7 -->
-> <span style="color:#7f8c8d;">**p.063** ｜ 书页 58 ｜ §1.8 奇异值与奇异向量（SVD 续）, §I.7</span>
+> <span style="color:#7f8c8d;"> p 58 ｜ §1.8 奇异值与奇异向量（SVD 续）, §I.7</span>
 
 ### <span style="color:#c0392b;">Highlights of Linear Algebra（线性代数要点）</span>
 
@@ -987,7 +987,7 @@ A A^T = (U\Sigma V^T)(V\Sigma^T U^T) = U\Sigma \Sigma^T U^T \tag{8}
 ---
 
 <!-- page 064: 书页 59, §1.8 奇异值与奇异向量（SVD 续）, §I.7 -->
-> <span style="color:#7f8c8d;">**p.064** ｜ 书页 59 ｜ §1.8 奇异值与奇异向量（SVD 续）, §I.7</span>
+> <span style="color:#7f8c8d;"> p 59 ｜ §1.8 奇异值与奇异向量（SVD 续）, §I.7</span>
 
 ### <span style="color:#c0392b;">Singular Values and Singular Vectors（奇异值与奇异向量）</span>
 
@@ -1028,7 +1028,7 @@ u_j^T u_k = \frac{(A v_j)^T (A v_k)}{\sigma_j \sigma_k} = \frac{v_j^T (A^T A) v_
 ---
 
 <!-- page 065: 书页 60, §I.8 SVD（续）—— Highlights of Linear Algebra 与 Example 1 详解 -->
-> <span style="color:#7f8c8d;">**p.065** ｜ 书页 60 ｜ §I.8 SVD（续）—— Highlights of Linear Algebra 与 Example 1 详解</span>
+> <span style="color:#7f8c8d;"> p 60 ｜ §I.8 SVD（续）—— Highlights of Linear Algebra 与 Example 1 详解</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -1098,7 +1098,7 @@ A = \sigma_1 u_1 v_1^T + \sigma_2 u_2 v_2^T
 ---
 
 <!-- page 066: 书页 61, §I.8（续）奇异值与奇异向量在 SVD 中——Highlights 问题与回答 -->
-> <span style="color:#7f8c8d;">**p.066** ｜ 书页 61 ｜ §I.8（续）奇异值与奇异向量在 SVD 中——Highlights 问题与回答</span>
+> <span style="color:#7f8c8d;"> p 61 ｜ §I.8（续）奇异值与奇异向量在 SVD 中——Highlights 问题与回答</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.8（续）奇异值与奇异向量在 SVD 中（Singular Values and Singular Vectors in the SVD）</span>
 
@@ -1185,7 +1185,7 @@ x = c_1 x_1 + c_2 x_2 + \cdots
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
 <!-- page 067: 书页 62, §1.8 The Geometry of the SVD（SVD 的几何）, §I.8 -->
-> <span style="color:#7f8c8d;">**p.067** ｜ 书页 62 ｜ §1.8 The Geometry of the SVD（SVD 的几何）, §I.8</span>
+> <span style="color:#7f8c8d;"> p 62 ｜ §1.8 The Geometry of the SVD（SVD 的几何）, §I.8</span>
 
 ### SVD 的几何（The Geometry of the SVD）
 
@@ -1264,7 +1264,7 @@ Maximize（最大化）如下比值（15）：
 ---
 
 <!-- page 068: 书页 63, §1.8 奇异值与奇异向量（Singular Values and Singular Vectors in the SVD）, §I.8 -->
-> <span style="color:#7f8c8d;">**p.068** ｜ 书页 63 ｜ §1.8 奇异值与奇异向量（Singular Values and Singular Vectors in the SVD）, §I.8</span>
+> <span style="color:#7f8c8d;"> p 63 ｜ §1.8 奇异值与奇异向量（Singular Values and Singular Vectors in the SVD）, §I.8</span>
 
 ## 1.8 奇异值与奇异向量（Singular Values and Singular Vectors in the SVD）
 
@@ -1332,7 +1332,7 @@ Sc = \lambda c
 ---
 
 <!-- page 069: 书页 64, §I.8 SVD 续：A Different Symmetric Matrix Also Produces the SVD -->
-> <span style="color:#7f8c8d;">**p.069** ｜ 书页 64 ｜ §I.8 SVD 续：A Different Symmetric Matrix Also Produces the SVD</span>
+> <span style="color:#7f8c8d;"> p 64 ｜ §I.8 SVD 续：A Different Symmetric Matrix Also Produces the SVD</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -1402,7 +1402,7 @@ S = \begin{bmatrix} 0 & A \\ A^T & 0 \end{bmatrix}
 ---
 
 <!-- page 070: 书页 65, §I.8 Singular Values and Singular Vectors in the SVD -->
-> <span style="color:#7f8c8d;">**p.070** ｜ 书页 65 ｜ §I.8 Singular Values and Singular Vectors in the SVD</span>
+> <span style="color:#7f8c8d;"> p 65 ｜ §I.8 Singular Values and Singular Vectors in the SVD</span>
 
 ### §I.8 SVD 中的奇异值与奇异向量（Singular Values and Singular Vectors in the SVD）
 
@@ -1458,7 +1458,7 @@ A(\cos kt) = \frac{1}{k}\sin kt \qquad \text{然后} \qquad D(\sin kt) = k\cos k
 ---
 
 <!-- page 071: 书页 66, §I.8 结尾 Highlights of Linear Algebra：Finite Differences 与 DST/DCT -->
-> <span style="color:#7f8c8d;">**p.071** ｜ 书页 66 ｜ §I.8 结尾 Highlights of Linear Algebra：Finite Differences 与 DST/DCT</span>
+> <span style="color:#7f8c8d;"> p 66 ｜ §I.8 结尾 Highlights of Linear Algebra：Finite Differences 与 DST/DCT</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -1535,7 +1535,7 @@ U = \begin{bmatrix}
 ---
 
 <!-- page 072: 书页 67, §I.8：Fourier 与 LTI；The Polar Decomposition A = QS 与 Example -->
-> <span style="color:#7f8c8d;">**p.072** ｜ 书页 67 ｜ §I.8：Fourier 与 LTI；The Polar Decomposition A = QS 与 Example</span>
+> <span style="color:#7f8c8d;"> p 67 ｜ §I.8：Fourier 与 LTI；The Polar Decomposition A = QS 与 Example</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> 我们的目标是展示美丽的 Singular Value Decomposition（奇异值分解）$D(\sin) = \sigma(\cos)$ 的离散形式。你完全可以说这只是一个例子。但对于常系数（constant coefficients）线性方程，Fourier（傅里叶）总是会出现——而且总是重要的。
 
@@ -1597,7 +1597,7 @@ S = V\Sigma V^T = \sqrt{5}\begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}
 ---
 
 <!-- page 073: 书页 68, Problem Set 1.8 (题 1-9) -->
-> <span style="color:#7f8c8d;">**p.073** ｜ 书页 68, Problem Set 1.8 (题 1-9)</span>
+> <span style="color:#7f8c8d;"> p 68, Problem Set 1.8 (题 1-9)</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -1653,7 +1653,7 @@ For this $A$, the orthogonal matrices $U$ and $V$ are permutation matrices.
 ---
 
 <!-- page 074: 书页 69, Problem Set 1.8 (题 9 续 + 题 10-13) -->
-> <span style="color:#7f8c8d;">**p.074** ｜ 书页 69, Problem Set 1.8 (题 9 续 + 题 10-13)</span>
+> <span style="color:#7f8c8d;"> p 69, Problem Set 1.8 (题 9 续 + 题 10-13)</span>
 
 <span style="color:#2471a3;">**[exercise]**</span> **Problem Set 1.8（续）**——奇异值与奇异向量（Singular Values and Singular Vectors in the SVD）· 保留英文原文，不翻译。
 
@@ -1735,7 +1735,7 @@ The same bug appears in simple proofs of the spectral theorem $S = Q\Lambda Q^T$
 ---
 
 <!-- page 075: 书页 70, Problem Set 1.8 (续) -->
-> <span style="color:#7f8c8d;">**p.075** ｜ 书页 70, Problem Set 1.8 (续)</span>
+> <span style="color:#7f8c8d;"> p 70, Problem Set 1.8 (续)</span>
 
 <span style="color:#2471a3;">**[section]**</span> **Problem Set 1.8**（续）——本页习题围绕 SVD 的自由参数计数、SVD 与 eigenvalue（特征值）/eigenvector（特征向量）的联系、以及 reduced SVD（约化 SVD）的验证。
 
@@ -1780,7 +1780,7 @@ Show that an $m$ by $n$ matrix of rank $r$ has $r(m + n - r)$ free parameters in
 ---
 
 <!-- page 076: 书页 71, §I.9 Principal Components and the Best Low Rank Matrix -->
-> <span style="color:#7f8c8d;">**p.076** ｜ 书页 71 ｜ §I.9 Principal Components and the Best Low Rank Matrix</span>
+> <span style="color:#7f8c8d;"> p 71 ｜ §I.9 Principal Components and the Best Low Rank Matrix</span>
 
 ### I.9 Principal Components and the Best Low Rank Matrix（§I.9 主成分与最佳低秩矩阵）
 
@@ -1835,7 +1835,7 @@ $A_k$ 求解的是一个矩阵优化问题——我们就从这里开始。最�
 ---
 
 <!-- page 077: 书页 72, §I.9 Principal Components and the Best Low Rank Matrix -->
-> <span style="color:#7f8c8d;">**p.077** ｜ 书页 72 ｜ §I.9 Principal Components and the Best Low Rank Matrix</span>
+> <span style="color:#7f8c8d;"> p 72 ｜ §I.9 Principal Components and the Best Low Rank Matrix</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -1900,7 +1900,7 @@ B_2 = \begin{pmatrix} 3.5&3.5&0&0\\ 3.5&3.5&0&0\\ 0&0&1.5&1.5\\ 0&0&1.5&1.5 \end
 ---
 
 <!-- page 078: 书页 73, §I.9 Principal Components and the Best Low Rank Matrix -->
-> <span style="color:#7f8c8d;">**p.078** ｜ 书页 73 ｜ §I.9 Principal Components and the Best Low Rank Matrix</span>
+> <span style="color:#7f8c8d;"> p 73 ｜ §I.9 Principal Components and the Best Low Rank Matrix</span>
 
 > <span style="color:#7f8c8d;">**§I.9 Principal Components and the Best Low Rank Matrix**（书页 73）</span>
 
@@ -1976,7 +1976,7 @@ B_2 = \begin{pmatrix} 3.5&3.5&0&0\\ 3.5&3.5&0&0\\ 0&0&1.5&1.5\\ 0&0&1.5&1.5 \end
 ---
 
 <!-- page 079: 书页 74, §I.9：Eckart-Young in the Frobenius Norm -->
-> <span style="color:#7f8c8d;">**p.079** ｜ 书页 74 ｜ §I.9：Eckart-Young in the Frobenius Norm</span>
+> <span style="color:#7f8c8d;"> p 74 ｜ §I.9：Eckart-Young in the Frobenius Norm</span>
 
 ### Eckart-Young in the Frobenius Norm（Frobenius 范数下的 Eckart-Young）
 
@@ -2060,7 +2060,7 @@ U^TBV = \begin{bmatrix} D & 0 \\ 0 & 0 \end{bmatrix}
 ---
 
 <!-- page 080: 书页 75, §I.9 续：Minimizing the Frobenius Distance；Principal Component Analysis 开始 -->
-> <span style="color:#7f8c8d;">**p.080** ｜ 书页 75 ｜ §I.9 续：Minimizing the Frobenius Distance；Principal Component Analysis 开始</span>
+> <span style="color:#7f8c8d;"> p 75 ｜ §I.9 续：Minimizing the Frobenius Distance；Principal Component Analysis 开始</span>
 
 ### Minimizing the Frobenius Distance（最小化 Frobenius 距离）$\|A - B\|_F$
 
@@ -2133,7 +2133,7 @@ A^T A R^T = R^T D \qquad \text{（逐列：} A^T A\, r_j = d_j\, r_j \text{，} 
 ---
 
 <!-- page 081: 书页 76, §I.9 The Statistics Behind PCA（PCA 背后的统计学） -->
-> <span style="color:#7f8c8d;">**p.081** ｜ 书页 76 ｜ §I.9 The Statistics Behind PCA（PCA 背后的统计学）</span>
+> <span style="color:#7f8c8d;"> p 76 ｜ §I.9 The Statistics Behind PCA（PCA 背后的统计学）</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -2241,7 +2241,7 @@ $S$ 的特征向量就是 $A_c$ 的 singular vectors（奇异向量）。
 ---
 
 <!-- page 082: 书页 77, §I.9 Principal Components and the Best Low Rank Matrix（主成分与最佳低秩矩阵） -->
-> <span style="color:#7f8c8d;">**p.082** ｜ 书页 77 ｜ §I.9 Principal Components and the Best Low Rank Matrix（主成分与最佳低秩矩阵）</span>
+> <span style="color:#7f8c8d;"> p 77 ｜ §I.9 Principal Components and the Best Low Rank Matrix（主成分与最佳低秩矩阵）</span>
 
 在本例中，$S$ 的 eigenvalues（特征值）接近 57 与 3。
 
@@ -2331,7 +2331,7 @@ a_i = (v_1^T a_i)\, v_1 + (v_2^T a_i)\, v_2 \tag{20}
 ---
 
 <!-- page 083: 书页 78, §I.9 Principal Components and the Best Low Rank Matrix（主成分与最佳低秩矩阵）续 -->
-> <span style="color:#7f8c8d;">**p.083** ｜ 书页 78 ｜ §I.9 Principal Components and the Best Low Rank Matrix（主成分与最佳低秩矩阵）续</span>
+> <span style="color:#7f8c8d;"> p 78 ｜ §I.9 Principal Components and the Best Low Rank Matrix（主成分与最佳低秩矩阵）续</span>
 
 $S$ 的 trace（迹）把 total variance（总方差）与各 principal component（主成分）的方差之和联系了起来：
 
@@ -2406,7 +2406,7 @@ $A$ 与 $S$ 的“有效秩”（effective rank）是位于 noise（噪声）淹
 ---
 
 <!-- page 084: 书页 79, §I.9 Principal Components and the Best Low Rank Matrix（主成分与最佳低秩矩阵）续 -->
-> <span style="color:#7f8c8d;">**p.084** ｜ 书页 79 ｜ §I.9 Principal Components and the Best Low Rank Matrix（主成分与最佳低秩矩阵）续</span>
+> <span style="color:#7f8c8d;"> p 79 ｜ §I.9 Principal Components and the Best Low Rank Matrix（主成分与最佳低秩矩阵）续</span>
 
 图 1.13（Figure 1.13）画出了三种形状：square（方形）、triangle（三角形）与 quarter circle（四分之一圆）。
 
@@ -2494,7 +2494,7 @@ $A$ 与 $S$ 的“有效秩”（effective rank）是位于 noise（噪声）淹
 ---
 
 <!-- page 085: 书页 80, Figure I.14 图注 + Problem Set 1.9 -->
-> <span style="color:#7f8c8d;">**p.085** ｜ 书页 80, Figure I.14 图注 + Problem Set 1.9</span>
+> <span style="color:#7f8c8d;"> p 80, Figure I.14 图注 + Problem Set 1.9</span>
 
 ---
 
@@ -2555,7 +2555,7 @@ than $\sigma_1 u_1 v_1^T$ in that norm.
 ---
 
 <!-- page 086: 书页 81, §I.10 Rayleigh Quotients and Generalized Eigenvalues -->
-> <span style="color:#7f8c8d;">**p.086** ｜ 书页 81 ｜ §I.10 Rayleigh Quotients and Generalized Eigenvalues</span>
+> <span style="color:#7f8c8d;"> p 81 ｜ §I.10 Rayleigh Quotients and Generalized Eigenvalues</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -2640,7 +2640,7 @@ R(c) = \frac{c^T S c}{c^T M c} \tag{5}
 ---
 
 <!-- page 087: 书页 82, §I.10 Rayleigh Quotients and Generalized Eigenvalues（续） -->
-> <span style="color:#7f8c8d;">**p.087** ｜ 书页 82 ｜ §I.10 Rayleigh Quotients and Generalized Eigenvalues（续）</span>
+> <span style="color:#7f8c8d;"> p 82 ｜ §I.10 Rayleigh Quotients and Generalized Eigenvalues（续）</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -2705,7 +2705,7 @@ M = Q\Lambda Q^T \ \text{has} \ \Lambda > 0, \quad \text{then} \ M^{1/2} = Q\Lam
 ---
 
 <!-- page 088: 书页 83, §I.10 Rayleigh Quotients and Generalized Eigenvalues（续） -->
-> <span style="color:#7f8c8d;">**p.088** ｜ 书页 83 ｜ §I.10 Rayleigh Quotients and Generalized Eigenvalues（续）</span>
+> <span style="color:#7f8c8d;"> p 83 ｜ §I.10 Rayleigh Quotients and Generalized Eigenvalues（续）</span>
 
 <span style="color:#2471a3;">**[example]**</span> **Example 1（例 1）**
 
@@ -2776,7 +2776,7 @@ x_2^T S x_1 = \lambda_1 x_2^T M x_1 \quad \text{and} \quad x_1^T S x_2 = \lambda
 ---
 
 <!-- page 089: 书页 84, §I.10 续——Generalized Eigenvectors are M-orthogonal（Example 2）与 Positive Semidefinite M: Not Invertible -->
-> <span style="color:#7f8c8d;">**p.089** ｜ 书页 84 ｜ §I.10 续——Generalized Eigenvectors are M-orthogonal（Example 2）与 Positive Semidefinite M: Not Invertible</span>
+> <span style="color:#7f8c8d;"> p 84 ｜ §I.10 续——Generalized Eigenvectors are M-orthogonal（Example 2）与 Positive Semidefinite M: Not Invertible</span>
 
 <span style="color:#2471a3;">**[example]**</span> **Example 2（例 2）**
 
@@ -2835,7 +2835,7 @@ $\alpha = 0$ 这种情况会在我们拥有 clusters of data（数据簇）时�
 ---
 
 <!-- page 090: 书页 85, §I.10 续——The Generalized SVD (Simplified)（简化版广义奇异值分解） -->
-> <span style="color:#7f8c8d;">**p.090** ｜ 书页 85 ｜ §I.10 续——The Generalized SVD (Simplified)（简化版广义奇异值分解）</span>
+> <span style="color:#7f8c8d;"> p 85 ｜ §I.10 续——The Generalized SVD (Simplified)（简化版广义奇异值分解）</span>
 
 ### The Generalized SVD (Simplified)（简化版广义奇异值分解）
 
@@ -2887,7 +2887,7 @@ $S = A^T A$ 的对称性与 $M = B^T B$ 的正定性，使得同一个 $Z$ 能�
 ---
 
 <!-- page 091: 书页 86, §1.10 续: Fisher's Linear Discriminant Analysis (LDA), §I.10 -->
-> <span style="color:#7f8c8d;">**p.091** ｜ 书页 86 ｜ §1.10 续: Fisher's Linear Discriminant Analysis (LDA), §I.10</span>
+> <span style="color:#7f8c8d;"> p 86 ｜ §1.10 续: Fisher's Linear Discriminant Analysis (LDA), §I.10</span>
 
 ### Fisher's Linear Discriminant Analysis（LDA）
 
@@ -2930,7 +2930,7 @@ R(v) = \frac{v^T S v}{v^T M v}
 ---
 
 <!-- page 092: 书页 87, Problem Set 1.10 -->
-> <span style="color:#7f8c8d;">**p.092** ｜ 书页 87, Problem Set 1.10</span>
+> <span style="color:#7f8c8d;"> p 87, Problem Set 1.10</span>
 
 ### 1.10 · Rayleigh Quotients and Generalized Eigenvalues
 
@@ -2979,7 +2979,7 @@ R_1(v) = \frac{v^T S v}{5a^2 + 8ab + 5b^2} \qquad \text{and} \qquad R_2(f) = \fr
 ---
 
 <!-- page 093: 书页 88, §I.11 Norms of Vectors and Functions and Matrices -->
-> <span style="color:#7f8c8d;">**p.093** ｜ 书页 88 ｜ §I.11 Norms of Vectors and Functions and Matrices</span>
+> <span style="color:#7f8c8d;"> p 88 ｜ §I.11 Norms of Vectors and Functions and Matrices</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.11 向量、函数与矩阵的范数（Norms of Vectors and Functions and Matrices）</span>
 
@@ -3053,7 +3053,7 @@ $p = 1/2$ 的失败出在三角不等式上：$(1, 0)$ 和 $(0, 1)$ 的范数都
 ---
 
 <!-- page 094: 书页 89, §I.11 Norms of Vectors and Functions and Matrices -->
-> <span style="color:#7f8c8d;">**p.094** ｜ 书页 89 ｜ §I.11 Norms of Vectors and Functions and Matrices</span>
+> <span style="color:#7f8c8d;"> p 89 ｜ §I.11 Norms of Vectors and Functions and Matrices</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.11（续）向量、函数与矩阵的范数</span>
 
@@ -3105,8 +3105,8 @@ $p = 1/2$ 的失败出在三角不等式上：$(1, 0)$ 和 $(0, 1)$ 的范数都
 
 ---
 
-<!-- page 095: §I.11 续, Inner Products and Angles（内积与夹角）/ Inner Products and S-Norms（内积与 S-范数）; 正文页 -->
-> <span style="color:#7f8c8d;">**p.095** ｜ §I.11 续, Inner Products and Angles（内积与夹角）/ Inner Products and S-Norms（内积与 S-范数）; 正文页</span>
+<!-- page 095: 书页 90, §I.11 续, Inner Products and Angles（内积与夹角）/ Inner Products and S-Norms（内积与 S-范数）; 正文页 -->
+> <span style="color:#7f8c8d;"> p 90 ｜ §I.11 续, Inner Products and Angles（内积与夹角）/ Inner Products and S-Norms（内积与 S-范数）; 正文页</span>
 
 > <span style="color:#7f8c8d;">Highlights of Linear Algebra（线性代数亮点）</span>
 
@@ -3180,8 +3180,8 @@ v \perp w \iff \cos\theta = 0 \iff (v, w) = 0 \tag{4}
 
 ---
 
-<!-- page 096: §I.11 续, Norms and Inner Products of Functions（函数的范数与内积）; 正文页 -->
-> <span style="color:#7f8c8d;">**p.096** ｜ §I.11 续, Norms and Inner Products of Functions（函数的范数与内积）; 正文页</span>
+<!-- page 096: 书页 91, §I.11 续, Norms and Inner Products of Functions（函数的范数与内积）; 正文页 -->
+> <span style="color:#7f8c8d;"> p 91 ｜ §I.11 续, Norms and Inner Products of Functions（函数的范数与内积）; 正文页</span>
 
 承接上页：每个正定矩阵 $S$ 的分解 $S = A^T A$ 使我们得到：
 
@@ -3262,7 +3262,7 @@ v \perp w \iff \cos\theta = 0 \iff (v, w) = 0 \tag{4}
 ---
 
 <!-- page 097: 书页 92, §I.11 向量、函数与矩阵的范数（续）：函数光滑性、矩阵范数 -->
-> <span style="color:#7f8c8d;">**p.097** ｜ 书页 92 ｜ §I.11 向量、函数与矩阵的范数（续）：函数光滑性、矩阵范数</span>
+> <span style="color:#7f8c8d;"> p 92 ｜ §I.11 向量、函数与矩阵的范数（续）：函数光滑性、矩阵范数</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.11（续）向量、函数与矩阵的范数</span>
 
@@ -3347,7 +3347,7 @@ function space（函数空间）有许多类型。
 ---
 
 <!-- page 098: 书页 93, §I.11 向量、函数与矩阵的范数（续）：Frobenius 范数及其性质 -->
-> <span style="color:#7f8c8d;">**p.098** ｜ 书页 93 ｜ §I.11 向量、函数与矩阵的范数（续）：Frobenius 范数及其性质</span>
+> <span style="color:#7f8c8d;"> p 93 ｜ §I.11 向量、函数与矩阵的范数（续）：Frobenius 范数及其性质</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.11（续）向量、函数与矩阵的范数</span>
 
@@ -3424,7 +3424,7 @@ Frobenius norm（弗罗贝尼乌斯范数）的定义是
 ---
 
 <!-- page 099: 书页 94, §I.11 Norms of Vectors and Functions and Matrices -->
-> <span style="color:#7f8c8d;">**p.099** ｜ 书页 94 ｜ §I.11 Norms of Vectors and Functions and Matrices</span>
+> <span style="color:#7f8c8d;"> p 94 ｜ §I.11 Norms of Vectors and Functions and Matrices</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.11（续）由向量范数诱导的矩阵范数（Matrix Norms from Vector Norms）</span>
 
@@ -3467,7 +3467,7 @@ Frobenius norm（弗罗贝尼乌斯范数）的定义是
 ---
 
 <!-- page 100: 书页 95, §I.11 Norms of Vectors and Functions and Matrices -->
-> <span style="color:#7f8c8d;">**p.100** ｜ 书页 95 ｜ §I.11 Norms of Vectors and Functions and Matrices</span>
+> <span style="color:#7f8c8d;"> p 95 ｜ §I.11 Norms of Vectors and Functions and Matrices</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.11（续）核范数（The Nuclear Norm）</span>
 

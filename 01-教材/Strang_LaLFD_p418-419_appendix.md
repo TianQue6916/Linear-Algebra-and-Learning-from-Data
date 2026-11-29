@@ -9,7 +9,7 @@
 ---
 
 <!-- page 420: 书页 418 -->
-> <span style="color:#7f8c8d;">**p.420** ｜ 书页 418</span>
+> <span style="color:#7f8c8d;"> p 418</span>
 
 > <span style="color:#7f8c8d;">本页为书页 418，是无编号附录 Codes and Algorithms for Numerical Linear Algebra（数值线性代数的代码与算法）的全文：三个总入口加六类算法的来源清单；页眉与印页码不译。</span>
 
@@ -102,7 +102,7 @@
 ---
 
 <!-- page 421: 书页 419（无编号附录） -->
-> <span style="color:#7f8c8d;">**p.421** ｜ 书页 419（无编号附录）</span>
+> <span style="color:#7f8c8d;"> p 419（无编号附录）</span>
 
 > <span style="color:#7f8c8d;">本页为书页 419，是无编号附录 Counting Parameters in the Basic Factorizations（基本分解中的参数计数）的全文：先并排给出六个分解，再逐个矩阵数参数，最后落到 reduced SVD（简约 SVD）与 rank-$r$ 的一般情形；页眉与印页码不译。</span>
 

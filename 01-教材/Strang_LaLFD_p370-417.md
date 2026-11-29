@@ -9,7 +9,7 @@
 ---
 
 <!-- page 377: 书页 375, §VII.1 -->
-> <span style="color:#7f8c8d;">**p.377** ｜ 书页 375 ｜ §VII.1</span>
+> <span style="color:#7f8c8d;"> p 375 ｜ §VII.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 375，属 VII.1 的开篇，给出构造学习函数 $F(x,v)$ 所需的五个关键要素；页眉与印页码不译。</span>
 
@@ -51,7 +51,7 @@ F_k(v_{k-1}) = \mathrm{ReLU}(A_k v_{k-1} + b_k) \tag{1}
 ---
 
 <!-- page 378: 书页 376, §VII.1 -->
-> <span style="color:#7f8c8d;">**p.378** ｜ 书页 376 ｜ §VII.1</span>
+> <span style="color:#7f8c8d;"> p 376 ｜ §VII.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 376，属 VII.1，用一个"单个内部层、4 个神经元"的具体例子走通 forward 计算，并配图 VII.1 展示 ReLU 与 sigmoid 的图形及其导数；页眉与印页码不译。</span>
 
@@ -93,7 +93,7 @@ v_2 = F(x, v_0) = A_2 v_1 + b_2 = A_2\,\mathrm{ReLU}(A_1 v_0 + b_1) + b_2 \tag{3
 ---
 
 <!-- page 379: 书页 377, §VII.1 -->
-> <span style="color:#7f8c8d;">**p.379** ｜ 书页 377 ｜ §VII.1</span>
+> <span style="color:#7f8c8d;"> p 377 ｜ §VII.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 377，属 VII.1，给出 feed-forward（前向） 网络结构图 VII.2，并区分 classification（分类） 与 regression、square loss（平方损失） 与 cross-entropy loss（交叉熵损失），点出 overfitting（过拟合） 的风险；页眉与印页码不译。</span>
 
@@ -121,7 +121,7 @@ Figure VII.2: A feed-forward neural net with 4 neurons on one internal layer（�
 ---
 
 <!-- page 380: 书页 378, §VII.1 -->
-> <span style="color:#7f8c8d;">**p.380** ｜ 书页 378 ｜ §VII.1</span>
+> <span style="color:#7f8c8d;"> p 378 ｜ §VII.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 378，属 VII.1，讲梯度下降的初始权重选择——初始方差 $\sigma^2$ 控制权重的均值、层宽控制权重方差，并引入 fan-in 与 "He uniform" 初始化；页眉与印页码不译。</span>
 
@@ -157,7 +157,7 @@ Pennington 及其合作者提出了一种方法，即便在 10,000 层时也能�
 ---
 
 <!-- page 381: 书页 379, §VII.1 -->
-> <span style="color:#7f8c8d;">**p.381** ｜ 书页 379 ｜ §VII.1</span>
+> <span style="color:#7f8c8d;"> p 379 ｜ §VII.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 379，属 VII.1，讲 stride（步长） 与 subsampling 两种降维方式，以及非线性的 max-pooling（最大池化）；页眉与印页码不译。</span>
 
@@ -195,7 +195,7 @@ v_{n+1} = \max\nolimits_2 (A v_n) \quad\longrightarrow\quad v_{n+2}
 ---
 
 <!-- page 382: 书页 380, §VII.1 -->
-> <span style="color:#7f8c8d;">**p.382** ｜ 书页 380 ｜ §VII.1</span>
+> <span style="color:#7f8c8d;"> p 380 ｜ §VII.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 380，属 VII.1，描述学习函数 $F(v)$ 的图像——一张由许多平坦超平面拼接而成的折纸状曲面，并预告 VII.2 的 CNN；页眉与印页码不译。</span>
 
@@ -225,7 +225,7 @@ $F(v)$ 的图像是一张由许许多多平坦片拼接而成的曲面——这�
 ---
 
 <!-- page 383: 书页 381, §VII.1 -->
-> <span style="color:#7f8c8d;">**p.383** ｜ 书页 381 ｜ §VII.1</span>
+> <span style="color:#7f8c8d;"> p 381 ｜ §VII.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 381，属 VII.1，进入本节核心：用 hyperplane arrangement（超平面排列）计数平坦片，给出 r(N,m) 的公式与一个三维例子；页眉与印页码不译。</span>
 
@@ -256,7 +256,7 @@ r(N, m) = \sum_{i=0}^{m} \binom{N}{i} \tag{4}
 ---
 
 <!-- page 384: 书页 382, §VII.1 -->
-> <span style="color:#7f8c8d;">**p.384** ｜ 书页 382 ｜ §VII.1</span>
+> <span style="color:#7f8c8d;"> p 382 ｜ §VII.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 382，属 VII.1，用递归公式 (5) 证明 r(N,m) 的计数公式 (4)，并给出 Figure VII.3 说明"加一条超平面"如何新增区域；页眉与印页码不译。</span>
 
@@ -297,7 +297,7 @@ Figure VII.3: $H$ 的 $r(2,1)=3$ 块产生 3 个新区域，于是计数变成 $
 ---
 
 <!-- page 385: 书页 383, §VII.1 -->
-> <span style="color:#7f8c8d;">**p.385** ｜ 书页 383 ｜ §VII.1</span>
+> <span style="color:#7f8c8d;"> p 383 ｜ §VII.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 383，属 VII.1，把平坦片计数推广到多个隐藏层（给出 $N_1+N_2$ 的估计），并讨论函数复合与希尔伯特第 13 问题、Kolmogorov–Arnold 表示；页眉与印页码不译。</span>
 
@@ -334,7 +334,7 @@ x^y = \exp(\log x + \log y), \qquad x^{y} = \exp\big(\exp(\log y + \log\log x)\b
 ---
 
 <!-- page 386: 书页 384, §VII.1 -->
-> <span style="color:#7f8c8d;">**p.386** ｜ 书页 384 ｜ §VII.1</span>
+> <span style="color:#7f8c8d;"> p 384 ｜ §VII.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 384，属 VII.1，讲 universal approximation（通用逼近）：定性（universality，任何连续函数可被逼近）与定量（逼近误差随权重数下降的速率 $cn^{-r/d}$）；页眉与印页码不译。</span>
 
@@ -373,7 +373,7 @@ x^y = \exp(\log x + \log y), \qquad x^{y} = \exp\big(\exp(\log y + \log\log x)\b
 ---
 
 <!-- page 387: 书页 385, §VII.1 -->
-> <span style="color:#7f8c8d;">**p.387** ｜ 书页 385 ｜ §VII.1</span>
+> <span style="color:#7f8c8d;"> p 385 ｜ §VII.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 385，属 VII.1，续列参考文献 4–5 并给出 VII.1 节的 Problem Set（习题集）；页眉与印页码不译。</span>
 
@@ -402,7 +402,7 @@ x^y = \exp(\log x + \log y), \qquad x^{y} = \exp\big(\exp(\log y + \log\log x)\b
    - **(C)** 若单变量函数 $y=F_1(x)$ 与 $z=F_2(y)$ 都是 CPL，则复合 $C(x) = F_2(F_1(x))$ 也是 CPL。
 
 <!-- page 388: 书页 386（原书 Problem Set VII.1 续页，按铁律 9 未译） -->
-> <span style="color:#7f8c8d;">**p.388** ｜ 书页 386（原书 Problem Set VII.1 续页，按铁律 9 未译）</span>
+> <span style="color:#7f8c8d;"> p 386（原书 Problem Set VII.1 续页，按铁律 9 未译）</span>
 > <span style="color:#7f8c8d;">本页为书页 386，是 Problem Set VII.1（习题集 VII.1）的续页，原书为习题 9–13：数清 $m=N_0=4$、每层 $N=6$ 个神经元、3 个隐藏层的网络里 weights（权重）与 ReLU 的个数、把 10 个神经元分给两层的 Experimental 问题、以及 playground.tensorflow.org 的 blue ball / orange ring 例子在 $N=4,3,2$ 时的 flat pieces 计数 $r(N,2)$ 与白色分隔多边形的边数；页眉与印页码不译。按体例（铁律 9），非必要习题不收录，本页正文未译。</span>
 
 ---
@@ -432,7 +432,7 @@ x^y = \exp(\log x + \log y), \qquad x^{y} = \exp\big(\exp(\log y + \log\log x)\b
 ---
 
 <!-- page 389: 书页 387, §VII.2 -->
-> <span style="color:#7f8c8d;">**p.389** ｜ 书页 387 ｜ §VII.2</span>
+> <span style="color:#7f8c8d;"> p 387 ｜ §VII.2</span>
 > <span style="color:#7f8c8d;">本页为书页 387，属 VII.2 的开篇，CNN（交代卷积神经网络）与之前全连接网络在结构上的根本区别，并引入一维卷积与平移矩阵的概念；页眉与印页码不译。</span>
 
 本节讨论的是具有**不同 architecture（架构）**的网络。到目前为止，每一层都与下一层 fully connected（全连接）。若某一层有 $n$ 个神经元、下一层有 $m$ 个神经元，则连接这两层的矩阵 $A$ 是 $m \times n$ 的，$A$ 中有 $mn$ 个 independent weights（独立权重）。所有层的权重都要被选择，使最终输出与训练数据相匹配；该优化所需的 derivatives（导数）由 backpropagation（反向传播）算出。而现在，每层可能只有 3 个或 9 个独立权重。
@@ -473,7 +473,7 @@ A = c_1 L + c_0 C + c_{-1} R
 ---
 
 <!-- page 390: 书页 388, §VII.2 -->
-> <span style="color:#7f8c8d;">**p.390** ｜ 书页 388 ｜ §VII.2</span>
+> <span style="color:#7f8c8d;"> p 388 ｜ §VII.2</span>
 > <span style="color:#7f8c8d;">本页为书页 388，把卷积推广到二维（图像），说明 2D 卷积是 9 个平移的线性组合、其 9 个导数在反向传播中计算，并阐释卷积的 operational meaning（运算意义）；页眉与印页码不译。</span>
 
 ### 二维卷积（Convolutions in Two Dimensions）
@@ -514,7 +514,7 @@ CNN 可以轻松承担 $B$ 个 parallel channels（并行通道），且 $B$ 可
 ---
 
 <!-- page 391: 书页 389, §VII.2 -->
-> <span style="color:#7f8c8d;">**p.391** ｜ 书页 389 ｜ §VII.2</span>
+> <span style="color:#7f8c8d;"> p 389 ｜ §VII.2</span>
 > <span style="color:#7f8c8d;">本页为书页 389，进入 CNN 真正的成功领域——图像识别，介绍块托普利茨结构、高斯平滑滤波器与梯度检测滤波器；页眉与印页码不译。</span>
 
 ### 二维卷积网络（Two-dimensional Convolutional Nets）
@@ -568,7 +568,7 @@ G = \frac{1}{273}
 ---
 
 <!-- page 392: 书页 390, §VII.2 -->
-> <span style="color:#7f8c8d;">**p.392** ｜ 书页 390 ｜ §VII.2</span>
+> <span style="color:#7f8c8d;"> p 390 ｜ §VII.2</span>
 > <span style="color:#7f8c8d;">本页为书页 390，给出梯度检测的 Sobel 算子、边缘检测的 Laplacian of Gaussian，并引入卷积滤波器的 stride（步长）概念；页眉与印页码不译。</span>
 
 **一维情形** 卷积形式下：
@@ -642,7 +642,7 @@ c_{-1} & c_0 & c_1 & 0 & 0 & 0 & \cdots\\
 ---
 
 <!-- page 393: 书页 391, §VII.2 -->
-> <span style="color:#7f8c8d;">**p.393** ｜ 书页 391 ｜ §VII.2</span>
+> <span style="color:#7f8c8d;"> p 391 ｜ §VII.2</span>
 > <span style="color:#7f8c8d;">本页为书页 391，讨论如何通过零填充、环绕、反射等边界延拓保持输出尺寸，并引出 filter bank（滤波器组）与 wavelets（小波）；页眉与印页码不译。</span>
 
 ### 延拓信号（Extending the Signal）
@@ -674,7 +674,7 @@ c_{-1} & c_0 & c_1 & 0 & 0 & 0 & \cdots\\
 ---
 
 <!-- page 394: 书页 392, §VII.2 -->
-> <span style="color:#7f8c8d;">**p.394** ｜ 书页 392 ｜ §VII.2</span>
+> <span style="color:#7f8c8d;"> p 392 ｜ §VII.2</span>
 > <span style="color:#7f8c8d;">本页为书页 392，给出计算卷积层输入输出维数的 Karpathy 公式，并介绍 Simonyan 与 Zisserman 的 VGG（深度卷积网络）；页眉与印页码不译。</span>
 
 ### 计算输入与输出的个数（Counting the Number of Inputs and Outputs）
@@ -725,7 +725,7 @@ W \approx L B E^2 \qquad(L\ \text{层},\ B\ \text{通道},\ E\times E\ \text{局
 ---
 
 <!-- page 395: 书页 393, §VII.2 -->
-> <span style="color:#7f8c8d;">**p.395** ｜ 书页 393 ｜ §VII.2</span>
+> <span style="color:#7f8c8d;"> p 393 ｜ §VII.2</span>
 > <span style="color:#7f8c8d;">本页为书页 393，讨论 Simonyan–Zisserman 的架构决策（偏好小 $3\times 3$ 滤波器）与多分类网络的 Softmax 输出；页眉与印页码不译。</span>
 
 值得讨论 Simonyan 与 Zisserman 所做的决策及其它选项。他们的选择得到 $W \approx 135{,}000{,}000$ 个权重，计算在四块 NVIDIA GPU 上进行，训练一个网络要 2–3 周。读者可能算力更少（问题也更小），于是会把超参数 $L$ 与 $B$ 调小。我们相信重要的原则依然不变。
@@ -763,7 +763,7 @@ Softmax 当然会把最大的概率 $p_j$ 赋给最大的输出 $w_j$。但 $e^{
 ---
 
 <!-- page 396: 书页 394, §VII.2 -->
-> <span style="color:#7f8c8d;">**p.396** ｜ 书页 394 ｜ §VII.2</span>
+> <span style="color:#7f8c8d;"> p 394 ｜ §VII.2</span>
 > <span style="color:#7f8c8d;">本页为书页 394，介绍最后一层的 SVM（支持向量机）形式，并以 AlphaGo 战胜李世石为例说明深度卷积网络的自学习能力；页眉与印页码不译。</span>
 
 ### 最后一层的支持向量机（Support Vector Machine in the Last Layer）
@@ -789,7 +789,7 @@ AlphaGo 在 2016 年以 4 比 1 击败顶尖棋手李世石（Lee Sedol），它
 ---
 
 <!-- page 397: 书页 395, §VII.2 -->
-> <span style="color:#7f8c8d;">**p.397** ｜ 书页 395 ｜ §VII.2</span>
+> <span style="color:#7f8c8d;"> p 395 ｜ §VII.2</span>
 > <span style="color:#7f8c8d;">本页为书页 395，介绍 ResNets（残差网络）的 skip connection 如何对抗梯度消失，并以一个识别字母的简单 CNN 收尾本节；页眉与印页码不译。</span>
 
 ### 残差网络（Residual Networks, ResNets）
@@ -829,7 +829,7 @@ teachyourmachine.com 的目的之一，是面向所有层次的机器学习教�
 > <span style="color:#27ae60;">**译者注（ResNet 的指数路径与梯度消失）**：深层网络的反向传播要把 $\partial L/\partial x$ 一路乘上各层雅可比矩阵，若这些矩阵的谱半径普遍小于 1，乘积会随深度指数衰减——这就是「梯度消失」。ResNet 把每层改成 $x_{n+1} = \operatorname{ReLU}(x_n + F(x_n))$ 的残差形式，前向多了一条恒等捷径，反向时梯度就多了一条「沿恒等路径原样流回」的通道，等于给梯度装了一条高速公路，使其不再必然指数衰减。正文「$2^L$ 条路径」「第 $n$ 层由 $2^{n-1}$ 条路径到达」正是这个结构的组合学计数：每一层在「走卷积」与「走 skip」间二选一，故路径数随层数指数增长——这也解释了 Veit 等人「ResNet 像 ensemble（浅网络集成）」的观点，因为总有一条捷径让信息以接近浅层的方式流动。末段「$F(v)$ 是连续分段线性函数」则把 ReLU 网络整体刻画为样 spline（条），与前面「分段线性 ⇒ 可用 DC 规划/SVM」的讨论闭环。</span>
 
 <!-- page 398: 书页 396（原书 Problem Set VII.2，按铁律 9 未译） -->
-> <span style="color:#7f8c8d;">**p.398** ｜ 书页 396（原书 Problem Set VII.2，按铁律 9 未译）</span>
+> <span style="color:#7f8c8d;"> p 396（原书 Problem Set VII.2，按铁律 9 未译）</span>
 > <span style="color:#7f8c8d;">本页为书页 396，原书为 Problem Set VII.2（习题集 VII.2）的开篇页（习题 1 起：Wikipedia 用 $5\times5$ 矩阵近似 Gaussian 并与 Sobel 矩阵对比、求 $45^{\circ}$ 对角方向的梯度矩阵、$3\times3$ 图像补零后做 convolution（卷积）得到的 $Av$ 元素、Laplacian $\nabla^{2}u$ 的两种矩阵近似）；页眉与印页码不译。按体例（铁律 9），非必要习题不收录，本页正文未译。</span>
 
 ---
@@ -849,7 +849,7 @@ teachyourmachine.com 的目的之一，是面向所有层次的机器学习教�
 ---
 
 <!-- page 399: 书页 397, §VII.3 -->
-> <span style="color:#7f8c8d;">**p.399** ｜ 书页 397 ｜ §VII.3</span>
+> <span style="color:#7f8c8d;"> p 397 ｜ §VII.3</span>
 > <span style="color:#7f8c8d;">本页为书页 397，属 VII.3 开篇，介绍反向传播的动机、链式法则、计算图概念，以及前向/后向模式两种自动微分的区别与选择依据。页眉与印页码不译。</span>
 
 **VII.3 Backpropagation and the Chain Rule（反向传播与链式法则）**
@@ -886,7 +886,7 @@ teachyourmachine.com 的目的之一，是面向所有层次的机器学习教�
 ---
 
 <!-- page 400: 书页 398, §VII.3 -->
-> <span style="color:#7f8c8d;">**p.400** ｜ 书页 398 ｜ §VII.3</span>
+> <span style="color:#7f8c8d;"> p 398 ｜ §VII.3</span>
 > <span style="color:#7f8c8d;">本页为书页 398，属 VII.3，给出学习函数 $F(c,v)$ 的结构（各层矩阵与偏置向量）、最后一层权重/偏置的显式导数公式，以及一个 $2\times 2$ 的数值例子。页眉与印页码不译。</span>
 
 **Learning from Data（数据学习）**
@@ -954,7 +954,7 @@ v_L = b_L + A_L v_{L-1} \quad\text{或简写为}\quad w = b + Av. \tag{1}
 ---
 
 <!-- page 401: 书页 399, §VII.3 -->
-> <span style="color:#7f8c8d;">**p.401** ｜ 书页 399 ｜ §VII.3</span>
+> <span style="color:#7f8c8d;"> p 399 ｜ §VII.3</span>
 > <span style="color:#7f8c8d;">本页为书页 399，属 VII.3，介绍把偏置 $b$ 与矩阵 $A$ 合并成增广矩阵 $M$ 的紧凑写法，并进入含一个隐藏层的网络，用链式法则给出 $\partial w/\partial A_1$ 的三因子结构。页眉与印页码不译。</span>
 
 **把权重 $b$ 与 $A$ 合并成 $M$**
@@ -1003,7 +1003,7 @@ Problem Set 把这些公式推广到 $L$ 层。它们也许有用，但有了 po
 ---
 
 <!-- page 402: 书页 400, §VII.3 -->
-> <span style="color:#7f8c8d;">**p.402** ｜ 书页 400 ｜ §VII.3</span>
+> <span style="color:#7f8c8d;"> p 400 ｜ §VII.3</span>
 > <span style="color:#7f8c8d;">本页为书页 400，属 VII.3，细看 $\partial w/\partial A_1$ 中的非线性部分：引入 ReLU 及其导数（阶跃/δ 函数）、Leaky ReLU、dying ReLU（死亡 ReLU） 问题与尺度不变性，并配图 VII.4。页眉与印页码不译。</span>
 
 **导数 $\partial w/\partial A_1$ 的细节**
@@ -1055,7 +1055,7 @@ w = A_L R(Av + b) + b_L, \qquad
 ---
 
 <!-- page 403: 书页 401, §VII.3 -->
-> <span style="color:#7f8c8d;">**p.403** ｜ 书页 401 ｜ §VII.3</span>
+> <span style="color:#7f8c8d;"> p 401 ｜ §VII.3</span>
 > <span style="color:#7f8c8d;">本页为书页 401，属 VII.3，把 $R'$ 写成对角矩阵 $J$ 使公式 (7) 化成 (8)，并正式引入计算图概念，用一个具体例子 $F=x^2(x+y)$ 演示前向模式。页眉与印页码不译。</span>
 
 我们把 $R'$ 想象成一个逐分量作用在 $Av+b$ 上的、由 ReLU 导数组成的对角矩阵 diagonal matrix。那么 $R'(Av+b)$ 就是一个对角矩阵，正分量处为 $1$、负分量处为 $0$（零处别问我）。公式 (7) 于是化为 (8)：
@@ -1101,7 +1101,7 @@ F = x^2(x+y) = 2^2(2+3) = 4(5) = 20 .
 ---
 
 <!-- page 404: 书页 402, §VII.3 -->
-> <span style="color:#7f8c8d;">**p.404** ｜ 书页 402 ｜ §VII.3</span>
+> <span style="color:#7f8c8d;"> p 402 ｜ §VII.3</span>
 > <span style="color:#7f8c8d;">本页为书页 402，属 VII.3，把前向模式算完得到 $\partial F/\partial x$ 与 $\partial F/\partial y$ 的数值，并强调前向模式每算一个新输入都要一张新图；随后引出「一个输出、反向走一张图」的反向模式。页眉与印页码不译。</span>
 
 ```math
@@ -1145,7 +1145,7 @@ $\partial F/\partial y$ 的计算图没有画出来，但关键点在于：**for
 ---
 
 <!-- page 405: 书页 403, §VII.3 -->
-> <span style="color:#7f8c8d;">**p.405** ｜ 书页 403 ｜ §VII.3</span>
+> <span style="color:#7f8c8d;"> p 403 ｜ §VII.3</span>
 > <span style="color:#7f8c8d;">本页为书页 403，属 VII.3，配图 VII.5 展示反向模式在 $x=2,y=3$ 处的梯度计算，并用「三矩阵乘积 $ABC$ 的乘法顺序」这一纯线性代数问题，说明前向/反向选择的本质是运算量的差异。页眉与印页码不译。</span>
 
 ```math
@@ -1192,7 +1192,7 @@ $\partial F/\partial y$ 的计算图没有画出来，但关键点在于：**for
 ---
 
 <!-- page 406: 书页 404, §VII.3 -->
-> <span style="color:#7f8c8d;">**p.406** ｜ 书页 404 ｜ §VII.3</span>
+> <span style="color:#7f8c8d;"> p 404 ｜ §VII.3</span>
 > <span style="color:#7f8c8d;">本页为书页 404，属 VII.3，给出 $A$ 为行向量时 $(AB)C$ 更优的对称情形，点明这正是深度网络前向传播的链式结构；随后转入 Adjoint Methods（伴随法），把「矩阵乘法顺序」问题映射到含设计变量的优化问题。页眉与印页码不译。</span>
 
 但如果 $A$ 是行向量，则 $(AB)C$ 更优——每次都做「行向量乘矩阵」。
@@ -1245,7 +1245,7 @@ E\frac{\partial v}{\partial p_j} = \frac{\partial b}{\partial p_j}. \tag{9}
 ---
 
 <!-- page 407: 书页 405, §VII.3 -->
-> <span style="color:#7f8c8d;">**p.407** ｜ 书页 405 ｜ §VII.3</span>
+> <span style="color:#7f8c8d;"> p 405 ｜ §VII.3</span>
 > <span style="color:#7f8c8d;">本页为书页 405，属 VII.3 结尾，给出伴随方程 $E^{T}\lambda=c$，说明「最优顺序是 $(AB)C$，因为 $A$ 实为行向量 $\lambda^{T}$」，并将伴随思想推广到微分方程，最后回到深度网络各层的递推关系与链式法则。页眉与印页码不译。</span>
 
 这是关键方程。它以「行向量 $c$ 乘 $N\times N$ 矩阵、再乘 $N\times M$ 矩阵 $\partial b/\partial p$」的乘积收尾。该如何计算这个乘积？
@@ -1289,7 +1289,7 @@ v_N = F_N(v_{N-1}, x_N) = F_N\big(F_{N-1}(v_{N-2}, x_{N-1}), x_N\big). \tag{14}
 ```
 
 <!-- page 408: 书页 406, §VII.3 -->
-> <span style="color:#7f8c8d;">**p.408** ｜ 书页 406 ｜ §VII.3</span>
+> <span style="color:#7f8c8d;"> p 406 ｜ §VII.3</span>
 > <span style="color:#7f8c8d;">本页为书页 406，属 VII.3 结尾：对 $x_{N-1}$ 求导给出最后两层的法则 $\partial v_N/\partial x_{N-1}=(\partial F_N/\partial v_{N-1})(\partial v_{N-1}/\partial x_{N-1})$，并指出末式是 triple product（三重积）$ABC$——先算 $AB$ 还是先算 $BC$，adjoint method（伴随法）与反向模式都主张「先算 $AB$」；页末另起 Problem Set VII.3（习题集 VII.3，习题 1–2 比较 $x(y^{T}x)$ 与 $(xy^{T})x$、$A(A^{T}A)$ 与 $(AA^{T})A$ 的乘法代价）；页眉与印页码不译。本译稿该页正文与习题均未收录（自式 (14) 直接接至译者注），此处按页补标记。</span>
 
 ---
@@ -1321,7 +1321,7 @@ v_N = F_N(v_{N-1}, x_N) = F_N\big(F_{N-1}(v_{N-2}, x_{N-1}), x_N\big). \tag{14}
 ---
 
 <!-- page 409: 书页 407, §VII.4 -->
-> <span style="color:#7f8c8d;">**p.409** ｜ 书页 407 ｜ §VII.4</span>
+> <span style="color:#7f8c8d;"> p 407 ｜ §VII.4</span>
 
 > <span style="color:#7f8c8d;">本页为书页 407，属 VII.4 开头，讨论超参数的意义，并聚焦第一个、也是最重要的超参数——梯度下降的步长（stepsize / learning rate）；页眉与印页码不译。</span>
 
@@ -1355,7 +1355,7 @@ x_{k+1} = x_k - s_k \nabla L(x_k)
 - **$s_k$ 太大**——我们在下降方向上越过了最佳点 $x_{k+1}$。梯度下降会在极小点 $x$ 附近来回跳。
 
 <!-- page 410: 书页 408, §VII.4 -->
-> <span style="color:#7f8c8d;">**p.410** ｜ 书页 408 ｜ §VII.4</span>
+> <span style="color:#7f8c8d;"> p 408 ｜ §VII.4</span>
 
 > <span style="color:#7f8c8d;">本页为书页 408，属 VII.4，给出学习率调整的策略（前大后小、学习率计划），并介绍 cross-validation（交叉验证）及其思想来源；页眉与印页码不译。</span>
 
@@ -1383,7 +1383,7 @@ x_{k+1} = x_k - s_k \nabla L(x_k)
 本节关于超参数的内容，受到 Bengio 在一部杰出著作中那一长章的启发与改进。书名是 *Neural Networks: Tricks of the Trade*（第 2 版），由 G. Montavon、G. Orr 与 K.-R. Müller 主编，Springer（2012）出版，并得到该领域领军人物的大量贡献。
 
 <!-- page 411: 书页 409, §VII.4 -->
-> <span style="color:#7f8c8d;">**p.411** ｜ 书页 409 ｜ §VII.4</span>
+> <span style="color:#7f8c8d;"> p 409 ｜ §VII.4</span>
 
 > <span style="color:#7f8c8d;">本页为书页 409，属 VII.4，介绍 Batch Normalization（批归一化）——针对各层输入 covariate shift（分布漂移）的标准化方案，并引出 Dropout；页眉与印页码不译。</span>
 
@@ -1420,7 +1420,7 @@ Dropout 是移除网络中**随机选中的神经元**。这些是输入层 $v_0
 Dropout 由深度学习算法发展中的五位领军人物提出：N. Srivastava、G. Hinton、A. Krizhevsky、I. Sutskever 与 R. Salakhutdinov。他们的论文 "Dropout" 发表于 *Journal of Machine Learning Research* 15 (2014) 1929–1958。关于 dropout 与物理学及 uncertainty（不确定性）的新近关联，见 arXiv: 1506.02142 与 1809.08327。
 
 <!-- page 412: 书页 410, §VII.4 -->
-> <span style="color:#7f8c8d;">**p.412** ｜ 书页 410 ｜ §VII.4</span>
+> <span style="color:#7f8c8d;"> p 410 ｜ §VII.4</span>
 
 > <span style="color:#7f8c8d;">本页为书页 410，属 VII.4，说明 Dropout 的"稀疏网络"机制、测试时的权重重缩放、其生物学灵感，并转入超参数空间的探索策略；页眉与印页码不译。</span>
 
@@ -1446,7 +1446,7 @@ Dropout 提供了一种方式，能一次性用许多不同的神经架构进行
 LeCun 强调：对于多参数搜索，**随机采样**才是快速覆盖众多可能性的途径。在高维下，grid search（网格搜索）太慢了。
 
 <!-- page 413: 书页 411, §VII.4 -->
-> <span style="color:#7f8c8d;">**p.413** ｜ 书页 411 ｜ §VII.4</span>
+> <span style="color:#7f8c8d;"> p 411 ｜ §VII.4</span>
 
 > <span style="color:#7f8c8d;">本页为书页 411，属 VII.4，回到损失函数，比较 square loss（平方损失）与 cross-entropy（交叉熵损失），并追溯到香农熵与 KL 散度；页眉与印页码不译。</span>
 
@@ -1498,7 +1498,7 @@ H = -\sum_{i} p_i \log \hat p_i . \quad \text{对 } m=2 \text{ 即 } -p\log \hat
 > <span style="color:#27ae60;">**译者注**：作者在此引出一条清晰的逻辑链：熵 $H(p)=-\sum p_i\log p_i$ 是"知道真实分布 $p$ 时，编码一条消息所需的最优平均比特数"；交叉熵 $H(p,\hat p)=-\sum p_i\log \hat p_i$ 是"真实分布为 $p$、却按 $\hat p$ 来编码时，所需的平均比特数"。因为编码方案与真实分布不匹配，交叉熵一定不小于熵——这正是 (3) ≥ (2) 的数学事实。两者之差 $H(p,\hat p)-H(p)=\sum p_i\log(p_i/\hat p_i)$ 就是 KL 散度，它是非负的（吉布斯不等式），且对 $p,\hat p$ 不对称，所以不是"距离"。这一整条线索与第 VI.5 节对损失函数的讨论是同一件事，只是这里把"损失"上溯到了信息论根基。</span>
 
 <!-- page 414: 书页 412, §VII.4 -->
-> <span style="color:#7f8c8d;">**p.414** ｜ 书页 412 ｜ §VII.4</span>
+> <span style="color:#7f8c8d;"> p 412 ｜ §VII.4</span>
 > <span style="color:#7f8c8d;">本页为书页 412，属 VII.4：讲 Regularization（正则化）——在损失里加 penalty term（惩罚项），ridge regression 用 $\ell^{2}$、LASSO 用 $\ell^{1}$，系数 $\lambda_2$ 或 $\lambda_1$ 是 hyperparameter（超参数），可用 cross-validation（交叉验证）选取；$\lambda$ 小则 variance（过拟合）增大、$\lambda$ 大则 bias（欠拟合）增大；页末方框给出「不同观点」：MNIST 实验中 $\lambda=0$ 常给出最好的 test performance，此时 $x^{*}=A^{+}b$ 即 minimum norm solution（最小范数解），并援引 Liang 与 Rakhlin 的分析；页眉与印页码不译。本译稿该页正文未收录（自损失函数的译者注直接接至本节译者注），此处按页补标记。</span>
 
 ---
@@ -1518,7 +1518,7 @@ H = -\sum_{i} p_i \log \hat p_i . \quad \text{对 } m=2 \text{ 即 } -p\log \hat
 ---
 
 <!-- page 415: 书页 413, §VII.5 -->
-> <span style="color:#7f8c8d;">**p.415** ｜ 书页 413 ｜ §VII.5</span>
+> <span style="color:#7f8c8d;"> p 413 ｜ §VII.5</span>
 
 > <span style="color:#7f8c8d;">本页为书页 413，属 VII.5 开头——概述本节内容安排，并讲 RNN 的循环结构（上一时刻输出回流作为本时刻输入）；页眉与印页码不译。</span>
 
@@ -1553,7 +1553,7 @@ H = -\sum_{i} p_i \log \hat p_i . \quad \text{对 } m=2 \text{ 即 } -p\log \hat
 ---
 
 <!-- page 416: 书页 414, §VII.5 -->
-> <span style="color:#7f8c8d;">**p.416** ｜ 书页 414 ｜ §VII.5</span>
+> <span style="color:#7f8c8d;"> p 414 ｜ §VII.5</span>
 
 > <span style="color:#7f8c8d;">本页为书页 414，属 VII.5 支持向量机与核技巧——先讲超平面分隔、软硬间隔、hinge loss（合页损失） 与二次规划，再引入 kernel trick（核技巧） 把线性分隔推广到非线性；页眉与印页码不译。</span>
 
@@ -1594,7 +1594,7 @@ SVM 是 linear separation（线性分隔）。一个平面把 $+$ 点与 $-$ 点
 ---
 
 <!-- page 417: 书页 415, §VII.5 -->
-> <span style="color:#7f8c8d;">**p.417** ｜ 书页 415 ｜ §VII.5</span>
+> <span style="color:#7f8c8d;"> p 415 ｜ §VII.5</span>
 
 > <span style="color:#7f8c8d;">本页为书页 415，属 VII.5 深度学习简史——从谷歌翻译的转向讲起，串起 Minsky/Papert、Hinton 与 AlexNet、"猫论文"、GNMT 论文等关键事件，点明"让机器自己找规则"这一范式转变；页眉与印页码不译。</span>
 

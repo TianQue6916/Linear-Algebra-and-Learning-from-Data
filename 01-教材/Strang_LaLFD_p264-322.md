@@ -11,7 +11,7 @@
 ---
 
 <!-- page 265: 书页 263, §V.1 -->
-> <span style="color:#7f8c8d;">**p.265** ｜ 书页 263 ｜ §V.1</span>
+> <span style="color:#7f8c8d;"> p 263 ｜ §V.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 263，属 V.1 的章首导引，交代本章 10 个主题的清单；页眉与印页码不译。</span>
 
@@ -33,7 +33,7 @@
 ---
 
 <!-- page 266: 书页 264, §V.1 -->
-> <span style="color:#7f8c8d;">**p.266** ｜ 书页 264 ｜ §V.1</span>
+> <span style="color:#7f8c8d;"> p 264 ｜ §V.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 264，给出 mean（均值）、variance（方差）、probability（概率）三词的粗略定义，并用新生年龄的样本例子引出「sample mean（样本均值）与 expected value（期望值）两套口径」的关键区分；页眉与印页码不译。</span>
 
@@ -86,7 +86,7 @@ E[x]=\left(\tfrac12\right)\cdot 0+\left(\tfrac12\right)\cdot 1=\tfrac12
 ---
 
 <!-- page 267: 书页 265, §V.1 -->
-> <span style="color:#7f8c8d;">**p.267** ｜ 书页 265 ｜ §V.1</span>
+> <span style="color:#7f8c8d;"> p 265 ｜ §V.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 265，正式定义 variance（方差）与 sample variance（样本方差），强调除以 $N-1$ 的无偏性，并给出平方和恒等式（4）这一计算捷径；页眉与印页码不译。</span>
 
@@ -150,7 +150,7 @@ S^2=\frac{1}{4}\left[(0.2)^2+(-0.8)^2+(0.2)^2+(1.2)^2+(-0.8)^2\right]=\frac{1}{4
 ---
 
 <!-- page 268: 书页 266, §V.1 -->
-> <span style="color:#7f8c8d;">**p.268** ｜ 书页 266 ｜ §V.1</span>
+> <span style="color:#7f8c8d;"> p 266 ｜ §V.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 266，从离散概率过渡到连续概率，用 17–20 岁的均匀分布引入 cumulative distribution（累积分布） $F(x)$ 与 probability density function（概率密度函数） $p(x)$ 这一对概念及图 V.1；页眉与印页码不译。</span>
 
@@ -186,7 +186,7 @@ F(b)=\int_{-\infty}^{b}p(x)\,dx
 ---
 
 <!-- page 269: 书页 267, §V.1 -->
-> <span style="color:#7f8c8d;">**p.269** ｜ 书页 267 ｜ §V.1</span>
+> <span style="color:#7f8c8d;"> p 267 ｜ §V.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 267，给出连续分布下均值（积分 $xp(x)$）与方差（积分 $(x-m)^2p(x)$）的定义，推导均匀分布 $0$ 到 $a$ 的均值 $a/2$、方差 $a^2/12$，并引出正态分布；页眉与印页码不译。</span>
 
@@ -235,7 +235,7 @@ F(b)=\int_{-\infty}^{b}p(x)\,dx
 ---
 
 <!-- page 270: 书页 268, §V.1 -->
-> <span style="color:#7f8c8d;">**p.270** ｜ 书页 268 ｜ §V.1</span>
+> <span style="color:#7f8c8d;"> p 268 ｜ §V.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 268，给出标准正态分布 $p(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}$ 及其三条标准事实（总概率 1、均值 0、方差 1），并借图 V.2 说明 $\pm\sigma$、$\pm2\sigma$ 的覆盖概率与「平移拉伸」得到一般 $N(m,\sigma)$ 的方法；页眉与印页码不译。</span>
 
@@ -275,7 +275,7 @@ F(b)=\int_{-\infty}^{b}p(x)\,dx
 ---
 
 <!-- page 271: 书页 269, §V.1 -->
-> <span style="color:#7f8c8d;">**p.271** ｜ 书页 269 ｜ §V.1</span>
+> <span style="color:#7f8c8d;"> p 269 ｜ §V.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 269，说明累积分布 $F(x)$ 无法用初等公式写出故需查表，并借「掷硬币输出 $\pm1$」与「输出 $0/1$」两个例子演示 sample average（平均值）的均值与方差如何随 $N$ 缩放（线性律）；页眉与印页码不译。</span>
 
@@ -320,7 +320,7 @@ m=\frac12(1)+\frac12(0)=\frac12,\qquad
 ---
 
 <!-- page 272: 书页 270, §V.1 -->
-> <span style="color:#7f8c8d;">**p.272** ｜ 书页 270 ｜ §V.1</span>
+> <span style="color:#7f8c8d;"> p 270 ｜ §V.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 270，给出仿射变换 $x_{\text{new}}=ax_{\text{old}}+b$ 下均值与方差的线性律，并用三项数值试验与 $N=3$、$N=4$ 的二项分布演示「二项逼近正态」的过程及标准化 $X=(x-m)/\sigma$；页眉与印页码不译。</span>
 
@@ -368,7 +368,7 @@ X=\frac{x-N/2}{\sqrt{N}/2}\qquad(N=4\ \text{时}\ X=(x-2))
 ---
 
 <!-- page 273: 书页 271, §V.1 -->
-> <span style="color:#7f8c8d;">**p.273** ｜ 书页 271 ｜ §V.1</span>
+> <span style="color:#7f8c8d;"> p 271 ｜ §V.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 271，在钟形曲线中心点核验中心极限定理的精确度：用二项系数与 Stirling 公式证明中心概率 $p_{N/2}\approx\sqrt{2/\pi N}$，与 Gaussian（高斯）中心高度一致；页眉与印页码不译。</span>
 
@@ -415,7 +415,7 @@ p_{N/2}\approx\frac{\sqrt{2\pi N}\,(N/e)^N}{\left[\sqrt{\pi N}\,(N/2e)^{N/2}\rig
 ---
 
 <!-- page 274: 书页 272, §V.1 -->
-> <span style="color:#7f8c8d;">**p.274** ｜ 书页 272 ｜ §V.1</span>
+> <span style="color:#7f8c8d;"> p 272 ｜ §V.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 272，转入 Monte Carlo（蒙特卡洛）估计：用样本平均逼近期望 $E[x]$，误差量级 $1/\sqrt N$；并介绍 Quasi-Monte Carlo（准蒙特卡洛）与 Multilevel Monte Carlo（多层蒙特卡洛）两种降方差/降成本的改进；页眉与印页码不译。</span>
 
@@ -452,7 +452,7 @@ Giles 优化 $N,N^*,N^{**}$ 以使 $E[x]$ 固定为 $E_0$，并提供了一份 M
 ---
 
 <!-- page 275: 书页 273, §V.1 -->
-> <span style="color:#7f8c8d;">**p.275** ｜ 书页 273 ｜ §V.1</span>
+> <span style="color:#7f8c8d;"> p 273 ｜ §V.1</span>
 
 > <span style="color:#7f8c8d;">本页为书页 273，作 V.1 小节总结：用一张表并列「样本值 / 离散期望 / 连续期望」三种情形下均值与方差的三套公式，随后是 Problem Set（习题集） V.1（习题 1–7）；页眉与印页码不译。</span>
 
@@ -485,7 +485,7 @@ $m$ 与 $\sigma^2$ 的公式是整个概率与统计的起点。有三种必须�
 8. 假设你在第 5 题中有 $N=4$ 个样本 $157,312,696,602$。这些数平方后的首位数字 $x_1$ 到 $x_4$ 各是什么？sample mean（样本均值）是多少？sample variance（样本方差） $S^2$ 是多少？记住要除以 $N-1=3$ 而非 $N=4$。
 
 <!-- page 276: 书页 274（原书 Problem Set V.1 续页，按铁律 9 未译） -->
-> <span style="color:#7f8c8d;">**p.276** ｜ 书页 274（原书 Problem Set V.1 续页，按铁律 9 未译）</span>
+> <span style="color:#7f8c8d;"> p 274（原书 Problem Set V.1 续页，按铁律 9 未译）</span>
 > <span style="color:#7f8c8d;">本页为书页 274，是 Problem Set V.1（习题集 V.1）的续页，原书为习题 8–11：由方程 (4) 给出的 $S^2$ 第二种等价形式、24 个样本全为 $x=20$ 时的 sample mean（样本均值）与 sample variance（样本方差）、一百万次 0-1 抽样的平均 $A_{1000000}$ 计算机实验、二项系数 $b_i=\binom{N}{i}$；页眉与印页码不译。按体例（铁律 9），非必要习题不收录，本页正文未译。</span>
 
 ---
@@ -505,7 +505,7 @@ $m$ 与 $\sigma^2$ 的公式是整个概率与统计的起点。有三种必须�
 ---
 
 <!-- page 277: 书页 275, §V.2 -->
-> <span style="color:#7f8c8d;">**p.277** ｜ 书页 275 ｜ §V.2</span>
+> <span style="color:#7f8c8d;"> p 275 ｜ §V.2</span>
 > <span style="color:#7f8c8d;">本页为书页 275，属 V.2 开头，先给出概率、probability density function（概率密度函数）与七种核心分布的清单；页眉与印页码不译。</span>
 
 概率论的应用，始于一组给出每个可能结果之概率的数字。对连续概率而言，我们有一个 density function（密度函数）$p(x)$。总概率恒等于 1，即 $\int p(x)\,dx = 1$。
@@ -553,7 +553,7 @@ p_{k,n} = \binom{n}{k} p^k (1-p)^{n-k},\qquad \binom{n}{k} = \frac{n!}{k!(n-k)!}
 ---
 
 <!-- page 278: 书页 276, §V.2 -->
-> <span style="color:#7f8c8d;">**p.278** ｜ 书页 276 ｜ §V.2</span>
+> <span style="color:#7f8c8d;"> p 276 ｜ §V.2</span>
 > <span style="color:#7f8c8d;">本页为书页 276，属 V.2 第 1-2 小节，先算二项分布的均值与方差，再引入泊松分布作为"稀有事件 + 大量试验"的极限；页眉与印页码不译。</span>
 
 一次试验的 mean value（均值）$= (0)p_0 + (1)p_1 = (0)(1-p) + (1)p = p$：
@@ -595,7 +595,7 @@ $n$ 次独立试验的答案来得很快：乘以 $n$ 即可。同样的答案�
 ---
 
 <!-- page 279: 书页 277, §V.2 -->
-> <span style="color:#7f8c8d;">**p.279** ｜ 书页 277 ｜ §V.2</span>
+> <span style="color:#7f8c8d;"> p 277 ｜ §V.2</span>
 > <span style="color:#7f8c8d;">本页为书页 277，属 V.2 第 2 小节，给出泊松概率 $p_k$ 的闭式、其均值和方差均等于 $\lambda$，并讨论"稀有事件 + 独立同分布"假设的适用边界；页眉与印页码不译。</span>
 
 对 $n$ 次试验、每次成功概率 $p=\lambda/n$ 的情形，二项概率 $p_{n,k}$ 趋近于泊松概率 $p_k$：
@@ -631,7 +631,7 @@ p_k = \frac{\lambda^k e^{-\lambda}}{k!} .
 ---
 
 <!-- page 280: 书页 278, §V.2 -->
-> <span style="color:#7f8c8d;">**p.280** ｜ 书页 278 ｜ §V.2</span>
+> <span style="color:#7f8c8d;"> p 278 ｜ §V.2</span>
 > <span style="color:#7f8c8d;">本页为书页 278，属 V.2 第 3 小节，定义指数分布作为泊松过程的等待时间，强调其"无记忆性"，并给出均值与方差；页眉与印页码不译。</span>
 
 ### 3. 指数分布（Exponential distribution）
@@ -690,7 +690,7 @@ p(x) = \frac{1}{\mu}\,e^{-x/\mu},\qquad \text{Mean} = \mu .
 ---
 
 <!-- page 281: 书页 279, §V.2 -->
-> <span style="color:#7f8c8d;">**p.281** ｜ 书页 279 ｜ §V.2</span>
+> <span style="color:#7f8c8d;"> p 279 ｜ §V.2</span>
 > <span style="color:#7f8c8d;">本页为书页 279，属 V.2 第 3-4 小节，讨论独立指数变量的最小等待时间、几何分布，以及正态分布的标准形式、拐点与累计分布；页眉与印页码不译。</span>
 
 另一个了不起的事实。假设你的手机和电脑分别有 failure rate（故障率）$\lambda_p$ 与 $\lambda_c$，且它们的故障相互独立。那么首次故障发生的时刻 $t_{\min}$ 的概率分布 $p(t_{\min})$ 是什么？答案是：这个分布也是指数分布，故障率为 $\lambda_p + \lambda_c$。看式 (9) 中的 survival（存活）而不是 failure，然后相乘：
@@ -740,7 +740,7 @@ $|x-\mu|<2\sigma$ 的概率约为 95%（$x$ 落在距均值 2 个标准差之内
 ---
 
 <!-- page 282: 书页 280, §V.2 -->
-> <span style="color:#7f8c8d;">**p.282** ｜ 书页 280 ｜ §V.2</span>
+> <span style="color:#7f8c8d;"> p 280 ｜ §V.2</span>
 > <span style="color:#7f8c8d;">本页为书页 280，属 V.2 第 4 小节，引入误差函数 erf、卡方与多元正态的引出，并给出协方差矩阵与多元高斯密度的预告；页眉与印页码不译。</span>
 
 累计分布为
@@ -788,7 +788,7 @@ p(x) = \frac{1}{(2\pi)^{n/2}(\det C)^{1/2}}\,\exp\!\left(-\frac{1}{2}(x-\mu)^T C
 ---
 
 <!-- page 283: 书页 281, §V.2 -->
-> <span style="color:#7f8c8d;">**p.283** ｜ 书页 281 ｜ §V.2</span>
+> <span style="color:#7f8c8d;"> p 281 ｜ §V.2</span>
 > <span style="color:#7f8c8d;">本页为书页 281，属 V.2 第 5-6 小节，导出对数正态分布（变量代换 $dy=dx/x$）与卡方分布的密度，并引入卷积与 $\Gamma$ 函数；页眉与印页码不译。</span>
 
 ### 5. 对数正态分布（Log-normal Distribution）
@@ -842,7 +842,7 @@ p_1(s) = \frac{d}{dy}\big[2\Phi(\sqrt{y})-1\big]\Big|_{y=s} = \frac{1}{\sqrt{2\p
 ---
 
 <!-- page 284: 书页 282, §V.2 -->
-> <span style="color:#7f8c8d;">**p.284** ｜ 书页 282 ｜ §V.2</span>
+> <span style="color:#7f8c8d;"> p 282 ｜ §V.2</span>
 > <span style="color:#7f8c8d;">本页为书页 282，属 V.2 第 6 小节，通过卷积把卡方从 $n=1,2$ 推广到任意自由度，引入 $\Gamma$ 函数给出通式，并举例样本方差的自由度；页眉与印页码不译。</span>
 
 现在转向两个平方之和。这是 $s_2 = \xi_1^2 + \xi_2^2$。两个标准正态变量 $\xi_1,\xi_2$ 相互独立。我们须考察所有满足 $s = \xi_1^2$ 与 $s_2 - s = \xi_2^2$、加起来等于 $s_2$ 的组合。$s_2$ 的概率分布 $p_2$ 是对所有这些组合的积分：
@@ -892,7 +892,7 @@ $S^2$ 是自由度为 $n-1$ 的平方和。有一个自由度被均值 $\bar{\xi
 ---
 
 <!-- page 285: 书页 283, §V.2 -->
-> <span style="color:#7f8c8d;">**p.285** ｜ 书页 283 ｜ §V.2</span>
+> <span style="color:#7f8c8d;"> p 283 ｜ §V.2</span>
 > <span style="color:#7f8c8d;">本页为书页 283，属 V.2 的 Problem Set（习题集），考察两个正态分布乘积、卷积及傅里叶变换，并以掷两枚骰子的卷积作例；页眉与印页码不译。</span>
 
 ### Problem Set V.2（习题集 V.2）
@@ -952,7 +952,7 @@ $S^2$ 是自由度为 $n-1$ 的平方和。有一个自由度被均值 $\bar{\xi
 > <span style="color:#1e8449;">**[note] 卡方与指数、泊松的连接及一个具体数值：**</span> 本节最具“结构美感”的一环，是卡方分布如何一层层搭出来。当 $n=2$ 时，两个独立标准正态的平方和 $s_2=x_1^2+x_2^2$ 经卷积得到 $p_2(s_2)=\tfrac{1}{2}e^{-s_2/2}$——这正是指数分布 $\lambda e^{-\lambda s}$ 在 $\lambda=\tfrac12$ 时的特例；而指数分布又是泊松过程里“首次事件等待时间”的分布。于是同一条链把 Poisson（离散计数）、Exponential（等待时间）、Chi-squared（平方和）串在了一起，读者会看到看似无关的分布其实是**同一几何对象在不同坐标下的投影**。落在一个具体数值上更直观：标准正态 $N(0,1)$ 落在 $[-1,1]$ 内的概率约为 $0.68$，其平方 $x^2$ 落在 $[0,1]$ 内的概率也是约 $0.68$；再如泊松例中，若某城市 $100{,}000$ 人被闪电击中的概率是百万分之一，则期望击中数 $\lambda=p n=100{,}000/1{,}000{,}000=0.1$，代入 $P_k=e^{-\lambda}\lambda^k/k!$，可得无人被击中的概率约为 $e^{-0.1}\approx 0.905$——这个“从参数到具体概率”的换算，正是本节所有公式真正被使用的样子。
 
 <!-- page 286: 书页 284, §V.3 -->
-> <span style="color:#7f8c8d;">**p.286** ｜ 书页 284 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 284 ｜ §V.3</span>
 > <span style="color:#7f8c8d;">本页为书页 284，是 §V.3 的开篇页：给出节标题，并以「已知 mean（均值）$\bar X=\mathbb E[X]$，问 $X\ge a$ 的概率」引入 Markov（马尔可夫）不等式，用方框陈述「$X\ge 0$ 时 $\Pr[X(s)\ge a]\le \mathbb E[X]/a$」，随后用「$0,1,2,\dots$ 全部非负、概率 $p_0,p_1,\dots$、均值 $\mathbb E[X]=\bar X=1$」的例子说明它为什么成立；页眉与印页码不译。本译稿该页正文未单独译出（下一页直接从四步证明开始），此处按页补标记。</span>
 
 ---
@@ -962,7 +962,7 @@ $S^2$ 是自由度为 $n-1$ 的平方和。有一个自由度被均值 $\bar{\xi
 ---
 
 <!-- page 287: 书页 285, §V.3 -->
-> <span style="color:#7f8c8d;">**p.287** ｜ 书页 285 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 285 ｜ §V.3</span>
 
 > <span style="color:#7f8c8d;">本页为书页 285，属 V.3 开头，给出 Markov（马尔可夫）与 Chebyshev（切比雪夫）两个基础不等式及其证明；页眉与印页码不译。</span>
 
@@ -1006,7 +1006,7 @@ V.3. Moments, Cumulants, and Inequalities of Statistics（矩、累积量与统�
 ---
 
 <!-- page 288: 书页 286, §V.3 -->
-> <span style="color:#7f8c8d;">**p.288** ｜ 书页 286 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 286 ｜ §V.3</span>
 
 > <span style="color:#7f8c8d;">本页为书页 286，定义矩与中心矩，并导出 skewness（偏度）与 kurtosis（峰度）这两个归一化高阶量；页眉与印页码不译。</span>
 
@@ -1064,7 +1064,7 @@ $n$ 阶矩 $m_n$ 是 $\sum i^n p_i$ 或 $\int x^n p(x)\,dx$。但中心矩（绕
 ---
 
 <!-- page 289: 书页 287, §V.3 -->
-> <span style="color:#7f8c8d;">**p.289** ｜ 书页 287 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 287 ｜ §V.3</span>
 
 > <span style="color:#7f8c8d;">本页为书页 287，引入四类生成函数与累积量，并指出独立随机变量累积量可加这一关键性质；页眉与印页码不译。</span>
 
@@ -1130,7 +1130,7 @@ K_{X+Y}(t) = K_X(t) + K_Y(t)
 ---
 
 <!-- page 290: 书页 288, §V.3 -->
-> <span style="color:#7f8c8d;">**p.290** ｜ 书页 288 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 288 ｜ §V.3</span>
 
 > <span style="color:#7f8c8d;">本页为书页 288，把生成函数推广到连续分布，并给出中心极限定理与 Chernoff 不等式对求和的情境；页眉与印页码不译。</span>
 
@@ -1185,7 +1185,7 @@ K(t)=\log M(t)
 ---
 
 <!-- page 291: 书页 289, §V.3 -->
-> <span style="color:#7f8c8d;">**p.291** ｜ 书页 289 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 289 ｜ §V.3</span>
 
 > <span style="color:#7f8c8d;">本页为书页 289，给出和的 Chebyshev（切比雪夫）界与 Chernoff 的指数界，并以掷币为例展示其巨大差距；页眉与印页码不译。</span>
 
@@ -1254,7 +1254,7 @@ $X\le(1-2\delta)\bar X$ 的概率远小于 $X\le(1-\delta)\bar X$ 的概率。�
 ---
 
 <!-- page 292: 书页 290, §V.3 -->
-> <span style="color:#7f8c8d;">**p.292** ｜ 书页 290 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 290 ｜ §V.3</span>
 
 > <span style="color:#7f8c8d;">本页为书页 290，把 Markov（马尔可夫）与 Chebyshev（切比雪夫）不等式推广到随机矩阵，核心是半正定序与迹；页眉与印页码不译。</span>
 
@@ -1319,7 +1319,7 @@ $A^{-1/2} X A^{-1/2}$ 没有负特征值，故其迹大于 1。这就是 (22)。
 ---
 
 <!-- page 293: 书页 291, §V.3 -->
-> <span style="color:#7f8c8d;">**p.293** ｜ 书页 291 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 291 ｜ §V.3</span>
 
 > <span style="color:#7f8c8d;">本页为书页 291，引入矩阵 Chernoff 不等式，并开始定义 Erdős–Rényi 随机图与其 Laplacian 矩阵；页眉与印页码不译。</span>
 
@@ -1384,7 +1384,7 @@ $E_{jk}$ 是只在位置 $(j,k)$ 有单个 1 的矩阵。Laplacian matrix（拉�
 ---
 
 <!-- page 294: 书页 292, §V.3 -->
-> <span style="color:#7f8c8d;">**p.294** ｜ 书页 292 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 292 ｜ §V.3</span>
 
 > <span style="color:#7f8c8d;">本页为书页 292，分析拉普拉斯矩阵次小特征值与连通性的关系，并用矩阵 Chernoff 导出连通所需的阈值 $p$；页眉与印页码不译。</span>
 
@@ -1431,7 +1431,7 @@ Y = ULU^T = \sum_{j<k} c_{jk}\, U(E_{jj}+E_{kk}-E_{jk}-E_{kj})U^T = \sum_{j<k} X
 ---
 
 <!-- page 295: 书页 293, §V.3 -->
-> <span style="color:#7f8c8d;">**p.295** ｜ 书页 293 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 293 ｜ §V.3</span>
 
 > <span style="color:#7f8c8d;">本页为书页 293，为 V.3 的 Problem Set（习题集），共 8 题，覆盖生成函数、累积量可加、Markov（马尔可夫）界与矩阵迹、特征值凸性、随机图等；页眉与印页码不译。</span>
 
@@ -1494,7 +1494,7 @@ Y = \begin{cases} 0 & \text{若 } X < a\\ a & \text{若 } X \ge a\end{cases}
 ---
 
 <!-- page 295: 书页 293, §V.3（同页续片段，内容接上一段） -->
-> <span style="color:#7f8c8d;">**p.295** ｜ 书页 293 ｜ §V.3（同页续片段，内容接上一段）</span>
+> <span style="color:#7f8c8d;"> p 293 ｜ §V.3（同页续片段，内容接上一段）</span>
 > <span style="color:#7f8c8d;">本页为书页 293，属 V.3 末尾的 Problem Set（习题），是本节的题前铺陈；页眉与印页码不译。</span>
 
 ### V.3 Moments, Cumulants, and Inequalities of Statistics（统计量的矩、累积量与不等式）· 习题集
@@ -1534,7 +1534,7 @@ Y=\begin{cases}0, & \text{若 } X<a\\ a, & \text{若 } X\ge a\end{cases}
 ---
 
 <!-- page 296: 书页 294, §V.3 -->
-> <span style="color:#7f8c8d;">**p.296** ｜ 书页 294 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 294 ｜ §V.3</span>
 > <span style="color:#7f8c8d;">本页为书页 294，是 V.4 节的开篇，引入「协方差」与「联合概率」两个核心概念，并以两枚硬币作例；页眉与印页码不译。</span>
 
 ### V.4 协方差矩阵与联合概率
@@ -1578,7 +1578,7 @@ p_{ij}=\operatorname{Prob}(i,j)=\operatorname{Prob}(i)\times \operatorname{Prob}
 ---
 
 <!-- page 297: 书页 295, §V.3 -->
-> <span style="color:#7f8c8d;">**p.297** ｜ 书页 295 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 295 ｜ §V.3</span>
 > <span style="color:#7f8c8d;">本页为书页 295，通过「粘连硬币」例 2、例 3 展示联合概率矩阵、边缘概率与完美相关，说明独立 ⇒ 协方差为 0，粘连 ⇒ 协方差矩阵奇异；页眉与印页码不译。</span>
 
 **例 2** 把两枚硬币粘在一起，朝向相同。唯一可能的结果是 $(1,1)$ 与 $(0,0)$，二者概率各为 $\tfrac12$；概率 $p_{10}$ 与 $p_{01}$ 均为零。$(1,0)$ 与 $(0,1)$ 不会发生，因为硬币粘在一起：要么都是正面，要么都是反面。
@@ -1640,7 +1640,7 @@ V_{\text{glue}}=\begin{pmatrix}\sigma_1^2&\sigma_1\sigma_2\\ \sigma_1\sigma_2&\s
 ---
 
 <!-- page 298: 书页 296, §V.3 -->
-> <span style="color:#7f8c8d;">**p.298** ｜ 书页 296 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 296 ｜ §V.3</span>
 > <span style="color:#7f8c8d;">本页为书页 296，给出核心结论：协方差矩阵 $V$ 半正定，并由秩一矩阵 $u_{ij}u_{ij}^{T}$ 的加权和构造出来；页眉与印页码不译。</span>
 
 恒有 $\sigma_1^2\sigma_2^2\ge(\sigma_{12})^2$，故 $\sigma_{12}$ 介于 $-\sigma_1\sigma_2$ 与 $\sigma_1\sigma_2$ 之间。矩阵 $V$ 是正定的（或在粘连硬币这一奇异情形，$V$ 半正定）。这些是关于 $M$ 个实验的任意 $M\times M$ 协方差矩阵 $V$ 的重要事实。
@@ -1692,7 +1692,7 @@ V=\sum_{\text{all }i,j}p_{ij}
 ---
 
 <!-- page 299: 书页 297, §V.3 -->
-> <span style="color:#7f8c8d;">**p.299** ｜ 书页 297 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 297 ｜ §V.3</span>
 > <span style="color:#7f8c8d;">本页为书页 297，说明式 (7) 如何同时给出对角线上的方差与非对角线上的协方差，并把 $V_{ij}$ 写成 $p_{ij}$ 乘秩一矩阵 $u_{ij}u_{ij}^{T}$，由此证明 $V$ 半正定；页眉与印页码不译。</span>
 
 非对角线上，这正是式 (2) 的协方差 $\sigma_{12}$；对角线上，我们得到普通方差 $\sigma_1^2$ 与 $\sigma_2^2$。我将详细展示如何用式 (6) 得到 $V_{11}=\sigma_1^2$：让所有 $j$ 相加，只剩下实验 1 中 $x_i$ 的概率 $p_i$。
@@ -1731,7 +1731,7 @@ E[c^{T}X]=c^{T}E[X]=6\,(\text{期望年龄})+2\,(\text{期望身高})+5\,(\text{
 ---
 
 <!-- page 300: 书页 298, §V.3 -->
-> <span style="color:#7f8c8d;">**p.300** ｜ 书页 298 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 298 ｜ §V.3</span>
 > <span style="color:#7f8c8d;">本页为书页 298，用「能量检验」$c^{T}Vc\ge0$ 给出 $V$ 半正定的新证明，并说明 $V=Q\Lambda Q^{T}$ 的对角化对应着寻找独立的实验组合；页眉与印页码不译。</span>
 
 除了 $c^{T}X$ 的均值，我们还知道它的方差 $\sigma^2=c^{T}Vc$：
@@ -1769,7 +1769,7 @@ V=\iiint p(x,y,z)\,uu^{T}\,dx\,dy\,dz,\qquad u=\begin{pmatrix}x-m_x\\ y-m_y\\ z-
 ---
 
 <!-- page 301: 书页 299, §V.3 -->
-> <span style="color:#7f8c8d;">**p.301** ｜ 书页 299 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 299 ｜ §V.3</span>
 > <span style="color:#7f8c8d;">本页为书页 299，推导 $z=x+y$ 的均值与方差：「均值之和等于和的均值」恒成立，而和的方差还需加上协方差项 $2\sigma_{xy}$；页眉与印页码不译。</span>
 
 ### $z=x+y$ 的均值与方差
@@ -1820,7 +1820,7 @@ E[z]=E[x+y]=\sum_i\sum_j(x_i+y_j)p_{ij}=\sum_i\sum_j x_i p_{ij}+\sum_i\sum_j y_j
 ---
 
 <!-- page 302: 书页 300, §V.3 -->
-> <span style="color:#7f8c8d;">**p.302** ｜ 书页 300 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 300 ｜ §V.3</span>
 > <span style="color:#7f8c8d;">本页为书页 300，把 $z=x+y$ 写成 $Z=AX$，得到协方差矩阵传播的核心公式 $V_Z=AV_XA^{T}$，并引入「相关系数 $\rho$」；页眉与印页码不译。</span>
 
 ### $Z=AX$ 的协方差矩阵
@@ -1860,7 +1860,7 @@ $x$ 与 $y$ 的相关系数是 $X$ 与 $Y$ 的协方差。若 $x$ 与 $y$ 的原
 ---
 
 <!-- page 303: 书页 301, §V.3 -->
-> <span style="color:#7f8c8d;">**p.303** ｜ 书页 301 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 301 ｜ §V.3</span>
 > <span style="color:#7f8c8d;">本页为书页 301，以例 4（$y=-x$）给出 $\rho_{xy}=-1$ 与奇异相关矩阵，例 5 给出独立变量的相关矩阵为单位阵，并给出相关矩阵的标准化公式 $R=DVD$；页眉与印页码不译。</span>
 
 **例 4** 假设 $y$ 就是 $-x$。一枚硬币的抛掷结果 $x=0$ 或 $1$，同一抛掷结果 $y=0$ 或 $-1$。对公平硬币，均值 $m_x=\tfrac12$，而 $m_y=-\tfrac12$。$x$ 与 $y$ 的协方差为 $\sigma_{xy}=-\sigma_x\sigma_y$。相关系数除以 $\sigma_x\sigma_y$ 得 $\rho_{xy}=-1$。此时相关矩阵 $R$ 行列式为零（奇异、仅半正定）：
@@ -1889,7 +1889,7 @@ $R$ 的对角线上恒为 1，因为我们归一化到 $\sigma_x=\sigma_y=1$。$
 ---
 
 <!-- page 304: 书页 302, §V.3 -->
-> <span style="color:#7f8c8d;">**p.304** ｜ 书页 302 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 302 ｜ §V.3</span>
 > <span style="color:#7f8c8d;">本页为书页 302，完成例题（$V_Z=AA^{T}$、秩仅 2 的奇异矩阵），并以差分 GPS 作为 $V_Z=AV_XA^{T}$ 降方差的应用实例收尾；页眉与印页码不译。</span>
 
 当 $V_X$ 是 $2\times 2$ 单位矩阵时，$Z$ 的协方差矩阵为 $V_Z=AA^{T}$：
@@ -1936,7 +1936,7 @@ GPS 的世界关乎时间与空间与惊人的精度。
 ---
 
 <!-- page 305: 书页 303, §V.3 -->
-> <span style="color:#7f8c8d;">**p.305** ｜ 书页 303 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 303 ｜ §V.3</span>
 > <span style="color:#7f8c8d;">本页为书页 303，续习题：独立实验的协方差矩阵、线性变换的线性性解释，以及条件概率的记号与和式法则、乘积法则、贝叶斯定理；页眉与印页码不译。</span>
 
 4. $M=3$ 个独立实验、均值为 $m_1,m_2,m_3$、方差为 $\sigma_1^2,\sigma_2^2,\sigma_3^2$ 时的协方差矩阵 $V$ 是什么？
@@ -1998,7 +1998,7 @@ p_{ij}=\operatorname{Prob}(X=x_i\text{ 且 }Y=y_j)=\operatorname{Prob}(Y=y_j\mid
 ---
 
 <!-- page 306: 书页 304, §V.3 -->
-> <span style="color:#7f8c8d;">**p.306** ｜ 书页 304 ｜ §V.3</span>
+> <span style="color:#7f8c8d;"> p 304 ｜ §V.3</span>
 > <span style="color:#7f8c8d;">本页为书页 304，进入 V.5 节：多元高斯与加权最小二乘，介绍一元正态分布、标准化变量与二维高斯；页眉与印页码不译。</span>
 
 ### V.5 多元高斯与加权最小二乘
@@ -2069,7 +2069,7 @@ $x$ 与 $y$ 的协方差将是 $\sigma_{12}=0$，协方差矩阵 $V$ 将是对�
 ---
 
 <!-- page 307: 书页 305, §V.5 -->
-> <span style="color:#7f8c8d;">**p.307** ｜ 书页 305 ｜ §V.5</span>
+> <span style="color:#7f8c8d;"> p 305 ｜ §V.5</span>
 
 > <span style="color:#7f8c8d;">本页为书页 305，属 V.5 开篇，讲多元高斯分布如何由协方差矩阵 $V$ 刻画变量间的相关性，并用特征分解把多维积分化为一维积分之和；页眉与印页码不译。</span>
 
@@ -2120,7 +2120,7 @@ Vector $m$ of means（均值向量） ｜ Covariance matrix $V$（协方差矩�
 ---
 
 <!-- page 308: 书页 306, §V.5 -->
-> <span style="color:#7f8c8d;">**p.308** ｜ 书页 306 ｜ §V.5</span>
+> <span style="color:#7f8c8d;"> p 306 ｜ §V.5</span>
 
 > <span style="color:#7f8c8d;">本页为书页 306，属 V.5 第二节，引出加权最小二乘：当误差不独立或方差不齐时，正确度量是 $E=(b-Ax)^{T}V^{-1}(b-Ax)$，正规方程为 $A^{T}V^{-1}A\hat x=A^{T}V^{-1}b$；页眉与印页码不译。</span>
 
@@ -2181,7 +2181,7 @@ A^{T}V^{-1}A\hat x = A^{T}V^{-1}b .
 ---
 
 <!-- page 309: 书页 307, §V.5 -->
-> <span style="color:#7f8c8d;">**p.309** ｜ 书页 307 ｜ §V.5</span>
+> <span style="color:#7f8c8d;"> p 307 ｜ §V.5</span>
 
 > <span style="color:#7f8c8d;">本页为书页 307，属 V.5 第三节，讲估计量的方差-协方差矩阵 $W=(A^{T}V^{-1}A)^{-1}$ 及其最优性（BLUE），并给出心率测量三次数值例；页眉与印页码不译。</span>
 
@@ -2251,7 +2251,7 @@ V^{-1/2}A\hat x = V^{-1/2}b \quad\Longleftrightarrow\quad
 ---
 
 <!-- page 310: 书页 308, §V.5 -->
-> <span style="color:#7f8c8d;">**p.310** ｜ 书页 308 ｜ §V.5</span>
+> <span style="color:#7f8c8d;"> p 308 ｜ §V.5</span>
 
 > <span style="color:#7f8c8d;">本页为书页 308，属 V.5 第四节，收束加权最小二乘（BLUE 定理与 $\ell_1$ 范数的动机），并转入卡尔曼滤波：动态最小二乘与新数据到来时的递推更新思想；页眉与印页码不译。</span>
 
@@ -2306,7 +2306,7 @@ x_2 = F_1x_1
 ---
 
 <!-- page 311: 书页 309, §V.5 -->
-> <span style="color:#7f8c8d;">**p.311** ｜ 书页 309 ｜ §V.5</span>
+> <span style="color:#7f8c8d;"> p 309 ｜ §V.5</span>
 
 > <span style="color:#7f8c8d;">本页为书页 309，属 V.5 第五节，给出卡尔曼滤波的核心——用增益矩阵 $K_1$ 与协方差更新 $W_1^{-1}=W_0^{-1}+A_1^{T}V_1^{-1}A_1$ 把旧估计递推到新估计；页眉与印页码不译。</span>
 
@@ -2365,7 +2365,7 @@ Kalman gain matrix $K_1$（卡尔曼增益矩阵） (19)
 ---
 
 <!-- page 312: 书页 310, §V.5 -->
-> <span style="color:#7f8c8d;">**p.312** ｜ 书页 310 ｜ §V.5</span>
+> <span style="color:#7f8c8d;"> p 310 ｜ §V.5</span>
 
 > <span style="color:#7f8c8d;">本页为书页 310，属 V.5 习题集（Problem Set V.5），共 6 题，练习加权估计、独立性下的积分分解、卡尔曼更新与动态最小二乘；页眉与印页码不译。</span>
 
@@ -2457,7 +2457,7 @@ x_2 = F x_1
 ---
 
 <!-- page 313: 书页 311, §V.6 -->
-> <span style="color:#7f8c8d;">**p.313** ｜ 书页 311 ｜ §V.6</span>
+> <span style="color:#7f8c8d;"> p 311 ｜ §V.6</span>
 > <span style="color:#7f8c8d;">本页为书页 311，属 V.6 的引子——用 100 辆车在芝加哥与丹佛之间流动的例子，展示 Markov matrix（马尔可夫矩阵）的特征值与幂 $P^n$ 如何解释稳态分布；页眉与印页码不译。</span>
 
 ## V.6 马尔可夫链
@@ -2523,7 +2523,7 @@ P^n = \begin{pmatrix}1 & 1\\ 1 & -1\end{pmatrix}
 ```
 
 <!-- page 314: 书页 312, §V.6 -->
-> <span style="color:#7f8c8d;">**p.314** ｜ 书页 312 ｜ §V.6</span>
+> <span style="color:#7f8c8d;"> p 312 ｜ §V.6</span>
 > <span style="color:#7f8c8d;">本页为书页 312，正式定义 transition probabilities（转移概率）与 transition matrix（转移矩阵），并陈述三类状态空间——有限、无限可数、连续；页眉与印页码不译。</span>
 
 当 $n=1$ 时我们得到 $P$ 本身；当 $n \to \infty$ 时，极限矩阵 $P^{\infty}$ 的两列都是 $(0.6,\ 0.4)$。100 辆车无论从「芝加哥列」还是「丹佛列」出发，随着 $n\to\infty$ 都总是 $60$–$40$ 的分配。这正是正 Markov matrix（positive Markov matrix，即 $P>0$）的突出特征。
@@ -2564,7 +2564,7 @@ P^n = X\Lambda^n X^{-1}
 - **Continuous Markov Chain（连续状态马尔可夫链）**：每个状态 $c(n)$ 是一个实数。
 
 <!-- page 315: 书页 313, §V.6 -->
-> <span style="color:#7f8c8d;">**p.315** ｜ 书页 313 ｜ §V.6</span>
+> <span style="color:#7f8c8d;"> p 313 ｜ §V.6</span>
 > <span style="color:#7f8c8d;">本页为书页 313，把转移矩阵的列和条件写成 $\mathbf{1}^{T}P=\mathbf{1}^{T}$ 与 $P^{T}\mathbf{1}=\mathbf{1}$，并给出例题 1 的特征向量与特征值；页眉与印页码不译。</span>
 
 我们大多选取 $N$ 个状态的有限链。初始状态 $c(0)$ 可以是给定的，也可能我们只知道那个初始状态的概率向量 $y_0$。与微分方程不同，$c(0)$ 并不能决定 $c(1)$。若 $c(0)=j$，那只能决定新状态 $c(1)$ 的 $N$ 个概率，即 $y_1$。这个新状态是 $1$ 到 $N$ 中的一个数。这些新状态的概率就是 $p_{1j}, p_{2j}, \dots, p_{Nj}$，它们的和必须为 1：
@@ -2610,7 +2610,7 @@ P\begin{pmatrix}0.6\\0.4\end{pmatrix} = \begin{pmatrix}0.6\\0.4\end{pmatrix}
 这里是马尔可夫链的基本问题。转移矩阵 $P$ 固定且已知；起始状态 $c(0)$ 或该状态的概率向量 $y_0$ 可能已知也可能未知。**关键问题：概率向量 $y_n = P^n y_0$ 在 $n\to\infty$ 时是否有极限？** 我们期望 $y_{\infty}$ 与 $y_0$ 中的初始概率无关。我们会看到 $y_{\infty}$ 常常存在，但并非对每个 $P$ 都如此。当它存在时，$y_{\infty}$ 告诉我们「期望在多久之后处于每个状态」。
 
 <!-- page 316: 书页 314, §V.6 -->
-> <span style="color:#7f8c8d;">**p.316** ｜ 书页 314 ｜ §V.6</span>
+> <span style="color:#7f8c8d;"> p 314 ｜ §V.6</span>
 > <span style="color:#7f8c8d;">本页为书页 314，用例题 2（switching matrix）与例题 3 对比「正 $P$」与「非负 $P$」的收敛差异，引出 Perron 部分的证明思路；页眉与印页码不译。</span>
 
 **例题 2** 转移矩阵可以是 $P = \begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}$，即 switching matrix（交换矩阵）。这意味着系统在每个时间步都切换状态。时刻 $n$ 的状态 1 在时刻 $n+1$ 变为状态 2。若初始概率是 $y_0 = \begin{pmatrix}1/2\\1/2\end{pmatrix}$，则 $y_1 = Py_0 = \begin{pmatrix}1/2\\1/2\end{pmatrix}$。概率就在这两个向量之间来回震荡，没有稳态。
@@ -2658,7 +2658,7 @@ $P$ 的每一列之和为 1，于是 $\lambda = 1$ 是一个特征值，因为 $
 这正是我们想要并期待的稳态。于是 $y_n = (P_3)^n y_0$ 也趋向那个相同的特征向量 $v_1 = \begin{pmatrix}1\\0\end{pmatrix}$。这个马尔可夫链随着 $n\to\infty$ 把所有人都移到状态 1。
 
 <!-- page 317: 书页 315, §V.6 -->
-> <span style="color:#7f8c8d;">**p.317** ｜ 书页 315 ｜ §V.6</span>
+> <span style="color:#7f8c8d;"> p 315 ｜ §V.6</span>
 > <span style="color:#7f8c8d;">本页为书页 315，用对角化 $P = X\Lambda X^{-1}$ 展示 $P^n$ 收敛到秩一矩阵 $v_1\mathbf{1}^{T}$，并开始陈述、证明 Perron-Frobenius Theorem（佩龙弗罗贝尼乌斯定理）；页眉与印页码不译。</span>
 
 **当 $n\to\infty$ 时向稳态收敛**
@@ -2699,7 +2699,7 @@ P^n = X\Lambda^n X^{-1}\ \to\ v_1 \mathbf{1}^{T}
 **证明** 从 $A > 0$ 开始。核心想法是考察所有满足 $Ac \ge tc$（对某个非负向量 $c \ne 0$）的数 $t$。我们允许 $Ac \ge tc$ 中的不等号，是为了获得许多小的正候选值 $t$。对于最大的那个值 $t_{\max}$（它是可达到的），我们将证明等式成立：$Ac = t_{\max} c$。那时 $t_{\max}$ 就是特征值 $\lambda_{\max}$，$c$ 就是特征向量——下面给出证明。
 
 <!-- page 318: 书页 316, §V.6 -->
-> <span style="color:#7f8c8d;">**p.318** ｜ 书页 316 ｜ §V.6</span>
+> <span style="color:#7f8c8d;"> p 316 ｜ §V.6</span>
 > <span style="color:#7f8c8d;">本页为书页 316，完成 Perron 证明（用「$A>0$ 把不等号变严格」+ 三角不等式两条论证），并处理马尔可夫理论的两点精细之处；页眉与印页码不译。</span>
 
 若 $Ac \ge t_{\max} c$ 不是等式，就在两边同乘 $A$。因为 $A > 0$，这会产生一个严格不等式 $A^2 c > t_{\max} Ac$。因此正向量 $y = Ac$ 满足 $Ay > t_{\max} y$，这意味着 $t_{\max}$ 还可以再增大。这一矛盾迫使我们得到等式 $Ac = t_{\max} c$，于是我们就有了一个特征值。其特征向量 $c$ 是正的，因为在该等式左边，$Ac$ 一定是正的。
@@ -2746,7 +2746,7 @@ P^n = X(X^{-1}PX)^n X^{-1} = X\begin{pmatrix} 1 & 0\\ 0 & A^n\end{pmatrix}X^{-1}
 - **步骤 2** 于是 $A^n = MS^n M^{-1}$，且 $||A^n|| \le ||M||\,||S||^n\,||M^{-1}|| \to 0$。
 
 <!-- page 319: 书页 317, §V.6 -->
-> <span style="color:#7f8c8d;">**p.319** ｜ 书页 317 ｜ §V.6</span>
+> <span style="color:#7f8c8d;"> p 317 ｜ §V.6</span>
 > <span style="color:#7f8c8d;">本页为书页 317，构造范数小于 1 的三角矩阵 $S$（Schur 定理 + 对角相似缩放），并转入带零元素的经典例「赌徒破产」（Gambler's Ruin）；页眉与印页码不译。</span>
 
 我们需要找到那个三角矩阵 $S$——那样证明就完整了。因为 $S = M^{-1}AM$ 与 $A$ 相似，$S$ 与 $A$ 有相同的特征值，而三角矩阵的特征值就出现在其主对角线上：
@@ -2790,7 +2790,7 @@ P = \begin{pmatrix} 1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1\end{pmatrix}
 瞬态（transient states）是 $(2,1)$ 与 $(1,2)$，此时进行一场 \$1 的对局——玩家 1 获胜的概率是 $p$，玩家 2 获胜的概率是 $q = 1-p$。$4\times 4$ 的转移矩阵 $P$ 在其中间的列含有这些数 $p$ 与 $q$，对应玩家 1 持有 \$2 或 \$1 的情形。
 
 <!-- page 320: 书页 318, §V.6 -->
-> <span style="color:#7f8c8d;">**p.320** ｜ 书页 318 ｜ §V.6</span>
+> <span style="color:#7f8c8d;"> p 318 ｜ §V.6</span>
 > <span style="color:#7f8c8d;">本页为书页 318，先回答赌徒破产的三个问题（特征值、永远继续的概率、获胜概率 $p^*$），再引入连续的 master equation（主方程） $dp/dt = Ap$ 与矩阵指数 $e^{At}$；页眉与印页码不译。</span>
 
 **问题：$P$ 的四个特征值是什么？**
@@ -2844,7 +2844,7 @@ I + \frac{t}{n}A = \begin{pmatrix} 1-\frac{t}{n} & \frac{t}{n} & 0 & 0\\ \frac{t
 $A$ 的各列之和为零；$I + \frac{t}{n}A$ 的各列之和为 1。于是 $P = e^{At}$ 是马尔可夫矩阵。
 
 <!-- page 321: 书页 319, §V.6 -->
-> <span style="color:#7f8c8d;">**p.321** ｜ 书页 319 ｜ §V.6</span>
+> <span style="color:#7f8c8d;"> p 319 ｜ §V.6</span>
 > <span style="color:#7f8c8d;">本页为书页 319，为习题集 V.6 的第 1–6 题；页眉与印页码不译。</span>
 
 **习题集 V.6（Problem Set V.6）**
@@ -2877,7 +2877,7 @@ A = \begin{pmatrix} 2 & 1 & 1\\ 1 & 2 & 1\\ 1 & 1 & 2\end{pmatrix}
 另：假设每年纽约和佛罗里达各有 99% 的人迁往佛罗里达与纽约——但有 1% 的人死亡（对这个问题我表示抱歉）。你能构造一个对应「纽约–佛罗里达–死亡」三态的 $3\times 3$ Markov matrix（马尔可夫矩阵） $P$ 吗？矩阵 $P^n$ 在 $n\to\infty$ 时的极限是什么？
 
 <!-- page 322: 书页 320, §V.6 -->
-> <span style="color:#7f8c8d;">**p.322** ｜ 书页 320 ｜ §V.6</span>
+> <span style="color:#7f8c8d;"> p 320 ｜ §V.6</span>
 > <span style="color:#7f8c8d;">本页为书页 320，是第六部分「Optimization（最优化）」的目录页，列出 VI.1–VI.5 五节的标题；页眉与印页码不译。</span>
 
 **第六部分　Optimization（最优化）**

@@ -82,6 +82,7 @@ The eigenvalue equation（特征值方程）$Ax=\lambda x$ 非常不同。
 ---
 
 <!-- page 007: 书页 2, §I.1 Multiplication Ax Using Columns of A（使用 A 的列进行乘法） -->
+> <span style="color:#7f8c8d;">**本节页范围**：§I.1 · 书页 2–5（PDF 页 7–10）</span>
 <span style="color:#2471a3;">**[section]**</span> **1.1 Multiplication $Ax$ Using Columns of $A$（使用 $A$ 的列进行乘法 $Ax$）**
 <!-- section §I.1 Multiplication Ax Using Columns of A: 书页 2（PDF p.7） -->
 
@@ -533,6 +534,7 @@ R=\begin{bmatrix}1&0&2\\0&1&2\end{bmatrix}
 ---
 
 <!-- page 014: 书页 9, §I.2 Matrix-Matrix Multiplication AB（矩阵-矩阵乘法） -->
+> <span style="color:#7f8c8d;">**本节页范围**：§I.2 · 书页 9–13（PDF 页 14–18）</span>
 矩阵乘法 $AB=C$ 有两种互补的视角：inner products（内积）方式和 outer products（外积）方式。
 
 内积（Inner product）方式按行乘列逐个计算 $C$ 中的每个数字，而 outer product（外积）方式将 $AB$ 视为 rank-one matrices（秩一矩阵）的和。
@@ -783,6 +785,7 @@ SVD $A=U\Sigma V^T$ 是类似的思想，当 singular value（奇异值）$\sigm
 ---
 
 <!-- page 019: 书页 14, §I.3 The Four Fundamental Subspaces（四个基本子空间） -->
+> <span style="color:#7f8c8d;">**本节页范围**：§I.3 · 书页 14–20（PDF 页 19–25）</span>
 本节将解释线性代数的"big picture（大图景）"。
 
 这个大图景展示了每个 $m\times n$ 矩阵如何引出四个 subspaces（子空间）——两个 $\mathbb{R}^m$ 的子空间，还有两个 $\mathbb{R}^n$ 的子空间。
@@ -1026,6 +1029,7 @@ Statement 4：$A$ 和 $B$ 有 rank（秩） $r$。$A^TA$ 和 $BB^T$ 有 rank $r$
 ---
 
 <!-- page 026: 书页 21, §I.4 Elimination and A = LU（消元与分解） -->
+> <span style="color:#7f8c8d;">**本节页范围**：§I.4 · 书页 21–28（PDF 页 26–33）</span>
 <span style="color:#2471a3;">**[section]**</span> **I.4 Elimination and $A=LU$（消元与 $A=LU$ 分解）**
 <!-- section §I.4 Elimination and A = LU: 书页 21（PDF p.26） -->
 
@@ -1304,6 +1308,7 @@ PA = \begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}A
 ---
 
 <!-- page 034: 书页 29, §I.5 Orthogonal Matrices and Subspaces（正交矩阵与子空间） -->
+> <span style="color:#7f8c8d;">**本节页范围**：§I.5 · 书页 29–34（PDF 页 34–39）</span>
 <span style="color:#2471a3;">**[section]**</span> **I.5 Orthogonal Matrices and Subspaces（正交矩阵与子空间）**
 <!-- section §I.5 Orthogonal Matrices and Subspaces: 书页 29（PDF p.34） -->
 
@@ -1463,6 +1468,7 @@ Householder 的反射矩阵满足 $H_n u = -u$ 和 $H_n v = +v$ 当 $v \perp u$ 
 ---
 
 <!-- page 041: 书页 36, §I.6 Eigenvalues and Eigenvectors（特征值与特征向量） -->
+> <span style="color:#7f8c8d;">**本节页范围**：§I.6 · 书页 36–40（PDF 页 41–45）</span>
 $A$ 的特征向量在乘以 $A$ 时不改变方向。输出 $Ax$ 与输入向量 $x$ 在同一条直线上。
 
 <span style="color:#2471a3;">**[definition]**</span> 如果 $Ax = \lambda x$ 且 $x \neq 0$，则 $\lambda$ 是 eigenvalue（特征值），$x$ 是 eigenvector（特征向量）。
@@ -1688,6 +1694,7 @@ A = \begin{bmatrix} 5 & 1 \\ 0 & 5 \end{bmatrix} \quad\text{and}\quad A = \begin
 ---
 
 <!-- page 049: 书页 44, §I.7 Symmetric Positive Definite Matrices（对称正定矩阵） -->
+> <span style="color:#7f8c8d;">**本节页范围**：§I.7 · 书页 44–45（PDF 页 49–50）</span>
 对称矩阵 $S=S^T$ 值得得到所有的关注。看它们的特征值和特征向量，你会看到它们为什么特殊：
 
 1. 对称矩阵 $S$ 的所有特征值 $\lambda_i$ 都是实数。

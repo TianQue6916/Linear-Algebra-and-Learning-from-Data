@@ -9,6 +9,7 @@
 ---
 
 <!-- page 377: 书页 375, §VII.1 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§VII.1 · 书页 375–385（PDF 页 377–387）</span>
 
 > <span style="color:#7f8c8d;">本页为书页 375，属 VII.1 的开篇，给出构造学习函数 $F(x,v)$ 所需的五个关键要素；页眉与印页码不译。</span>
 
@@ -420,6 +421,7 @@ x^y = \exp(\log x + \log y), \qquad x^{y} = \exp\big(\exp(\log y + \log\log x)\b
 ---
 
 <!-- page 389: 书页 387, §VII.2 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§VII.2 · 书页 387–395（PDF 页 389–397）</span>
 > <span style="color:#7f8c8d;">本页为书页 387，属 VII.2 的开篇，CNN（交代卷积神经网络）与之前全连接网络在结构上的根本区别，并引入一维卷积与平移矩阵的概念；页眉与印页码不译。</span>
 
 本节讨论的是具有**不同 architecture（架构）**的网络。到目前为止，每一层都与下一层 fully connected（全连接）。若某一层有 $n$ 个神经元、下一层有 $m$ 个神经元，则连接这两层的矩阵 $A$ 是 $m \times n$ 的，$A$ 中有 $mn$ 个 independent weights（独立权重）。所有层的权重都要被选择，使最终输出与训练数据相匹配；该优化所需的 derivatives（导数）由 backpropagation（反向传播）算出。而现在，每层可能只有 3 个或 9 个独立权重。
@@ -827,6 +829,7 @@ teachyourmachine.com 的目的之一，是面向所有层次的机器学习教�
 ---
 
 <!-- page 399: 书页 397, §VII.3 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§VII.3 · 书页 397–406（PDF 页 399–408）</span>
 > <span style="color:#7f8c8d;">本页为书页 397，属 VII.3 开篇，介绍反向传播的动机、链式法则、计算图概念，以及前向/后向模式两种自动微分的区别与选择依据。页眉与印页码不译。</span>
 
 **VII.3 Backpropagation and the Chain Rule（反向传播与链式法则）**
@@ -1289,6 +1292,7 @@ v_N = F_N(v_{N-1}, x_N) = F_N\big(F_{N-1}(v_{N-2}, x_{N-1}), x_N\big). \tag{14}
 ---
 
 <!-- page 409: 书页 407, §VII.4 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§VII.4 · 书页 407–412（PDF 页 409–414）</span>
 
 > <span style="color:#7f8c8d;">本页为书页 407，属 VII.4 开头，讨论超参数的意义，并聚焦第一个、也是最重要的超参数——梯度下降的步长（stepsize / learning rate）；页眉与印页码不译。</span>
 
@@ -1480,6 +1484,7 @@ H = -\sum_{i} p_i \log \hat p_i . \quad \text{对 } m=2 \text{ 即 } -p\log \hat
 ---
 
 <!-- page 415: 书页 413, §VII.5 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§VII.5 · 书页 413–415（PDF 页 415–417）</span>
 
 > <span style="color:#7f8c8d;">本页为书页 413，属 VII.5 开头——概述本节内容安排，并讲 RNN 的循环结构（上一时刻输出回流作为本时刻输入）；页眉与印页码不译。</span>
 

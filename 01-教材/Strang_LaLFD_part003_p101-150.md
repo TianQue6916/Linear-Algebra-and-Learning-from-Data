@@ -106,6 +106,7 @@ The rescaling by those square roots gives a true matrix norm.
 ---
 
 <!-- page 102: 书页 97, §I.12 Factoring Matrices and Tensors: Positive and Sparse（正文） -->
+> <span style="color:#7f8c8d;">**本节页范围**：§I.12 · 书页 97–115（PDF 页 102–119）</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.12 Factoring Matrices and Tensors: Positive and Sparse（矩阵与张量的分解：非负与稀疏）</span>
 
@@ -766,7 +767,7 @@ T_{ijk} = a_i b_j c_k \tag{12}
 
 ---
 
-<!-- page 109: 书页 104, OCR page 9（正文页） -->
+<!-- page 109: 书页 104, OCR page 9（正文页）, §I.12 -->
 
 > <span style="color:#7f8c8d;">**本页结构清单（正文页，属 §I.12 Factoring Matrices and Tensors（矩阵与张量的分解）: Positive and Sparse，即「分解矩阵与张量：正定与稀疏」）**：① 引论——多个外积之和产生低秩张量；② 反例 (13)——貌似秩 3 的张量可为若干秩 2 张量之极限；③ 矩阵的 Eckart-Young 定理 vs 三路张量无 SVD；④ 小节 The CP Decomposition of a Tensor（张量的 CP 分解）与定义 (14)；⑤ 发现者与命名 CANDECOMP/PARAFAC；⑥ 与 SVD 的三点差别；⑦ Kruskal 唯一性；⑧ NP-hard 与 Lim–Hillar 结果；⑨ 交替最小二乘思路引论。</span>
 
@@ -867,7 +868,7 @@ Lim 与 Hillar 证明了：许多听起来更简单的张量问题也属于 NP-h
 
 ---
 
-<!-- page 110: 书页 105, OCR page 10（正文页） -->
+<!-- page 110: 书页 105, OCR page 10（正文页）, §I.12 -->
 
 > <span style="color:#7f8c8d;">**页首说明**：本页属节 §I.12 Factoring Matrices and Tensors（矩阵与张量分解）: Positive and Sparse（分解矩阵与张量：正定与稀疏），为正文页，承接 page_109 的 CP 分解讨论。**结构清单**：① 交替算法与公式 (15)；② 小节 Matricized Form of a Tensor（张量的矩阵化形式）；③ Kolda–Bader 的三路展开示例 (16)；④ 小节 The Khatri-Rao Product（Khatri-Rao 积）与克罗内克积回顾。</span>
 
@@ -985,7 +986,7 @@ $T$ 的 matrix unfolding（矩阵展开）可以是 $3 \times 8$、$4 \times 6$ 
 
 ---
 
-<!-- page 111: 书页 106, OCR page 11 -->
+<!-- page 111: 书页 106, OCR page 11, §I.12 -->
 
 <span style="color:#2471a3;">**[definition]**</span> Khatri-Rao product（Khatri-Rao 乘积）把两个矩阵按列逐一配对相乘：用 $C$ 的第 $j$ 列与 $B$ 的第 $j$ 列相乘，从而得到乘积 $C \odot B$ 的第 $j$ 列。
 
@@ -1097,7 +1098,7 @@ T_1 = A (C \odot B)^T, \qquad T_2 = B (C \odot A)^T, \qquad T_3 = C (B \odot A)^
 
 ---
 
-<!-- page 112: 书页 107, OCR page 12 -->
+<!-- page 112: 书页 107, OCR page 12, §I.12 -->
 
 <span style="color:#2471a3;">**[section]**</span> **§I.12 Factoring Matrices and Tensors：Positive and Sparse（矩阵与张量的分解：正定与稀疏）**
 
@@ -1209,7 +1210,7 @@ T_1 = A G_1 (C \otimes B)^T, \qquad T_2 = B G_2 (C \otimes A)^T, \qquad T_3 = C 
 
 ---
 
-<!-- page 113: 书页 108, OCR page 13 -->
+<!-- page 113: 书页 108, OCR page 13, §I.12 -->
 
 > <span style="color:#7f8c8d;">书眉（页眉重复元素，不译）：Highlights of Linear Algebra（线性代数精要）。本页为正文页 —— §I.12 的章节小结（Highlights）页，书页 108。</span>
 
@@ -1267,7 +1268,7 @@ T_1 = A G_1 (C \otimes B)^T, \qquad T_2 = B G_2 (C \otimes A)^T, \qquad T_3 = C 
 
 ---
 
-<!-- page 114: 书页 109, OCR page 14 -->
+<!-- page 114: 书页 109, OCR page 14, §I.12 -->
 
 > <span style="color:#7f8c8d;">本页为 Problem Set I.12（习题集 I.12）…保留英文原文。书页 109 以双栏排印并含插图，OCR 将栏序与图内文字混排；题号与题干依「最小化 $\|A-UV\|_F^2$、秩一逼近、交替最小化、SVD、最小二乘」的数学语境重建，细节不确定处均已加绿色译者注，请对照原 PDF 校正。</span>
 
@@ -1313,7 +1314,7 @@ The first 5 questions are about minimizing $\|A - UV\|_F^2$ when $UV$ has rank 1
 
 ---
 
-<!-- page 115: 书页 110, OCR page 15 -->
+<!-- page 115: 书页 110, OCR page 15, §I.12 -->
 
 > <span style="color:#7f8c8d;">本页为 Problem Set（习题集）页面（书页 110），属于 §I.12 Factoring Matrices and Tensors（矩阵与张量的分解）的习题 Problems 6–11 部分。依翻译铁律 9，习题题干保留英文原文、不译成中文；OCR 噪声已按数学语境修正为 LaTeX，修正处附绿色译者注。页边题号 6–11 与各段题干的对应关系按内容逻辑划分，标注于各 Problem 标签中。</span>
 
@@ -1367,7 +1368,7 @@ A $2 \times 2 \times 2$ tensor $T$ times a vector in $\mathbb{R}^{2}$ should pro
 
 ---
 
-<!-- page 116: 书页 111, OCR page 16 -->
+<!-- page 116: 书页 111, OCR page 16, §I.12 -->
 
 > <span style="color:#7f8c8d;">本页为 Part II（第二部分）的卷首标题页（divider / contents 页，书页 111）：仅含本部分名称与其下属四节 §II.1–§II.4 的标题，无正文。OCR 中的 "II.I / 11,2 / 11,3 / 11.4" 已依上下文重建为 II.1 / II.2 / II.3 / II.4。以下按行内双语逐条译出，便于目录定位。</span>
 
@@ -1395,7 +1396,7 @@ A $2 \times 2 \times 2$ tensor $T$ times a vector in $\mathbb{R}^{2}$ should pro
 
 ---
 
-<!-- page 117: 书页 113, OCR page 17 -->
+<!-- page 117: 书页 113, OCR page 17, §I.12 -->
 
 ### Part II 总览：Computations with Large Matrices（大规模矩阵的计算）
 
@@ -1437,7 +1438,7 @@ A $2 \times 2 \times 2$ tensor $T$ times a vector in $\mathbb{R}^{2}$ should pro
 
 ---
 
-<!-- page 118: 书页 114, OCR page 18 -->
+<!-- page 118: 书页 114, OCR page 18, §I.12 -->
 
 > <span style="color:#7f8c8d;">本页为书页 114，是 Part II 总览正文的续页（第 3~6 类困难情形）；页眉 "Computations with Large Matrices" 与页码 114 为重复元素，不译。</span>
 
@@ -1513,7 +1514,7 @@ A $2 \times 2 \times 2$ tensor $T$ times a vector in $\mathbb{R}^{2}$ should pro
 
 ---
 
-<!-- page 119: 书页 115, OCR page 19 -->
+<!-- page 119: 书页 115, OCR page 19, §I.12 -->
 
 ### II.1 Numerical Linear Algebra（数值线性代数）
 
@@ -1583,7 +1584,8 @@ Sx = Tx + b \tag{1}
 
 ---
 
-<!-- page 120: 书页 116, OCR page 20 -->
+<!-- page 120: 书页 116, OCR page 20, §II.1 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§II.1 · 书页 116–127（PDF 页 120–131）</span>
 
 把迭代式 $Sx_{k+1} = Tx_k + b$ 从精确式 $Sx = Tx + b$ 中减去后，误差 $e_k = x - x_k$ 便满足 error equation（误差方程），此时 $b$ 恰好消去：
 
@@ -1673,7 +1675,7 @@ AQ_k = Q_{k+1}H_{k+1}
 
 ---
 
-<!-- page 121: 书页 117, OCR page 21 -->
+<!-- page 121: 书页 117, OCR page 21, §II.1 -->
 
 ### II.1 Numerical Linear Algebra（数值线性代数）
 
@@ -1755,7 +1757,7 @@ $H_{k+1,k}$ 在第一子对角线以下全部为 0，正是这些 0 让 GMRES �
 
 ---
 
-<!-- page 122: 书页 118, OCR page 22 -->
+<!-- page 122: 书页 118, OCR page 22, §II.1 -->
 
 ### Computations with Large Matrices（大规模矩阵的计算）
 
@@ -1848,7 +1850,7 @@ Trefethen 与 Bau 构造了一个对角矩阵 $S$，其 201 个特征值在 0 �
 
 ---
 
-<!-- page 123: 书页 119, OCR page 23 -->
+<!-- page 123: 书页 119, OCR page 23, §II.1 -->
 
 > <span style="color:#7f8c8d;">页眉（running head）：11.1. Numerical Linear Algebra（数值线性代数），页码 119。本页为正文页，逐句完整行内双语翻译。</span>
 
@@ -1914,7 +1916,7 @@ T_{k+1} = R_kQ_k + s_kI
 
 ---
 
-<!-- page 124: 书页 120, OCR page 24 -->
+<!-- page 124: 书页 120, OCR page 24, §II.1 -->
 
 > <span style="color:#7f8c8d;">页眉（running head）：Computations with Large Matrices（大规模矩阵的计算），页码 120。本页为正文页：顶部是上一页预告的示例（example）在本页的公式展示，OCR 残缺较重，已重建并加注说明；其下为小节「Computing the SVD」。本页无习题。</span>
 
@@ -1987,7 +1989,7 @@ Q_1^TAQ_2 = \begin{bmatrix} c_1 & d_1 & 0 \\ 0 & c_2 & d_2 \\ 0 & 0 & c_3 \end{b
 
 ---
 
-<!-- page 125: 书页 121, OCR page 25 -->
+<!-- page 125: 书页 121, OCR page 25, §II.1 -->
 > <span style="color:#7f8c8d;">本页为书页 121（OCR 文本第 25 页），隶属 §11.1 Numerical Linear Algebra（数值线性代数）。页眉 "11.1 Numerical Linear Algebra（数值线性代数）" 与页码 121 为页眉页脚，不译。结构单元清单：① 主题 Conjugate Gradients for $Sx=b$（用共轭梯度法解 $Sx=b$）；② CG 算法总体说明；③ Key idea（关键思想）：对称性 → Hessenberg（海森伯格） 化为三对角；④ $S$-范数与误差度量；⑤ 共轭梯度迭代算法框；⑥ 两大事实（残差正交、方向 $S$-正交）；⑦ CG 作为极小化算法；⑧ 公式 (8) 误差界与图注 "CG Method"。</span>
 
 ### 用共轭梯度法解 $Sx = b$（Conjugate Gradients for $Sx = b$）
@@ -2066,7 +2068,7 @@ Q_1^TAQ_2 = \begin{bmatrix} c_1 & d_1 & 0 \\ 0 & c_2 & d_2 \\ 0 & 0 & c_3 \end{b
 
 ---
 
-<!-- page 126: 书页 122, OCR page 26 -->
+<!-- page 126: 书页 122, OCR page 26, §II.1 -->
 > <span style="color:#7f8c8d;">本页为书页 122（OCR 文本第 26 页）。页眉 "Computations with Large Matrices" 与页码 122 为页眉页脚，不译。结构单元清单：① Preconditioning for $Ax=b$（解 $Ax=b$ 的预处理）：思想与预条件方程 (9)；② 常见 preconditioner（预条件子）$P$ 的四种选择；③ multigrid method（多重网格方法）说明；④ Kaczmarz Iteration（Kaczmarz 迭代）：随机收敛与公式 (10)；⑤ 随机化版本与 norm-squared sampling（范数平方采样）；⑥ 页脚文献。</span>
 
 ### 解 $Ax = b$ 的预处理（Preconditioning for $Ax = b$）
@@ -2140,7 +2142,7 @@ Kaczmarz iteration（Kaczmarz 迭代）是 stochastic gradient descent（随机�
 
 ---
 
-<!-- page 127: 书页 123, OCR page 27 -->
+<!-- page 127: 书页 123, OCR page 27, §II.1 -->
 
 > <span style="color:#7f8c8d;">本页为 **Problem Set II.1（习题集 II.1）**，属于 §II.1 Numerical Linear Algebra（数值线性代数）的课后习题，书中页码 123。按交付规范：习题题干一律保留英文原文、不译为中文；页内中文仅用于结构引导与 OCR 修正注释。</span>
 
@@ -2212,7 +2214,7 @@ Kaczmarz iteration（Kaczmarz 迭代）是 stochastic gradient descent（随机�
 
 ---
 
-<!-- page 128: 书页 124, OCR page 28 -->
+<!-- page 128: 书页 124, OCR page 28, §II.1 -->
 
 ### <span style="color:#2471a3;">**[section]**</span> §11.2 Least Squares: 最小二乘： Four Ways（四种方法）
 
@@ -2265,7 +2267,7 @@ Kaczmarz iteration（Kaczmarz 迭代）是 stochastic gradient descent（随机�
 
 ---
 
-<!-- page 129: 书页 125, OCR page 29 -->
+<!-- page 129: 书页 125, OCR page 29, §II.1 -->
 
 <span style="color:#2471a3;">**[section]**</span> **§II.2 Least Squares（最小二乘）: Four Ways（四种方法）**——本页正文（书页 125）说明 $A^+$ 正是 $A$ 的pseudoinverse（伪逆）：先以文字描述其作用，再给出计算伪逆的三条规则（Rules），最后落到 SVD 形式 $A^+ = V\Sigma^+U^T$ 与 Figure II.1 的four subspaces（四子空间）图示。
 
@@ -2342,7 +2344,7 @@ $A^+$ 的 nullspace（零空间）就是 $A^T$ 的零空间：它包含 $\mathbb
 
 ---
 
-<!-- page 130: 书页 126, OCR page 30 -->
+<!-- page 130: 书页 126, OCR page 30, §II.1 -->
 
 <span style="color:#2471a3;">**[section]**</span> **§II.2 续：Computations with Large Matrices（大矩阵的计算）**——本页正文（书页 126）验证伪逆 $A^+$ 能一步给出最小二乘解，并阐明 minimum norm solution（最小范数解）与零空间的关系，并转向对normal equations（正规方程）$A^TAx = A^Tb$ 的直接解法。
 
@@ -2438,7 +2440,7 @@ c^{+} = V^T x^{+} = \Sigma^{+}U^Tb, \qquad V^T = V^{-1} \ \Longrightarrow\  x^{+
 
 ---
 
-<!-- page 131: 书页 127, OCR page 31 -->
+<!-- page 131: 书页 127, OCR page 31, §II.1 -->
 
 ### §II.2 Least Squares: 最小二乘： Four Ways（四种方法）
 
@@ -2543,7 +2545,8 @@ P^2 = P \tag{8}
 
 ---
 
-<!-- page 132: 书页 128, OCR page 32 -->
+<!-- page 132: 书页 128, OCR page 32, §II.2 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§II.2 · 书页 128–138（PDF 页 132–142）</span>
 
 ### Computations with Large Matrices（与大矩阵有关的计算）
 
@@ -2646,7 +2649,7 @@ a_1 = \|a_1\|\, q_1, \quad a_2 = \|a_2\|\, q_2 + (q_1^T a_2)\, q_1, \quad a_3 = 
 
 ---
 
-<!-- page 133: 书页 129, OCR page 33 -->
+<!-- page 133: 书页 129, OCR page 33, §II.2 -->
 
 > <span style="color:#7f8c8d;">本页结构单元：§11.2 Least Squares（最小二乘）: Four Ways（续）→ QR 分解式 (14) → $R = Q^T A$ 上三角的论证与 $A^T A = R^T R$ → 最小二乘解的 QR 形式 $\hat{x} = R^{-1}Q^T b$ → 子节 Gram-Schmidt with Column Pivoting → 列主元的动机（对照消元的行交换）→ 旧/新两套做法 → 第 $j$ 步算法描述。正文页。</span>
 
@@ -2772,7 +2775,7 @@ A = \begin{bmatrix} q_1 & q_2 & q_3 \end{bmatrix}
 
 ---
 
-<!-- page 134: 书页 130, OCR page 34 -->
+<!-- page 134: 书页 130, OCR page 34, §II.2 -->
 
 > <span style="color:#7f8c8d;">本页结构单元：章题页眉 Computations with Large Matrices（重复元素，不译）→ 采用 Martinsson 2016 APPM 5720 讲义，以伪代码表达列主元 Gram-Schmidt（格拉姆-施密特）的第 $j$ 步 → 循环结束得 $A = QR$，$R$ 上三角的条件 → 置换输出与用 Householder（豪斯霍尔德） 使算法更稳 → 问答：Gram-Schmidt（格拉姆-施密特）的 $Q$ 与 SVD 的 $U$ 是否相同。正文页。</span>
 
@@ -2880,7 +2883,7 @@ $U$ 的各列是 $AA^T$ 的 eigenvectors（特征向量）。
 
 ---
 
-<!-- page 135: 书页 131, OCR page 35 -->
+<!-- page 135: 书页 131, OCR page 35, §II.2 -->
 
 ### §II.2 Least Squares: Four Ways（最小二乘的四种方法）
 
@@ -2993,7 +2996,7 @@ H=I-\frac{2uu^{\top}}{u^{\top}u}
 
 ---
 
-<!-- page 136: 书页 132, OCR page 36 -->
+<!-- page 136: 书页 132, OCR page 36, §II.2 -->
 
 #### Least Squares with a Penalty Term（带惩罚项的最小二乘）
 
@@ -3106,7 +3109,7 @@ OCR 末段 `V [ （ 习 T 习 + 硭 I ） 一 1 习 T ] UT = VE+uT = 蓋 +` 重�
 
 ---
 
-<!-- page 137: 书页 133, OCR page 37 -->
+<!-- page 137: 书页 133, OCR page 37, §II.2 -->
 
 <!-- 结构清单：节页眉 2 · Four Ways；正文段（计算 Sigma^+ 的困难 / Sigma^+ 对角元与不连续性 / 小矩阵示例）；伪逆规则段（(AB)^+ 不等于 B^+A^+，两条成立规则）；示例 A=[1 0]、B=[1;1]；(CR)^+ = R^+C^+ 及其意义；A=CR 推理（C、R 给出基、左逆与右逆、A^+=R^+C^+）；舍入误差与秩突降、0^+=0；(BA)^+ 验证；Moore-Penrose 逆与 pinv(A)。 -->
 
@@ -3204,7 +3207,7 @@ B^+A^+ = \begin{bmatrix} 1/2 \end{bmatrix} \neq (AB)^+ = \begin{bmatrix} 1 \end{
 
 ---
 
-<!-- page 138: 书页 134, OCR page 38 -->
+<!-- page 138: 书页 134, OCR page 38, §II.2 -->
 
 <!-- 结构清单：Part II 大标题 Computations with Large Matrices（书页眉 OCR 为 “Computations with Large Matnces”）；小节 Weighted Least Squares（加权最小二乘）；正文段（隐含等方差假设 / 假设不成立时按最小方差加权）；除以 sigma_k 归一化到单位方差；白化说明；(21) 加权正规方程；Example 2（两次独立噪声测量、加权最小二乘、加权平均 (22)）。本页为纯正文页，无习题。 -->
 
@@ -3302,7 +3305,7 @@ A^T C^{-1} A \hat{x} = A^T C^{-1} b \tag{21}
 
 ---
 
-<!-- page 139: 书页 135, OCR page 39 -->
+<!-- page 139: 书页 135, OCR page 39, §II.2 -->
 
 <span style="color:#2471a3;">**[section]**</span> §11.2 Least Squares: 最小二乘： Four Ways（四种方法）—— Problem Set 11.2（习题集 11.2）
 
@@ -3361,7 +3364,7 @@ A^T C^{-1} A \hat{x} = A^T C^{-1} b \tag{21}
 
 ---
 
-<!-- page 140: 书页 136, OCR page 40 -->
+<!-- page 140: 书页 136, OCR page 40, §II.2 -->
 
 > <span style="color:#7f8c8d;">本页（书页 136）为 Problem Set 11.2（习题集 11.2）的导语与习题混合页：上部正文介绍 least squares line fitting（最小二乘直线拟合）并配 Figure 11.3，下部自 Problems 12–22 起为习题部分（题干保留英文原文）。OCR 页眉 "Computations with Large Matnces" 疑为上一节标题的残留（应为 "Computations with Large Matrices"），页眉元素不译。OCR 乱码均已按数学语境修正并加绿色译者注。</span>
 
@@ -3428,7 +3431,7 @@ A c = \begin{bmatrix} 1 & t_1 \\ \vdots & \vdots \\ 1 & t_m \end{bmatrix} \begin
 
 ---
 
-<!-- page 141: 书页 137, OCR page 41 -->
+<!-- page 141: 书页 137, OCR page 41, §II.2 -->
 
 > <span style="color:#7f8c8d;">本页为 Problem Set II.2（习题集 II.2）“Least Squares（最小二乘）: Four Ways” 的习题页。按习题页处理规则，各题题干保留英文原文（不译成中文），以便维持其学术训练价值。本页 OCR 噪声极重：题号与题干错位、变量与公式符号大量丢失，译者已按数学语境（正文示例数据 $t=(0,1,3,4)$、$b=(0,8,8,20)$）逐题重建题干；Problems 13–23 的题号与题干对应关系依 OCR 可见行号及版面位置推断，其中 Problem 22、23 的行号未被 OCR 捕捉，系按连续编号推断，重建处均以绿色译者注标明。</span>
 
@@ -3500,7 +3503,7 @@ The averages of the $t$'s and $b$'s are $\bar{t} = 2$ and $\bar{b} = 9$. Show th
 
 ---
 
-<!-- page 142: 书页 138, OCR page 42 -->
+<!-- page 142: 书页 138, OCR page 42, §II.2 -->
 
 > <span style="color:#7f8c8d;">页眉 “Computations with Large Matrices（大矩阵的计算）” 与页脚页码 138 为重复性版式元素，不译。</span>
 
@@ -3557,7 +3560,8 @@ A = \text{(column matrix)} \cdot \text{(row matrix)} : \qquad (m \times n) = (m 
 
 ---
 
-<!-- page 143: 书页 139, OCR page 43 -->
+<!-- page 143: 书页 139, OCR page 43, §II.3 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§II.3 · 书页 139–146（PDF 页 143–150）</span>
 
 ## II.3 Bases for the Column Space（列空间的基）
 
@@ -3624,7 +3628,7 @@ A = \text{(column matrix)} \cdot \text{(row matrix)} : \qquad (m \times n) = (m 
 
 ---
 
-<!-- page 144: 书页 140, OCR page 44 -->
+<!-- page 144: 书页 140, OCR page 44, §II.3 -->
 
 ## Factoring $A$ into $CZ$（将 $A$ 分解为 $CZ$）
 
@@ -3737,7 +3741,7 @@ Z = \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 2 & 1 \end{bmatrix} \tag{5}
 
 ---
 
-<!-- page 145: 书页 141, OCR page 45 -->
+<!-- page 145: 书页 141, OCR page 45, §II.3 -->
 > <span style="color:#7f8c8d;">*页眉（running head）：Three Bases for the Column Space*</span>
 
 请理解（Please understand）：如果 $C_{m-r}$ 或 $Z_{n-r}$（或二者同时）恰好含有很大的数值，那么（5）中的那些因子就是糟糕的选择（bad choice）。
@@ -3837,7 +3841,7 @@ $B$ 就在 $A$ 的内部某处，但我们完全无从知晓它究竟是哪一�
 
 ---
 
-<!-- page 146: 书页 142, OCR page 46 -->
+<!-- page 146: 书页 142, OCR page 46, §II.3 -->
 > <span style="color:#7f8c8d;">*页眉（running head）：Computations with Large Matrices*</span>
 
 <span style="color:#2471a3;">**[section]**</span> **CMR Factorization: Selecting C and R（CMR 分解：选取 $C$ 与 $R$；亦称 CUR 型分解，decomposition）**
@@ -3938,7 +3942,7 @@ A=U\Sigma V^T\quad(7)
 
 ---
 
-<!-- page 147: 书页 143, OCR page 47 -->
+<!-- page 147: 书页 143, OCR page 47, §II.3 -->
 
 > <span style="color:#7f8c8d;">运行页眉：3. Bases for the Column Space；本页为书页 143（OCR page 47）。</span>
 
@@ -4045,7 +4049,7 @@ A\Pi = QR = \begin{bmatrix} Q_r & Q_{\text{rest}} \end{bmatrix}\begin{bmatrix} R
 
 ---
 
-<!-- page 148: 书页 144, OCR page 48 -->
+<!-- page 148: 书页 144, OCR page 48, §II.3 -->
 
 > <span style="color:#7f8c8d;">运行页眉：Computations with Large Matrices（大矩阵的计算）；本页为书页 144（OCR page 48）。</span>
 
@@ -4149,7 +4153,7 @@ A = Q_rU_r\Sigma V^T + E = U\Sigma V^T + E
 
 ---
 
-<!-- page 149: 书页 145, OCR page 49 -->
+<!-- page 149: 书页 145, OCR page 49, §II.3 -->
 
 > <span style="color:#7f8c8d;">本页为 Problem Set 11.3（习题集 11.3，隶属节 "Three Bases for the Column Space（列空间）"，列空间的三种基）之习题页。按翻译铁律，以下各题题干保留英文原文、不作中译，以保全其学术训练价值；OCR 词内撕裂等纯拼写噪声（如 c olumn→column、c ontam→contain、0f→of）已静默复原，不逐一加注。</span>
 > <span style="color:#7f8c8d;">**结构清单：** 本页全部单元均为习题（Problem 1–9），无定理/定义/正文段落。本页 OCR 损坏极为严重（大量杂散行号与矩阵数字串扰），题号与题序系依 OCR 可见标记并按数学语境重建，可能与原书版式存在出入，请以原书为准。</span>
@@ -4228,7 +4232,7 @@ Factor $A = Y B_{\max} Z$ as in equation (6).
 
 ---
 
-<!-- page 150: 书页 146, OCR page 50 -->
+<!-- page 150: 书页 146, OCR page 50, §II.3 -->
 
 > <span style="color:#7f8c8d;">**结构清单：** 本页为 §11.4 Randomized Linear Algebra（随机化线性代数）的开头正文，书眉（running head）为 Computations with Large Matrices（大型矩阵的计算，不译）。全部单元依次为：引言段（局限性与写作动机）、随机向量与列空间采样段、随机化计算的革命段、矩阵乘法复杂度段、随机采样乘积段、列-行外积说明段、范数平方采样段、Michael Mahoney 讲义段，以及一个 math fenced block（Mahoney 随机矩阵乘法公式）；无编号定理/定义/例子。OCR 词内撕裂等纯拼写噪声已静默复原，仅对影响数学内容的修正加注。</span>
 

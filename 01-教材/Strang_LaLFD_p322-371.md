@@ -11,6 +11,7 @@
 ---
 
 <!-- page 327: 书页 325, §VI.1 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§VI.1 · 书页 325–331（PDF 页 327–333）</span>
 > <span style="color:#7f8c8d;">本页为书页 325，属 VI.1 开篇——给出凸函数的定义、三个例子，以及「凸函数族的最大值仍是凸函数」「凸集族之交仍是凸集」两条核心性质；页眉与印页码不译。</span>
 
 对于函数 $F$，凸性有一种直接的几何定义。考察介于 $x$ 与 $y$ 之间的所有点 $px+(1-p)y$，函数 $F$ 的 graph（图形）停留在或低于连接两点的 chord（直线）之下。
@@ -344,6 +345,7 @@ H=\begin{bmatrix}
 ---
 
 <!-- page 335: 书页 333, §VI.2 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§VI.2 · 书页 333–337（PDF 页 335–339）</span>
 
 VI.2 **Lagrange Multipliers = Derivatives of the Cost**（拉格朗日乘子 = 代价的导数）
 
@@ -572,6 +574,7 @@ M=\begin{bmatrix}2&0&1\\0&2&3\\1&3&0\end{bmatrix}
 ---
 
 <!-- page 340: 书页 338, §VI.3 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§VI.3 · 书页 338–344（PDF 页 340–346）</span>
 
 ### VI.3 Linear Programming, Game Theory, and Duality（线性规划、博弈论与对偶）
 
@@ -853,6 +856,7 @@ SDP 为那些此前看似过难的矩阵问题提供了一套求解方法。
 ---
 
 <!-- page 347: 书页 345, §VI.4 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§VI.4 · 书页 345–357（PDF 页 347–359）</span>
 > <span style="color:#7f8c8d;">本页为书页 345，属 VI.4 引言——由单变量有限差分引入导数与 centered difference（中心差分）；页眉与印页码不译。</span>
 
 VI.4 Gradient Descent Toward the Minimum（梯度下降走向极小点）
@@ -1549,6 +1553,7 @@ x_{k+1}=S_{s\lambda}\big(x_k-sA^{T}(Ax_k-b)\big)
 ---
 
 <!-- page 361: 书页 359, §VI.5 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§VI.5 · 书页 359–369（PDF 页 361–371）</span>
 
 > <span style="color:#7f8c8d;">本页为书页 359，属 VI.5 开头，说明经典梯度下降的两大困难并引入随机梯度下降的基本思想；页眉与印页码不译。</span>
 

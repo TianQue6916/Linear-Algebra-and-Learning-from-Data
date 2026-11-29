@@ -8,6 +8,7 @@
 ---
 
 <!-- page 201: 书页 198, §III.5 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§III.5 · 书页 198–203（PDF 页 201–205）</span>
 > <span style="color:#7f8c8d;">本页为书页 198，属 §III.5 Compressed Sensing and Matrix Completion（压缩感知与矩阵补全）之末段与算法规整部分；页眉与印页码为重复元素，不译。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：**</span> 本页 OCR 噪声中的 `蓋` 依语境为待补全矩阵 $X$，`儿` 为矩阵 $A$，`舻 / 4` 为 $n^{5/4}$ 一类幂次碎片（即 $K > C\,n^{5/4}r\log n$），`UEVT` 为 $U\Sigma V^{T}$，`血`／`处` 为 $X^{(k+1)}$。式（3）中 $A_k$ 的定义、式（4）整式在本页 OCR 中脱落，凡不可复原者不作臆造，只保留残存符号并就地标出。（原书此处 OCR 残缺）$A_k$ 的定义（依式（5）的残差形状，疑为「已知位置上取 $X^{(k)}$、其余位置取零」的矩阵）需回原书核对。
 这个数学问题是：已知一个 $n \times n$、秩为 $r$ 的矩阵中 $K$ 个元素，我们能否期望完美恢复出整个矩阵？
@@ -213,6 +214,7 @@ Graphs（图）具有另一种结构。
 ---
 
 <!-- page 206: 书页 204, §IV.1 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§IV.1 · 书页 204–211（PDF 页 206–213）</span>
 > <span style="color:#7f8c8d;">本页为书页 204，是 §IV.1 的开篇正文页；页眉与印页码为重复元素，不译、不收录。</span>
 ## §IV.1 Fourier Transforms: Discrete and Continuous（傅里叶变换：离散与连续）
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.1, p.204</span>
@@ -566,6 +568,7 @@ $50\%$ 的缩减虽然不错，但算不上了不起。
 ---
 
 <!-- page 215: 书页 213, §IV.2 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§IV.2 · 书页 213–219（PDF 页 215–221）</span>
 > <span style="color:#7f8c8d;">本页为书页 213，属 §IV.2 Shift Matrices and Circulant Matrices（移位矩阵与循环矩阵）；页眉与印页码为重复元素，不译、不收录。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：</span> 本页 OCR 中 `¯I` 为上标 $-1$，`尹 4`／`五` 为 $P^4$／$I$，`訂` 为 $5I$，`@` 为 $I$，`131` 为 $13I$，`什 0 m` 为 from，`lmp 0 皿 t` 为 Important；例子的规模 OCR 读作 $N = 3$ 与 $P^3 = I$，故式 (4) 的各矩阵均为 $3\times3$，并由此得到 $13I + 22P + 19P^2$；公式编号照原文保留，其中多项式乘法那一行原文未编号（下一页的普通卷积才是式 (5)）。
 ## IV.2 Shift Matrices and Circulant Matrices（移位矩阵与循环矩阵）
@@ -999,6 +1002,7 @@ $\delta$ 函数（delta function）是卷积的恒等元——就像乘法中的
 ---
 
 <!-- page 223: 书页 221, §IV.3 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§IV.3 · 书页 221–226（PDF 页 223–228）</span>
 > <span style="color:#7f8c8d;">本页为书页 221，属 §IV.3 The Kronecker Product（克罗内克积）的正文首页；页眉与印页码为重复元素，不译、不收录。</span>
 ## （首节）The Kronecker Product $A \otimes B$（克罗内克积 $A \otimes B$）
 > <span style="color:#7f8c8d;">Strang LaLFD §IV.3, p.221</span>
@@ -1409,6 +1413,7 @@ y = \mathrm{reshape}(Y,\ mp,\ 1)
 ---
 
 <!-- page 230: 书页 228, §IV.4 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§IV.4 · 书页 228–230（PDF 页 230–232）</span>
 > <span style="color:#7f8c8d;">本页为书页 228，属 §IV.4 Sine and Cosine Transforms from Kronecker Sums（由克罗内克和得到的正弦与余弦变换）的开篇；页眉与印页码为重复元素，不译、不收录。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：**</span> 本页 `．` 为 Kronecker 积记号 $\otimes$，`刀` 为二阶差分矩阵 $D$（有时为维数 $N$），`IC` 为大矩阵 $K$，`鬱`、`屿 处` 为特征向量 $\varphi$ 与 $\varphi_{jk}$，`尹` 为右端项 $F$，`什 om` 为 from，`0 “` 为 of，`九`、`力` 为 $h$，`山 culty` 为 difficulty，`OW` 为 know，`Ä`、`入` 为特征值 $\lambda$，`Un` 为 in，`rnafrix`、`rna }` 为 matrix；方程 $(4)$ 的编号依上下文补齐。
 ## （首节）Sine and Cosine Transforms from Kronecker Sums（由克罗内克和得到的正弦与余弦变换）
@@ -1594,6 +1599,7 @@ q_{jk}=\frac{c_{jk}}{j+k+3}\quad \text{rounded to nearest integer}
 ---
 
 <!-- page 234: 书页 232, §IV.5 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§IV.5 · 书页 232–237（PDF 页 234–239）</span>
 > <span style="color:#1e8449;">[note] 本页为书页 232，是 §IV.5 Toeplitz Matrices and Shift Invariant Filters（托普利茨矩阵与平移不变滤波器）的开篇页；书眉与页码为重复元素，不收录。</span>
 > <span style="color:#1e8449;">[note] 译者注（OCR 修正）：本页 OCR 噪声：`Matnces` → Matrices、`penodic` → periodic、`Effectrvely` → Effectively、`Founer` → Fourier、`polynomal` → polynomial、`coeffcients` → coefficients、`symmetnc` → symmetric、`tnangular` → triangular、`s ep arate` → separate、`O`／`0` 混用；`a—l`／`01` → $a_{-1}$／$a_1$，矩阵记号 `蓋` → $T$／$C$。句中 `Section 2` 按本书内部引用体例补全为 §IV.2；`(where` 之后 OCR 截断，等距角度公式中的矩阵阶数 $N$ 按上下文补出。（原书此处 OCR 残缺）等距角度公式中被截断的收尾语与节号 §IV.2 的还原是否与纸书一致，请复核。</span>
 ## IV.5 Toeplitz Matrices and Shift Invariant Filters（托普利茨矩阵与平移不变滤波器）
@@ -1969,6 +1975,7 @@ a_k = 1+\sqrt{3},\quad 3+\sqrt{3},\quad 3-\sqrt{3},\quad 1-\sqrt{3} \qquad d_k =
 ---
 
 <!-- page 241: 书页 239, §IV.6 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§IV.6 · 书页 239–243（PDF 页 241–245）</span>
 > <span style="color:#7f8c8d;">本页为书页 239，§IV.6 Graphs and Laplacians and Kirchhoff's Laws（图、拉普拉斯矩阵与基尔霍夫定律）开篇；页眉与页码为重复元素，不译。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：** 本页 OCR 噪声密集：`蓋`／`风` 重建为关联矩阵 $A$，`饶`／`况` 为节点数 $n$，`什 om`／`t0` 为 from／to，`co 襯`／`c 况 况 m` 为 column（列），`po 豆 咖 e d` 为 positive semidefinite（半正定），`AI = 0` 与 `AT 蓋` 分别重建为 $A\mathbf{1} = \mathbf{0}$ 与 $A^{T}A$；被 OCR 拆散的句子 `一 1 co 襯 and + 1 c 况 况 m k` 按「第 $j$ 列取 $-1$、第 $k$ 列取 $+1$」重建。页内 $5 \times 4$ 矩阵在 OCR 中只留下散落的 $0$／$1$，故按 $m = 5$、$n = 4$ 与本页给出的 $L = A^{T}A = D - B$（即 $D = \operatorname{diag}(2,3,3,2)$、节点 $1$ 与节点 $4$ 之间缺一条边）反推重建，并把原书版式标注 `one missing edge` 还原到公式右侧。四项基清单中第 2 条 OCR 只剩 `the first −1 columns of … or a −1 columns of`，此处按「$C(A)$ 由 $A$ 的 $n-1$ 个线性无关的列张成」重建。（原书此处 OCR 残缺）该条后半句原文究竟指「$A$ 的任意 $n-1$ 列」还是「$A^{T}$ 的 $n-1$ 列」，OCR 无法判定。</span>
 §IV.6 Graphs and Laplacians and Kirchhoff's Laws（图、拉普拉斯矩阵与基尔霍夫定律）
@@ -2293,6 +2300,7 @@ A^{T}A = \text{diagonal} + \text{off-diagonal} = \text{degree matrix} - \text{ad
 ---
 
 <!-- page 247: 书页 245, §IV.7 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§IV.7 · 书页 245–248（PDF 页 247–250）</span>
 > <span style="color:#7f8c8d;">本页为书页 245，是 §IV.7 Clustering by Spectral Methods and k-means（谱方法与 k-means 聚类）的开篇页；页眉与印页码为重复元素，不收录。</span>
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：** 本页 OCR 噪声极重：`Clustenng`→Clustering、`S Methods`→Spectral Methods、`means`→k-means、`℃`→to、`酣`→all、`starnng pornt`→starting point、`sep arate`→separate、`fnends`→friends、`山`→than／and（依语境）、`s i 皿 I`→similar、`什`→of、`ldentlfying`→identifying、`glve`→give、`0 ur`→our、`decodmg`→decoding、`gen`→genes、`someumes`→sometimes、`llul pathway`→cellular pathway、`gre at achlevement`→great achievement、`fitung`→fitting、`creatm g`→creating、`犭`→$\frac{1}{3}$、`丐`→$x_i$、`0 y`→only、`娓`→$R$、`丿`→$R_{ij}$、`CO 廓 s`→columns、`咒 h as`→$k$ has。图中的节点次序在 OCR 中不可完全辨读，下面的 $C$、$R$ 依文中两个质心的均值与指示含义重建：$C$ 为 $2\times2$（两列质心），$R$ 为 $2\times5$（两行指示），与 $CR=(m\times k)(k\times n)$ 中 $m=2$、$k=2$、$n=5$ 相符（原稿曾把维数写成 $5\times2$ 与 $2\times5$，与之不符，已改正）。</span>
 如何理解一个拥有许多节点（且并非所有可能的边都存在）的 graph（图）？

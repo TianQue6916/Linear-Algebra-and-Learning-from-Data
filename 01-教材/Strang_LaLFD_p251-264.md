@@ -11,6 +11,7 @@
 ---
 
 <!-- page 251: 书页 249, §IV.7 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§IV.7 · 书页 249–256（PDF 页 251–258）</span>
 > <span style="color:#7f8c8d;">本页为书页 249，属 §IV.7 开头部分：承接 §I.10 的 Rayleigh quotient（瑞利商），引出第二特征向量、Fiedler vector（菲德勒向量）及其归一化约定，并给出 Example 1（20-node 图的 MATLAB 代码）。页眉与印页码不译。</span>
 
 > <span style="color:#1e8449;">**[note] 为什么要在 Rayleigh quotient（瑞利商）里做 $c \to D^{-1/2}y$ 这个代换：**</span> 未经归一化的特征值问题 $A^{T}CAz = \lambda z$（$A$ 是 incidence matrix（关联矩阵），$C$ 是权矩阵）在图上并不可靠——度数大的节点会主导特征向量。把变量换成 $y = D^{-1/2}z$（即 $z = D^{1/2}y$）后，原问题 $A^{T}CAz = \lambda Dz$ 就化成了对称的 $D^{-1/2}A^{T}CAD^{-1/2}\,y = \lambda y$。这正是在 §I.10 里见过的对称广义特征值问题，它的第二小特征值 $\lambda_2$ 对应的特征向量 $y$ 就是 Fiedler vector（菲德勒向量）。归一化的好处是让每个节点的度数 $d_i$（进该节点的边权和）都"拉平"到同一尺度，从而改善聚类效果。这里用 Rayleigh quotient（瑞利商）$y^{T}A^{T}CAy/y^{T}Dy$ 的极小值来"找到"这第二个特征向量，与直接解 $Lv = \lambda v$ 是同一件事，只是换了个求解视角。
@@ -395,6 +396,7 @@ $A_1$ 与 $A_3$ 两个例子产生了这样两张图：
 ---
 
 <!-- page 259: 书页 257, §IV.9 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§IV.9 · 书页 257–258（PDF 页 259–260）</span>
 
 > <span style="color:#7f8c8d;">本页为书页 257，属 IV.9 正交 Procrustes 问题的引言、神话背景、求解步骤与证明的三个小引理；页眉与印页码不译。</span>
 
@@ -503,6 +505,7 @@ Q =
 ---
 
 <!-- page 261: 书页 259, §IV.10 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§IV.10 · 书页 259–262（PDF 页 261–264）</span>
 
 > <span style="color:#7f8c8d;">本页为书页 259，属 IV.10 Distance Matrices（距离矩阵）的开篇，提出核心问题"能否从距离矩阵恢复位置"，并列举三类应用；页眉与印页码不译。</span>
 

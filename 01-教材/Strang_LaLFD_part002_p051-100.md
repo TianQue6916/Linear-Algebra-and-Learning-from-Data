@@ -1,4 +1,5 @@
 <!-- page 051: 书页 46, §I.7 Symmetric Positive Definite Matrices（对称正定矩阵） -->
+> <span style="color:#7f8c8d;">**本节页范围**：§I.7 · 书页 46–59（PDF 页 51–64）</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -737,6 +738,7 @@ Another way to 28(c): Maximize $c^T S c$ subject to the condition $c^T c = 1$. T
 ---
 
 <!-- page 061: 书页 56, §I.8 The Singular Value Decomposition（奇异值分解）—— 为什么需要 SVD、data matrix、AV=UΣ -->
+> <span style="color:#7f8c8d;">**本节页范围**：§I.8 · 书页 56–67（PDF 页 61–72）</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -877,7 +879,7 @@ A = U_r \Sigma_r V_r^T \tag{5}
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
-<!-- page 063: 书页 58, §1.8 奇异值与奇异向量（SVD 续） -->
+<!-- page 063: 书页 58, §1.8 奇异值与奇异向量（SVD 续）, §I.7 -->
 
 ### <span style="color:#c0392b;">Highlights of Linear Algebra（线性代数要点）</span>
 
@@ -973,7 +975,7 @@ A A^T = (U\Sigma V^T)(V\Sigma^T U^T) = U\Sigma \Sigma^T U^T \tag{8}
 
 ---
 
-<!-- page 064: 书页 59, §1.8 奇异值与奇异向量（SVD 续） -->
+<!-- page 064: 书页 59, §1.8 奇异值与奇异向量（SVD 续）, §I.7 -->
 
 ### <span style="color:#c0392b;">Singular Values and Singular Vectors（奇异值与奇异向量）</span>
 
@@ -1168,7 +1170,7 @@ x = c_1 x_1 + c_2 x_2 + \cdots
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
-<!-- page 067: 书页 62, §1.8 The Geometry of the SVD（SVD 的几何） -->
+<!-- page 067: 书页 62, §1.8 The Geometry of the SVD（SVD 的几何）, §I.8 -->
 
 ### SVD 的几何（The Geometry of the SVD）
 
@@ -1246,7 +1248,7 @@ Maximize（最大化）如下比值（15）：
 
 ---
 
-<!-- page 068: 书页 63, §1.8 奇异值与奇异向量（Singular Values and Singular Vectors in the SVD） -->
+<!-- page 068: 书页 63, §1.8 奇异值与奇异向量（Singular Values and Singular Vectors in the SVD）, §I.8 -->
 
 ## 1.8 奇异值与奇异向量（Singular Values and Singular Vectors in the SVD）
 
@@ -1755,6 +1757,7 @@ Show that an $m$ by $n$ matrix of rank $r$ has $r(m + n - r)$ free parameters in
 ---
 
 <!-- page 076: 书页 71, §I.9 Principal Components and the Best Low Rank Matrix -->
+> <span style="color:#7f8c8d;">**本节页范围**：§I.9 · 书页 71–79（PDF 页 76–84）</span>
 
 ### I.9 Principal Components and the Best Low Rank Matrix（§I.9 主成分与最佳低秩矩阵）
 
@@ -2520,6 +2523,7 @@ than $\sigma_1 u_1 v_1^T$ in that norm.
 ---
 
 <!-- page 086: 书页 81, §I.10 Rayleigh Quotients and Generalized Eigenvalues -->
+> <span style="color:#7f8c8d;">**本节页范围**：§I.10 · 书页 81–86（PDF 页 86–91）</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -2846,7 +2850,7 @@ $S = A^T A$ 的对称性与 $M = B^T B$ 的正定性，使得同一个 $Z$ 能�
 
 ---
 
-<!-- page 091: 书页 86, §1.10 续: Fisher's Linear Discriminant Analysis (LDA) -->
+<!-- page 091: 书页 86, §1.10 续: Fisher's Linear Discriminant Analysis (LDA), §I.10 -->
 
 ### Fisher's Linear Discriminant Analysis（LDA）
 
@@ -2937,6 +2941,7 @@ R_1(v) = \frac{v^T S v}{5a^2 + 8ab + 5b^2} \qquad \text{and} \qquad R_2(f) = \fr
 ---
 
 <!-- page 093: 书页 88, §I.11 Norms of Vectors and Functions and Matrices -->
+> <span style="color:#7f8c8d;">**本节页范围**：§I.11 · 书页 88–95（PDF 页 93–100）</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.11 向量、函数与矩阵的范数（Norms of Vectors and Functions and Matrices）</span>
 

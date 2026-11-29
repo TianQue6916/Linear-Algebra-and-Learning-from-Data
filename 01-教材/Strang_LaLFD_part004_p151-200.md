@@ -517,7 +517,8 @@ D. P. Woodruff, Sketching as a tool for numerical linear algebra. *Foundations a
 
 ---
 
-<!-- page 156: 书页 152 -->
+<!-- page 156: 书页 152, §II.4 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§II.4 · 书页 152–166（PDF 页 156–169）</span>
 
 > <span style="color:#7f8c8d;">本页为书页 152，页眉 Computations with Large Matrices 与印页码 152 为重复元素，不译、不收录；正文仍属 §II.4 Randomized Linear Algebra。</span>
 
@@ -611,7 +612,7 @@ Frobenius 范数分别处理这些矩阵每个分块中的每一个元素。
 
 ---
 
-<!-- page 157: 书页 153 -->
+<!-- page 157: 书页 153, §II.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 153，属 §II.4 Randomized Linear Algebra（随机化线性代数）的续页；页眉与页码为重复元素，不译。</span>
 
@@ -661,7 +662,7 @@ P = J^{T}J = \begin{bmatrix} \cos^2\theta & \cos\theta\sin\theta \\ \cos\theta\s
 
 ---
 
-<!-- page 158: 书页 154 -->
+<!-- page 158: 书页 154, §II.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 154，是 Computations with Large Matrices（大型矩阵的计算）的续页；页眉与页码为重复元素，不译。</span>
 
@@ -714,7 +715,7 @@ Johnson 与 Lindenstrauss 研究的是 $\mathbf{R}^m$ 中 $n$ 个点的*随机* 
 
 ---
 
-<!-- page 159: 书页 155 -->
+<!-- page 159: 书页 155, §II.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 155，接续 §II.4 Randomized Linear Algebra（随机化线性代数）的收尾段落，随后进入 Randomized Matrix Approximation（随机化矩阵逼近）小节；页眉与印页码为重复元素，不译、不收录。</span>
 
@@ -789,7 +790,7 @@ Johnson 与 Lindenstrauss 研究的是 $\mathbf{R}^m$ 中 $n$ 个点的*随机* 
 
 ---
 
-<!-- page 160: 书页 156 -->
+<!-- page 160: 书页 156, §II.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 156，整页为 Problem Set II.4（习题集 II.4）；按本系列先例，题干保留英文原文不译，仅把 OCR 乱码按数学语境修正为 LaTeX；页眉 Computations with Large Matrices 为重复元素，不译、不收录。</span>
 
@@ -845,7 +846,7 @@ Problem 7 returns to the example in the text of sampling $(a, b)$ to get $(a, 0)
 
 ---
 
-<!-- page 161: 书页 157 -->
+<!-- page 161: 书页 157, §II.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 157，是 Part III（第三部分）的章首标题页，只有章名与五个节标题；页眉与页码为重复元素，不译。</span>
 
@@ -867,7 +868,7 @@ Problem 7 returns to the example in the text of sampling $(a, b)$ to get $(a, 0)
 
 ---
 
-<!-- page 162: 书页 159 -->
+<!-- page 162: 书页 159, §II.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 159，是 Part III（第三部分）总览正文的首页；页眉为重复元素，不译。</span>
 
@@ -909,7 +910,7 @@ Problem 7 returns to the example in the text of sampling $(a, b)$ to get $(a, 0)
 
 ---
 
-<!-- page 163: 书页 160 -->
+<!-- page 163: 书页 160, §II.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 160，属 Part III 开篇正文；页眉与页码为重复元素，不译。OCR 噪声较密，`蓋` 与 `亻` 均对应 $A$，`什 om` 为 from，`一 1`、`¯I`、`¯1` 一律为 $-1$；`鬱` 为 $u$，孤立的 `T` 为 $v^{T}$（故 `鬱 T` 即 $uv^{T}$，`T` 单独出现时为 $v^{T}u$）；`化 ature` 为 feature，`il s` 为 fails。公式按数学语境重建。</span>
 
@@ -959,7 +960,7 @@ D = 1 − v^{T}u.
 
 ---
 
-<!-- page 164: 书页 161 -->
+<!-- page 164: 书页 161, §II.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 161，是 §III.1 的续页；页眉与页码为重复元素，不译。OCR 噪声同样较密：`什 om` 为 from，`¯I`/`¯1`/`一 1` 为 $-1$；`刀`、`鬱` 皆为 $u$，孤立的 `T` 为 $v^{T}$；`皿 ul a` 为 formula，`i de n ti ty` 为 identity，`垄` 为 $M^{-1}$ 之误，`产` 为 $(I_k − V^{T}U)^{-1}$ 之残迹，`叭` 为 $U$。公式按数学语境重建。</span>
 
@@ -1029,7 +1030,7 @@ M^{-1} = I + \frac{uv^{T}}{1 − 3}
 
 ---
 
-<!-- page 165: 书页 162 -->
+<!-- page 165: 书页 162, §II.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 162，属 Part III「Low Rank and Compressed Sensing（低秩与压缩感知）」；页眉与页码为重复元素，不译。</span>
 
@@ -1095,7 +1096,7 @@ M^{-1} = (A − UV^{T})^{-1} = A^{-1} + A^{-1}U(I − V^{T}A^{-1}U)^{-1}V^{T}A^{
 
 ---
 
-<!-- page 166: 书页 163 -->
+<!-- page 166: 书页 163, §II.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 163，属 §III.1「Changes in $A^{-1}$ from Changes in $A$」正文；页眉与页码为重复元素，不译。</span>
 
@@ -1144,7 +1145,7 @@ B^{-1} − A^{-1} = B^{-1}(A − B)A^{-1}. \tag{11}
 
 ---
 
-<!-- page 167: 书页 164 -->
+<!-- page 167: 书页 164, §II.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 164，属 §III.1 正文；页眉与页码为重复元素，不译。</span>
 
@@ -1198,7 +1199,7 @@ K = \text{Kalman gain matrix} \qquad \widehat{x}_{\text{new}} = \widehat{x}_{\te
 
 ---
 
-<!-- page 168: 书页 165 -->
+<!-- page 168: 书页 165, §II.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 165，属 §III.1 正文；页眉与页码为重复元素，不译。</span>
 
@@ -1238,7 +1239,7 @@ K = \text{Kalman gain matrix} \qquad \widehat{x}_{\text{new}} = \widehat{x}_{\te
 
 ---
 
-<!-- page 169: 书页 166 -->
+<!-- page 169: 书页 166, §II.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 166，属 Part III「低秩与压缩感知」（Low Rank and Compressed Sensing）中 §III.1 的习题页（Problem Set III.1）；页眉为 Part 题名与页码，属重复元素，不译。</span>
 
@@ -1299,7 +1300,8 @@ Watch for the moment when $(A − UV^{\mathrm{T}})A^{-1}U$ becomes $U(I − V^{\
 
 ---
 
-<!-- page 170: 书页 167 -->
+<!-- page 170: 书页 167, §III.1 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§III.1 · 书页 167–168（PDF 页 170–171）</span>
 
 > <span style="color:#7f8c8d;">本页为书页 167，§III.1 习题集（Problem Set III.1）的续页；页眉为小节题名 Changes in $A^{-1}$ from Changes in $A$ 与页码 167，属重复元素，不译。</span>
 
@@ -1344,7 +1346,7 @@ Bill Hager's paper on *Updating the Inverse of a Matrix* was extremely useful in
 
 ---
 
-<!-- page 171: 书页 168 -->
+<!-- page 171: 书页 168, §III.1 -->
 
 > <span style="color:#7f8c8d;">本页为书页 168，属 §III.2 Interlacing Eigenvalues and Low Rank Signals（特征值交错与低秩信号）；页眉与页码为重复元素，不译、不收录。</span>
 
@@ -1438,7 +1440,8 @@ z_1 \ge \lambda_1 \ge z_2 \ge \lambda_2 \ge \cdots \ge z_n \ge \lambda_n. \tag{2
 
 ---
 
-<!-- page 172: 书页 169 -->
+<!-- page 172: 书页 169, §III.2 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§III.2 · 书页 169–178（PDF 页 172–181）</span>
 
 > <span style="color:#7f8c8d;">本页为书页 169，属 §III.2 Interlacing Eigenvalues and Low Rank Signals（特征值交错与低秩信号）；页眉与页码为重复元素，不译、不收录。</span>
 
@@ -1560,7 +1563,7 @@ y_2^T = \begin{bmatrix} 1 & -\frac{1}{2} \end{bmatrix}, \qquad x_2 = \begin{bmat
 
 ---
 
-<!-- page 173: 书页 170 -->
+<!-- page 173: 书页 170, §III.2 -->
 
 > <span style="color:#7f8c8d;">本页为书页 170；页眉与印页码为重复元素，不译、不收录。</span>
 
@@ -1667,7 +1670,7 @@ v=(zI-S)^{-1}\theta u(u^T v). \tag{11}
 
 ---
 
-<!-- page 174: 书页 171 -->
+<!-- page 174: 书页 171, §III.2 -->
 
 > <span style="color:#7f8c8d;">本页为书页 171；页眉与印页码为重复元素，不译、不收录。</span>
 
@@ -1742,7 +1745,7 @@ Raj Rao Nadakuditi, *When are the most informative components for inference also
 
 ---
 
-<!-- page 175: 书页 172 -->
+<!-- page 175: 书页 172, §III.2 -->
 
 ## The Largest Eigenvalue of \(S+T\)（\(S+T\) 的最大特征值）
 
@@ -1805,7 +1808,7 @@ $S+T$ 的这个特征向量 $v$ 使第一个比值取到最大，但它未必使
 
 ---
 
-<!-- page 176: 书页 173 -->
+<!-- page 176: 书页 173, §III.2 -->
 
 <span style="color:#7f8c8d;">173 Interlacing Eigenvalues and Low Rank Signals</span>
 
@@ -1910,7 +1913,7 @@ R(2x)=\frac{(2x)^T S (2x)}{(2x)^T (2x)}=\frac{4\,x^T S x}{4\,x^T x}=\frac{x^T S 
 
 ---
 
-<!-- page 177: 书页 174 -->
+<!-- page 177: 书页 174, §III.2 -->
 
 > <span style="color:#7f8c8d;">本页为书页 174，属 §III.2 Interlacing Eigenvalues and Low Rank Signals（特征值交错与低秩信号）；页眉与页码为重复元素，不译。</span>
 
@@ -1966,7 +1969,7 @@ $S$ 的中间那些特征向量 $q_2,\dots,q_{n-1}$ 都是商 $x^{T}S x/x^{T}x$ 
 
 ---
 
-<!-- page 178: 书页 175 -->
+<!-- page 178: 书页 175, §III.2 -->
 
 > <span style="color:#7f8c8d;">本页为书页 175，属 §III.2 Interlacing Eigenvalues and Low Rank Signals（特征值交错与低秩信号）；页眉与页码为重复元素，不译。</span>
 
@@ -2068,7 +2071,7 @@ $S$ 的中间那些特征向量 $q_2,\dots,q_{n-1}$ 都是商 $x^{T}S x/x^{T}x$ 
 
 ---
 
-<!-- page 179: 书页 176 -->
+<!-- page 179: 书页 176, §III.2 -->
 
 > <span style="color:#7f8c8d;">本页为书页 176，属 Part III「Low Rank and Compressed Sensing（低秩与压缩感知）」中 Problem Set III.2（习题集 III.2）的第 1–8 题；页首重复出现的「Problem Set III,2 / Low Rank and Compressed Sensing / 1 2 3 …」为编号与页眉元素，不译。按习题页先例，题干保留英文原文。</span>
 
@@ -2174,7 +2177,7 @@ $S$ 的中间那些特征向量 $q_2,\dots,q_{n-1}$ 都是商 $x^{T}S x/x^{T}x$ 
 
 ---
 
-<!-- page 180: 书页 177 -->
+<!-- page 180: 书页 177, §III.2 -->
 
 > <span style="color:#7f8c8d;">本页为书页 177，前半为 §III.2 正文「The Law of Inertia（惯性定律）」的定义与证明思路，后半为 Problem Set III.2 的第 9–12 题（保留英文原题）；页眉「Interlacing Eigenvalues and Low Rank Signals」与页码为重复元素，不译。</span>
 
@@ -2232,7 +2235,7 @@ $H$ comes from minimizing $\frac{1}{2}x^{T}Sx - x^{T}b$ (positive definite) with
 
 ---
 
-<!-- page 181: 书页 178 -->
+<!-- page 181: 书页 178, §III.2 -->
 
 <span style="color:#7f8c8d;">本页为书页 178，属 Part III 中 §III.3 的开篇页；页眉与页码为重复元素，不译。</span>
 
@@ -2304,7 +2307,8 @@ $Y_i$ 与 $Z_i$ 都是 $N$ 乘 $N$ 的对角矩阵，其主对角线上分别是
 
 ---
 
-<!-- page 182: 书页 179 -->
+<!-- page 182: 书页 179, §III.3 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§III.3 · 书页 179–184（PDF 页 182–187）</span>
 
 <span style="color:#7f8c8d;">本页为书页 179，是 §III.3 的续页；页眉与页码为重复元素，不译。</span>
 
@@ -2356,7 +2360,7 @@ Townsend 对矩阵 $A$ 的这种处理方式，使 Ruiz-Antolin 与 Townsend 证
 
 ---
 
-<!-- page 183: 书页 180 -->
+<!-- page 183: 书页 180, §III.3 -->
 
 <span style="color:#7f8c8d;">本页为书页 180，属 §III.3 正文；页眉与页码为重复元素，不译。</span>
 
@@ -2412,7 +2416,7 @@ C = \begin{bmatrix} 0 & 0 & 0 & x_1^n + 1 \\ 0 & 0 & 0 & x_2^n + 1 \\ 0 & 0 & 0 
 
 ---
 
-<!-- page 184: 书页 181 -->
+<!-- page 184: 书页 181, §III.3 -->
 
 <span style="color:#7f8c8d;">本页为书页 181，属 §III.3 正文；页眉与页码为重复元素，不译。</span>
 
@@ -2490,7 +2494,7 @@ Townsend 找到了这样的定理：$C$ 的 log-rank（对数秩）性质可导�
 
 ---
 
-<!-- page 185: 书页 182 -->
+<!-- page 185: 书页 182, §III.3 -->
 
 > <span style="color:#7f8c8d;">第 182 页 · 书眉：低秩与压缩感知（Low Rank and Compressed Sensing）· 本节：§III.3 快速衰减的奇异值</span>
 
@@ -2533,7 +2537,7 @@ X_{j+1/2}(B − p_jI) = C − (A − p_jI) X_j
 
 ---
 
-<!-- page 186: 书页 183 -->
+<!-- page 186: 书页 183, §III.3 -->
 
 > <span style="color:#7f8c8d;">第 183 页 · 书眉：快速衰减的奇异值（Rapidly Decaying Singular Values）· 本节：Problem Set III.3（习题 1–9，题干保留英文原文）</span>
 
@@ -2609,7 +2613,7 @@ B = A^T
 
 ---
 
-<!-- page 187: 书页 184 -->
+<!-- page 187: 书页 184, §III.3 -->
 
 <span style="color:#7f8c8d;">Strang §III.4, p.184 · 页眉：Low Rank and Compressed Sensing</span>
 
@@ -2695,7 +2699,8 @@ B = A^T
 
 ---
 
-<!-- page 188: 书页 185 -->
+<!-- page 188: 书页 185, §III.4 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§III.4 · 书页 185–195（PDF 页 188–198）</span>
 
 <span style="color:#7f8c8d;">Strang §III.4, p.185 · 页眉：III.4 Split Algorithms for $\ell^2 + \ell^1$</span>
 
@@ -2775,7 +2780,7 @@ $F_1$ 涉及 $\ell^1$ 型范数，$F_2$ 涉及 $\ell^2$ 型范数。它们的凸
 
 ---
 
-<!-- page 189: 书页 186 -->
+<!-- page 189: 书页 186, §III.4 -->
 
 > <span style="color:#7f8c8d;">页眉：Low Rank and Compressed Sensing（低秩与压缩感知）；印页码 186，均为重复元素，不译。</span>
 
@@ -2847,7 +2852,7 @@ f(x) + y^{T}\left(Ax − b\right) = \sum_{1}^{N} L_i\left(x_i, y\right) = \sum_{
 
 ---
 
-<!-- page 190: 书页 187 -->
+<!-- page 190: 书页 187, §III.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 187，系 §III.4 Split Algorithms（分裂算法）一节正文的续页；页眉 Split Algorithms for $A^{+}$ 与印页码 187 均为重复元素，不译。</span>
 
@@ -2913,7 +2918,7 @@ L_{\rho}(x, z, y) = f(x) + g(z) + y^{T}\left(Ax + By − c\right) + \frac{1}{2}\
 
 ---
 
-<!-- page 191: 书页 188 -->
+<!-- page 191: 书页 188, §III.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 188，属 Part III Low Rank and Compressed Sensing（低秩与压缩感知）中 §III.4 Split Algorithms for $A^{+}$（$A^{+}$ 的分裂算法）的续页；页眉与印页码为重复元素，不译。</span>
 
@@ -3001,7 +3006,7 @@ L_{\rho}(x, z, y) = f(x) + g(z) + y^{T}\left(Ax + By − c\right) + \frac{1}{2}\
 
 ---
 
-<!-- page 192: 书页 189 -->
+<!-- page 192: 书页 189, §III.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 189，属 §III.4 Split Algorithms for $\ell^2 + \ell^1$（$\ell^2 + \ell^1$ 的分裂算法）；页眉与印页码为重复元素，不译。</span>
 
@@ -3100,7 +3105,7 @@ x_i^{*} = \left( v_i - \frac{\lambda}{\rho} \right)_+ - \left( -v_i - \frac{\lam
 
 ---
 
-<!-- page 193: 书页 190 -->
+<!-- page 193: 书页 190, §III.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 190；页眉「Low Rank and Compressed Sensing」（低秩与压缩感知）与页码为重复元素，不译。</span>
 
@@ -3188,7 +3193,7 @@ Boyd 等人还指出：把罚项 $\|x\|_1 = \sum |x_i|$ 换成 $\|Fx\|_1 = \sum 
 
 ---
 
-<!-- page 194: 书页 191 -->
+<!-- page 194: 书页 191, §III.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 191；页眉「III.4 Split Algorithms for $\ell^2 + \ell^1$」（$\ell^2 + \ell^1$ 的分裂算法）与页码为重复元素，不译。本页正文出现标题「Matrix Splitting and Proximal Algorithms」（矩阵分裂与近端算法）。</span>
 
@@ -3281,7 +3286,7 @@ Parikh 与 Boyd 指出，**Prox** 在「最小化一个函数」与「不要走�
 
 ---
 
-<!-- page 195: 书页 192 -->
+<!-- page 195: 书页 192, §III.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 192，延续 §III.4（Split Algorithms for $A^+$，$A^+$ 的分裂算法）中近端算法的讨论；结构单元：图 III.3 图注、Bregman 距离定义式 (29)、subgradient（次梯度）讨论、小节「Split Bregman and Split Kaczmarz」、线性化 Bregman 迭代 (30)(31)、目标函数 (32)。页眉与页码为重复元素，不译。</span>
 
@@ -3364,7 +3369,7 @@ x^* \text{ minimizes } \lambda\|x\|_1 + \frac{1}{2}\|x\|_2^2 \text{ subject to }
 
 ---
 
-<!-- page 196: 书页 193 -->
+<!-- page 196: 书页 193, §III.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 193，是 §III.4 Split Algorithms for $A^+$ 的续页；结构单元：Kaczmarz 迭代的标准步骤 (33)、稀疏 Kaczmarz 步骤 (34)、步长与在线学习讨论、三条脚注、小节 Bounded Variation: L1 Norm for the Gradient、BV 范数公式、一维阶跃函数例子、图像去噪应用与 Rudin-Osher-Fatemi 文献。页眉与页码为重复元素，不译。</span>
 
@@ -3446,7 +3451,7 @@ y_{k+1} = x_k − s_k a_i \quad \text{and} \quad x_{k+1} = S(y_{k+1}). \tag{34}
 
 ---
 
-<!-- page 197: 书页 194 -->
+<!-- page 197: 书页 194, §III.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 194，是 §III.4 Problem Set（习题 III.4），配套 §III.4 Split Algorithms for $A^+$（$A^+$ 的分裂算法）。按本系列惯例，习题题干保留英文原文；题干中的 OCR 乱码按数学语境重建为 LaTeX，并以绿色 note 说明。页眉（Low Rank and Compressed Sensing）、印页码 194 与左侧竖排题号噪声不译、不收录。</span>
 
@@ -3608,7 +3613,7 @@ On the right side, the level set where $u = t$ is the circle $x^2 + y^2 = t$ wit
 
 ---
 
-<!-- page 198: 书页 195 -->
+<!-- page 198: 书页 195, §III.4 -->
 
 > <span style="color:#7f8c8d;">本页为书页 195，是 §III.5 Compressed Sensing and Matrix Completion（压缩感知与矩阵补全）的开篇正文页；页眉（`田 5` = §III.5）与印页码 195 为重复元素，不译、不收录。</span>
 
@@ -3660,7 +3665,8 @@ On the right side, the level set where $u = t$ is the circle $x^2 + y^2 = t$ wit
 
 ---
 
-<!-- page 199: 书页 196 -->
+<!-- page 199: 书页 196, §III.5 -->
+> <span style="color:#7f8c8d;">**本节页范围**：§III.5 · 书页 196–197（PDF 页 199–200）</span>
 
 > <span style="color:#7f8c8d;">本页为书页 196，属 §III.5 Compressed Sensing and Matrix Completion（压缩感知与矩阵补全）的正文续页；页眉与页码为重复元素，不译。</span>
 
@@ -3704,7 +3710,7 @@ Donoho 这篇文章的目的，是要表明经费、合作、理论与实验（�
 
 ---
 
-<!-- page 200: 书页 197 -->
+<!-- page 200: 书页 197, §III.5 -->
 
 > <span style="color:#7f8c8d;">本页为书页 197，属 §III.5 的正文续页；页眉与页码为重复元素，不译。</span>
 

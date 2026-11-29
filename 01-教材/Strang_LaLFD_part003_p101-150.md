@@ -2231,7 +2231,7 @@ Kaczmarz iteration（Kaczmarz 迭代）是stochastic gradient descent（随机�
 
 <span style="color:#1e8449;">**[note] 译者注（OCR 修正）:**</span> 第 4 种方法中 OCR 的「日 2 + 日」与「硭」按ridge regression（岭回归）的语境重建为 $\|b - Ax\|_2^2 + \lambda\|x\|_2^2$ 与 $(A^TA + \lambda I)$；原文末句「goes to $A^TA$ as $\lambda \to 0$」依「goes t0」与极限记号重建。
 
-现在 $A^TA + \lambda I$ 这个矩阵 invertible（可逆），且当 $\lambda \to 0$ 时趋向 $A^TA$。矩阵 $A^TA$ 有着诱人的对称性（symmetry），但它的尺寸（size）可能是个问题；而且它的 condition number（条件数）——用来度量不可接受的 roundoff error（舍入误差）的危险程度——是 $A$ 的条件数的平方（square of the condition number of $A$）。在中等规模的适定问题（well-posed problems）中，我们径直去解正规方程 $A^TAx = A^Tb$；但在大型或不适定问题 ill-posed problems（不适定问题）中，我们要另寻他途（another way）。
+现在 $A^TA + \lambda I$ 这个矩阵 invertible（可逆），且当 $\lambda \to 0$ 时趋向 $A^TA$。矩阵 $A^TA$ 有着诱人的对称性（symmetry），但它的尺寸（size）可能是个问题；而且它的 condition number（条件数）——用来度量不可接受的 roundoff error（舍入误差）的危险程度——是 $A$ 的条件数的平方（square of the condition number of $A$）。在中等规模的适定问题（well-posed problems）中，我们径直去解正规方程 $A^TAx = A^Tb$；但在大型或 ill-posed problems（不适定问题）中，我们要另寻他途（another way）。
 
 > <span style="color:#1e8449;">**[note] Note（译者注：条件数平方的现场——不但放大误差，还删掉一个维度）:**</span> 原注的两句判断（$A^TAx=A^Tb$ 与 $Rx=Q^Tb$ 数学同解、数值两个世界）可以先算一遍再信。取 $8\times 8$ 的 Hilbert 矩阵，$\mathrm{cond}(A)=1.53\times 10^{10}$，按 $\sigma_i(A^TA)=\sigma_i(A)^2$ 预测 $\mathrm{cond}(A^TA)=2.33\times 10^{20}$；而双精度能分辨的上限只有 $1/\varepsilon=4.50\times 10^{15}$（$\varepsilon=2.22\times 10^{-16}$ 就是 CSAPP 第 2 章讲的那个机器精度） —— 这个矩阵在 float64 里已经不是可逆意义下的对象了。解同一个 $b=A\mathbf{1}$：正规方程的前向误差 $9.54$（解完全错掉），QR 是 $4.04\times 10^{-7}$，`pinv` 是 $9.54\times 10^{-7}$。同一个方程组，七个数量级的差距，全部来自「先乘出 $A^TA$」这一步。
 > 
@@ -3810,7 +3810,7 @@ $B$ 就在 $A$ 的内部某处，但我们完全无从知晓它究竟是哪一�
 
 于是存在非常高的概率（并非必然）使 $|y_{ij}|\le 2$ 与 $|z_{ij}|\le 2$。
 
-因此，下一节将完成对插值分解 Interpolative Decomposition, ID（插值分解）的完整介绍——即列或行直接取自 $A$ 的情形。
+因此，下一节将完成对 Interpolative Decomposition, ID（插值分解）的完整介绍——即列或行直接取自 $A$ 的情形。
 
 列与行的选取将是随机的，并配以精心设计的概率（probabilities）。
 
@@ -4264,7 +4264,7 @@ randomization（本节关于随机化）的论述注定是不完整的，首要�
 
 我们的讲述将主要依照 Michael Mahoney 在加州大学伯克利分校（UC Berkeley）所开课程的讲义（lecture notes）。这些讲义组织得当、文字精当——是一份慷慨而重要的贡献。
 
-这份 2013 年的课程笔记于 2016 年发布，其开篇正是下面这个关于随机矩阵乘法 random matrix multiplication（随机矩阵乘法）的快速概览：一张 sampling matrix（采样矩阵）$S$ 将作用于 $A$ 的列与 $B$ 的行，从而产生矩阵 $C$ 与 $R$：
+这份 2013 年的课程笔记于 2016 年发布，其开篇正是下面这个关于 random matrix multiplication（随机矩阵乘法）的快速概览：一张 sampling matrix（采样矩阵）$S$ 将作用于 $A$ 的列与 $B$ 的行，从而产生矩阵 $C$ 与 $R$：
 
 ```math
 C = AS, \qquad R = S^T B, \qquad CR = AS\,S^T B \approx AB .

@@ -1309,6 +1309,10 @@ v_N = F_N(v_{N-1}, x_N) = F_N\big(F_{N-1}(v_{N-2}, x_{N-1}), x_N\big). \tag{14}
 
 对 deep learning（深度学习）而言，那个 recurrence relation（递推关系）处在网络的层与层之间。
 
+> 反向传播（Backpropagation）本质上等价于 **AD**（automatic differentiation，自动微分）在 reverse mode（反向模式）下的做法：
+>
+> A. Griewank 与 A. Walther，*Evaluating Derivatives*，SIAM（2008）。
+
 ## Problem Set VII.3（习题集 VII.3）
 
 1. 若 $x$ 与 $y$ 是 $\mathbf{R}^n$ 中的 column vectors（列向量），那么乘 $x(y^Tx)$ 与乘 $(xy^T)x$，哪一个更快？

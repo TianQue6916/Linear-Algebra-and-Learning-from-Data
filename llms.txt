@@ -1,21 +1,75 @@
 # Linear Algebra and Learning from Data (MIT 18.065)
 
-> Strang 教材《Linear Algebra and Learning from Data》的中英双语逐句翻译、18.065 习题课作业与题解、课程视频字幕，供自学者对照英文原书阅读。
+> Gilbert Strang 教材《Linear Algebra and Learning from Data》的中英双语逐句译本、18.065 习题课详解、MIT OCW 课堂视频字幕。中文为主体，英文术语行内嵌入，公式保持 LaTeX 原样；原书英文电子版因版权不含。
 
-## 教材双语翻译（01-教材/）
-- [01-教材](01-教材): 按册分块的正文双语译本，共 9 个 .md —— `Strang_LaLFD_part001_p001-050` ~ `part005_p201-250`，再加 `p251-264`、`p264-322`、`p322-371`、`p370-417`（页码范围照文件名，覆盖原书 p001-417）
-- 其中 part001 / part002 / part004 另有排版 PDF：`Strang_LaLFD_part00{1,2,4}_*_bilingual_render.pdf`（共 3 个）
+## 体例
+- 双语：中文句子为主体，英文术语行内嵌入；英文原文不整句复现。
+- 术语格式：一律 `English（中文）`，每次出现都带括号（不做首次标注的省略）；术语表见 `03-已处理文件/术语核查/terms_z01.md`。
+- 图片：全部 base64 内嵌（`![](data:image/png;base64,...)`），无外部 assets 目录，与路径无关。
+- 公式：行内 `$...$`、块级 `$$...$$` 与 `math` 代码块保持英文 LaTeX 原样。
+
+## 教材正文（01-教材/）
+- `01-教材/Strang_LaLFD_part001_p001-050.md` — 正文双语译文 — p1–50，1558 行，8 图
+- `01-教材/Strang_LaLFD_part002_p051-100.md` — 正文双语译文 — p51–100，3393 行，12 图
+- `01-教材/Strang_LaLFD_part003_p101-150.md` — 正文双语译文 — p101–150，4283 行，7 图
+- `01-教材/Strang_LaLFD_part004_p151-200.md` — 正文双语译文 — p151–200，3743 行，4 图
+- `01-教材/Strang_LaLFD_part005_p201-250.md` — 正文双语译文 — p201–250，2529 行，15 图
+- `01-教材/Strang_LaLFD_p251-264.md` — 正文双语译文 — p251–264，656 行，9 图
+- `01-教材/Strang_LaLFD_p264-322.md` — 正文双语译文 — p264–322，2853 行，9 图
+- `01-教材/Strang_LaLFD_p322-371.md` — 正文双语译文 — p322–371，1961 行，18 图
+- `01-教材/Strang_LaLFD_p370-417.md` — 正文双语译文 — p370–417，1589 行，11 图
+- `01-教材/Strang_LaLFD_p418-419_appendix.md` — 附录双语译文 — p418–419，270 行，0 图
+- `01-教材/Strang_LaLFD_part001_p001-050_bilingual_render.pdf` — part001 的排版渲染（非原书） — p1–50
+- `01-教材/Strang_LaLFD_part002_p051-100_bilingual_render.pdf` — part002 的排版渲染（非原书） — p51–100
+- `01-教材/Strang_LaLFD_part002_p051-100-auto.pdf` — part002 的自动排版稿（非原书） — p51–100
+- `01-教材/Strang_LaLFD_part004_p151-200_bilingual_render.pdf` — part004 的排版渲染（非原书） — p151–200
+- 未收录：p420 及以后（索引等）无译文。
 
 ## 习题与题解（04-题目/）
-- [04-题目/作业](04-题目/作业): 6 个 Problem Set 题目 PDF（`18.065_PS_I.{1,2,5,6,7,8}_Lecture*`）
-- [04-题目/题解](04-题目/题解): 33 篇 .md 题解（`18.065_PS_<分册>_Lecture<N>.md`，讲次落在 Lecture 1-35 范围）
-
-## 术语核查（03-已处理文件/术语核查/）
-- [terms_z01.md](03-已处理文件/术语核查/terms_z01.md): 术语对照核查表
+- `04-题目/作业/` — MIT OCW 官方 Problem Set 原题 PDF（6 份：PS I.1/I.2/I.5/I.6/I.7/I.8，取自 `18.065 S18 Problem Sets`） — 对应 Lecture 1–6
+- `04-题目/题解/18.065_PS_I.1_Lecture1.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 1
+- `04-题目/题解/18.065_PS_I.2_Lecture2.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 2
+- `04-题目/题解/18.065_PS_I.5_Lecture3.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 3
+- `04-题目/题解/18.065_PS_I.6_Lecture4.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 4
+- `04-题目/题解/18.065_PS_I.7_Lecture5.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 5
+- `04-题目/题解/18.065_PS_I.8_Lecture6.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 6
+- `04-题目/题解/18.065_PS_I.9_Lecture7.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 7
+- `04-题目/题解/18.065_PS_I.11_Lecture8.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 8
+- `04-题目/题解/18.065_PS_II.2_Lecture9.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 9
+- `04-题目/题解/18.065_PS_Intro-Ch2_Lecture10.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 10
+- `04-题目/题解/18.065_PS_I.11_Lecture11.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 11
+- `04-题目/题解/18.065_PS_II.1_Lecture12.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 12
+- `04-题目/题解/18.065_PS_II.4_Lecture13.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 13
+- `04-题目/题解/18.065_PS_III.1_Lecture14.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 14
+- `04-题目/题解/18.065_PS_III.1-III.2_Lecture15.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 15
+- `04-题目/题解/18.065_PS_III.1-III.2_Lecture16.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 16
+- `04-题目/题解/18.065_PS_III.3_Lecture17.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 17
+- `04-题目/题解/18.065_PS_III.2_Lecture18.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 18
+- `04-题目/题解/18.065_PS_III.2-V.1_Lecture19.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 19
+- `04-题目/题解/18.065_PS_V.1_Lecture20.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 20
+- `04-题目/题解/18.065_PS_VI.1-VI.4_Lecture21.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 21
+- `04-题目/题解/18.065_PS_VI.4_Lecture22.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 22
+- `04-题目/题解/18.065_PS_VI.4_Lecture23.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 23
+- `04-题目/题解/18.065_PS_VI.2_Lecture24.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 24
+- `04-题目/题解/18.065_PS_VI.5_Lecture25.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 25
+- `04-题目/题解/18.065_PS_VII.1_Lecture26.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 26
+- `04-题目/题解/18.065_PS_VII.2_Lecture27.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 27
+- `04-题目/题解/18.065_PS_IV.8_Lecture30.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 30
+- `04-题目/题解/18.065_PS_IV.2_Lecture31.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 31
+- `04-题目/题解/18.065_PS_IV.2_Lecture32.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 32
+- `04-题目/题解/18.065_PS_VII.1_Lecture33.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 33
+- `04-题目/题解/18.065_PS_IV.9-IV.10_Lecture34.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 34
+- `04-题目/题解/18.065_PS_IV.6-IV.7_Lecture35.md` — 双语题解（题面 + 推导 + 结论，答案经官方 Instructor's Manual 核验） — Lecture 35
+- 说明：题解只有 `.md`（无 PDF）；Lecture 28、29 缺；题面内联在题解中，只有 Lecture 1–6 另有独立原题 PDF。
 
 ## 视频字幕（视频/）
-- [视频](视频): 38 个 .srt，覆盖 Lec37-Lec58（共 22 讲）；除 Lec47-Lec52 仅有 `.zh.srt` 中文译文字幕外，其余各讲同时提供原始 `.srt` 与 `.zh.srt`
+- `视频/` — MIT OCW 课堂视频字幕，`.srt` — Lec37–Lec58 共 22 讲、38 个文件
+- `视频/Lec<N>-<章节>-<中文标题>.zh.srt` — 该讲中文译文（22 讲全有） — 逐讲
+- `视频/Lec<N>-<章节>-<中文标题>.srt` — 原始英文字幕（仅 Lec37–46、53–58） — 该讲
+- 编号提醒：视频 Lec37–Lec58 与题解 Lecture 1–35 不对齐，按文件名里的章节号对照。
 
-## 备注
-- 原书英文电子版因版权原因未收录；公式与 LaTeX 环境保持英文原样。
-- 目录与文件名为中文，正文以中文为主体、英文术语行内嵌入。
+## 术语核查（03-已处理文件/术语核查/）
+- `03-已处理文件/术语核查/terms_z01.md` — Strang 术语英汉对照与用法核查表 — 全书术语
+
+## 历史归档
+- `_superseded/01-教材双语翻译/_sections/V.3_Moments_Cumulants_双语译注.md` — 旧路径归档的译注 — V.3 Moments & Cumulants

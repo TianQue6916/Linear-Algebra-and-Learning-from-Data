@@ -1291,6 +1291,29 @@ v_N = F_N(v_{N-1}, x_N) = F_N\big(F_{N-1}(v_{N-2}, x_{N-1}), x_N\big). \tag{14}
 <!-- page 408: 书页 406, §VII.3 -->
 > <span style="color:#7f8c8d;"> p 406 ｜ §VII.3</span>
 > <span style="color:#7f8c8d;">本页为书页 406，属 VII.3 结尾：对 $x_{N-1}$ 求导给出最后两层的法则 $\partial v_N/\partial x_{N-1}=(\partial F_N/\partial v_{N-1})(\partial v_{N-1}/\partial x_{N-1})$，并指出末式是 triple product（三重积）$ABC$——先算 $AB$ 还是先算 $BC$，adjoint method（伴随法）与反向模式都主张「先算 $AB$」；页末另起 Problem Set VII.3（习题集 VII.3，习题 1–2 比较 $x(y^{T}x)$ 与 $(xy^{T})x$、$A(A^{T}A)$ 与 $(AA^{T})A$ 的乘法代价）；页眉与印页码不译。本译稿该页正文与习题均未收录（自式 (14) 直接接至译者注），此处按页补标记。</span>
+> <span style="color:#7f8c8d;">本页正文已于 2026-11-30 补译。</span>
+
+对 $x_{N-1}$ 求导，就能看出最后这两层上的法则：
+
+```math
+\begin{aligned}
+\frac{\partial v_N}{\partial x_{N-1}} &= \frac{\partial F_N}{\partial v_{N-1}}\,\frac{\partial v_{N-1}}{\partial x_{N-1}}\\
+\frac{\partial v_N}{\partial x_{N-2}} &= \frac{\partial F_N}{\partial v_{N-1}}\,\frac{\partial v_{N-1}}{\partial x_{N-2}}
+= \frac{\partial F_N}{\partial v_{N-1}}\,\frac{\partial v_{N-1}}{\partial v_{N-2}}\,\frac{\partial v_{N-2}}{\partial x_{N-2}}
+\end{aligned}
+```
+
+最后那个表达式是一个 triple product（三重积）$ABC$。这个计算需要一个决定：*先从 $AB$ 乘起，还是先从 $BC$ 乘起？* optimization（优化）中的 adjoint method（伴随法）与反向模式的 backpropagation（反向传播）都会给出同一条建议：*从 $AB$ 开始。*
+
+最后这两页的内容发展自 Steven Johnson 的 class notes（课堂讲义）：*Adjoint methods and sensitivity analysis for recurrence relations*，http://math.mit.edu/~stevenj/18.336/recurrence2.pdf。另见线上讲义 *Notes on adjoint methods for* 18.335。
+
+对 deep learning（深度学习）而言，那个 recurrence relation（递推关系）处在网络的层与层之间。
+
+## Problem Set VII.3（习题集 VII.3）
+
+1. 若 $x$ 与 $y$ 是 $\mathbf{R}^n$ 中的 column vectors（列向量），那么乘 $x(y^Tx)$ 与乘 $(xy^T)x$，哪一个更快？
+
+2. 若 $A$ 是一个 $m$ 乘 $n$、且 $m > n$ 的 matrix（矩阵），那么乘 $A(A^TA)$ 与乘 $(AA^T)A$，哪一个更快？
 
 ---
 
@@ -1500,6 +1523,48 @@ H = -\sum_{i} p_i \log \hat p_i . \quad \text{对 } m=2 \text{ 即 } -p\log \hat
 <!-- page 414: 书页 412, §VII.4 -->
 > <span style="color:#7f8c8d;"> p 412 ｜ §VII.4</span>
 > <span style="color:#7f8c8d;">本页为书页 412，属 VII.4：讲 Regularization（正则化）——在损失里加 penalty term（惩罚项），ridge regression 用 $\ell^{2}$、LASSO 用 $\ell^{1}$，系数 $\lambda_2$ 或 $\lambda_1$ 是 hyperparameter（超参数），可用 cross-validation（交叉验证）选取；$\lambda$ 小则 variance（过拟合）增大、$\lambda$ 大则 bias（欠拟合）增大；页末方框给出「不同观点」：MNIST 实验中 $\lambda=0$ 常给出最好的 test performance，此时 $x^{*}=A^{+}b$ 即 minimum norm solution（最小范数解），并援引 Liang 与 Rakhlin 的分析；页眉与印页码不译。本译稿该页正文未收录（自损失函数的译者注直接接至本节译者注），此处按页补标记。</span>
+> <span style="color:#7f8c8d;">本页正文已于 2026-11-30 补译。</span>
+
+### 正则化：$\ell^2$ 还是 $\ell^1$（或者一个都不加）（Regularization : $\ell^2$ or $\ell^1$ (or none)）
+
+正则化（Regularization）是一个自愿、但被强烈建议做出的决定。它给我们所最小化的 loss function（损失函数）$L(x)$ 加上一个 *penalty term（惩罚项）*：ridge regression（岭回归）里加 $\ell^2$ 的 penalty（惩罚），LASSO（最小绝对收缩与选择算子）里加 $\ell^1$ 的 penalty（惩罚）。
+
+```math
+\begin{aligned}
+\textbf{RR}\quad &\text{Minimize } \|b - Ax\|_2^2 + \lambda_2\|x\|_2^2\\
+\textbf{LASSO}\quad &\text{Minimize } \|b - Ax\|_2^2 + \lambda_1\sum |x_i|
+\end{aligned}
+```
+
+这个 penalty（惩罚）控制 $x$ 的大小。*Regularization（正则化）也被称为 weight decay（权重衰减）。*
+
+系数 $\lambda_2$ 或 $\lambda_1$ 是一个 hyperparameter（超参数）。它的取值可以基于 cross-validation（交叉验证）来定。penalty terms（惩罚项）的目的是避免 overfitting（过拟合，有时也说成 *fitting the noise（拟合噪声）*）。给定一个 $\lambda$，cross-validation（交叉验证）先在一个 test set（测试集）上找出使目标最小的 $x$，然后用这些 weights（权重）在一个 training set（训练集）上检查。如果看到由 overfitting（过拟合）引起的误差，就把 $\lambda$ 调大。
+
+当 $\lambda$ 取值小时，倾向于增大误差的 variance（方差），也就是 overfitting（过拟合）。而当 $\lambda$ 取值大时，则会增大 bias（偏差），也就是 underfitting（欠拟合），因为 fitting term（拟合项）$\|b - Ax\|^2$ 变得不那么重要了。
+
+> **另一种观点（A different viewpoint）！** 近来在 MNIST（手写数字数据集）上的实验，使「explicit regularization（显式正则化）是否总是必要」变得不清楚。最好的 test performance（测试性能）常常出现在 $\lambda = 0$ 时（此时 $x^*$ 是 minimum norm solution（最小范数解）$A^+b$）。Liang 与 Rakhlin 的分析指出了在哪些 matrices（矩阵）上可以期待这个好结果——只要 data（数据）使得 sample covariance matrix（样本协方差矩阵）与 kernel matrix（核矩阵）的 spectrum（谱）快速衰减。
+>
+> 在很多情形下，这些正是 Section III.3（第 III.3 节）里的那类 matrices（矩阵）：*Effectively low rank（实际上低秩）*。类似的想法越来越多地被听到：拥有大量多余 weights（权重）与好的 hyperparameters（超参数）的 deep learning（深度学习），会找到能 generalize（泛化）的解，而不需要 penalty（惩罚）。
+
+T. Liang 与 A. Rakhlin，*Just interpolate: Kernel "ridgeless" regression can generalize*，arXiv:1808.00387，2018 年 8 月 1 日。
+
+### AlphaGo Zero 的结构（The Structure of AlphaGo Zero）
+
+看看 AlphaGo Zero 学下围棋（Go）时的 operation sequence（操作序列），是很有意思的：
+
+1. 一次 convolution（卷积）：256 个 kernel size（核尺寸）为 $3\times3$ 的 filters（滤波器），stride（步长）取 1，即 $E = 3,\ S = 1$
+2. 一次 batch normalization（批归一化）
+3. 一次 ReLU（整流线性单元）
+4. 再一次 convolution（卷积）：256 个 kernel size（核尺寸）为 $3\times3$ 的 filters（滤波器），stride（步长）取 1
+5. 再一次 batch normalization（批归一化）
+6. 一条 skip connection（跳跃连接），与 ResNets（残差网络）中的做法一样，把输入加到这个 block（块）上
+7. 一次 ReLU（整流线性单元）
+8. 一个 fully connected linear layer（全连接线性层），接向一个大小为 256 的 hidden layer（隐藏层）
+9. 一次 ReLU（整流线性单元）
+
+训练用的是 stochastic gradient descent（随机梯度下降），跑在一个固定的 data set（数据集）上，这个 data set（数据集）包含 AlphaGo Zero 上一轮 run（运行）中 self-played（自对弈）产生的最后 200 万局比赛数据。
+
+这个 CNN（卷积神经网络）包含一个 fully connected layer（全连接层），它输出一个大小为 $19^2 + 1$ 的 vector（向量）。这覆盖了 $19\times19$ 的 board（棋盘）上的全部位置，再加上围棋中所允许的一步 pass move（停一手）。
 
 ---
 

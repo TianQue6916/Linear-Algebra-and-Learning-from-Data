@@ -954,6 +954,63 @@ $S^2$ 是自由度为 $n-1$ 的平方和。有一个自由度被均值 $\bar{\xi
 <!-- page 286: 书页 284, §V.3 -->
 > <span style="color:#7f8c8d;"> p 284 ｜ §V.3</span>
 > <span style="color:#7f8c8d;">本页为书页 284，是 §V.3 的开篇页：给出节标题，并以「已知 mean（均值）$\bar X=\mathbb E[X]$，问 $X\ge a$ 的概率」引入 Markov（马尔可夫）不等式，用方框陈述「$X\ge 0$ 时 $\Pr[X(s)\ge a]\le \mathbb E[X]/a$」，随后用「$0,1,2,\dots$ 全部非负、概率 $p_0,p_1,\dots$、均值 $\mathbb E[X]=\bar X=1$」的例子说明它为什么成立；页眉与印页码不译。本译稿该页正文未单独译出（下一页直接从四步证明开始），此处按页补标记。</span>
+> <span style="color:#7f8c8d;">本页正文已于 2026-11-30 补译。</span>
+
+### V.3 Moments, Cumulants, and Inequalities of Statistics（矩、累积量与统计不等式）
+
+假定我们已知一个 random variable（随机变量）$X$ 的 average value（平均值，也就是 mean（均值）$\bar X = \mathbb E[X]$）。我们想知道的，却是关于它的 probabilities（概率）的某种东西：$X$ 大于或等于 $a$ 的那个 probability（概率）。cutoff（阈值）$a$ 取得越大，那个 probability（概率）就越小。
+
+马尔可夫（Markov）为「$X \ge a$ 的 probability（概率）」找到了一个简单的 bound（界）$\bar X/a$，它对任意 *nonnegative（非负）* 的 random variable（随机变量）$X$ 都成立。作为例子，我们可以取 $a = 2\bar X$。于是 Markov（马尔可夫）说的是：*一个 random sample（随机样本）大于或等于 $2\bar X$ 的 probability（概率）不超过 $\frac{1}{2}$。*
+
+**Markov（马尔可夫）不等式假定 $X \ge 0$：没有任何 sample（样本）是负的。于是 $X(s) \ge a$ 的 probability（概率）至多为**
+
+```math
+\Pr\big[X(s) \ge a\big] \le \frac{\mathbb E[X]}{a} = \frac{\text{mean of } X}{a} = \frac{\bar X}{a}
+```
+
+一个例子会说明 Markov（马尔可夫）不等式为什么成立（以及它意味着什么）。假定数 $0,1,2,\dots$（*全都非负！*）以 probabilities（概率）$p_0,p_1,p_2,\dots$ 出现。再假定这个 distribution（分布）的 mean（均值）为 $\mathbb E[X] = \bar X = 1$：
+
+```math
+\textbf{Mean value}\qquad \bar X = 0p_0 + 1p_1 + 2p_2 + 3p_3 + 4p_4 + 5p_5 + \cdots = 1. \tag{1}
+```
+
+那么取 $a = 3$ 的 Markov（马尔可夫）不等式说的就是：$X \ge 3$ 的 probability（概率）至多为 $\frac{1}{3}$：
+
+```math
+\textbf{Markov}\qquad p_3 + p_4 + p_5 + \cdots \le \frac{1}{3}. \tag{2}
+```
+
+马尔可夫（Markov）不等式的证明：把 equation（方程）(1) 改写成一种更能说明问题的形式：
+
+```math
+0p_0 + 1p_1 + 2p_2 + \mathbf{3(p_3 + p_4 + p_5 + \cdots)} + p_4 + 2p_5 + \cdots = 1. \tag{3}
+```
+
+方程（equation）(3) 中的每一项都大于或等于零。因此那个 bold term（粗体项）不可能大于 1：
+
+```math
+3(p_3 + p_4 + p_5 + \cdots) \le 1 \tag{4}
+```
+
+而这正是 Markov（马尔可夫）不等式 (2)。
+
+方程（equation）(3) 还告诉我们更多。**什么时候 $p_3 + p_4 + p_5 + \cdots$ 会恰好等于 $\frac{1}{3}$？** 此时 equation（方程）(3) 中的 bold term（粗体项）等于 1，于是其他每一项都必须是零：
+
+```math
+p_1 = 0 \qquad 2p_2 = 0 \qquad p_4 = 0 \qquad 2p_5 = 0 \dots
+```
+
+这样就只剩下 $p_0$ 与 $p_3$。于是它迫使 $p_3 = \frac{1}{3}$、$p_0 = \frac{2}{3}$，因为所有 $p$ 之和必须等于 1。
+
+*结论（Conclusions）* 第一，Markov（马尔可夫）是对的。第二，如果取等号，并且 $\mathrm{Prob}\{x \ge a\}$ 恰好等于 $\mathbb E[x]/a$，那么除下面这两个之外，所有 probabilities（概率）实际上都是零：
+
+```math
+\mathrm{Prob}\{x = a\} = \frac{\mathbb E[x]}{a}
+\qquad\text{and}\qquad
+\mathrm{Prob}\{x = 0\} = 1 - \frac{\mathbb E[x]}{a}.
+```
+
+下面我们给出正式的证明，同时允许 continuous（连续）与 discrete（离散）两种 probabilities（概率）。
 
 ---
 

@@ -10,7 +10,7 @@
 
 ---
 
-<!-- page 327 -->
+<!-- page 327: 书页 325, §VI.1 -->
 > <span style="color:#7f8c8d;">本页为书页 325，属 VI.1 开篇——给出凸函数的定义、三个例子，以及「凸函数族的最大值仍是凸函数」「凸集族之交仍是凸集」两条核心性质；页眉与印页码不译。</span>
 
 对于函数 $F$，凸性有一种直接的几何定义。考察介于 $x$ 与 $y$ 之间的所有点 $px+(1-p)y$，函数 $F$ 的 graph（图形）停留在或低于连接两点的 chord（直线）之下。
@@ -63,7 +63,7 @@ F_i(z)\ \le\ pF_i(x)+(1-p)F_i(y)\ \le\ pF(x)+(1-p)F(y). \tag{2}
 
 ---
 
-<!-- page 328 -->
+<!-- page 328: 书页 326, §VI.1 -->
 > <span style="color:#7f8c8d;">本页为书页 326，属 VI.1——引入 Hessian（二阶导数矩阵）作为凸性的判据，并说明「双重凸性」（凸函数 + 凸集）如何避免两个孤立极小值；页眉与印页码不译。</span>
 
 **二阶导数矩阵**
@@ -109,7 +109,7 @@ CVX 系统提供了用于「disciplined convex programming（规范凸规划）�
 
 ---
 
-<!-- page 329 -->
+<!-- page 329: 书页 327, §VI.1 -->
 > <span style="color:#7f8c8d;">本页为书页 327，属 VI.1——说明范数是凸函数（单位球是凸集），并给出牛顿法的核心：用 Hessian（黑塞矩阵） 的一阶近似把梯度线性化，推出牛顿步公式；页眉与印页码不译。</span>
 
 **$\ell_1$、$\ell_2$ 与 $\ell_\infty$ 范数**
@@ -156,7 +156,7 @@ F(x_k)+\nabla F(x_k)^T(x-x_k)+\tfrac12(x-x_k)^TH(x_k)(x-x_k). \tag{5}
 
 ---
 
-<!-- page 330 -->
+<!-- page 330: 书页 328, §VI.1 -->
 > <span style="color:#7f8c8d;">本页为书页 328，属 VI.1——牛顿法具有二次收敛性（以 sqrt(2) 数值计算为例），并介绍回溯线搜索作为安全步长策略；页眉与印页码不译。</span>
 
 牛顿法是**二阶**方法：它用到了（$H$ 中的）二阶导数。新的 $x_{k+1}$ 仍会有误差，但该误差与 $x_k$ 的误差的平方成正比：
@@ -199,7 +199,7 @@ x_{k+1}-2=\frac{1}{2x_k}(x_k-2)^2=\frac{1}{2x_k}\|x_k-2\|^2.
 
 ---
 
-<!-- page 331 -->
+<!-- page 331: 书页 329, §VI.1 -->
 > <span style="color:#7f8c8d;">本页为书页 329，属 VI.1——引入非线性最小二乘问题，给出其平方损失误差函数与（加权）正规方程，为下一页的 Levenberg–Marquardt 做铺垫；页眉与印页码不译。</span>
 
 **非线性最小二乘的 Levenberg–Marquardt 方法**
@@ -242,7 +242,7 @@ J^T W J\,p = J^T W y.
 
 ---
 
-<!-- page 332 -->
+<!-- page 332: 书页 330, §VI.1 -->
 > <span style="color:#7f8c8d;">本页为书页 330，属 VI.1——写出非线性情形的梯度（含 Jacobian）、梯度下降与近似牛顿更新，并推导 Levenberg–Marquardt 更新式，辨析它与 Gauss–Newton、真牛顿的关系；页眉与印页码不译。</span>
 
 ```math
@@ -290,7 +290,7 @@ $\lambda=0$ 时它是否恰是牛顿法？很遗憾，我认为不是。回看 (
 
 ---
 
-<!-- page 333 -->
+<!-- page 333: 书页 331, §VI.1 -->
 > <span style="color:#7f8c8d;">本页为书页 331，属 VI.1 的习题集 Problem Set VI.1——围绕凸集/凸函数、凸包、Hessian（黑塞矩阵）、minimax（极小极大） 与凸函数分解设计练习；页眉与印页码不译。</span>
 
 **Problem Set VI.1（习题集 VI.1）**
@@ -340,7 +340,7 @@ H=\begin{bmatrix}
 
 ---
 
-<!-- page 335 -->
+<!-- page 335: 书页 333, §VI.2 -->
 
 VI.2 **Lagrange Multipliers = Derivatives of the Cost**（拉格朗日乘子 = 代价的导数）
 
@@ -397,7 +397,7 @@ F_{\min}=\frac{b^2}{a_1^2+a_2^2}
 
 ---
 
-<!-- page 336 -->
+<!-- page 336: 书页 334, §VI.2 -->
 
 ### 带线性约束的二次型极小化
 
@@ -439,7 +439,7 @@ $L$ 的 $n+m$ 个导数给出 $n+m$ 个方程，用于求解 $\mathbb{R}^n$ 中�
 
 ---
 
-<!-- page 337 -->
+<!-- page 337: 书页 335, §VI.2 -->
 
 请允许我回到方程 (6) 里的那个 “saddle point matrix（鞍点矩阵）”或 “KKT matrix（KKT 矩阵）”：
 
@@ -501,7 +501,7 @@ M=\begin{bmatrix}S&A\\A^T&0\end{bmatrix}\begin{bmatrix}x\\\lambda\end{bmatrix}=\
 
 ---
 
-<!-- page 338 -->
+<!-- page 338: 书页 336, §VI.2 -->
 
 ### 科学与工程中的对偶问题
 
@@ -537,7 +537,7 @@ M=\begin{bmatrix}S&A\\A^T&0\end{bmatrix}\begin{bmatrix}x\\\lambda\end{bmatrix}=\
 
 ---
 
-<!-- page 339 -->
+<!-- page 339: 书页 337, §VI.2 -->
 
 ### Problem Set VI.2（习题集 VI.2）
 
@@ -568,7 +568,7 @@ M=\begin{bmatrix}2&0&1\\0&2&3\\1&3&0\end{bmatrix}
 
 ---
 
-<!-- page 340 -->
+<!-- page 340: 书页 338, §VI.3 -->
 
 ### VI.3 Linear Programming, Game Theory, and Duality（线性规划、博弈论与对偶）
 
@@ -612,7 +612,7 @@ M=\begin{bmatrix}2&0&1\\0&2&3\\1&3&0\end{bmatrix}
 
 ---
 
-<!-- page 341 -->
+<!-- page 341: 书页 339, §VI.3 -->
 
 > <span style="color:#7f8c8d;">本页为书页 339，属 VI.3 开头，回顾单纯形法并正式写出对偶问题、弱对偶与强对偶（minimax 定理）；页眉与印页码不译。</span>
 
@@ -645,7 +645,7 @@ Weak duality（弱对偶）：$y^{T}b=(Ax)^{T}y=x^{T}(A^{T}y)\le x^{T}c=c^{T}x$�
 
 这个最大化问题，是要从 source node（源点）$s$ 向 sink node（汇点）$t$ 发送尽可能大的流量。这个流量又从 $t$ 经一条 capacity（容量） 无限的特边回流到 $s$——画在下一页。对 $y$ 的约束是 Kirchhoff's Current Law（基尔霍夫电流定律）$A^{T}y=0$，以及图上每条边的容量上界 $M_i$。这个例子的妙处在于（对一张小图）你可以凭常识把它解出来。在此过程中，你会顺带发现并解出它的对偶最小化问题——也就是 min cut（最小割）。
 
-<!-- page 342 -->
+<!-- page 342: 书页 340, §VI.3 -->
 
 > <span style="color:#7f8c8d;">本页为书页 340，用一张具体的图演示最大流等于最小割（这里 M=14），并引出二分图匹配（König 定理与 Hall 婚姻定理），最后过渡到二人零和博弈；页眉与印页码不译。</span>
 
@@ -680,7 +680,7 @@ Weak duality（弱对偶）：$y^{T}b=(Ax)^{T}y=x^{T}(A^{T}y)\le x^{T}c=c^{T}x$�
 
 玩家是 X 和 Y。有一个 payoff matrix（收益矩阵）$A$。每一回合，玩家 X 选 $A$ 的一行，玩家 Y 选一列。$A$ 中该行该列处的那个数就是 payoff（收益），然后双方再进入下一回合。
 
-<!-- page 343 -->
+<!-- page 343: 书页 341, §VI.3 -->
 
 > <span style="color:#7f8c8d;">本页为书页 341，用一个 2×3 的小收益矩阵引出 saddle point（鞍点）与 mixed strategy（混合策略），并示范如何算出 X、Y 的最优混合策略及博弈值；页眉与印页码不译。</span>
 
@@ -731,7 +731,7 @@ y_1(\text{column 1}) + y_2(\text{column 2}) + y_3(\text{column 3}) =
 \begin{bmatrix} y_1 + 4y_3 \\ 3y_1 - y_2 + 2y_3 \end{bmatrix}.
 ```
 
-<!-- page 344 -->
+<!-- page 344: 书页 342, §VI.3 -->
 
 > <span style="color:#7f8c8d;">本页为书页 342，完成 Y 的最优混合策略并求出博弈值 2.5，随后介绍 SDP（半定规划）：约束从 flat sides（线性）推广到 curved sides（矩阵半正定），并说明内点法在 SDP 中的优势及强对偶可能失效；页眉与印页码不译。</span>
 
@@ -782,7 +782,7 @@ SDP 还能最小化最大的 singular value（奇异值）——即 $S(x)$ 的 $
 
 SDP 为那些此前看似过难的矩阵问题提供了一套求解方法。
 
-<!-- page 345 -->
+<!-- page 345: 书页 343, §VI.3 -->
 
 > <span style="color:#7f8c8d;">本页为书页 343，是 VI.3 的习题集 Problem Set VI.3（第 1–9 题），内容涵盖弱对偶、求角点、对偶问题、博弈策略、$\ell_1/\ell_2/\ell_\infty$ 范数约束与 SDP 的联系等；页眉与印页码不译。</span>
 
@@ -808,7 +808,7 @@ SDP 为那些此前看似过难的矩阵问题提供了一套求解方法。
 
 > F. Bach, *Duality between subgradient and conditional gradient methods*, SIAM Journal of Optimization 25 (2015) 115–129; arXiv:1211.6302.
 
-<!-- page 346 -->
+<!-- page 346: 书页 344, §VI.3 -->
 
 > <span style="color:#7f8c8d;">本页为书页 344，本页已进入 VI.4 节「Gradient Descent Toward the Minimum」，属另一节内容，此处仅作衔接，主体（梯度下降、导数与梯度定义、ReLU 的例子）不属 VI.3 范围；页眉与印页码不译。</span>
 
@@ -849,7 +849,7 @@ SDP 为那些此前看似过难的矩阵问题提供了一套求解方法。
 
 ---
 
-<!-- page 347 -->
+<!-- page 347: 书页 345, §VI.4 -->
 > <span style="color:#7f8c8d;">本页为书页 345，属 VI.4 引言——由单变量有限差分引入导数与 centered difference（中心差分）；页眉与印页码不译。</span>
 
 VI.4 Gradient Descent Toward the Minimum（梯度下降走向极小点）
@@ -903,7 +903,7 @@ $F=a_1x_1+\cdots+a_nx_n$ 的偏导数是数 $\partial F/\partial x_k=a_k$。
 
 ---
 
-<!-- page 348 -->
+<!-- page 348: 书页 346, §VI.4 -->
 > <span style="color:#7f8c8d;">本页为书页 346，属 VI.4——给出二次型、行列式、对数行列式的梯度例子，奠定梯度向量运算基础；页眉与印页码不译。</span>
 
 **例 2** 对对称矩阵 $S$，$F(x)=x^{T}Sx$ 的梯度是 $\nabla F=2Sx$。
@@ -968,7 +968,7 @@ $L(X)=\log(\det X)$ 的偏导数是
 
 ---
 
-<!-- page 349 -->
+<!-- page 349: 书页 347, §VI.4 -->
 > <span style="color:#7f8c8d;">本页为书页 347，属 VI.4——梯度向量的几何：长度即最陡斜率，最陡方向垂直于 level（等高）方向；页眉与印页码不译。</span>
 
 ### 梯度向量 $\nabla f$ 的几何
@@ -1028,7 +1028,7 @@ $L(X)=\log(\det X)$ 的偏导数是
 
 ---
 
-<!-- page 350 -->
+<!-- page 350: 书页 348, §VI.4 -->
 > <span style="color:#7f8c8d;">本页为书页 348，属 VI.4——指出最速下降的核心困境：最陡方向并不指向碗底，引出 zig-zag（之字形） 之字形模型问题；页眉与印页码不译。</span>
 
 348
@@ -1078,7 +1078,7 @@ f(x_0,y_0)=\frac12(b^2+b)=b\cdot\frac{b+1}{2}
 
 ---
 
-<!-- page 351 -->
+<!-- page 351: 书页 349, §VI.4 -->
 > <span style="color:#7f8c8d;">本页为书页 349，属 VI.4——用 zig-zag（之字形） 例子展示 b 很小时收敛近乎停滞，并正式给出梯度下降步与 linear convergence 线性收敛概念；页眉与印页码不译。</span>
 
 当 $b=1$ 时，你立刻看到一步成功。点 $(x_1,y_1)$ 就是 $(0,0)$。碗完美地呈圆形，$f=\tfrac12(x^2+y^2)$。负梯度方向恰好穿过 $(0,0)$。于是梯度下降的第一步就找到了 $f=0$ 处的那个正确极小点。
@@ -1104,7 +1104,7 @@ f(x_0,y_0)=\frac12(b^2+b)=b\cdot\frac{b+1}{2}
 
 ---
 
-<!-- page 352 -->
+<!-- page 352: 书页 350, §VI.4 -->
 > <span style="color:#7f8c8d;">本页为书页 350，属 VI.4——开始最速下降的收敛性分析，引入强凸与 m/M 比值，导出线性收敛保证；页眉与印页码不译。</span>
 
 350
@@ -1159,7 +1159,7 @@ f(x_{k+1})\ge f(x_k)-\frac{1}{2m}\lVert\nabla f_k\rVert^2 \tag{8}
 
 ---
 
-<!-- page 353 -->
+<!-- page 353: 书页 351, §VI.4 -->
 > <span style="color:#7f8c8d;">本页为书页 351，属 VI.4——引入 backtracking 回溯的非精确线搜索，并给出 momentum 动量（heavy ball 重球）思想；页眉与印页码不译。</span>
 
 ### 非精确线搜索与 Backtracking（回溯）
@@ -1192,7 +1192,7 @@ Boyd 与 Vandenberghe 表明，精确线搜索的收敛分析也推广到这个 
 
 ---
 
-<!-- page 354 -->
+<!-- page 354: 书页 352, §VI.4 -->
 > <span style="color:#7f8c8d;">本页为书页 352，属 VI.4——把动量写成一步系统，类比二阶微分方程化一阶，给出二次模型及其收敛因子的精确解；页眉与印页码不译。</span>
 
 ```math
@@ -1256,7 +1256,7 @@ s=\left(\frac{2}{\sqrt{\lambda_{\max}}+\sqrt{\lambda_{\min}}}\right)^2
 
 ---
 
-<!-- page 355 -->
+<!-- page 355: 书页 353, §VI.4 -->
 > <span style="color:#7f8c8d;">本页为书页 353，属 VI.4——比较普通下降与加速下降的收敛因子，突出 b→√b 的改进，并作编者注与历史类比；页眉与印页码不译。</span>
 
 想想 $2\times2$ 超模型，当 $S$ 有特征值 $\lambda_{\max}=1$ 与 $\lambda_{\min}=b$ 时：
@@ -1299,7 +1299,7 @@ s=\left(\frac{2}{1+\sqrt{b}}\right)^2
 
 ---
 
-<!-- page 356 -->
+<!-- page 356: 书页 354, §VI.4 -->
 > <span style="color:#7f8c8d;">本页为书页 354，属 VI.4——介绍 Nesterov 加速：把梯度求值点前移，导出同样 b→√b 的收敛因子改进；页眉与印页码不译。</span>
 
 354
@@ -1365,7 +1365,7 @@ s=\frac{1}{\lambda_{\max}}
 
 ---
 
-<!-- page 357 -->
+<!-- page 357: 书页 355, §VI.4 -->
 > <span style="color:#7f8c8d;">本页为书页 355，属 VI.4——按难度递增列出待极小化函数的全景：严格凸、凸非严格凸、条件数、Lipschitz 常数、subgradient 次梯度；页眉与印页码不译。</span>
 
 ### 待极小化的函数：全景
@@ -1408,7 +1408,7 @@ f=\frac12(x+y)^2=\frac12\begin{pmatrix}x&y\end{pmatrix}
 
 ---
 
-<!-- page 358 -->
+<!-- page 358: 书页 356, §VI.4 -->
 > <span style="color:#7f8c8d;">本页为书页 356，属 VI.4——给出线性收敛的精确定义，指出非自适应方法收敛到最小范数解，并附参考文献；页眉与印页码不译。</span>
 
 **注**：当误差 $x_k-x^{*}$（到极小点的距离）每步被一个近似常数因子 $C<1$ 缩小时，我们说 linear convergence（线性收敛）：
@@ -1448,7 +1448,7 @@ VI.5 节关于 stochastic gradient descent（随机梯度下降）会回到这�
 
 ---
 
-<!-- page 359 -->
+<!-- page 359: 书页 357, §VI.4 -->
 > <span style="color:#7f8c8d;">本页为书页 357，属 VI.4——约束与 proximal 近端点方法：投影、proximal 映射、投影/近端梯度下降，落到 LASSO 软阈值；页眉与印页码不译。</span>
 
 ### Constraints 与 Proximal Points（约束与近端点）
@@ -1542,7 +1542,7 @@ x_{k+1}=S_{s\lambda}\big(x_k-sA^{T}(Ax_k-b)\big)
 
 ---
 
-<!-- page 361 -->
+<!-- page 361: 书页 359, §VI.5 -->
 
 > <span style="color:#7f8c8d;">本页为书页 359，属 VI.5 开头，说明经典梯度下降的两大困难并引入随机梯度下降的基本思想；页眉与印页码不译。</span>
 
@@ -1574,7 +1574,7 @@ c_{k+1} = c_k - s_k\,\nabla L(c_k).
 
 ---
 
-<!-- page 362 -->
+<!-- page 362: 书页 360, §VI.5 -->
 
 > <span style="color:#7f8c8d;">本页为书页 360，属 VI.5，以 60 次多项式拟合为例说明过拟合与早停，并给出三种损失函数；页眉与印页码不译。</span>
 
@@ -1626,7 +1626,7 @@ L(c)=-\sum_{i}\bigl[Y_i\log \hat{y}_i+(1-Y_i)\log(1-\hat{y}_i)\bigr]
 
 ---
 
-<!-- page 363 -->
+<!-- page 363: 书页 361, §VI.5 -->
 
 > <span style="color:#7f8c8d;">本页为书页 361，属 VI.5，讨论每步一个样本的随机下降、epoch（轮次） 与 semi-convergence（半收敛）；页眉与印页码不译。</span>
 
@@ -1656,7 +1656,7 @@ SGD 的早期步骤往往比 GD 更快地收敛到解 $c^{*}$。这对深度学�
 
 ---
 
-<!-- page 364 -->
+<!-- page 364: 书页 362, §VI.5 -->
 
 > <span style="color:#7f8c8d;">本页为书页 362，属 VI.5，以 $n=1$ 的最小二乘为例严格推导"快启动"区间，并配图 VI.10；页眉与印页码不译。</span>
 
@@ -1698,7 +1698,7 @@ c^{*}=\frac{\sum_{i} a_i b_i}{\sum_{i} a_i^2}. \tag{1}
 
 ---
 
-<!-- page 365 -->
+<!-- page 365: 书页 363, §VI.5 -->
 
 > <span style="color:#7f8c8d;">本页为书页 363，属 VI.5，说明随机 Kaczmarz 就是 $Ac=b$ 的 SGD，并列出相关文献；页眉与印页码不译。</span>
 
@@ -1728,7 +1728,7 @@ c_{k+1}=c_k-\frac{a_i^{\mathsf T}c_k-b_i}{\|a_i\|^2}\,a_i. \tag{3}
 
 ---
 
-<!-- page 366 -->
+<!-- page 366: 书页 364, §VI.5 -->
 
 > <span style="color:#7f8c8d;">本页为书页 364，属 VI.5，推导随机 Kaczmarz 的投影误差公式与 Strohmer–Vershynin 期望误差界，并配图 VI.11；页眉与印页码不译。</span>
 
@@ -1765,7 +1765,7 @@ c_{k+1}-c^{*}=\Bigl(I-\frac{a_i a_i^{\mathsf T}}{\|a_i\|^2}\Bigr)(c_k-c^{*}). \t
 
 ---
 
-<!-- page 367 -->
+<!-- page 367: 书页 365, §VI.5 -->
 
 > <span style="color:#7f8c8d;">本页为书页 365，属 VI.5，给出 SGD 的期望收敛证明（Sra 定理）与随机权重平均 SWA；页眉与印页码不译。</span>
 
@@ -1825,7 +1825,7 @@ P. Izmailov, D. Podoprikhin, T. Garipov, D. Vetrov, A. Gordon Wilson, *Averaging
 
 ---
 
-<!-- page 368 -->
+<!-- page 368: 书页 366, §VI.5 -->
 
 > <span style="color:#7f8c8d;">本页为书页 366，属 VI.5，介绍利用历史梯度的自适应方法 ADAGRAD 与 ADAM 的递推式；页眉与印页码不译。</span>
 
@@ -1873,7 +1873,7 @@ s_k=\beta s_{k-1}+(1-\beta)\|\nabla L(c_k)\|^2,\qquad D_k=\delta D_{k-1}+(1-\del
 
 ---
 
-<!-- page 369 -->
+<!-- page 369: 书页 367, §VI.5 -->
 
 > <span style="color:#7f8c8d;">本页为书页 367，属 VI.5，讨论 ADAM 的缺陷与 YOGI，并列出参考文献、收束全章；页眉与印页码不译。</span>
 
@@ -1901,7 +1901,7 @@ ADAM 在实践中非常流行（本文写于 2018 年）。但若干作者指出
 
 ---
 
-<!-- page 370 -->
+<!-- page 370: 书页 368, §VI.5 -->
 
 > <span style="color:#7f8c8d;">本页为书页 368，属 VI.5，讨论泛化为何有效及随机打乱输入实验，并联系到 CT 成像中的 Kaczmarz；页眉与印页码不译。</span>
 
@@ -1925,7 +1925,7 @@ Kaczmarz 的一个关键性质是它在早期迭代中的快速成功。这在 t
 
 ---
 
-<!-- page 371 -->
+<!-- page 371: 书页 369, §VI.5 -->
 
 > <span style="color:#7f8c8d;">本页为书页 369，属 VI.5，为全章习题集 VI.5（共 7 题）；页眉与印页码不译。</span>
 

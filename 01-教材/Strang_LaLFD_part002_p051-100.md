@@ -1222,7 +1222,7 @@ A = U\Sigma V^T =
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
 > 
-> **核心机制：式 (14) 不是新假设，它是 SVD 定理 $A=U\Sigma V^T$ 在 $2\times2$ 的显式展开。** 其中 $U$ 是输出侧的 rotation matrix（旋转矩阵），$V$ 是输入侧的 rotation matrix（旋转矩阵），所以 $\theta$ 是 $U$ 的角、$\varphi$ 是 $V$ 的角。主文本先证 SVD 存在，再在 $2\times2$ 把两个 orthogonal matrix（正交矩阵）写成显式的三角函数形式，目的是把「旋转—拉伸—旋转」画出来。下面把每一步写成可验算的形式，并给出四个等参量之间的全部等式关系。
+> **核心机制：式 (14) 不是新假设，它是 SVD 定理 $A=U\Sigma V^T$ 在 $2\times2$ 的显式展开。** 其中 $U$ 是输出侧的 rotation matrix（旋转矩阵），$V$ 是输入侧的 rotation matrix（旋转矩阵），所以 $\theta$ 是 $U$ 的角、$\varphi$ 是 $V$ 的角。主文本先证 SVD 存在，再在 $2\times2$ 把两个 orthogonal matrix（正交矩阵）写成显式的三角函数形式，目的是把「旋转—拉伸—旋转」画出来。下面把每一步写成可验算的形式，并给出四个参量之间的全部等式关系。
 > 
 > **第一性原理：正交性把四个分量压成一个角。** $2\times2$ 的 orthogonal matrix（正交矩阵）有四个分量，约束 $Q^TQ=I$ 给出三个独立方程，只剩 1 个自由度；在 $\det=+1$ 的那个分支上，这唯一的自由度就是角度，参数化唯一：
 > 
@@ -1232,7 +1232,7 @@ A = U\Sigma V^T =
 > 
 > 这就是式 (14) 里 $U$ 与 $V$ 长那样的全部理由——行列式为 $+1$ 的 $2\times2$ orthogonal matrix（正交矩阵）没有第二种写法。
 > 
-> **乘开：四组等式（这就是「参数之间的等式」的完整清单）。** 先算 $U\Sigma$ 再右乘 $R(\varphi)^T$，得到四个分量，再用积化和差重排：
+> **乘开：四组等式（这就是「参数之间的等式」的完整清单）。** 本节按主文本的约定假定 $\det A>0$：式 (14) 两边都是 rotation matrix（旋转矩阵），$\det U=\det V=1$，于是 $\det A=\sigma_1\sigma_2>0$。若 $\det A<0$，同一乘开过程给出的是**带符号**的 $\sigma_2<0$，等价于把 $V$ 的第二列取反、让 $V$ 变成 reflection（反射）；把符号并回 $V$ 之后 $\sigma_i$ 仍取绝对值。先算 $U\Sigma$ 再右乘 $R(\varphi)^T$，得到四个分量，再用 product-to-sum formula（积化和差）重排：
 > 
 > ```math
 > \begin{aligned}
@@ -1245,7 +1245,7 @@ A = U\Sigma V^T =
 > 
 > 结构一眼可读：真正的自变量是 $\theta+\varphi$ 与 $\theta-\varphi$ 两个组合量，$\theta$ 与 $\varphi$ 本身不单独出现——$a+d$ 与 $b-c$ 只由两角之差控制，$a-d$ 与 $b+c$ 只由两角之和控制。
 > 
-> **反解：4 个方程、4 个未知数，解唯一。** 由上四式读出两个平方和，再开方：
+> **反解：4 个方程、4 个未知数。** 由上四式读出两个平方和，再开方：
 > 
 > ```math
 > \sigma_{1,2}=\frac{\sqrt{(a+d)^2+(b-c)^2}\pm\sqrt{(a-d)^2+(b+c)^2}}{2}
@@ -1255,17 +1255,17 @@ A = U\Sigma V^T =
 > \theta+\varphi=\operatorname{atan2}(b+c,\ a-d),\qquad \theta-\varphi=\operatorname{atan2}(c-b,\ a+d)
 > ```
 > 
-> 两式相加减半得 $\theta$、相减减半得 $\varphi$。所以式 (14) 不只是一句「可以写成」，它是可解且解唯一的：给定 $a,b,c,d$，四个参量被定死（约定 $\sigma_1\ge\sigma_2\ge0$，角度取模 $\pi$ 的代表）。
+> 两式相加再除以 2 得 $\theta$，相减再除以 2 得 $\varphi$。在 $\det A>0$ 的前提下 $\sigma_1\ge\sigma_2\ge0$ 自动满足，四个参量被定死到只差一个离散自由度：$(\theta,\varphi)$ 同时加 $\pi$ 给的是同一个 $A$（因为 $R(\theta+\pi)=-R(\theta)$，两个负号抵消），等价于 $\theta\pm\varphi$ 各取模 $2\pi$ 的代表。
 > 
-> **三个与角度无关的恒等式。** $determinant$（行列式）与 $Frobenius norm$（弗罗贝尼乌斯范数）各给一条，再加对称特例一条，这就是这套参数化全部的约束：
+> **三个与角度无关的恒等式。** 在 $\det A>0$ 下，determinant（行列式）与 Frobenius norm（弗罗贝尼乌斯范数）各给一条，再加对称特例一条：
 > 
 > ```math
-> \sigma_1\sigma_2=|\det A|,\qquad \sigma_1^2+\sigma_2^2=a^2+b^2+c^2+d^2=\|A\|_F^2,\qquad A=S=S^T\Rightarrow\theta=\varphi
+> \sigma_1\sigma_2=|\det A|,\qquad \sigma_1^2+\sigma_2^2=a^2+b^2+c^2+d^2=\|A\|_F^2
 > ```
 > 
-> 第一条是几何的：orthogonal matrix（正交矩阵）只旋转、不改面积（$|\det R|=1$），面积缩放率全部由 $\Sigma$ 承担。第二条来自 $Frobenius norm$（弗罗贝尼乌斯范数）在正交变换下的不变性。第三条是前一条注已经证过的对称特例。
+> 第一条是几何的：orthogonal matrix（正交矩阵）只旋转、不改面积（$|\det R|=1$），面积缩放率全部由 $\Sigma$ 承担。第二条来自 Frobenius norm（弗罗贝尼乌斯范数）在正交变换下的不变性。再加对称特例——**仅当两个 eigenvalue（特征值）都为正时**才有 $\theta=\varphi$；有负 eigenvalue（特征值）时见注 9 补二。
 > 
-> **思想实验（可当场复核）。** 取教材 Example 1 的 $A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$，上面那套闭式公式给出：
+> **思想实验（可当场复核）。** 取教材 Example 1 的 $A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$（$\det A=15>0$），上面那套闭式公式给出：
 > 
 > ```
 > sigma1=6.708204  (教材 3*sqrt5=6.708204)
@@ -1274,13 +1274,13 @@ A = U\Sigma V^T =
 > 重建残差 = 2.52e-16 ;  sigma1*sigma2 = 15.0 = |det A|
 > ```
 > 
-> 两个角都有具体落点：$\varphi=45^\circ$ 正是 $A^TA$ 主 $eigenvector$（特征向量）$(1,1)/\sqrt2$ 的方向（$v_1=(\cos\varphi,\sin\varphi)$），$\theta=71.565^\circ$ 正是 $u_1=(0.3162,0.9487)$ 的方向。**$\varphi$ 是 right singular vector（右奇异向量）的朝向，$\theta$ 是 left singular vector（左奇异向量）的朝向**——两者一般不等，这正是 $U\ne V$ 的几何含义。另取 200 个随机 $2\times2$ 矩阵代入那四组等式，最大误差小于 $10^{-9}$，全部成立。
+> 两个角都有具体落点：$\varphi=45^\circ$ 正是 $A^TA$ 主 eigenvector（特征向量）$(1,1)/\sqrt2$ 的方向（$v_1=(\cos\varphi,\sin\varphi)$），$\theta=71.565^\circ$ 正是 $u_1=(0.3162,0.9487)$ 的方向。**$\varphi$ 是 right singular vector（右奇异向量）的朝向，$\theta$ 是 left singular vector（左奇异向量）的朝向**——两者一般不等，这正是 $U\ne V$ 的几何含义。另取 200 个 $\det>0$ 的随机 $2\times2$ 矩阵代入那四组等式，最大误差小于 $10^{-9}$，全部成立。
 > 
-> **一个可核验的视角：退化边界。** 若 $\sigma_1=\sigma_2$（矩阵是某个 orthogonal matrix（正交矩阵）的标量倍），四组等式里 $\sigma_1-\sigma_2=0$，只剩 $\theta-\varphi$ 被固定，两角之和完全自由：$B=2R(36.87^\circ)$ 的 singular value（奇异值）是 $(2,2)$，闭式解给出 $\theta=26.57^\circ,\varphi=-26.57^\circ$——这只是 $\operatorname{atan2}$ 的一个代表，两角可任意重分配只要差不变。与 `diag(1,1,5)` 的重根、$S=2I$ 的角度任意是同一个现象：**参数计数只在非退化点成立。**
+> **一个可核验的视角：退化边界。** 若 $\sigma_1=\sigma_2$（矩阵是某个 orthogonal matrix（正交矩阵）的标量倍），四组等式里 $\sigma_1-\sigma_2=0$，只剩 $\theta-\varphi$ 被固定，两角之和完全自由：取 $B=2R(53.13^\circ)=\begin{bmatrix}1.2&-1.6\\1.6&1.2\end{bmatrix}$，它的 singular value（奇异值）是 $(2,2)$，闭式解给出 $\theta=26.57^\circ,\varphi=-26.57^\circ$（$\theta-\varphi=53.13^\circ$）——这只是 $\operatorname{atan2}$ 的一个代表，两角可任意重分配只要差不变。同理 $S=2I$ 时任何旋转都给出同一个矩阵，参数计数从 3 掉到 2。**参数计数只在非退化点成立。**
 > 
-> **跨课程连接。** 四组等式的结构是 6.042J 里「双射存在 ⟺ 两边等势」的连续版本：$(a,b,c,d)$ 与 $(\theta,\varphi,\sigma_1,\sigma_2)$ 都是 4 维，所以双射可能存在；乘开后的等式就是构造那张双射的显式公式。与 Boyd 的语言对照：$b=c$ 是一个 equality constraint（等式约束），每加一个独立 equality constraint（等式约束），可行集维数减一——同一套计数规则，只是那里作用在 $\theta$ 与 $\varphi$ 上而不是作用在 $a,b,c,d$ 上。算法侧，CLRS 里「解 $n$ 个方程定 $n$ 个未知数」在这里是一个可以闭式写出的实例，不需要迭代。
+> **跨课程连接。** 四组等式的结构是 6.042J 里「双射存在 ⟺ 两边等势」的连续版本：$(a,b,c,d)$ 与 $(\theta,\varphi,\sigma_1,\sigma_2)$ 都是 4 维，所以映射可能存在；乘开后的等式就是构造这张映射的显式公式，只是它到 $(\theta,\varphi)$ 的各加 $\pi$ 为止是**局部双射**，商掉那个离散自由度后才是双射。与 Boyd 的语言对照：$b=c$ 是一个 equality constraint（等式约束），每加一个独立 equality constraint（等式约束），可行集维数减一——同一套计数规则，只是那里作用在 $\theta$ 与 $\varphi$ 上。算法侧，CLRS 里「解 $n$ 个方程定 $n$ 个未知数」在这里是一个可以闭式写出的实例，不需要迭代。
 > 
-> **一句话收束：** 式 (14) 是 SVD 在二维的显式坐标化——两个角分别管输入基与输出基的朝向，两个 $\sigma$ 管长度；四组等式把这六个量两两锁死。
+> **一句话收束：** 式 (14) 是 SVD 在二维的显式坐标化——两个角分别管输入基与输出基的朝向，两个 $\sigma$ 管长度；四组等式把这四个参量（连同 $a,b,c,d$ 的两个组合量 $\theta\pm\varphi$）一一锁死。
 
 ## 注 9 补二 — 对称矩阵为什么恰好少一个参数（答上方问句；与注 9 的极分解一段对照阅读）
 
@@ -1298,9 +1298,9 @@ A = U\Sigma V^T =
 > \text{存在}\ \lambda_i<0:\quad S=(QD)\Sigma Q^T=U\Sigma V^T,\quad U=QD,\ V=Q
 > ```
 > 
-> 第二式里 $\sigma_i=|\lambda_i|$、$D=\operatorname{diag}(\operatorname{sign}\lambda_i)$。$D$ 的元素只能取 $\pm1$，是**离散符号**，不占连续自由度。所以无论 eigenvalue（特征值）正负，连续参数始终是三个：$\theta$、$\sigma_1$、$\sigma_2$。
+> 第二式里 $\sigma_i=|\lambda_i|$、$D=\operatorname{diag}(\operatorname{sign}\lambda_i)$，且 $\lambda$ 与 $\sigma$ 都按同一顺序降序排列。$D$ 的元素只能取 $\pm1$，是**离散符号**，不占连续自由度。所以无论 eigenvalue（特征值）正负，连续参数始终是三个：$\theta$、$\sigma_1$、$\sigma_2$。
 > 
-> 注意这里有一个容易踩的坑：主文本说「保持行列式为正以避免反射」，那是针对一般矩阵的约定；对含负 eigenvalue（特征值）的 symmetric matrix（对称矩阵），$U$ 或 $V$ 之一必然是 reflection（反射，$\det=-1$），这个 reflection（反射）是**被迫**的、不是可选的。
+> 注意这里有一个容易踩的坑：主文本说「保持行列式为正以避免反射」，那是针对一般矩阵的约定；对含负 eigenvalue（特征值）的 symmetric matrix（对称矩阵），**当负 eigenvalue（特征值）的个数为奇数时**，$U$ 或 $V$ 之一必然是 reflection（反射，$\det=-1$），这个 reflection（反射）是**被迫**的，不是可选的。个数为偶数时两个负号相消，例如 $S=\operatorname{diag}(-1,-3)$ 可以取 $U=I$、$\Sigma=\operatorname{diag}(1,3)$、$V=-I$，两边行列式都是 $+1$。
 > 
 > **思想实验（可当场复核）。** 取 $S=\begin{bmatrix}3&1\\1&3\end{bmatrix}$：三个数是 $a=d=3$、$b=c=1$。它的 spectral decomposition（谱分解）给出 $\lambda_1=4$、$\lambda_2=2$，且 $Q$ 是 $45^\circ$ 的 rotation matrix（旋转矩阵）：
 > 
@@ -1313,19 +1313,19 @@ A = U\Sigma V^T =
 > ```
 > S = [[3,1],[1,3]]
 > eigenvalues: [2. 4.]
-> U - V 的最大差: 0.0            <- theta == phi，一个角
+> U - V 的最大差: 2.2e-16     <- theta == phi，一个角
 > S = U Sigma V^T ?  True
 > ```
 > 
-> 再取一个带负 eigenvalue（特征值）的 $S=\begin{bmatrix}1&2\\2&1\end{bmatrix}$，$\lambda=(3,-1)$、$\sigma=(3,1)$：此时 $V=Q$ 是 rotation matrix（旋转矩阵），$U=Q\cdot\operatorname{diag}(-1,1)$ 含 reflection（反射），但 $U^TU$ 仍是 $I$、$U\Sigma V^T$ 仍等于 $S$。连续参数仍然只有三个，负号全部被那个 $\pm1$ 对角矩阵吸收掉了。
+> 再取一个含负 eigenvalue（特征值）的 $S=\begin{bmatrix}1&2\\2&1\end{bmatrix}$：$\lambda=(3,-1)$（降序），于是 $\sigma=(3,1)$、$D=\operatorname{diag}(1,-1)$、$Q=R(45^\circ)$。此时 $V=Q$ 是 rotation matrix（旋转矩阵），$U=QD=\begin{bmatrix}0.707&0.707\\0.707&-0.707\end{bmatrix}$ 含 reflection（反射，$\det=-1$），但 $U^TU$ 仍是 $I$、$U\Sigma V^T$ 仍等于 $S$。连续参数仍然只有三个，负号全部被那个 $\pm1$ 对角矩阵吸收掉了。
 > 
-> **一个可核验的视角：三个数 ↔ 三个数的显式双射。** 给定 $S=\begin{bmatrix}a&b\\b&d\end{bmatrix}$，三个参数可以闭式写出：
+> **一个可核验的视角：三个数 ↔ 三个数的显式映射。** 给定 $S=\begin{bmatrix}a&b\\b&d\end{bmatrix}$，三个参数可以闭式写出：
 > 
 > ```math
 > \tan 2\theta=\frac{2b}{a-d},\qquad \lambda_{1,2}=\frac{a+d}{2}\pm\sqrt{\left(\frac{a-d}{2}\right)^2+b^2},\qquad \sigma_i=|\lambda_i|
 > ```
 > 
-> $(a,b,d)$ 与 $(\theta,\sigma_1,\sigma_2)$ 在非退化点上一一对应，这就是「3 个参数」的确切含义。两个集合分别看作 3 维的流形，SVD 在 symmetric matrix（对称矩阵）那张子流形上给出的是一张 3 维到 3 维的双射；一般矩阵那张是 4 维到 4 维。**维数差 1，差的就是 $\varphi-\theta$ 这个相对角度。**
+> $(a,b,d)$ 与 $(\theta,\sigma_1,\sigma_2)$ 在非退化点上一一对应，这就是「3 个参数」的确切含义。两个集合分别看作 3 维的 manifold（流形），SVD 在 symmetric matrix（对称矩阵）那张子流形上给出的是一张 3 维到 3 维的**局部双射**（$\theta$ 与 $\theta+\pi$ 给同一张 $S$，商掉这个离散自由度后才是双射）；一般矩阵那张是 4 维到 4 维。**维数差 1，差的就是 $\varphi-\theta$ 这个相对角度。**
 > 
 > **退化边界（非例子）：$S=2I$ 时三个参数塌成两个。** 这里 $a=d=2$、$b=0$，任何 rotation matrix（旋转矩阵）都满足 $S=R(\theta)\cdot 2I\cdot R(\theta)^T$：
 > 
@@ -1333,9 +1333,9 @@ A = U\Sigma V^T =
 > theta=0.0 : True      theta=0.3 : True      theta=1.0 : True
 > ```
 > 
-> 角度完全自由，参数计数从 3 掉到 2。所以「symmetric matrix（对称矩阵）有 3 个参数」是**一般位置（generic）**的说法，在重 eigenvalue（特征值）处失效——那里的 stabilizer（稳定子）变大了。同一个现象在 SVD 一侧就是 $\sigma_1=\sigma_2$ 时 $U$ 与 $V$ 可以整体一起转一个角而 $A$ 不变；这也正是前面 `diag(1,1,5)` 那个例子讨论的重根问题在参数层面的投影。
+> 角度完全自由，参数计数从 3 掉到 2。所以「symmetric matrix（对称矩阵）有 3 个参数」是**一般位置（generic）**的说法，在重 eigenvalue（特征值）处失效——那里的 stabilizer（稳定子）变大了。同一个现象在 SVD 一侧就是 $\sigma_1=\sigma_2$ 时 $U$ 与 $V$ 可以整体一起转一个角而 $A$ 不变。
 > 
-> **跨课程连接。** 这与 6.042J 的计数论证同构：两个集合等势就给双射，这里两个参数空间都是 3 维，于是存在双射；退化点上双射断开，是因为约束变强、维数塌了。与 Boyd 的语言对照：$b=c$ 是一个 equality constraint（等式约束），每加一个独立 equality constraint（等式约束），可行集维数减一——计数的规则完全相同。想要一眼看到这个自由度在几何上是什么，就回到注 9 的 polar decomposition（极分解）：$S=QP$ 中 $P$ 是对称正定矩阵、$Q$ 是 orthogonal matrix（正交矩阵），且 $QP=PQ$，两者共享 eigenvector（特征向量），所以「输入侧旋转」与「输出侧旋转」必须是同一个——一般矩阵没有这条交换性，两个 rotation matrix（旋转矩阵）才得以独立。
+> **跨课程连接。** 这与 6.042J 的计数论证同构：两个集合等势就给双射，这里两个参数空间都是 3 维，于是映射可能存在；退化点上映射断开，是因为约束变强、维数塌了。想要一眼看到这个自由度在几何上是什么，就回到注 9 的 polar decomposition（极分解）：$S=QP$ 中 $P$ 是 symmetric positive definite matrix（对称正定矩阵）、$Q$ 是 orthogonal matrix（正交矩阵），且 $QP=PQ$，两者共享 eigenvector（特征向量），所以「输入侧旋转」与「输出侧旋转」必须是同一个——一般矩阵没有这条交换性，两个 rotation matrix（旋转矩阵）才得以独立。
 > 
 > **一句话收束：** 对称性把输入基与输出基焊成同一组，两个 rotation matrix（旋转矩阵）的角度因此少一个；剩下的三个是「一个朝向 + 两个长度」。
 

@@ -711,7 +711,7 @@ SVD $A=U\Sigma V^T$ 是类似的思想，当 singular value（奇异值）$\sigm
 > 
 > 第一问：同一个 $A$、许多个 $b$，要反复解 $Ax=b$，用 $A=LU$。一次 elimination（消元）花 $n^{3}/3$ 次乘加，之后每个 $b$ 只要两次 triangular solve（三角回代），各约 $n^{2}$ 步。取 $n=1000$，前者 $3.33\times10^{8}$，后者 $2\times10^{6}$，差两个数量级——这就是"分解一次、复用多次"的全部算术理由。直接算 $A^{-1}$ 再乘 $b$ 走的是 $n^{3}$ 量级，且 $A^{-1}$ 通常是稠密的，是教科书里最贵的坏习惯。
 > 
-> 第二问：least squares（最小二乘）$\min\|Ax-b\|$，用 $A=QR$。原因是 condition number（条件数）会被平方：取 $A=\begin{bmatrix}1&2&3\2&5&7\3&7&8\end{bmatrix}$（对称，$\det A=-2$），实测 $\operatorname{cond}(A)=83.41$，而 $\operatorname{cond}(A^{T}A)=6957.52$，正好是 $83.41^{2}$。走 normal equation（正规方程）$A^{T}Ax=A^{T}b$ 等于先把误差放大八十多倍再交给求解器；$Q^{T}Q=I$ 让 $R$ 承接几何信息而不放大它。
+> 第二问：least squares（最小二乘）$\min\|Ax-b\|$，用 $A=QR$。原因是 condition number（条件数）会被平方：取 $A=\begin{bmatrix}1&2&3\\2&5&7\\3&7&8\end{bmatrix}$（对称，$\det A=-2$），实测 $\operatorname{cond}(A)=83.41$，而 $\operatorname{cond}(A^{T}A)=6957.52$，正好是 $83.41^{2}$。走 normal equation（正规方程）$A^{T}Ax=A^{T}b$ 等于先把误差放大八十多倍再交给求解器；$Q^{T}Q=I$ 让 $R$ 承接几何信息而不放大它。
 > 
 > 第三问：判断正定、算矩阵幂、解 differential equation（微分方程），用 $S=Q\Lambda Q^{T}$。它只对 symmetric matrix（对称矩阵）成立：此时 eigenvalue（特征值）全实、eigenvector（特征向量）互相 orthogonal（正交），$Q^{-1}$ 就是 $Q^{T}$，一次转置代替求逆。上面那个 $A$ 恰好对称，实测 eigenvalue（特征值）为 $-0.781895$、$0.175117$、$14.606778$；把 $A$ 连乘五次，eigenvalue（特征值）精确等于各自五次方，最大那个是 $14.606778^{5}=664924.29$。这就是"幂等于对角元的幂"的机制。
 > 

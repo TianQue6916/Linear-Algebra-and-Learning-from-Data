@@ -115,9 +115,9 @@ $S_\lambda$ 是 soft thresholding（软阈值），它显示了式（7）中惩�
 ```math
 \boxed{
 \begin{array}{ll}
-\textbf{1. Minimize over } R \ (n \times r) & \|A - CR^T\|_F^2 + \lambda \|R\|_F^2 \hfill (9) \\
+\textbf{1. Minimize over } R \ (n \times r) & \|A - CR^T\|_F^2 + \lambda \|R\|_F^2 \quad (9) \\
 \textbf{2. Compute this SVD } RD = U\Sigma V^T & \text{Set } D = \sqrt{\Sigma} \text{ and } R_{\text{new}} = VD \\
-\textbf{3. Minimize over } C \ (m \times r) & \|A - CR^T\|_F^2 + \lambda \|C\|_F^2 \hfill (10) \\
+\textbf{3. Minimize over } C \ (m \times r) & \|A - CR^T\|_F^2 + \lambda \|C\|_F^2 \quad (10) \\
 \textbf{4. Compute this SVD } CD = U\Sigma V^T & \text{Set } D = \sqrt{\Sigma} \text{ and } C_{\text{new}} = UD
 \end{array} }
 ```

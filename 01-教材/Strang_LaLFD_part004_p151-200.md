@@ -2957,8 +2957,8 @@ L_{\rho}(x, z, y) = f(x) + g(z) + y^{T}\left(Ax + By − c\right) + \frac{1}{2}\
 
 ```math
 \begin{aligned}
-\boldsymbol{0} = \nabla f(\boldsymbol{x}^{*}) + A^{\mathrm{T}}\boldsymbol{y}^{*} \qquad & \boldsymbol{0} \in \partial f(\boldsymbol{x}^{*}) + A^{\mathrm{T}}\boldsymbol{y}^{*} \tag{19} \\
-\boldsymbol{0} = \nabla g(\boldsymbol{z}^{*}) + B^{\mathrm{T}}\boldsymbol{y}^{*} \qquad & \boldsymbol{0} \in \partial g(\boldsymbol{z}^{*}) + B^{\mathrm{T}}\boldsymbol{y}^{*} \tag{20} \\
+\boldsymbol{0} = \nabla f(\boldsymbol{x}^{*}) + A^{\mathrm{T}}\boldsymbol{y}^{*} \qquad & \boldsymbol{0} \in \partial f(\boldsymbol{x}^{*}) + A^{\mathrm{T}}\boldsymbol{y}^{*} \quad (19) \\
+\boldsymbol{0} = \nabla g(\boldsymbol{z}^{*}) + B^{\mathrm{T}}\boldsymbol{y}^{*} \qquad & \boldsymbol{0} \in \partial g(\boldsymbol{z}^{*}) + B^{\mathrm{T}}\boldsymbol{y}^{*} \quad (20) \\
 \text{Gradients } \nabla f \text{ and } \nabla g \qquad & \text{Subdifferentials } \partial f \text{ and } \partial g
 \end{aligned}
 ```
@@ -3238,9 +3238,9 @@ Douglas-Rachford 与 Peaceman-Rachford 改进了它们：用加入 $\alpha I$ �
 
 ```math
 \begin{aligned}
-\textbf{ADMM} \qquad \boldsymbol{x}_{k+1} &= (\partial F_2 + \alpha I)^{-1} (\alpha \boldsymbol{z}_k − \alpha \boldsymbol{u}_k) \tag{28a} \\
-\boldsymbol{z}_{k+1} &= (\partial F_1 + \alpha I)^{-1} (\alpha \boldsymbol{x}_{k+1} + \alpha \boldsymbol{u}_k) \tag{28b} \\
-\boldsymbol{u}_{k+1} &= \boldsymbol{u}_k + \boldsymbol{x}_{k+1} − \boldsymbol{z}_{k+1} \tag{28c}
+\textbf{ADMM} \qquad \boldsymbol{x}_{k+1} &= (\partial F_2 + \alpha I)^{-1} (\alpha \boldsymbol{z}_k − \alpha \boldsymbol{u}_k) \quad (28a) \\
+\boldsymbol{z}_{k+1} &= (\partial F_1 + \alpha I)^{-1} (\alpha \boldsymbol{x}_{k+1} + \alpha \boldsymbol{u}_k) \quad (28b) \\
+\boldsymbol{u}_{k+1} &= \boldsymbol{u}_k + \boldsymbol{x}_{k+1} − \boldsymbol{z}_{k+1} \quad (28c)
 \end{aligned}
 ```
 

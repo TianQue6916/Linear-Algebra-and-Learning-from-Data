@@ -1218,6 +1218,68 @@ A = U\Sigma V^T =
 
 <span style="color:#2471a3;">**[note]**</span> 如果矩阵是 symmetric（对称）的，则 $b = c$，此时它只有 3 个（而非 4 个）参数。那么对对称矩阵 $S$，四个数 $\theta, \varphi, \sigma_1, \sigma_2$ 是如何缩减为 3 个的？
 
+## 注 9 补 — 对称矩阵为什么恰好少一个参数（答上方问句；与注 9 的极分解一段对照阅读）
+
+> <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
+> 
+> **核心机制：被消掉的那一维，就是 $U$ 与 $V$ 之间的相对旋转。** 式 (14) 把 $2\times2$ 可逆矩阵写成「旋转 $\theta$ × 拉伸 $\sigma_1,\sigma_2$ × 旋转 $\varphi$」，四个连续参数。一般矩阵的输入基与输出基各转各的，$\theta$ 与 $\varphi$ 互相独立；而对称矩阵的输入基与输出基是**同一组特征向量**，两个角被焊成一个，于是 $4\to 3$：剩下 $\theta,\sigma_1,\sigma_2$。这就是主文本那个问句的完整回答，下面把每一步写成可验算的形式。
+> 
+> **第一步：数数。** $2\times2$ 矩阵由 $a,b,c,d$ 四个数决定；对称约束 $b=c$ 是一个线性等式，把 4 维切掉 1 维，得 3 维。但这一步只说明「少了什么」，没说明「少的是哪个自由度」——$b=c$ 也可以被读成对 $\theta,\varphi,\sigma_1,\sigma_2$ 的某个约束，必须再走一步才定位得到。
+> 
+> **第二步：SVD 的四个参数从哪来。** $U$ 是旋转角 $\theta$（$O(2)$ 的每个连通分支都只有 1 维，另加一个 $\det=\pm1$ 的离散选择），$V$ 是旋转角 $\varphi$，$\Sigma=\operatorname{diag}(\sigma_1,\sigma_2)$ 给两个拉伸。四个连续参数。这不是巧合：可逆 $2\times2$ 矩阵的集合 $GL(2,\mathbb{R})$ 本身就是四维的，SVD 只是换了一组四维坐标。
+> 
+> **第三步：谱定理把两个角焊死。** 对称矩阵有实特征值、正交特征向量：$S=Q\Lambda Q^T$，$Q$ 是一个旋转（记其角为 $\theta$）。把它硬写成 SVD 的形状：
+> 
+> 若两个特征值都为正，取 $\Sigma=\Lambda$、$U=V=Q$，立刻得到
+> 
+> $$S=(Q)(\Lambda)(Q)^T=U\Sigma V^T,\qquad \theta=\varphi$$
+> 
+> 若某个特征值 $\lambda_i<0$，则 $\sigma_i=|\lambda_i|$，令 $D=\operatorname{diag}(\operatorname{sign}\lambda_i)$、$\Sigma=D\Lambda$，就有
+> 
+> $$S=(QD)\Sigma Q^T=U\Sigma V^T,\qquad U=QD,\ V=Q$$
+> 
+> $D$ 的元素只能取 $\pm1$，是**离散符号**，不占连续自由度。所以无论特征值正负，连续参数始终是三个：$\theta$、$\sigma_1$、$\sigma_2$。注意这里还有一个容易踩的坑：主文本说「保持行列式为正以避免反射」，那是针对一般矩阵的约定；对含负特征值的对称矩阵，$U$ 或 $V$ 之一必然是反射（$\det=-1$），这个反射是**被迫**的，不是可选的。
+> 
+> **思想实验（可当场复核）。** 取 $S=\begin{bmatrix}3&1\\1&3\end{bmatrix}$：$b=c=1$，是 3 个数。它的谱分解给出
+> 
+> $$\lambda_1=4,\ \lambda_2=2,\qquad Q=R(45^\circ)=\frac{1}{\sqrt2}\begin{bmatrix}1&-1\\1&1\end{bmatrix}$$
+> 
+> 于是 $\sigma_1=4,\ \sigma_2=2,\ \theta=\varphi=45^\circ$，四个参数里 $\theta$ 与 $\varphi$ 撞在一起，只剩三个独立的。验算 $U\Sigma V^T$：
+> 
+> ```
+> S = [[3,1],[1,3]]
+> eigenvalues: [2. 4.]
+> U - V 的最大差: 0.0            <- theta == phi，一个角
+> S = U Sigma V^T ?  True
+> ```
+> 
+> 再取一个带负特征值的：$S=\begin{bmatrix}1&2\\2&1\end{bmatrix}$，$\lambda=(3,-1)$，$\sigma=(3,1)$。此时 $V=Q$ 是旋转、$U=Q\cdot\operatorname{diag}(-1,1)$ 含反射：
+> 
+> ```
+> eigenvalues: [-1.  3.]
+> U2^T U2 仍是 I；S2 = U2 Sigma V^T ?  True
+> ```
+> 
+> 连续参数仍然只有 $\theta,\sigma_1,\sigma_2$ 三个——负号全部被那个 $\pm1$ 对角矩阵吸收掉了。
+> 
+> **一个可核验的视角：三个数 ↔ 三个数的显式双射。** 给定 $S=\begin{bmatrix}a&b\\b&d\end{bmatrix}$，三个参数可以闭式写出：
+> 
+> $$\tan 2\theta=\frac{2b}{a-d},\qquad \lambda_{1,2}=\frac{a+d}{2}\pm\sqrt{\left(\frac{a-d}{2}\right)^2+b^2},\qquad \sigma_i=|\lambda_i|$$
+> 
+> $(a,b,d)$ 与 $(\theta,\sigma_1,\sigma_2)$ 在非退化点上一一对应，这就是「3 个参数」的确切含义。把两个集合分别看成 3 维的流形，SVD 在对称子流形上给出的是一张 3 维到 3 维的双射；而一般矩阵那张双射是 4 维到 4 维。**维数差 1，差的就是 $\varphi-\theta$ 这个相对角度。**
+> 
+> **退化边界（非例子）：$S=2I$ 时三个参数会塌成两个。** 这里 $a=d=2$、$b=0$，任何旋转都满足 $S=R(\theta)\cdot 2I\cdot R(\theta)^T$：
+> 
+> ```
+> theta=0.0 : True      theta=0.3 : True      theta=1.0 : True
+> ```
+> 
+> 角度完全自由，参数计数从 3 掉到 2。所以「对称矩阵有 3 个参数」是**一般位置（generic）**的说法，在重特征值处失效——那里的稳定子（stabilizer）变大了。同一个现象在 SVD 一侧就是 $\sigma_1=\sigma_2$ 时 $U$ 与 $V$ 可以整体一起旋转一个角而 $A$ 不变；这也正是前面 `diag(1,1,5)` 那个例子讨论的重根问题在参数层面的投影。
+> 
+> **跨课程连接。** 这与 6.042J 的计数论证同构：两个集合等势就给双射，这里两个参数空间都是 3 维，于是存在双射；退化点上双射断开，是因为约束变强、维数塌了。与 Boyd 的语言对照：$b=c$ 是一个等式约束（equality constraint），每加一个独立等式约束，可行集维数减一——计数的规则完全相同。想要一眼看到这个自由度在几何上是什么，就回到注 9 的极分解：$S=QP$ 中 $P$ 对称正定、$Q$ 正交，且 $QP=PQ$，两者共享特征向量，所以「输入侧旋转」与「输出侧旋转」必须是同一个——一般矩阵没有这条交换性，两个旋转才得以独立。
+> 
+> **一句话收束：** 对称性把输入基与输出基焊成同一组，两个旋转角因此少一个；剩下的三个是「一个朝向 + 两个长度」。
+
 ### 第一个奇异向量（The First Singular Vector）
 
 下一页将为 $\sigma_1$ 建立一种新的看待方式。前面几页是把奇异值 $\sigma$ 选作 $A^TA$ 的 eigenvectors（特征向量），这当然依然成立。但还有一种有价值的方式：逐个地理解这些 singular vectors（奇异向量），而不是一次性全部理解。我们从 $v_1$ 和奇异值 $\sigma_1$ 开始。

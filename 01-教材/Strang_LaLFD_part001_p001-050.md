@@ -1,6 +1,7 @@
 # <span style="color:#c0392b;">Linear Algebra and Learning From Data（线性代数与从数据中学习）</span>
 
 <span style="color:#2471a3;">**[section]**</span> **Part I: Highlights of Linear Algebra（线性代数精要）**
+<!-- section Part I: Highlights of Linear Algebra: 书页 1（PDF p.6） -->
 
 ---
 
@@ -75,6 +76,7 @@ The eigenvalue equation（特征值方程）$Ax=\lambda x$ 非常不同。
 ---
 
 <span style="color:#2471a3;">**[section]**</span> **1.1 Multiplication $Ax$ Using Columns of $A$（使用 $A$ 的列进行乘法 $Ax$）**
+<!-- section §I.1 Multiplication Ax Using Columns of A: 书页 2（PDF p.7） -->
 
 我们总是使用 examples（例子）来使我们的观点 clear（清晰）。
 
@@ -513,6 +515,7 @@ R=\begin{bmatrix}1&0&2\\0&1&2\end{bmatrix}
 ---
 
 <span style="color:#2471a3;">**[section]**</span> **I.2 Matrix-Matrix Multiplication AB（矩阵-矩阵乘法 AB）**
+<!-- section §I.2 Matrix-Matrix Multiplication AB: 书页 9（PDF p.14） -->
 
 ---
 
@@ -757,6 +760,7 @@ SVD $A=U\Sigma V^T$ 是类似的思想，当 singular value（奇异值）$\sigm
 ---
 
 <span style="color:#2471a3;">**[section]**</span> **I.3 The Four Fundamental Subspaces（四个基本子空间）**
+<!-- section §I.3 The Four Fundamental Subspaces: 书页 14（PDF p.19） -->
 
 ---
 
@@ -997,6 +1001,7 @@ Statement 4：$A$ 和 $B$ 有 rank（秩） $r$。$A^TA$ 和 $BB^T$ 有 rank $r$
 ---
 
 <span style="color:#2471a3;">**[section]**</span> **I.4 Elimination and $A=LU$（消元与 $A=LU$ 分解）**
+<!-- section §I.4 Elimination and A = LU: 书页 21（PDF p.26） -->
 
 ---
 
@@ -1262,6 +1267,7 @@ PA = \begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}A
 ---
 
 <span style="color:#2471a3;">**[section]**</span> **I.5 Orthogonal Matrices and Subspaces（正交矩阵与子空间）**
+<!-- section §I.5 Orthogonal Matrices and Subspaces: 书页 29（PDF p.34） -->
 
 ---
 
@@ -1408,6 +1414,7 @@ Householder 的反射矩阵满足 $H_n u = -u$ 和 $H_n v = +v$ 当 $v \perp u$ 
 ---
 
 <span style="color:#2471a3;">**[section]**</span> **I.6 Eigenvalues and Eigenvectors（特征值与特征向量）**
+<!-- section §I.6 Eigenvalues and Eigenvectors: 书页 36（PDF p.41） -->
 
 ---
 
@@ -1478,6 +1485,7 @@ A = X\Lambda X^{-1},\quad A^k = X\Lambda^k X^{-1}
 ---
 
 <span style="color:#2471a3;">**[section]**</span> **I.7 Symmetric Positive Definite Matrices（对称正定矩阵）**
+<!-- section §I.7 Symmetric Positive Definite Matrices: 书页 44（PDF p.49） -->
 
 ---
 

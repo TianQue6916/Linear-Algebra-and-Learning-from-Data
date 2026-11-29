@@ -390,6 +390,9 @@ x^y = \exp(\log x + \log y), \qquad x^{y} = \exp\big(\exp(\log y + \log\log x)\b
    - **(S)** 两个 CPL 函数 $F_1(x,y)$ 与 $F_2(x,y)$ 的**和** $S(x,y)$ 是 CPL。
    - **(C)** 若单变量函数 $y=F_1(x)$ 与 $z=F_2(y)$ 都是 CPL，则复合 $C(x) = F_2(F_1(x))$ 也是 CPL。
 
+<!-- page 388: 书页 386（原书 Problem Set VII.1 续页，按铁律 9 未译） -->
+> <span style="color:#7f8c8d;">本页为书页 386，是 Problem Set VII.1（习题集 VII.1）的续页，原书为习题 9–13：数清 $m=N_0=4$、每层 $N=6$ 个神经元、3 个隐藏层的网络里 weights（权重）与 ReLU 的个数、把 10 个神经元分给两层的 Experimental 问题、以及 playground.tensorflow.org 的 blue ball / orange ring 例子在 $N=4,3,2$ 时的 flat pieces 计数 $r(N,2)$ 与白色分隔多边形的边数；页眉与印页码不译。按体例（铁律 9），非必要习题不收录，本页正文未译。</span>
+
 ---
 
 ## 译者注
@@ -803,6 +806,9 @@ teachyourmachine.com 的目的之一，是面向所有层次的机器学习教�
 - C.-C. J. Kuo, *The CNN as a guided multilayer RECOS transform*, IEEE Signal Proc. Mag. 34 (2017) 81–89; arXiv:1701.08481.
 
 > <span style="color:#27ae60;">**译者注（ResNet 的指数路径与梯度消失）**：深层网络的反向传播要把 $\partial L/\partial x$ 一路乘上各层雅可比矩阵，若这些矩阵的谱半径普遍小于 1，乘积会随深度指数衰减——这就是「梯度消失」。ResNet 把每层改成 $x_{n+1} = \operatorname{ReLU}(x_n + F(x_n))$ 的残差形式，前向多了一条恒等捷径，反向时梯度就多了一条「沿恒等路径原样流回」的通道，等于给梯度装了一条高速公路，使其不再必然指数衰减。正文「$2^L$ 条路径」「第 $n$ 层由 $2^{n-1}$ 条路径到达」正是这个结构的组合学计数：每一层在「走卷积」与「走 skip」间二选一，故路径数随层数指数增长——这也解释了 Veit 等人「ResNet 像 ensemble（浅网络集成）」的观点，因为总有一条捷径让信息以接近浅层的方式流动。末段「$F(v)$ 是连续分段线性函数」则把 ReLU 网络整体刻画为样 spline（条），与前面「分段线性 ⇒ 可用 DC 规划/SVM」的讨论闭环。</span>
+
+<!-- page 398: 书页 396（原书 Problem Set VII.2，按铁律 9 未译） -->
+> <span style="color:#7f8c8d;">本页为书页 396，原书为 Problem Set VII.2（习题集 VII.2）的开篇页（习题 1 起：Wikipedia 用 $5\times5$ 矩阵近似 Gaussian 并与 Sobel 矩阵对比、求 $45^{\circ}$ 对角方向的梯度矩阵、$3\times3$ 图像补零后做 convolution（卷积）得到的 $Av$ 元素、Laplacian $\nabla^{2}u$ 的两种矩阵近似）；页眉与印页码不译。按体例（铁律 9），非必要习题不收录，本页正文未译。</span>
 
 ---
 
@@ -1251,6 +1257,9 @@ v_n = F_n(v_{n-1}, x_n) , \tag{13}
 v_N = F_N(v_{N-1}, x_N) = F_N\big(F_{N-1}(v_{N-2}, x_{N-1}), x_N\big). \tag{14}
 ```
 
+<!-- page 408: 书页 406, §VII.3 -->
+> <span style="color:#7f8c8d;">本页为书页 406，属 VII.3 结尾：对 $x_{N-1}$ 求导给出最后两层的法则 $\partial v_N/\partial x_{N-1}=(\partial F_N/\partial v_{N-1})(\partial v_{N-1}/\partial x_{N-1})$，并指出末式是 triple product（三重积）$ABC$——先算 $AB$ 还是先算 $BC$，adjoint method（伴随法）与反向模式都主张「先算 $AB$」；页末另起 Problem Set VII.3（习题集 VII.3，习题 1–2 比较 $x(y^{T}x)$ 与 $(xy^{T})x$、$A(A^{T}A)$ 与 $(AA^{T})A$ 的乘法代价）；页眉与印页码不译。本译稿该页正文与习题均未收录（自式 (14) 直接接至译者注），此处按页补标记。</span>
+
 ---
 
 ## 译者注
@@ -1450,6 +1459,9 @@ H = -\sum_{i} p_i \log \hat p_i . \quad \text{对 } m=2 \text{ 即 } -p\log \hat
 > <span style="color:#27ae60;">**译者注**：为什么平方损失在深度学习里"不受欢迎"，而交叉熵更好？关键在导数。平方损失 $\tfrac12(y-w)^2$ 的导数正比于 $(w-y)\cdot \sigma'(z)$——这里 $\sigma'(z)$ 是激活函数的导数，对 sigmoid 来说在饱和区（$\sigma$ 接近 0 或 1）几乎为零，于是"错误很大，梯度却很小"，学习卡死。而交叉熵若配 sigmoid，导数里 $\sigma'(z)$ 恰好被"约掉"，梯度正比于 $(z-y)$——错得越远，梯度越大，学习信号与误差量直接挂钩。这就是交叉熵"让学习保持速度"的机制，也正是作者所说的"对数的处理方式可取"。</span>
 
 > <span style="color:#27ae60;">**译者注**：作者在此引出一条清晰的逻辑链：熵 $H(p)=-\sum p_i\log p_i$ 是"知道真实分布 $p$ 时，编码一条消息所需的最优平均比特数"；交叉熵 $H(p,\hat p)=-\sum p_i\log \hat p_i$ 是"真实分布为 $p$、却按 $\hat p$ 来编码时，所需的平均比特数"。因为编码方案与真实分布不匹配，交叉熵一定不小于熵——这正是 (3) ≥ (2) 的数学事实。两者之差 $H(p,\hat p)-H(p)=\sum p_i\log(p_i/\hat p_i)$ 就是 KL 散度，它是非负的（吉布斯不等式），且对 $p,\hat p$ 不对称，所以不是"距离"。这一整条线索与第 VI.5 节对损失函数的讨论是同一件事，只是这里把"损失"上溯到了信息论根基。</span>
+
+<!-- page 414: 书页 412, §VII.4 -->
+> <span style="color:#7f8c8d;">本页为书页 412，属 VII.4：讲 Regularization（正则化）——在损失里加 penalty term（惩罚项），ridge regression 用 $\ell^{2}$、LASSO 用 $\ell^{1}$，系数 $\lambda_2$ 或 $\lambda_1$ 是 hyperparameter（超参数），可用 cross-validation（交叉验证）选取；$\lambda$ 小则 variance（过拟合）增大、$\lambda$ 大则 bias（欠拟合）增大；页末方框给出「不同观点」：MNIST 实验中 $\lambda=0$ 常给出最好的 test performance，此时 $x^{*}=A^{+}b$ 即 minimum norm solution（最小范数解），并援引 Liang 与 Rakhlin 的分析；页眉与印页码不译。本译稿该页正文未收录（自损失函数的译者注直接接至本节译者注），此处按页补标记。</span>
 
 ---
 

@@ -322,6 +322,9 @@ H=\begin{bmatrix}
    (b) 关于导数 $a=\partial^2f/\partial x^2$、$b=\partial^2f/\partial x\partial y$、$c=\partial^2f/\partial y^2$ 你能得出什么？
 10. 圆 $x^2+y^2<1$ 内的任何光滑函数 $f(x,y)$，是否都能写成两个凸函数之差 $g(x,y)-h(x,y)$？大概是肯定的。
 
+<!-- page 334: 书页 332（原书 Problem Set VI.1 续页，按铁律 9 未译） -->
+> <span style="color:#7f8c8d;">本页为书页 332，是 Problem Set VI.1（习题集 VI.1）的续页，原书以「其余四题关于 Newton's method（牛顿法）」开头，为习题 11–15：$\Delta x$ 使该二次型最小、$x^2+1=0$ 时迭代不收敛（chaos）、$\sin x=0$ 的极限 $x^{*}$、$u^3-v=0$ 与 $v^3-u=0$ 的四个吸引域、halfway 与 quarterway 的凸性检验；页眉与印页码不译。按体例（铁律 9），非必要习题不收录，本页正文未译。</span>
+
 > <span style="color:#27ae60;">**译者注（为何这些习题反复强调「并集不凸、交集凸、最大值凸、最小值不凸」）**：这组对偶贯穿整个凸分析：凸集的「交」与凸函数的「最大」保凸，而凸集的「并」与凸函数的「最小」一般不保凸。习题 4 把这两个事实用「图形之上集合」这一几何定义统一起来——$F_3=\max(F_1,F_2)$ 的上方区域恰是 $F_1$ 与 $F_2$ 上方区域的**交**，交集保凸故 $F_3$ 凸。这一「凸函数 ⇔ 其 epigraph（图形上方的集合）是凸集」的等价，正是习题 4(b)、第 5 题乃至第 10 题（$f=g-h$ 的凸分解）的共同线索：把函数的凸性翻译成集合的凸性，许多证明便化为一步之交。</span>
 
 ---
@@ -1513,6 +1516,9 @@ S(x_i)=\operatorname{sign}(x_i)\cdot\max(|x_i|-c,\ 0)
 ```math
 x_{k+1}=S_{s\lambda}\big(x_k-sA^{T}(Ax_k-b)\big)
 ```
+
+<!-- page 360: 书页 358（原书 Problem Set VI.4，按铁律 9 未译） -->
+> <span style="color:#7f8c8d;">本页为书页 358，原书为 Problem Set VI.4（习题集 VI.4）的开篇页（习题 1 起：$1\times1$ 矩阵的 $\det X=x_{11}$、$F(X)=-\log(\det X)$ 的一阶与二阶导数、$2\times2$ 的 $\nabla F$ 与 $X^{-1}=(\nabla F)^{T}/\det X$ 的关系）；页眉与印页码不译。按体例（铁律 9），非必要习题不收录，本页正文未译。</span>
 
 ---
 

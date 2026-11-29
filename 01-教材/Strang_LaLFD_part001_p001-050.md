@@ -339,7 +339,7 @@ A=\begin{bmatrix}1&3&8\\1&2&6\\0&1&2\end{bmatrix},\quad
 C=\begin{bmatrix}1&3\\1&2\\0&1\end{bmatrix},\quad r=2
 ```
 
-Column 3 of $A$ 是 2(column 1) + 2(column 2)。将它排除在 $C$ 的 basis（基）之外。
+$A$ 的第 3 列是 2(column 1) + 2(column 2)。将它排除在 $C$ 的 basis（基）之外。
 
 <span style="color:#2471a3;">**[example]**</span> **Example 5.**
 ```math

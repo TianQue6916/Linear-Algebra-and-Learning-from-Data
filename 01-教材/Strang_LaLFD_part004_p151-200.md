@@ -1250,7 +1250,7 @@ K = \text{Kalman gain matrix} \qquad \widehat{x}_{\text{new}} = \widehat{x}_{\te
 ```math
 (1 − x)^{-1} = 1 + x + x^2 + x^3 + \cdots .
 ```
-Apply that formula when $x = uv^{\mathrm{T}} = \text{matrix}$（秩一情形）:
+当 $x = uv^{\mathrm{T}} = \text{matrix}$（秩一情形）时应用该公式：
 ```math
 (I − uv^{\mathrm{T}})^{-1} = I + uv^{\mathrm{T}} + uv^{\mathrm{T}}uv^{\mathrm{T}} + uv^{\mathrm{T}}uv^{\mathrm{T}}uv^{\mathrm{T}} + \cdots
 ```

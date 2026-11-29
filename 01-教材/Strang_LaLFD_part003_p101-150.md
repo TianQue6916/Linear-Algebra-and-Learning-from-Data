@@ -197,7 +197,7 @@ The rescaling by those square roots gives a true matrix norm.
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">Nonnegative Matrix Factorization (NMF)（非负矩阵分解）</span>
 
-Nonnegative Matrix Factorization（NMF，非负矩阵分解）的目标，是用两个非负矩阵的低秩乘积 $UV$ 去逼近一个非负矩阵 $A \ge 0$，
+非负矩阵分解（Nonnegative Matrix Factorization，NMF）的目标，是用两个非负矩阵的低秩乘积 $UV$ 去逼近一个非负矩阵 $A \ge 0$，
 
 其中要求 $U \ge 0$ 且 $V \ge 0$。
 
@@ -475,7 +475,7 @@ $\ell^1$ 与 sparsity（稀疏性）之间的联系，画在 §I.11 开头的那
 
 高效地求出这个最小值，是 nonlinear optimization（非线性优化）的一大 triumph（成就）。
 
-Alternating Direction Method of Multipliers（ADMM，乘子交替方向法）与 Bregman（布雷格曼）算法，都将在 §III.4 中给出并讨论。
+乘子交替方向法（Alternating Direction Method of Multipliers，ADMM）与 Bregman（布雷格曼）算法，都将在 §III.4 中给出并讨论。
 
 关于 LASSO 有一点提示：最优解 $x^*$ 的 nonzero components（非零分量）个数，不会超过 samples（样本）的个数。
 
@@ -1543,7 +1543,7 @@ A $2 \times 2 \times 2$ tensor $T$ times a vector in $\mathbb{R}^{2}$ should pro
 随机采样竟能给出可靠的答案，这看起来几乎不可能。
 但事实上，这种情况以很高的概率成立。
 
-numerical linear algebra 的「圣经」是 Matrix Computations（矩阵计算），作者是 Gene Golub 与 Charles Van Loan。
+数值线性代数（numerical linear algebra）的「圣经」是 Matrix Computations（矩阵计算），作者是 Gene Golub 与 Charles Van Loan。
 第四版于 2013 年由 Johns Hopkins University Press（约翰斯·霍普金斯大学出版社）出版。
 Gene 早在 30 多年前就已在 Johns Hopkins 授课，正是这段经历促成了第一版——我想出版社当年绝没想到 2013 年会有一本 750 页的书。
 

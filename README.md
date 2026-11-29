@@ -78,7 +78,7 @@ Gilbert Strang, *Linear Algebra and Learning from Data*, Wellesley-Cambridge Pre
 | `Lec57-22.22-逐步最小化一个函数` | 21 | `18.065_PS_VI.1-VI.4_Lecture21.md` |
 | `Lec58-23.23-梯度下降` | 22 | `18.065_PS_VI.4_Lecture22.md` |
 
-Lecture 23 及以后没有视频（Lec59 起不存在），对应内容只有题解。
+第 23 讲及以后没有视频（Lec59 起不存在），对应内容只有题解。
 
 ## 术语核查（`03-已处理文件/术语核查/`）
 

@@ -31,7 +31,7 @@ A^{T}CAz = \lambda_2 Dz \tag{11}
 
 在 $Ay$ 中，incidence matrix（关联矩阵）$A$ 给出差分 $y_i - y_j$，而 $C$ 把每个差分量乘以权 $w_{ij}$。
 
-Note：对某些作者，Fiedler vector（菲德勒向量）$v$ 是 $A^{T}CA$ 的一个特征向量；我们更偏好 $D^{-1/2}v$。于是 $A^{T}CAz = \lambda_2 Dz$。实验似乎从 $v$ 和 $z$ 得到相似的聚类。那些 weighted degree（加权度数）$d_i$（进入节点 $i$ 的边权和）把普通的 $A^{T}CA$ 特征值问题做了归一化，以改善聚类。
+注（Note）：对某些作者，Fiedler vector（菲德勒向量）$v$ 是 $A^{T}CA$ 的一个特征向量；我们更偏好 $D^{-1/2}v$。于是 $A^{T}CAz = \lambda_2 Dz$。实验似乎从 $v$ 和 $z$ 得到相似的聚类。那些 weighted degree（加权度数）$d_i$（进入节点 $i$ 的边权和）把普通的 $A^{T}CA$ 特征值问题做了归一化，以改善聚类。
 
 > <span style="color:#1e8449;">**[note] Fiedler vector（菲德勒向量）的两种约定与为何选 $D^{-1/2}v$：**</span> 有些作者把 Fiedler vector（菲德勒向量）$v$ 定义为 $A^{T}CA$ 的特征向量（即 $A^{T}CAv = \lambda_2 v$），而本书更偏好归一化版本 $z = D^{-1/2}v$，此时 $A^{T}CAz = \lambda_2 Dz$。两者对应的是同一个广义特征值问题，只是是否左乘 $D^{-1/2}$ 的差别，实验上从 $v$ 和 $z$ 得到的聚类往往相似。这里的关键在于：那些 weighted degree $d_i$（进入节点 $i$ 的边权和）把普通的 $A^{T}CA$ 特征值问题归一化，目的是改善聚类。直观上，度数差异悬殊的图若不归一化，高度数节点会把切割"拖"向自己；归一化后每个节点的贡献按度数平衡，切割边界才落在真正的稀疏处。
 

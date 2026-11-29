@@ -956,7 +956,7 @@ h_n = \sum_{k=-\infty}^{\infty} c_k d_{n-k} \tag{20}
 \widehat{(f \ast g)}_k = 2\pi\, c_k d_k \tag{22}
 ```
 要在 (21) 式中看出 $f \ast g = g \ast f$，只需作变量替换 $T = x - t$（即 $t = x - T$）。
-delta function（$\delta$ 函数）是卷积的恒等元——就像乘法中的 $I$：
+$\delta$ 函数（delta function）是卷积的恒等元——就像乘法中的 $I$：
 ```math
 (\delta \ast g)(x) = \int \delta(t)\,g(x-t)\,dt = g(x) \qquad \text{and} \qquad (1,0,0) \circledast (a,b,c) = (a,b,c) .
 ```

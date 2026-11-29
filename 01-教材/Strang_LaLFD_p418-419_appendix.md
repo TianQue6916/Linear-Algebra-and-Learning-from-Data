@@ -16,7 +16,7 @@
 
 这一节不是某一章的正文，而是一张 source list（来源清单）：把 numerical linear algebra（数值线性代数）里每一类 algorithm（算法）对应到可以直接下载或调用的 software package（软件包）。原书的组织方式是先给三个总入口，再按算法种类逐条列具体来源。
 
-三个总入口各管一层。第一个是 LAPACK，原书称它是 dense linear algebra（密集线性代数）codes（代码）的 first choice（第一选择）——凡是矩阵规模放得进内存、又是 dense（稠密）的，从解方程到特征值都从这里起步。第二个是 ScaLAPACK，它为 very large problems（超大问题）取得 high performance（高性能）；前缀 Sca 来自 scalable（可扩展），意思是同一套接口被扩展到 distributed memory（分布式内存）上，靠 message passing（消息传递）把矩阵切成块分给多台机器。第三个是 COIN/OR，它为 operations research（运筹学）里的 optimization problem（优化问题）提供 high quality codes（高质量代码）——OR 是 operations research 的缩写，这一支关心的是「在一组约束下取最优」，与线代那一支共用矩阵，但目标函数不同。
+三个总入口各管一层。第一个是 LAPACK，原书称它是 dense linear algebra（密集线性代数）codes（代码）的 first choice（第一选择）——凡是矩阵规模放得进内存、又是 dense（稠密）的，从解方程到特征值都从这里起步。第二个是 ScaLAPACK，它为 very large problems（超大问题）取得 high performance（高性能）；前缀 Sca 来自 scalable（可扩展），意思是同一套接口被扩展到 distributed memory（分布式内存）上，靠 message passing（消息传递）把矩阵切成块分给多台机器。第三个是 COIN/OR，它为 operations research（运筹学）里的 optimization problem（优化问题）提供 high quality codes（高质量代码）——OR 是 operations research（运筹学）的缩写，这一支关心的是「在一组约束下取最优」，与线代那一支共用矩阵，但目标函数不同。
 
 原书接着写 *Here are sources for specific algorithms.*，即「下面是具体算法的来源」，然后按六类算法逐一铺开。
 
@@ -217,7 +217,7 @@ U\ \text{has}\ (m-1)+\cdots+(m-r)=mr-\frac{1}{2}r(r+1)\qquad V\ \text{has}\ nr-\
 
 ### 与 $A=CR$ 对上
 
-原书用 $A=CR$ 做第二次独立核算，并说这是 Section I.1（第 I.1 节）里已经得到的东西：$C$ 的 $r$ 列 taken directly from $A$（直接取自 $A$），所以不作任何归一化；row matrix（行矩阵）$R$ 里含一个 $r\times r$ 的 identity matrix（单位矩阵），原书特意加括号 *not free!*（不是自由的！）。于是 $CR$ 的计数与 $U\Sigma V^{T}$ 的计数在 rank 为 $r$ 时一致：
+原书用 $A=CR$ 做第二次独立核算，并说这是 Section I.1（第 I.1 节）里已经得到的东西：$C$ 的 $r$ 列 taken directly from $A$（直接取自 $A$），所以不作任何归一化；row matrix（行矩阵）$R$ 里含一个 $r\times r$ 的 identity matrix（单位矩阵），原书特意加括号 *not free!*（不是自由的！）。于是 $CR$ 的计数与 $U\Sigma V^{T}$ 的计数在 rank（秩）为 $r$ 时一致：
 
 ```math
 C\ \text{has}\ mr\ \text{parameters}\qquad R\ \text{has}\ nr-r^{2}\ \text{parameters}\qquad \text{Total}\ (m+n-r)r
@@ -255,7 +255,7 @@ C\ \text{has}\ mr\ \text{parameters}\qquad R\ \text{has}\ nr-r^{2}\ \text{parame
 >
 > 再走 $A=CR$ 那条路。$C$ 的 $r$ 列直接从 $A$ 里取出，没有任何归一化或正交约束，所以 $mr$ 个 entry（元素）全部自由。$R$ 是 $r\times n$，它含一个 $r\times r$ 的 identity matrix（单位矩阵）——就是 pivot column（主元列）上那几列坐标，这 $r^2$ 个位置被钉死成 $\delta_{ij}$，不能动，剩 $nr-r^2$。合计 $mr+nr-r^2=(m+n-r)r$。两条路的差额值得逐项看清：$C$ 比 $U$ 多出 $\frac{1}{2}r(r+1)$（不正交就不用付那批正交约束），$R$ 比 $V$ 加 $\Sigma$ 少 $\frac{1}{2}r(r+1)$（单位矩阵钉死 $r^2$ 个，比正交约束的 $\frac{1}{2}r(r+1)$ 多钉 $\frac{1}{2}r(r-1)$，再搭上 $\Sigma$ 的 $r$ 个也归 $R$ 出，两者合计 $\frac{1}{2}r(r+1)$）。同一批自由度，$CR$ 把它堆在「方向可以任意斜」的 $C$ 上，$U\Sigma V^{T}$ 把它摊在「方向必须正交」的 $U,V$ 上。
 >
-> 顺便交代一个容易混的点：$U$ 的列可以整体变号——$u_k\to-u_k$ 与 $v_k\to-v_k$ 同时变号时 $U\Sigma V^{T}$ 一字不变，这是离散的两点对称，不贡献维数，所以 $\frac{1}{2}r(r+1)$ 的扣法里没有它。而注 1 讲的 $X$ 的 $cx$ 是一条连续的直线，那 $n$ 个自由度必须实扣。同样是「分解不唯一」，连续对称要扣维数、离散对称不扣维数，对参数计数的影响完全不同。再回头看 $(m-r)(n-r)$ 这个余维数：它数的是「$A$ 的 $m-r$ 个 left nullspace（左零空间）方向与 $n-r$ 个 nullspace（零空间）方向之间不许有耦合」这件事——任何一个耦合项不为零，rank 就超过 $r$，所以每一对方向贡献一个 independent constraint（独立约束）。
+> 顺便交代一个容易混的点：$U$ 的列可以整体变号——$u_k\to-u_k$ 与 $v_k\to-v_k$ 同时变号时 $U\Sigma V^{T}$ 一字不变，这是离散的两点对称，不贡献维数，所以 $\frac{1}{2}r(r+1)$ 的扣法里没有它。而注 1 讲的 $X$ 的 $cx$ 是一条连续的直线，那 $n$ 个自由度必须实扣。同样是「分解不唯一」，连续对称要扣维数、离散对称不扣维数，对参数计数的影响完全不同。再回头看 $(m-r)(n-r)$ 这个余维数：它数的是「$A$ 的 $m-r$ 个 left nullspace（左零空间）方向与 $n-r$ 个 nullspace（零空间）方向之间不许有耦合」这件事——任何一个耦合项不为零，rank（秩）就超过 $r$，所以每一对方向贡献一个 independent constraint（独立约束）。
 >
 > 还有一条不数矩阵、直接数维数的走法：$A$ 只有 $r$ 个 independent（独立）的列方向，其余 $m-r$ 个方向落在 left nullspace（左零空间）里；$A^T$ 那边同理有 $n-r$ 个方向落在 nullspace（零空间）里。把 $mn$ 减去这 $(m-r)(n-r)$ 个「必须为零的耦合」，得 $mn-(m-r)(n-r)=(m+n-r)r$。这一步就是 18.06 的 rank-nullity（秩-零化度）$n=\dim C(A)+\dim N(A)$ 在矩阵空间里的一次重演：$r$ 是 column space（列空间）的维数，$m-r$ 是左零空间的维数，$n-r$ 是零空间的维数。
 >
@@ -273,6 +273,6 @@ C\ \text{has}\ mr\ \text{parameters}\qquad R\ \text{has}\ nr-r^{2}\ \text{parame
 > dim of rank-r variety = 14  vs (m+n-r)r = 14
 > ```
 >
-> 读法：$20$ 个 entry（元素）的自由度被 $40$ 个 $3\times3$ minor（个数为 $C(5,3)\times C(4,3)=10\times4$）削掉 $6$ 维，余 $14$；那个 $6$ 就是 $(m-r)(n-r)=3\times2$，正是左零空间与零空间两块。SVD 侧的 $7+5+2$、$CR$ 侧的 $10+4$，两条独立的路都落到 $14$。这个维数在 $A$ 的每一点上都一样，只要那一点的 rank 恰为 $r$；rank 一旦掉落，集合就跳到更低的那一层——所以数参数时必须把「rank 恰为 $r$」钉死，否则数的是另一个集合的维数。
+> 读法：$20$ 个 entry（元素）的自由度被 $40$ 个 $3\times3$ minor（个数为 $C(5,3)\times C(4,3)=10\times4$）削掉 $6$ 维，余 $14$；那个 $6$ 就是 $(m-r)(n-r)=3\times2$，正是左零空间与零空间两块。SVD 侧的 $7+5+2$、$CR$ 侧的 $10+4$，两条独立的路都落到 $14$。这个维数在 $A$ 的每一点上都一样，只要那一点的 rank（秩）恰为 $r$；rank（秩）一旦掉落，集合就跳到更低的那一层——所以数参数时必须把「rank（秩）恰为 $r$」钉死，否则数的是另一个集合的维数。
 >
 > 最后把它挂回本仓。$A=CR$ 的精确陈述与证明在 `Strang_LaLFD_part001_p001-050.md` 的 `### The Factorization $A=CR$（分解 $A=CR$）` 一节（该文件 line 386 起），那里 $R$ 被钉成删零行的 rref（行简化阶梯形），pivot column（主元列）上组成 $I_r$——与本页「$R$ 含 identity matrix（单位矩阵），不是自由的」是同一句话；同文件 line 430 的译者注把 $A=CR$ 定位成「定义 rank 的那一层」，本页的 $(m+n-r)r$ 正是给这一层补上它的维数。18.06 的对应位置是四个基本子空间与 rank-nullity（秩-零化度）那一讲：$r$、$m-r$、$n-r$ 这三个数在四个 subspace（子空间）上被数了两遍，本页只是把它们相乘再移项。

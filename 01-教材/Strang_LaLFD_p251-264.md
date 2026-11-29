@@ -288,7 +288,7 @@ D = \operatorname{diag}(1, 2, 2, 1)
 
 ---
 
-<!-- page 257: 书页 255, §IV.7 -->
+<!-- page 257: 书页 255, §IV.8 -->
 
 ### IV.8 Completing Rank One Matrices（补全秩一矩阵）
 
@@ -329,7 +329,7 @@ Alex Postnikov 给出了看待这个 rank-1 completion 问题的正确方式。�
 
 ---
 
-<!-- page 258: 书页 256, §IV.7 -->
+<!-- page 258: 书页 256, §IV.8 -->
 
 $A_1$ 与 $A_3$ 两个例子产生了这样两张图：
 

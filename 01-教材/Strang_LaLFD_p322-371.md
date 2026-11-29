@@ -635,7 +635,7 @@ Weak duality（弱对偶）：$y^{T}b=(Ax)^{T}y=x^{T}(A^{T}y)\le x^{T}c=c^{T}x$�
 
 最大化把 $y^{T}b$ 往上推，最小化把 $c^{T}x$ 往下压。伟大的 duality theorem（对偶定理，即 minimax theorem / 极小极大定理）说：二者在最优点 $x^{*}$ 与 $y^{*}$ 处恰好相遇。
 
-Duality（对偶性）：$y^{T}b$ 的最大值等于 $c^{T}x$ 的最小值。
+对偶性（Duality）：$y^{T}b$ 的最大值等于 $c^{T}x$ 的最小值。
 
 单纯形法会同时解出这两个问题。多年来该方法一直没有对手，但现在情况变了。更新的算法不再沿可行集的边绕行（从一个角点到另一个角点），而是直接穿过可行点集的内部。Interior point methods（内点法）之所以有竞争力，是因为它们能用微积分来实现 steepest descent（最速下降）。眼下的局面是：沿边走还是走内部，两种方法都可能胜出。
 
@@ -750,7 +750,7 @@ y_1 + 4y_3 = 3y_1 - y_2 + 2y_3 \quad\Longrightarrow\quad y_1 + 4(1-y_1) = 3y_1 +
 
 > <span style="color:#7f8c8d;">一张表：行 1、行 2 及混合行 row1+row2，列 1、列 2、列 3 及混合列。混合行各项为 2.5、2、2.5（其中列 2 为 0.75），混合列为 2.5、2.5，与博弈值 2.5 对应。</span>
 
-Von Neumann（冯·诺依曼）的 minimax theorem（极小极大定理）为每一个 payoff matrix（收益矩阵） 都给出了解。它等价于线性规划的 duality theorem（对偶定理）：$\min c^{T}x = \max y^{T}b$。
+冯·诺依曼（Von Neumann）的 minimax theorem（极小极大定理）为每一个 payoff matrix（收益矩阵） 都给出了解。它等价于线性规划的 duality theorem（对偶定理）：$\min c^{T}x = \max y^{T}b$。
 
 ## Semidefinite Programming (SDP)（半定规划）
 
@@ -1455,7 +1455,7 @@ VI.5 节关于 stochastic gradient descent（随机梯度下降）会回到这�
 
 最速下降如何处理把 $x$ 限制在凸集 $K$ 上的 constraint（约束）？
 
-projected gradient（投影梯度）与 proximal gradient（近端梯度）方法用到四个基本思想。
+投影梯度（projected gradient）与 proximal gradient（近端梯度）方法用到四个基本思想。
 
 **1. 投影到 $K$**：$x$ 到 $K$ 的 projection（投影）$\Pi x$ 是 $K$ 中离 $x$ 最近的点。若 $K$ 是弯曲的，则 $\Pi$ 不是线性的。想想投影到单位球 $\lVert x\rVert\le1$。此时 $\Pi x=\operatorname{proj}_K(x)=x/\lVert x\rVert$（对球外的点）。一个关键性质是 $\Pi$ 是一个 contraction（压缩映射）。把两点投影到 $K$ 会缩小它们的距离：
 
@@ -1546,7 +1546,7 @@ x_{k+1}=S_{s\lambda}\big(x_k-sA^{T}(Ax_k-b)\big)
 
 > <span style="color:#7f8c8d;">本页为书页 359，属 VI.5 开头，说明经典梯度下降的两大困难并引入随机梯度下降的基本思想；页眉与印页码不译。</span>
 
-gradient descent（梯度下降）是 deep neural network（训练深度神经网络）的基础。它基于形如下式的一步迭代：
+梯度下降（gradient descent）是 deep neural network（训练深度神经网络）的基础。它基于形如下式的一步迭代：
 
 ```math
 c_{k+1} = c_k - s_k\,\nabla L(c_k).
@@ -1618,7 +1618,7 @@ L(c)=-\sum_{i}\bigl[Y_i\log \hat{y}_i+(1-Y_i)\log(1-\hat{y}_i)\bigr]
 
 （$Y_i$ 为 $0$ 或 $1$）
 
-Cross-entropy loss（交叉熵损失）或"logistic loss（逻辑损失）"是逻辑回归（logistic regression，只有两个选项）的首选。真实标签 $Y_i=0$ 或 $1$（也可能取 $-1$ 或 $1$），而 $\hat{y}_i$ 是计算出的标签。
+交叉熵损失（Cross-entropy loss）或"logistic loss（逻辑损失）"是逻辑回归（logistic regression，只有两个选项）的首选。真实标签 $Y_i=0$ 或 $1$（也可能取 $-1$ 或 $1$），而 $\hat{y}_i$ 是计算出的标签。
 
 对于大小为 $B$ 的 minibatch（小批量），把 $N$ 换成 $B$，并随机选取这 $B$ 个样本。
 

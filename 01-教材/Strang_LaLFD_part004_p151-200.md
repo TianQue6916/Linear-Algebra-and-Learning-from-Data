@@ -200,7 +200,7 @@ AB=\sum_{k=1}^{n} a_k b_k^{T}.
 最后提一句这个练习的用意。 $\sigma^2=\tfrac12(a^2,b^2)$ 表明：当 $a,b$ 量级悬殊时，方差被较大的那个数主导，而它在每次试验中只有一半概率被抽到。于是下一页的观察就顺理成章：把更大的概率分给大样本，让“重要的东西经常出现”，方差就能压下来。这与《概率论与数理统计》中的**importance sampling（重要性采样）**是同一个思想：按与被估量大小相称的概率抽样，再用 $1/p$ 加权校正，期望不变而方差变小。矩阵情形下这套逻辑原封不动地搬过去，只是 $p_j$ 要按**列的长度**（准确地说是列范数的平方）来分配——这正是下一节“给 $A$ 的每一列指定概率 $p_j$，并乘以 $1/\sqrt{sp_j}$”的来源。
 
 **Observation（观察）：** 若 $b$ 大于 $a$，我们可以保持正确的均值 $(a, b)$，并通过给较大的样本 $(0, b)$ 以更大的被选概率来减小方差 $\sigma^2$。
-matrix sampling（矩阵采样）就会这样做（见本节 §II.4 末的 Problem 7）。
+矩阵采样（matrix sampling）就会这样做（见本节 §II.4 末的 Problem 7）。
 
 本页对 $n = 2$ 个数 $a, b$ 用了 $s = 2$ 次试验。*这没有用处，一点时间也没省下。*
 接下来的几页对一个有 $n$ 列的矩阵采用 $s \ll n$ 次试验。
@@ -285,7 +285,7 @@ p_1\,\frac{(\text{column 1 of } A)(\text{row 1 of } B)}{s p_1} + \dots + p_n\,\f
 任何一组（加起来等于 1 的）选择都给出正确的期望值 $AB$（也就是均值）。
 但概率 $p$ 的选取方式会强烈影响 variance（方差）！
 
-uniform sampling（均匀采样）会选取相等的概率 $p = 1/n$。
+均匀采样（uniform sampling）会选取相等的概率 $p = 1/n$。
 当 $A$ 的各列（以及 $B$ 的各行）长度相近时，这样做是合理的。
 但假如 $(A$ 的第 1 列$)(B$ 的第 1 行$)$ 构成了 $AB$ 的绝大部分——它压倒了其余的列-行 outer products（外积），那么我们就不希望在随机选取时把它漏掉。
 
@@ -307,7 +307,7 @@ uniform sampling（均匀采样）会选取相等的概率 $p = 1/n$。
 
 ### Norm-squared Sampling Minimizes the Variance（范数平方采样使方差最小）
 
-norm-squared sampling（范数平方采样）选取的概率 $p_j$ 正比于数 $\|\text{column } j \text{ of } A\|\,\|\text{row } j \text{ of } B\|$，其中 $a_j$ 是 $A$ 的第 $j$ 列，$b_j$ 是 $B$ 的第 $j$ 行。
+范数平方采样（norm-squared sampling）选取的概率 $p_j$ 正比于数 $\|\text{column } j \text{ of } A\|\,\|\text{row } j \text{ of } B\|$，其中 $a_j$ 是 $A$ 的第 $j$ 列，$b_j$ 是 $B$ 的第 $j$ 行。
 在重要的情形 $B = A^{T}$ 下，$p_j$ 正比于 $\|\text{column } j \text{ of } A\|^{2}$。
 这时 norm-squared（范数平方）亦称 length-squared（长度平方）这个名字就很自然。
 
@@ -1182,7 +1182,7 @@ A_{\text{new}} = \begin{bmatrix} A & 0 \\ −I & I \\ 0 & r \end{bmatrix} \begin
 
 贯穿这一切，Kalman 追求的目标是使用更新公式。为了学得 $\widehat{x}_{\text{new}}$，他不是求解完整正规方程，而是分两步更新 $\widehat{x}_{\text{old}}$。
 
-prediction（预测）$\widehat{x}_{\text{state}}$ 来自状态方程。接着是利用新测量值 $b_{m+1}$ 对 $\widehat{x}_{\text{new}}$ 所作的 correction（校正）：零校正。
+预测（prediction）$\widehat{x}_{\text{state}}$ 来自状态方程。接着是利用新测量值 $b_{m+1}$ 对 $\widehat{x}_{\text{new}}$ 所作的 correction（校正）：零校正。
 
 ```math
 K = \text{Kalman gain matrix} \qquad \widehat{x}_{\text{new}} = \widehat{x}_{\text{state}} + K(b_{m+1} − r \widehat{x}_{\text{state}}) \tag{16}
@@ -1566,7 +1566,7 @@ y_2^T = \begin{bmatrix} 1 & -\frac{1}{2} \end{bmatrix}, \qquad x_2 = \begin{bmat
 
 ## The Derivative of a Singular Value（奇异值的导数）
 
-non-repeated（非重根）singular value（奇异值）$\sigma(t)$ 的导数 $d\sigma/dt$ 有一个类似的公式，它来自 $Av=\sigma u$：
+非重根（non-repeated）singular value（奇异值）$\sigma(t)$ 的导数 $d\sigma/dt$ 有一个类似的公式，它来自 $Av=\sigma u$：
 
 ```math
 U^TAV=\Sigma \qquad u^T(t)A(t)v(t)=u^T(t)\sigma(t)u(t)=\sigma(t). \tag{7}
@@ -2188,7 +2188,7 @@ $S$ 的中间那些特征向量 $q_2,\dots,q_{n-1}$ 都是商 $x^{T}S x/x^{T}x$ 
 
 我最喜欢的证明从 $C = QR$ 出发，这一步由 Gram-Schmidt（格拉姆-施密特）给出。当 $C$ 逐渐变到 $Q$ 时，$C^{T}SC$ 也逐渐变到 $Q^{T}SQ = Q^{-1}SQ$，此时我们确实拥有了 similarity（相似性）——$Q^{-1}SQ$ 与 $S$ 有相同的特征值。如果从 $C$ 一路到 $Q$ 的每个中间矩阵都可逆，那么途中不可能有特征值穿过零。于是正的、负的、零的特征值个数，对 $C^{T}SC$、$Q^{-1}SQ$ 与 $S$ 三者完全相同。
 
-max-min principles（极大极小原理）同样能证明 Law of Inertia（惯性定律）。
+极大极小原理（max-min principles）同样能证明 Law of Inertia（惯性定律）。
 
 <span style="color:#2471a3;">**[problem]**</span> **Problem 9.** If $S = LDL^{T}$ has nonzero pivots in elimination, show that the signs of the pivots of $S$ (on $D$) match the signs of the eigenvalues of $S$. Apply the Law [of Inertia] to $S$ and $D$.
 
@@ -2420,7 +2420,7 @@ C = \begin{bmatrix} 0 & 0 & 0 & x_1^n + 1 \\ 0 & 0 & 0 & x_2^n + 1 \\ 0 & 0 & 0 
 
 那些矩阵 $A$ 与 $B$ 当然是 normal matrix（正规矩阵）。（这一要求本可以减弱，但此处没有必要。）$B$ 的特征值等间距地分布在 unit circle（单位圆）上。这些 $\lambda$ 位于角度 $\pi/n, 3\pi/n, \ldots, (2n − 1)\pi/n$ 处，因此只要 $n$ 为偶数，它们就不是实数。于是它们不会与 $A$ 的 real eigenvalues（实特征值）$x_1, \ldots, x_n$ 相碰。而 $C$ 的秩为 $1$。所以 $A, B, C$ 检验已通过。
 
-singular values（奇异值）的图像确认了 $V$ 是高度病态的（highly ill-conditioned）。$K$ 也是如此。
+奇异值（singular values）的图像确认了 $V$ 是高度病态的（highly ill-conditioned）。$K$ 也是如此。
 
 > <span style="color:#7f8c8d;">**Figure III.2:** Vandermonde 与 Krylov 的奇异值图像，对比 $V$ 与 $K = [\,b\;\;Ab\;\;\cdots\;\;A^{n-1}b\,]$ 的奇异值。这里 $b$ 为全 $1$ 向量，$A_{ij}$ 为随机数（standard normal，标准正态）。当 $A = \operatorname{diag}(1/n,\,2/n,\,\ldots,\,1)$ 时 $V$ 等于 $K$。横轴为 $n = 5, 10, 15, 50$，纵轴为奇异值的对数尺度（$10^{0}$ 到 $10^{-15}$）。图片本身无法翻译，此处仅给出图注。</span>
 
@@ -3622,7 +3622,7 @@ On the right side, the level set where $u = t$ is the circle $x^2 + y^2 = t$ wit
 
 ## §III.5 Compressed Sensing and Matrix Completion（压缩感知与矩阵补全）
 
-compressed sensing（压缩感知）的基本原理是：稀疏信号能够从不完全的数据中被精确恢复。眼看着一幅完美图像从少得可怜的测量值中浮现出来，是一种非凡的体验。$\ell_1$ 范数的 diamond（菱形）与 $\ell_2$ 范数的 sphere（球面）之间的几何对比，是解释这一点的一条途径。如今数学分析已经确定了所需的条件，以及测量数目的最小值。我们将对此作一概述。
+压缩感知（compressed sensing）的基本原理是：稀疏信号能够从不完全的数据中被精确恢复。眼看着一幅完美图像从少得可怜的测量值中浮现出来，是一种非凡的体验。$\ell_1$ 范数的 diamond（菱形）与 $\ell_2$ 范数的 sphere（球面）之间的几何对比，是解释这一点的一条途径。如今数学分析已经确定了所需的条件，以及测量数目的最小值。我们将对此作一概述。
 
 读者会明白，Nyquist-Shannon theorem（奈奎斯特-香农定理）依然有效。要**精确**恢复一个带噪信号，你必须以至少两倍于其最高频率的速率采样。否则该信号的一部分就被漏掉了。但稀疏信号并不带噪！如果一个信号可以由少数几条 sinusoids（正弦波）或 wavelets（小波）表示出来，那么这个稀疏信号就可以由少量测量值恢复出来（概率极其接近 $1$）。有一点必须牢记：稀疏性取决于表示该信号所用的基 $\varphi_1, \ldots, \varphi_n$。它只用到少数几个 $\varphi$。而信号的 sensing（传感）可以在另一个不同的基中进行。这些 $\varphi$ 是表示矩阵 $V$ 的列，而这些 $w$ 则是 acquiring matrix（传感矩阵）$W$ 的列。一个常见的例子：$\varphi$ 们构成 Fourier basis（傅里叶基），$w$ 们构成 spike basis（尖峰基）。此时 $V$ 就是 Fourier matrix（傅里叶矩阵）$F$，而 $W$ 就是 identity matrix（单位矩阵）$I$。
 

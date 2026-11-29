@@ -243,7 +243,7 @@ Nonnegative Matrix Factorization（NMF，非负矩阵分解）的目标，是用
 
 基本的 problem（问题）很清楚。
 
-sparsity（稀疏性）与 nonnegativity（非负性）都是非常有价值的性质。
+稀疏性（sparsity）与 nonnegativity（非负性）都是非常有价值的性质。
 
 对一个 sparse vector（稀疏向量）或 sparse matrix（稀疏矩阵）来说，那少数几个 nonzeros（非零元）才具有意义——当 1000 个或 100 000 个单独的数字无法逐一理解时，情形正是如此。
 
@@ -387,7 +387,7 @@ Z = U^TUV - U^TA \ge 0, \qquad Z_{ik} = 0 \ \text{或} \ V_{ik} = 0 \quad \text{
 
 也许水更"支持"摄氏，而 super-cold physics（超低温物理学）则把零点重置到别处（如绝对零度）。
 
-zero components（零分量）的数目往往很重要——这正是 SVD 中 singular vectors（奇异向量）$u$ 与 $v$ 的难点所在。
+零分量（zero components）的数目往往很重要——这正是 SVD 中 singular vectors（奇异向量）$u$ 与 $v$ 的难点所在。
 
 它们满是 nonzeros（非零元），正如在 least squares（最小二乘）里那样。
 
@@ -606,7 +606,7 @@ $T$ 的 slices（切片）是二维的截面（two-dimensional sections），所
 
 这一切都将在 §VII.3 中再次出现，不过我们不会显式使用 tensor calculus（张量微积分）。
 
-backpropagation（反向传播）的思想，是要把损失函数 $L$ 的全部导数都"自动地"计算出来。
+反向传播（backpropagation）的思想，是要把损失函数 $L$ 的全部导数都"自动地"计算出来。
 
 在计算输出的每一步中，这一步的导数都会进入 $L$ 的导数。
 
@@ -732,7 +732,7 @@ $T$ 的 norm（范数）与矩阵的 Frobenius norm（弗罗贝尼乌斯范数�
 
 一张彩色图像是 3-way 的——即按 RGB 三种颜色堆叠而成；一部彩色视频则会是 4-way tensor（四路张量）。
 
-operator tensor（算子张量）可以像 permutation matrix（置换矩阵）、reflection matrix（反射矩阵）或任何 orthogonal matrix（正交矩阵）作用于 data matrix（数据矩阵）那样，作用于 data tensor（数据张量）上。
+算子张量（operator tensor）可以像 permutation matrix（置换矩阵）、reflection matrix（反射矩阵）或任何 orthogonal matrix（正交矩阵）作用于 data matrix（数据矩阵）那样，作用于 data tensor（数据张量）上。
 
 两者之间的类比是清楚的，只不过张量需要更多下标，看起来也更复杂。
 
@@ -904,7 +904,7 @@ Lim 与 Hillar 证明了：许多听起来更简单的张量问题也属于 NP-h
 
 设 $A$、$B$、$C$ 是以 (14) 中的向量 $\mathbf{a}_r$、$\mathbf{b}_r$、$\mathbf{c}_r$ 为列的矩阵，每个都有 $R$ 列。
 
-third-order tensor（三阶张量）$T$ 的维数是 $I \times J \times K$，那么这三个矩阵的大小分别是 $I \times R$、$J \times R$ 与 $K \times R$。
+三阶张量（third-order tensor）$T$ 的维数是 $I \times J \times K$，那么这三个矩阵的大小分别是 $I \times R$、$J \times R$ 与 $K \times R$。
 
 为了能够计算 CP 分解，把张量 matricize（矩阵化）是有好处的。
 
@@ -1147,7 +1147,7 @@ A \;=\; T_1 (C \odot B) \bigl[ (C^T C) * (B^T B) \bigr]^{-1} \tag{22}
 
 下一步，我们借助这个 $A$ 连同 $C$ 去求最佳 $B$。
 
-alternating algorithm（交替算法）的一个 cycle（循环）以如下步骤收尾：将 $A$ 与 $B$ 固定在其新值上，求出最佳 $C$。
+交替算法（alternating algorithm）的一个 cycle（循环）以如下步骤收尾：将 $A$ 与 $B$ 固定在其新值上，求出最佳 $C$。
 
 <span style="color:#2471a3;">**[section]**</span> **Tucker 分解（The Tucker Decomposition）**
 
@@ -1199,7 +1199,7 @@ T \;=\; \sum_{p=1}^{P} \sum_{q=1}^{Q} \sum_{r=1}^{R} g_{pqr}\, a_p \circ b_q \ci
 T_1 = A G_1 (C \otimes B)^T, \qquad T_2 = B G_2 (C \otimes A)^T, \qquad T_3 = C G_3 (B \otimes A)^T \tag{24}
 ```
 
-higher-order SVD（高阶奇异值分解，HOSVD）是一种特殊的 Tucker 分解。
+高阶奇异值分解（higher-order SVD，HOSVD）是一种特殊的 Tucker 分解。
 
 它的性质与计算在 De Lathauwer 的著作中有最好的说明。
 
@@ -1404,7 +1404,7 @@ A $2 \times 2 \times 2$ tensor $T$ times a vector in $\mathbb{R}^{2}$ should pro
 本部分将讨论 $Ax = b$ 的 variations（诸多变体）。
 普通的 elimination（消元）或许能算出精确的解 $x$——但也可能算不出来。
 方程个数可能太多（$m > n$），以致根本没有解。
-coefficient matrix（系数矩阵）$A$ 可能是方阵，却可能是 singular（奇异）的。
+系数矩阵（coefficient matrix）$A$ 可能是方阵，却可能是 singular（奇异）的。
 解也可能根本无法计算——当 $A$ 严重 ill-conditioned（病态），或者矩阵规模实在太大时。
 在深度学习中我们常常遇到许多解——而我们想要的，是那一个能很好地泛化到 unseen test data（未见测试数据）上的解。
 本两页将设法把这些困难的来源逐一区分开。
@@ -1421,7 +1421,7 @@ coefficient matrix（系数矩阵）$A$ 可能是方阵，却可能是 singular�
 **1.** 假设 $A$ 是方阵且可逆，规模适中，并且它的 condition number（条件数）$\kappa(A)$ 不太大。
 此时消元将能成功（必要时可作 row exchanges（行交换））。
 如 §I.4 所述，我们有 $PA = LU$ 或 $A = LU$（视有无行交换而定）。
-backslash command（反斜杠命令）$A\backslash b$ 被设计成：只要可能，就让 $A$ 呈 block diagonal（块对角）形。
+反斜杠命令（backslash command）$A\backslash b$ 被设计成：只要可能，就让 $A$ 呈 block diagonal（块对角）形。
 
 **2.** 假设 $m > n$：此时 $Ax = b$ 的方程太多，不应指望存在解。
 若 $A$ 的各列 independent（线性无关）且不算太病态，我们就转而解normal equations（正规方程）$A^T A\hat x = A^T b$，以求得least squares solution（最小二乘解）$\hat x$。
@@ -1501,7 +1501,7 @@ backslash command（反斜杠命令）$A\backslash b$ 被设计成：只要可�
 最好的解法是对各列做 random sampling（随机采样，见 §II.4）。
 若 $A$ 规模过大但各列足够一致（coherent），每一列都会是列空间的一个有用样本。
 随机采样的结果从不保证确定，但出错概率很低。
-randomized numerical linear algebra（随机化数值线性代数）由此催生了具有可靠统计基础的算法。
+随机化数值线性代数（randomized numerical linear algebra）由此催生了具有可靠统计基础的算法。
 
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：**</span> 原文 `Randomized ume r 记 linear algebra` 残缺，重建为 "Randomized numerical linear algebra"。
 
@@ -1610,7 +1610,7 @@ $Ax = b$ 与 $Ax = \lambda x$ 都是严肃的问题（serious problems）。
 
 ### Krylov Subspaces and Arnoldi Iteration（Krylov 子空间与 Arnoldi 迭代）
 
-key idea（关键思想）：matrix-vector multiplication（矩阵-向量乘法）$Ab$ 很快，尤其当 $A$ 是 sparse（稀疏）矩阵时。
+关键思想（key idea）：矩阵-向量乘法（matrix-vector multiplication）$Ab$ 很快，尤其当 $A$ 是 sparse（稀疏）矩阵时。
 若从 $A$ 与 $b$ 出发，我们可以快速算出下列每个向量：$b,\ Ab,\ A^{2}b,\ \ldots,\ A^{n-1}b$。
 （绝不要去计算 $A^{2}$ 或 $A^{3}$——只计算向量。）
 这些向量的线性组合构成第 $n$ 个 Krylov subspace（Krylov 子空间）。
@@ -1630,7 +1630,7 @@ key idea（关键思想）：matrix-vector multiplication（矩阵-向量乘法�
 
 第一个问题是找一组远比这些向量 $b,\ Ab,\ \ldots,\ A^{n-1}b$ 更好的 basis（基）。
 通常 orthogonal basis（正交基）$q_1, \ldots, q_n$ 才是最佳选择！
-Gram-Schmidt（格拉姆-施密特）的思想——从 $Aq_k$ 中减去它在先前所有向量 $q_1, \ldots, q_k$ 上的 projections（投影）——是那么自然。
+格拉姆-施密特（Gram-Schmidt）的思想——从 $Aq_k$ 中减去它在先前所有向量 $q_1, \ldots, q_k$ 上的 projections（投影）——是那么自然。
 这正是 Arnoldi 求 $q_{k+1}$ 的方法。
 
 <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：**</span> Gram-Schmidt（格拉姆-施密特） 一句的 OCR 为 `subtracting 0 茳 the propctions 0f 鬱 = q ont0 all the earlier vectors`，已重建为"从 $Aq_k$ 中减去它在 $q_1, \ldots, q_k$ 上的投影"；下方算法框 OCR 错乱（`ql = b / 日 吼`、`= 一 九 ‰`、`q + 1 = / 九 + 1`），已按标准 Arnoldi（阿诺尔迪） 流程重建。
@@ -1713,7 +1713,7 @@ Trefethen 与 Bau 强调：对非对称矩阵，我们可能从一开始就不�
 
 ### Linear Systems by Arnoldi and GMRES（用 Arnoldi 与 GMRES 解线性方程组）
 
-Arnoldi（阿诺尔迪） 已经为不断增长的 Krylov subspaces（Krylov 子空间）给出了一组出色的基——标准正交的诸 $q$，这些子空间由 $b, Ab, \ldots, A^{k-1}b$ 张成。
+阿诺尔迪（Arnoldi） 已经为不断增长的 Krylov subspaces（Krylov 子空间）给出了一组出色的基——标准正交的诸 $q$，这些子空间由 $b, Ab, \ldots, A^{k-1}b$ 张成。
 
 所以 Arnoldi 只是第一步。
 
@@ -1840,7 +1840,7 @@ Trefethen 与 Bau 构造了一个对角矩阵 $S$，其 201 个特征值在 0 �
 
 问题出在非正交的 $q$ 上：精确的 Lanczos（兰乔斯） 迭代本应保证诸 $q$ 正交。
 
-Lanczos（兰乔斯） 很有价值，但在实践中必须格外小心才能让所有 $q$ 都保持正交——这一点对 Gram-Schmidt（格拉姆-施密特）也一样。
+兰乔斯（Lanczos） 很有价值，但在实践中必须格外小心才能让所有 $q$ 都保持正交——这一点对 Gram-Schmidt（格拉姆-施密特）也一样。
 
 ---
 
@@ -2071,7 +2071,7 @@ Q_1^TAQ_2 = \begin{bmatrix} c_1 & d_1 & 0 \\ 0 & c_2 & d_2 \\ 0 & 0 & c_3 \end{b
 
 ### 解 $Ax = b$ 的预处理（Preconditioning for $Ax = b$）
 
-preconditioning（预处理）的基本思想，是寻找一个 nearby（邻近的）问题，使其能被快速求解。
+预处理（preconditioning）的基本思想，是寻找一个 nearby（邻近的）问题，使其能被快速求解。
 解释这个思想非常容易，真正的难题在于选出好的 preconditioner（预条件子）$P$。
 对给定矩阵 $A$，思路是选取一个更简单、却又与 $A$ 接近的矩阵 $P$。
 两者"接近"可理解为 $P - A$ 具有 small norm（小范数），或者 $P - A$ 具有 low rank（低秩）。
@@ -2119,7 +2119,7 @@ a_i \cdot x_{k+1} = b_i \tag{10}
 <span style="color:#2471a3;">**[note]**</span>
 每一步都把上一步得到的点投影到 plane（平面）$a_i \cdot x = b_i$ 上。
 按顺序循环遍历 $m$ 个方程，就是经典 Kaczmarz（迭代）。
-randomized algorithm（随机化算法）则以正比于 $\|a_i\|^2$ 的概率选择一行 row（行）$a_i$——这正是 §11.4 的 norm-squared sampling（范数平方采样）。
+随机化算法（randomized algorithm）则以正比于 $\|a_i\|^2$ 的概率选择一行 row（行）$a_i$——这正是 §11.4 的 norm-squared sampling（范数平方采样）。
 
 > <span style="color:#1e8449;">**[note] 译者注（跨课程连接）:**</span> Kaczmarz 迭代每步做一件事：把当前点正交投影到第 $i$ 个方程所代表的超平面 $a_i^Tx=b_i$ 上，从而**一步就让这个方程精确满足**。顺序循环遍历方程必收敛，但收敛率分析困难；随机版每步按 $\|a_i\|^2$ 加权概率选行，得到漂亮的期望界：若 $A$ 有 $r$ 个非零奇异值，则每步期望平方距离乘以固定因子 $(1-\sigma_r^2/\|A\|_F^2)$——即**期望指数收敛**，且因子只含"最坏方向与总能量的比"。为何权重取 $\|a_i\|^2$？可视为按超平面"法向量强度"抽样，使期望中的几何平均恰好落在谱量上——这正是 §II.4 将系统化的范数平方采样。它还是**随机梯度下降解线性方程**的实例：普通梯度下降要用全部 $m$ 行的梯度（成本 $O(m)$），随机版一次只取一行（成本 $O(1)$ 个内积），用随机性换每步廉价——Bertsekas 概率中的期望/方差语言是分析它的工具。与其纠结"随机怎么保证收敛"，不如记住：$k$ 步后以高概率落在离真解期望距离 $<(\text{因子})^k$ 的球内，这与 6.006 随机化算法的"高概率保证"一脉相承。
 
@@ -2556,7 +2556,7 @@ P^2 = P \tag{8}
 我们还可以核对：由 normal equations（正规方程）解出的 $\hat{x}$，与 pseudoinverse（伪逆）给出的 $\hat{x} = A^{+}b$ 是同一个向量。
 之所以不存在其他解 $\hat{x}$，是因为假定秩为 $n$，于是 $A^T A$ 的 nullspace（零空间）只含零向量，解便唯一。
 
-projection matrix（投影矩阵）$P$ 具有特殊性质 $P^2 = P$：当我们第二次投影时，投影 $P$ 保持完全不变。
+投影矩阵（projection matrix）$P$ 具有特殊性质 $P^2 = P$：当我们第二次投影时，投影 $P$ 保持完全不变。
 对式 (8) 中的 $P$ 直接验证如下：
 
 > <span style="color:#1e8449;">**[note] Note（译者注：幂等加对称，才是正交投影的完整刻画）:**</span> 投影的幂等条件 $P^2=P$（idempotent，幂等）与对称条件 $P^T=P$ 一起精确刻画 orthogonal projection（正交投影）：投影是"到子空间里找最近点"的算子，最近点已在子空间内，再投一次当然不动——$P^2=P$ 就是把这句话写成代数。第 131 页的验证只是把矩阵链 $(A(A^TA)^{-1}A^T)^2$ 中部的 $A^TA$ 与 $(A^TA)^{-1}$ 抵消掉。更深一层：任何"解方程组"的算法，例如 elimination（消元）、QR、SVD，本质上都在计算同一个投影 $P=AA^+$，差别只在数值路径。$e=b-Pb$ 则落在 $N(A^T)$，配合 $\mathbb R^m=C(A)\oplus N(A^T)$ 的正交分解，你就拥有图 11.2 之外完全不用画图的代数表达。这条幂等性质在 page_138 加权情形还会以 $P_w=A(A^TC^{-1}A)^{-1}A^TC^{-1}$ 出现，仍然幂等，只是换成 $C^{-1}$ 度量下的"斜投影"——认识原型，变体就只是换内积。
@@ -2666,7 +2666,7 @@ A = \begin{bmatrix} q_1 & q_2 & q_3 \end{bmatrix}
 
 <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：**</span> OCR 将上式版式拆散成 `q1 q2 q3` 与三个三角行等残片，这里按矩阵乘法语境重建为上三角分块乘积 $A = QR$。
 
-Gram-Schmidt（格拉姆-施密特） 从相互独立的列 $a_1, \ldots, a_n$ 产生 orthonormal（标准正交）的向量 $q_1, \ldots, q_n$。
+格拉姆-施密特（Gram-Schmidt） 从相互独立的列 $a_1, \ldots, a_n$ 产生 orthonormal（标准正交）的向量 $q_1, \ldots, q_n$。
 
 于是得到 $A = QR$。
 
@@ -2748,7 +2748,7 @@ Gram-Schmidt（格拉姆-施密特） 从相互独立的列 $a_1, \ldots, a_n$ �
 
 这些向量正好排成矩阵 $Q_{j-1}$ 的各列。
 
-square matrix（方阵）$R_{j-1}$ 把上述各列组合起来，生成 $A$ 中已经处理好的 $j-1$ 列。
+方阵（square matrix）$R_{j-1}$ 把上述各列组合起来，生成 $A$ 中已经处理好的 $j-1$ 列。
 
 此刻 $A$ 的所有剩余列都已被"清干净"——即都已对向量 $q_1$ 至 $q_{j-1}$ 做过正交化（orthogonalize）处理。
 
@@ -2836,7 +2836,7 @@ square matrix（方阵）$R_{j-1}$ 把上述各列组合起来，生成 $A$ 中�
 
 对于"用 Householder（豪斯霍尔德） 矩阵的 QR"，也存在类似的列重排，用来减小 roundoff error（舍入误差）。
 
-pivoting（主元选取）的要点是：好的列要排在最前面（good columns come first）。
+主元选取（pivoting）的要点是：好的列要排在最前面（good columns come first）。
 
 <span style="color:#2471a3;">**[question]**</span> 提问（Question）：Gram-Schmidt（格拉姆-施密特） 得到的 $Q$ 与 SVD 得到的 $U$ 都含有列空间 $C(A)$ 的一组标准正交基。
 
@@ -2864,9 +2864,9 @@ $U$ 的各列是 $AA^T$ 的 eigenvectors（特征向量）。
 
 ---
 
-quintic（五次方程）没有求根公式，这正是 Abel（阿贝尔）定理的内容。
+五次方程（quintic）没有求根公式，这正是 Abel（阿贝尔）定理的内容。
 
-Gram-Schmidt（格拉姆-施密特） square roots（只需要内积与平方根），因此 $Q$ 必然不同于 $U$。
+格拉姆-施密特（Gram-Schmidt） square roots（只需要内积与平方根），因此 $Q$ 必然不同于 $U$。
 
 <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：**</span> OCR 句 `0 nn can " for the 0 5 叻 degree eq …` 残缺，按五次方程无一般求根公式的数学事实重建。
 
@@ -3381,7 +3381,7 @@ A c = \begin{bmatrix} 1 & t_1 \\ \vdots & \vdots \\ 1 & t_m \end{bmatrix} \begin
 
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：** OCR 在此处仅残存数字 "1 / 1 2" 与 "Aæ = / E c"（"æ" 为 $c$ 的误识），矩阵 $A$ 的结构按直线拟合重建：第一列为全 1 向量，第二列为各时刻 $t_i$；两个方程分别对应不可解的原始方程与可解的正规方程。</span>
 
-column space（列空间）$C(A)$ 是 $\mathbb{R}^m$ 中的一个二维平面（2-dimensional plane）。
+列空间（column space）$C(A)$ 是 $\mathbb{R}^m$ 中的一个二维平面（2-dimensional plane）。
 
 向量 $b$ 属于这个列空间，当且仅当这 $m$ 个 points（点）$(t_i, b_i)$ 真正落在同一条直线上。
 
@@ -3391,7 +3391,7 @@ column space（列空间）$C(A)$ 是 $\mathbb{R}^m$ 中的一个二维平面（
 
 这条最佳直线——即 least squares fit（最小二乘拟合）——恰好穿过各个点 $(t_i, p_i)$。
 
-error vector（误差向量）为 $e = b - p$，它的各个分量是 $e_i = b_i - p_i$。
+误差向量（error vector）为 $e = b - p$，它的各个分量是 $e_i = b_i - p_i$。
 
 > <span style="color:#1e8449;">**[note] 译者注（OCR 修正）：** OCR 作 "error vector（误差向量） e = 蓋 一 b has components（分量） 一 Pi"，减号与被减项错乱（"蓋" 被 OCR 用作矩阵 $A$，但此处应为 $p$），已按后文直角三角形关系 $b = p + e$ 重建为 $e = b - p$，分量 $e_i = b_i - p_i$，即 $b_i - (C + Dt_i)$ 的残差。</span>
 

@@ -52,17 +52,17 @@ The eigenvalue equation（特征值方程）$Ax=\lambda x$ 非常不同。
 
 那个 data matrix（数据矩阵）的哪一部分是重要的？
 
-Singular Value Decomposition（奇异值分解，SVD）找到了 $A$ 的最简单的 pieces（部分）。
+奇异值分解（Singular Value Decomposition，SVD）找到了 $A$ 的最简单的 pieces（部分）。
 
 那些 pieces（部分）是 rank-one matrices（秩一矩阵）$u\sigma v^T$（column times row（列乘以行））。
 
 每个矩阵都是由这些 orthogonal pieces（正交部分）构建的。
 
-Data science（数据科学）在 SVD 中与 linear algebra（线性代数）相遇。
+数据科学（Data science）在 SVD 中与 linear algebra（线性代数）相遇。
 
 找到那些 pieces（部分）$v$ 是 Principal Component Analysis（主成分分析，PCA）的目标。
 
-Minimization（最小化）和 factorization（分解）表达了 fundamental applied problems（基本应用问题）。
+最小化（Minimization）和 factorization（分解）表达了 fundamental applied problems（基本应用问题）。
 
 它们引向那些 singular vectors（奇异向量）和 $U\Sigma V^T$。
 
@@ -112,11 +112,11 @@ Ax = \begin{bmatrix}2&3\\2&4\\3&7\end{bmatrix}\begin{bmatrix}1\\2\end{bmatrix}
 
 它是 <span style="color:#00838f;">low-level（低层次）</span> 的。
 
-Understanding（理解）是 <span style="color:#00838f;">higher-level（高层次）</span> 的，使用 vectors（向量）。
+理解（Understanding）是 <span style="color:#00838f;">高层次的（higher-level）</span>，使用向量（vectors）。
 
 ### Columns View（列的视角）
 
-Vector approach（向量方法）将 $Ax$ 视为 $a_1$ 和 $a_2$ 的一个 "linear combination（线性组合）"。
+向量方法（Vector approach）将 $Ax$ 视为 $a_1$ 和 $a_2$ 的一个 "linear combination（线性组合）"。
 
 这是线性代数的 <span style="color:#00838f;">fundamental operation（基本操作）</span>！
 
@@ -204,7 +204,7 @@ $Ax$ 是矩阵 $A$ 的 columns（列）的一个 linear combination（线性组�
 
 当你看到这个 truth（事实）时，你就理解了 column space（列空间）$C(A)$。
 
-Solution（解）显示了如何将 right side（右端项）$b$ 表达为 columns（列）$a_1$ 和 $a_2$ 的一个 combination（组合）。
+解（Solution）显示了如何将 right side（右端项）$b$ 表达为 columns（列）$a_1$ 和 $a_2$ 的一个 combination（组合）。
 
 对于某些 $b$，这是不可能的——它们不在 column space（列空间）中。
 
@@ -451,7 +451,7 @@ Example 6 中 $C$ 只有一列，所以 $R$ 只有一行：
 
 ### Column Rank = Row Rank（列秩 = 行秩）
 
-Independent columns（独立列）的数量等于 independent rows（独立行）的数量。
+独立列（Independent columns）的数量等于 independent rows（独立行）的数量。
 
 这个 rank theorem（秩定理）对每个矩阵都成立！
 
@@ -518,7 +518,7 @@ R=\begin{bmatrix}1&0&2\\0&1&2\end{bmatrix}
 
 矩阵乘法 $AB=C$ 有两种互补的视角：inner products（内积）方式和 outer products（外积）方式。
 
-Inner product（内积）方式按行乘列逐个计算 $C$ 中的每个数字，而 outer product（外积）方式将 $AB$ 视为 rank-one matrices（秩一矩阵）的和。
+内积（Inner product）方式按行乘列逐个计算 $C$ 中的每个数字，而 outer product（外积）方式将 $AB$ 视为 rank-one matrices（秩一矩阵）的和。
 
 后者对于理解矩阵的 structure（结构）至关重要。
 
@@ -580,7 +580,7 @@ $uv^T$ 的所有 columns（列）都是 $u$ 的 multiples（倍数），所有 r
 
 $uv^T$ 的 column space（列空间）是 one-dimensional（一维）的——即通过 $u$ 的直线。
 
-Column space（列空间）的 dimension（维数）（即 independent columns（独立列）的数量）就是矩阵的 rank（秩）——这是一个 <span style="color:#00838f;">key number（关键数字）</span>。
+列空间（Column space）的 dimension（维数）（即 independent columns（独立列）的数量）就是矩阵的 rank（秩）——这是一个 <span style="color:#00838f;">key number（关键数字）</span>。
 
 所有非零矩阵 $uv^T$ 的 rank（秩）都是 1。
 
@@ -671,7 +671,7 @@ AB = \begin{bmatrix}1&3\\0&1\end{bmatrix}\begin{bmatrix}2&2\\0&5\end{bmatrix}
 
 ### Five Important Factorizations（五种重要分解）
 
-Factoring（分解）是 multiplying（乘法）$CR=A$ 的逆向过程。
+分解（Factoring）是 multiplying（乘法）$CR=A$ 的逆向过程。
 
 分解需要更长时间，尤其是当 pieces（部分）涉及 eigenvalues（特征值）或 singular values（奇异值）时。
 
@@ -770,7 +770,7 @@ SVD $A=U\Sigma V^T$ 是类似的思想，当 singular value（奇异值）$\sigm
 
 第三个例子（一个 5×4 矩阵）将是一个 graph（图）的 incidence matrix（关联矩阵）。
 
-Graphs（图）已经成为离散数学中最重要的模型——这个例子值得理解。
+图（Graphs）已经成为离散数学中最重要的模型——这个例子值得理解。
 
 所有四个 subspaces（子空间）在 graph（图）上都有意义。
 
@@ -798,7 +798,7 @@ $u$、$v$、$x$、$y$ 总是 independent vectors（独立向量）——它们�
 
 更大的矩阵需要每个子空间有不止一个 basis vector（基向量）。
 
-Basis vectors（基向量）的选择是 scientific computing（科学计算）中的关键步骤。
+基向量（Basis vectors）的选择是 scientific computing（科学计算）中的关键步骤。
 
 <span style="color:#2471a3;">**[example]**</span> **Example 2.** $B = \begin{bmatrix}1&-2&-2\\3&-6&-6\end{bmatrix}$ 有 $m=2$ 和 $n=3$。Subspaces（子空间）在 $\mathbb{R}^2$ 和 $\mathbb{R}^3$ 中。
 
@@ -808,7 +808,7 @@ $B$ 的 column space（列空间）仍在 $\mathbb{R}^2$ 中。它有相同的 b
 
 但现在 $B$ 的行中有 $n=3$ 个数字，图 I.2 的左半部分在 $\mathbb{R}^3$ 中。
 
-Row space（行空间）中仍然只有一个 $v$。Rank（秩）仍然是 $r=1$，因为 $B$ 的两行方向相同。
+行空间（Row space）中仍然只有一个 $v$。秩（Rank）仍然是 $r=1$，因为 $B$ 的两行方向相同。
 
 当 $n=3$ 且只有 $r=1$ 个独立方程时，$Bx=0$ 将有 $3-1=2$ 个 independent solutions（独立解）$x_1$ 和 $x_2$。所有解都进入 nullspace（零空间）。
 
@@ -877,11 +877,11 @@ Rank（秩）$r=3$（因为 $n-\dim N(A) = 4-1=3$）。
 
 另一个解来自下 loop：沿 4 向前，沿 5 和 3 向后：$y=(0,0,-1,1,-1)$。
 
-Left nullspace（左零空间）$N(A^T)$ 的维度是 $m-r=5-3=2$。所以这两个 $y$ 是 left nullspace（左零空间）的一个 basis（基）。
+左零空间（Left nullspace）$N(A^T)$ 的维度是 $m-r=5-3=2$。所以这两个 $y$ 是 left nullspace（左零空间）的一个 basis（基）。
 
 方程 $A^Ty=0$ 给出 edge（边）上的 "currents（电流）"：Kirchhoff's Current Law（基尔霍夫电流定律）：流入 = 流出。
 
-Graphs（图）是应用数学中最强大的模型。你在各处都能看到 graphs（图）：道路、管道、血液流动、大脑、Web、一个国家的经济或世界经济。
+图（Graphs）是应用数学中最强大的模型。你在各处都能看到 graphs（图）：道路、管道、血液流动、大脑、Web、一个国家的经济或世界经济。
 
 我们可以理解 incidence matrix（关联矩阵）$A$ 和 $A^T$。
 
@@ -1289,7 +1289,7 @@ PA = \begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}A
 
 **Hadamard 矩阵：** $H_2$、$H_4$、$H_8$ 包含 $\mathbb{R}^2$、$\mathbb{R}^4$、$\mathbb{R}^8$ 的正交基。它们有正交列。这些是正交矩阵吗？不是——列的长度不是1。如果将列除以其长度，就得到标准正交基。
 
-Hadamard conjecture（哈达玛猜想）声称：只要 $4$ 整除 $n$，就存在一个 $n\times n$ 的 $\pm1$ 矩阵具有正交列。Wikipedia 说 $n=668$ 是尚未找到 Hadamard 矩阵的最小尺寸之一。$n=16,32,\dots$ 的构造遵循上述模式。
+哈达玛猜想（Hadamard conjecture）声称：只要 $4$ 整除 $n$，就存在一个 $n\times n$ 的 $\pm1$ 矩阵具有正交列。维基百科（Wikipedia）说 $n=668$ 是尚未找到 Hadamard 矩阵的最小尺寸之一。$n=16,32,\dots$ 的构造遵循上述模式。
 
 **关键事实：** $\mathbb{R}^n$ 的每个子空间都有一个 orthogonal basis（正交基）。考虑三维空间 $\mathbb{R}^3$ 中的一个平面。该平面有两个独立向量 $a$ 和 $b$。为了得到正交基，从 $b$ 中减去它在 $a$ 方向上的分量：
 

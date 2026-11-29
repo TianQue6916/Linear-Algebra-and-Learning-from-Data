@@ -91,9 +91,9 @@ E[x]=\left(\tfrac12\right)\cdot 0+\left(\tfrac12\right)\cdot 1=\tfrac12
 
 **Variance（方差，围绕均值）**
 
-variance（方差） $\sigma^2$ 度量的是到 expected mean（均值） $E[x]$ 的「期望平方距离」；sample variance（样本方差） $S^2$ 度量的是到 actual sample mean（样本均值）的「实际平方距离」。其平方根就是 standard deviation（标准差）$\sigma$ 或 $S$。考试之后，我会把 $\bar x$ 和 $S$ 用邮件发给全班。我不知道 expected mean（期望均值）和 variance（方差），因为我不知道每个分数对应的 probabilities（概率） $p_1,\dots,p_n$。（教了 50 年书，我依然不知道该期待什么。）
+方差（variance） $\sigma^2$ 度量的是到 expected mean（均值） $E[x]$ 的「期望平方距离」；样本方差（sample variance） $S^2$ 度量的是到 actual sample mean（样本均值）的「实际平方距离」。其平方根就是 standard deviation（标准差）$\sigma$ 或 $S$。考试之后，我会把 $\bar x$ 和 $S$ 用邮件发给全班。我不知道 expected mean（期望均值）和 variance（方差），因为我不知道每个分数对应的 probabilities（概率） $p_1,\dots,p_n$。（教了 50 年书，我依然不知道该期待什么。）
 
-deviation（偏差）永远指相对均值的偏差——无论是样本均值还是期望均值。我们要度量的是围绕均值 $x=m$ 的「spread（离散程度）」的大小。先从 $N$ 个样本开始：
+偏差（deviation）永远指相对均值的偏差——无论是样本均值还是期望均值。我们要度量的是围绕均值 $x=m$ 的「spread（离散程度）」的大小。先从 $N$ 个样本开始：
 
 ```math
 \text{样本方差}\quad S^2=\frac{1}{N-1}\left[(x_1-m)^2+\cdots+(x_N-m)^2\right]\tag{3}
@@ -197,7 +197,7 @@ F(b)=\int_{-\infty}^{b}p(x)\,dx
 
 在 MATLAB 中，`rand(1)` 均匀地取 0 与 1 之间的随机数。从 0 到 $x$ 的区间有概率 $F(x)=x$；于是期望均值是 $m=\tfrac12$；均值以下的区间恒有概率 $F(m)=\tfrac12$。
 
-variance（方差）是到均值的平均平方距离。对 $N$ 个 outcome，$\sigma^2$ 是 $\sum(x_i-m)^2$ 的求和；对连续随机变量 $x$，求和变为积分：
+方差（variance）是到均值的平均平方距离。对 $N$ 个 outcome，$\sigma^2$ 是 $\sum(x_i-m)^2$ 的求和；对连续随机变量 $x$，求和变为积分：
 
 ```math
 \text{方差}\quad \sigma^2=E\left[(x-m)^2\right]=\int (x-m)^2 p(x)\,dx\tag{7}
@@ -415,7 +415,7 @@ p_{N/2}\approx\frac{\sqrt{2\pi N}\,(N/e)^N}{\left[\sqrt{\pi N}\,(N/2e)^{N/2}\rig
 
 怎样估计那个方差？概率分布 $p(x)$ 常常未知。我们能做的是：尝试不同的输入 $b$，计算 output，再取平均。这是 Monte Carlo（蒙特卡洛）方法（因 Riviera 的赌场得名，我曾在那一带见过一场关于「下注是否及时」的争执）的最简单形式。
 
-Monte Carlo（蒙特卡洛）用样本平均 $(x_1+\cdots+x_N)/N$ 来逼近期望值 $E[x]$。请理解：每一个 $x_k$ 都可能算起来很昂贵——我们不是在掷硬币。每个样本来自一组数据 $b_k$。Monte Carlo（蒙特卡洛）随机地选取这个数据 $b_k$，计算 output $x_k$，再对这些 $x_k$ 取平均。要对 $E[x]$ 取得像样的精度，往往需要大量样本 $b$ 和巨大的计算代价。用 $(x_1+\cdots+x_N)/N$ 逼近 $E[x]$ 的误差通常为 $1/\sqrt{N}$ 量级——随 $N$ 增大改善得很慢。
+蒙特卡洛（Monte Carlo）用样本平均 $(x_1+\cdots+x_N)/N$ 来逼近期望值 $E[x]$。请理解：每一个 $x_k$ 都可能算起来很昂贵——我们不是在掷硬币。每个样本来自一组数据 $b_k$。蒙特卡洛（Monte Carlo）随机地选取这个数据 $b_k$，计算 output $x_k$，再对这些 $x_k$ 取平均。要对 $E[x]$ 取得像样的精度，往往需要大量样本 $b$ 和巨大的计算代价。用 $(x_1+\cdots+x_N)/N$ 逼近 $E[x]$ 的误差通常为 $1/\sqrt{N}$ 量级——随 $N$ 增大改善得很慢。
 
 那个 $1/\sqrt N$ 估计在式（11）中已对掷硬币出现过：把 $N$ 个方差为 $\sigma^2$ 的独立样本取平均，方差降为 $\sigma^2/N$。
 
@@ -709,7 +709,7 @@ $|x-\mu|<2\sigma$ 的概率约为 95%（$x$ 落在距均值 2 个标准差之内
 
 正态分布围绕其中心点 $x=\mu$ 对称，所以它不适合取值永不为负的变量 $x$。此时 log-normal distribution（对数正态分布）也许更合适。
 
-cumulative distribution（累计分布）是 $p(x)$ 从 $-\infty$ 到 $x$ 的积分。当 $p(x)$ 是标准正态（$\mu=0,\ \sigma^2=1$）时，它从 $-\infty$ 起的积分常写作 $\Phi(x)$：
+累计分布（cumulative distribution）是 $p(x)$ 从 $-\infty$ 到 $x$ 的积分。当 $p(x)$ 是标准正态（$\mu=0,\ \sigma^2=1$）时，它从 $-\infty$ 起的积分常写作 $\Phi(x)$：
 
 ```math
 \Phi(x) = \int_{-\infty}^{x} \frac{1}{\sqrt{2\pi}}\,e^{-t^2/2}\,dt .
@@ -939,7 +939,7 @@ $S^2$ 是自由度为 $n-1$ 的平方和。有一个自由度被均值 $\bar{\xi
 
 V.3. Moments, Cumulants, and Inequalities of Statistics（矩、累积量与统计不等式）
 
-Markov（马尔可夫）不等式（Markov's inequality）的证明只消四步。
+马尔可夫不等式（Markov's inequality）的证明只消四步。
 
 ```math
 \bar X = \mathbb E[X] = \sum_{\text{all } s} X(s)\, \Pr[X(s)]
@@ -1200,7 +1200,7 @@ $X\le(1-2\delta)\bar X$ 的概率远小于 $X\le(1-\delta)\bar X$ 的概率。�
 \bar X(2\delta)^2/2 = 4\log n \;\Rightarrow\; \text{界 } e^{-4\log n} = 1/n^4
 ```
 
-Chebyshev（切比雪夫）给的是 $1/4n$，而 Chernoff 给 $1/n^4$——一个指数级的差别！我们可以指出证明 Chernoff 界的关键一步。先把 $X$ 中心化使 $\bar X = 0$：
+切比雪夫（Chebyshev）给的是 $1/4n$，而 Chernoff 给 $1/n^4$——一个指数级的差别！我们可以指出证明 Chernoff 界的关键一步。先把 $X$ 中心化使 $\bar X = 0$：
 
 ```math
 \text{通常 Chebyshev：}\quad \Pr[|X|\ge a] = \Pr[X^2 \ge a^2] \le \frac{\mathbb E[x^2]}{a^2}
@@ -1226,7 +1226,7 @@ Chebyshev（切比雪夫）给的是 $1/4n$，而 Chernoff 给 $1/n^4$——一�
 
 **Markov and Chebyshev Inequalities for Matrices（矩阵的 Markov 与 Chebyshev 不等式）**
 
-Stochastic gradient descent（随机梯度下降，见 V.1.5 节）是优化神经网络权重的既定算法。"Stochastic"意味着随机——而那些权重进了矩阵。所以深度学习统计中一个关键步骤，就是为随机矩阵的 eigenvalues（特征值）和 trace（迹）建立不等式。
+随机梯度下降（Stochastic gradient descent，见 V.1.5 节）是优化神经网络权重的既定算法。"Stochastic"意味着随机——而那些权重进了矩阵。所以深度学习统计中一个关键步骤，就是为随机矩阵的 eigenvalues（特征值）和 trace（迹）建立不等式。
 
 我们不追求穷尽式陈述，只讲基本事实。当 $A-X$ 是 positive semidefinite（半正定，能量 $\ge 0$ 且所有特征值 $\ge 0$）时记 $X \preceq A$；否则 $X \npreceq A$，此时 $A-X$ 有一个负特征值。
 
@@ -1800,7 +1800,7 @@ Z=AX \text{ 的协方差矩阵是 } V_Z=A V_X A^{T}. \tag{18}
 
 ### 相关系数 $\rho$
 
-Correlation（相关系数）$\rho_{xy}$ 与 covariance（协方差）$\sigma_{xy}$ 密切相关。二者都度量相关或独立。先对随机变量 $x$ 与 $y$ 重新缩放或「standardize（标准化）」：新的 $X=x/\sigma_x$ 与 $Y=y/\sigma_y$ 的方差为 1。这就像把向量 $v$ 除以它的长度以产生 unit vector（单位向量）$v/\|v\|$，其长度为 1。
+相关系数（Correlation）$\rho_{xy}$ 与 covariance（协方差）$\sigma_{xy}$ 密切相关。二者都度量相关或独立。先对随机变量 $x$ 与 $y$ 重新缩放或「standardize（标准化）」：新的 $X=x/\sigma_x$ 与 $Y=y/\sigma_y$ 的方差为 1。这就像把向量 $v$ 除以它的长度以产生 unit vector（单位向量）$v/\|v\|$，其长度为 1。
 
 $x$ 与 $y$ 的相关系数是 $X$ 与 $Y$ 的协方差。若 $x$ 与 $y$ 的原协方差为 $\sigma_{xy}$，则重新缩放到 $X$ 与 $Y$ 时除以 $\sigma_x$ 与 $\sigma_y$：
 
@@ -1954,7 +1954,7 @@ p_{ij}=\operatorname{Prob}(X=x_i\text{ 且 }Y=y_j)=\operatorname{Prob}(Y=y_j\mid
 
 ### V.5 多元高斯与加权最小二乘
 
-Normal probability density（正态概率密度）$p(x)$（the Gaussian，高斯分布）只依赖两个数：均值 $m$ 与方差 $\sigma^2$。
+正态概率密度（Normal probability density）$p(x)$（the Gaussian，高斯分布）只依赖两个数：均值 $m$ 与方差 $\sigma^2$。
 
 ```math
 p(x)=\frac{1}{\sqrt{2\pi}\,\sigma}\,e^{-(x-m)^2/2\sigma^2}. \tag{1}
@@ -2725,7 +2725,7 @@ P = \begin{pmatrix} 1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1\end{pmatrix}
 
 这个矩阵 $P$ 是一个经典的马尔可夫例子。两个赌徒一共有 \$3。系统有四个状态：$(3,0),\ (2,1),\ (1,2),\ (0,3)$。absorbing states（吸收态）是 $(3,0)$ 与 $(0,3)$，即当某个玩家赢了所有钱时——游戏结束，且无法离开这两个状态中的任何一个。有这两个稳态，我们必定得到两次 $\lambda = 1$。
 
-transient states（瞬态）是 $(2,1)$ 与 $(1,2)$，此时进行一场 \$1 的对局——玩家 1 获胜的概率是 $p$，玩家 2 获胜的概率是 $q = 1-p$。$4\times 4$ 的转移矩阵 $P$ 在其中间的列含有这些数 $p$ 与 $q$，对应玩家 1 持有 \$2 或 \$1 的情形。
+瞬态（transient states）是 $(2,1)$ 与 $(1,2)$，此时进行一场 \$1 的对局——玩家 1 获胜的概率是 $p$，玩家 2 获胜的概率是 $q = 1-p$。$4\times 4$ 的转移矩阵 $P$ 在其中间的列含有这些数 $p$ 与 $q$，对应玩家 1 持有 \$2 或 \$1 的情形。
 
 <!-- page 320 -->
 > <span style="color:#7f8c8d;">本页为书页 318，先回答赌徒破产的三个问题（特征值、永远继续的概率、获胜概率 $p^*$），再引入连续的 master equation（主方程） $dp/dt = Ap$ 与矩阵指数 $e^{At}$；页眉与印页码不译。</span>
@@ -2756,7 +2756,7 @@ p^* = \frac{p}{1-qp}
 
 **主方程：连续马尔可夫过程（Master Equations: Continuous Markov Processes）**
 
-Master equation（主方程）拥有一个响亮的名字。它们是关于概率向量 $p(t)$（分量非负、总和为 1）的线性微分方程 $dp/dt = Ap$。矩阵 $A$ 很特殊：对角线上为负或零，非对角线上为正或零，各列之和为零。这个连续马尔可夫过程的概率为 $e^{At}p(0)$。
+主方程（Master equation）拥有一个响亮的名字。它们是关于概率向量 $p(t)$（分量非负、总和为 1）的线性微分方程 $dp/dt = Ap$。矩阵 $A$ 很特殊：对角线上为负或零，非对角线上为正或零，各列之和为零。这个连续马尔可夫过程的概率为 $e^{At}p(0)$。
 
 在时刻 $t$ 处于状态 $j$ 的概率是 $p_j(t)$。在一个很小时段 $dt$ 内，状态从 $j$ 变到 $i$ 的概率是 $a_{ij}\,dt$。给定 $p(0)$，解来自矩阵指数 $p(t) = e^{At}p(0)$。那个矩阵 $e^{At}$ 将是一个马尔可夫矩阵。
 

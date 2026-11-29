@@ -77,7 +77,7 @@ plot(sort(z), '.')              % Show + - groups of Fiedler components
 
 ### Application to Microarray Data（微阵列数据应用）
 
-Microarray（微阵列）数据是一个来自 $m$ 个基因、$n$ 个样本的矩阵 $M$。它的元素 $m_{ij}$ 记录基因 $i$ 在样本 $j$ 中的 activity（表达水平/活性）。$n \times n$ 的权重矩阵 $M^{T}M$ 度量样本（一个 complete graph〔完全图〕中的节点）之间的相似性。
+微阵列（Microarray）数据是一个来自 $m$ 个基因、$n$ 个样本的矩阵 $M$。它的元素 $m_{ij}$ 记录基因 $i$ 在样本 $j$ 中的 activity（表达水平/活性）。$n \times n$ 的权重矩阵 $M^{T}M$ 度量样本（一个 complete graph〔完全图〕中的节点）之间的相似性。
 
 $M^{T}M$ 的非对角元素进入 $W$。$W$ 的行和进入 $D$。于是 $D - W$ 就是 weighted Laplacian matrix（加权拉普拉斯矩阵）$A^{T}CA$。我们解 $A^{T}CAz = \lambda Dz$。
 
@@ -216,7 +216,7 @@ $c_j = \dfrac{\sum a}{n}$（簇 $P_j$ 内 $a$ 的均值）最小化 $\sum \|c - 
 
 （注：式 (18) 右端第 1、3 项依 OCR 原样均为 $\sum_{a_i \in P_j} K_{ii}$，可合并为 $2\sum K_{ii} - \frac{1}{n_j}\sum K_{ik}$；本书此处排版将 $+\sum K_{ii}$ 独立成行。公式结构与 (17) 一致：第一项对应 $c_j\cdot c_j$，第二项对应 $-2c_j\cdot a_i$，第三项对应 $a_i\cdot a_i$，均以核 $K_{ik} = a_i\cdot a_k$ 表示。此处 $a_k$ 遍历 $P_j$，待核。）
 
-kernel batch k-means（核批量 k-means）算法用矩阵 $K$ 来计算这个总距离。
+核批量 k-means（kernel batch k-means）算法用矩阵 $K$ 来计算这个总距离。
 
 对大规模数据集，k-means 和 `eig(A'*C*A, D)` 都会很昂贵。这里有两种途径可生成一系列更易处理的问题。**Random sampling（随机采样）** 找到节点样本的最佳划分，用其质心按"归到最近质心"来划分所有节点。采样已成为一个重要研究方向，目标是证明以 high probability（高概率）得到的划分是好的。
 

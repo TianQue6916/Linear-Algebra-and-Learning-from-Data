@@ -1350,7 +1350,7 @@ A = U\Sigma V^T =
 > theta=0.0 : True      theta=0.3 : True      theta=1.0 : True
 > ```
 >
-> 角度完全自由，参数计数从 3 掉到 2。所以「symmetric matrix（对称矩阵）有 3 个参数」是**generic（一般位置）**的说法，在重 eigenvalue（特征值）处失效——那里的 stabilizer（稳定子）变大了。同一个现象在 SVD 一侧就是 $\sigma_1=\sigma_2$ 时 $U$ 与 $V$ 可以整体一起转一个角而 $A$ 不变。
+> 角度完全自由，参数计数从 3 掉到 2。所以「symmetric matrix（对称矩阵）有 3 个参数」是**generic**（一般位置）的说法，在重 eigenvalue（特征值）处失效——那里的 stabilizer（稳定子）变大了。同一个现象在 SVD 一侧就是 $\sigma_1=\sigma_2$ 时 $U$ 与 $V$ 可以整体一起转一个角而 $A$ 不变。
 >
 > **跨课程连接。** 这与 6.042J 的计数论证同构：两个集合等势就给双射，这里两个参数空间都是 3 维，于是映射可能存在；退化点上映射断开，是因为约束变强、维数塌了。想要一眼看到这个自由度在几何上是什么，就回到注 9 的 polar decomposition（极分解）：$S=QP$ 中 $P$ 是 symmetric positive definite matrix（对称正定矩阵）、$Q$ 是 orthogonal matrix（正交矩阵），且 $QP=PQ$，两者共享 eigenvector（特征向量），所以「输入侧旋转」与「输出侧旋转」必须是同一个——一般矩阵没有这条交换性，两个 rotation matrix（旋转矩阵）才得以独立。
 >

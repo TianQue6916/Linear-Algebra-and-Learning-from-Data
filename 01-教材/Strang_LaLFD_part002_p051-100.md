@@ -1735,6 +1735,71 @@ S = V\Sigma V^T = \sqrt{5}\begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}
 > 跨课程连接：这个最近正交矩阵正是计算机视觉中刚性运动估计的解。给定两片已配准的点集，令 $H=\sum x_i y_i^T$ 为交叉协方差矩阵，对 $H$ 做 SVD 得 $H=U\Sigma V^T$，使 $\sum\|Qx_i-y_i\|^2$ 最小的旋转是 $Q=UV^T$；若 $\det(UV^T)$ 为负还需做一步反射修正。这不是新算法，而是把 Procrustes 优化从矩阵套用到点集：SVD 从带噪声的测量中剥离纯旋转。力学同理，变形梯度的极分解把局部旋转与局部拉伸分开，材料本构只依赖拉伸部分。
 > 一句话收束：SVD 把矩阵拆成“换坐标—缩放—换回坐标”，极分解把前后两个坐标变换粘成一个正交变换，于是任何线性变换都是先拉伸、后旋转。
 
+
+## p67 注 13 — 从复数极形式到极分解：原书省掉的那一步（答上方「怎么莫名其妙就从复数到了分解方法」）
+
+> <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
+>
+> **缺口在哪。** 原文说「把这些数看作 1 by 1 的矩阵」，然后直接跳到 $n\times n$。中间少了一步，而这一步是整座桥：**「乘以复数 $z=a+bi$」本身是一个实线性映射，它有自己的 $2\times2$ 矩阵。** 补上它，从 $z=re^{i\theta}$ 到 $A=QS$ 就是一条连续的推演；不补，就只剩「Strang 说它们像」。
+>
+> **桥：复数乘法就是一个 $2\times2$ 实矩阵。** 用分配律展开 $(a+bi)(x+yi)=(ax-by)+(ay+bx)i$，右边对 $(x,y)$ 是线性的，于是
+>
+> ```math
+> M=\begin{bmatrix}a&-b\\ b&a\end{bmatrix},\qquad M\begin{bmatrix}x\\ y\end{bmatrix}=\begin{bmatrix}ax-by\\ ay+bx\end{bmatrix}
+> ```
+>
+> 取 $z=3+4i$：$M=\begin{bmatrix}3&-4\\ 4&3\end{bmatrix}$，对 $1,\,i,\,2-5i$ 三组输入逐位核对，$z\cdot w$ 与 $M[x,y]^T$ 的差全为 $0$（不是近似）。$M$ 同时长成
+>
+> ```math
+> M=\underbrace{5}_{r}\cdot\underbrace{\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}}_{Q,\ \theta=53.13^\circ}=QS,\qquad S=rI_2
+> ```
+>
+> 即 $Q=R(\theta)$ 是 orthogonal matrix（正交矩阵），$S=5I$ 是 positive semidefinite（半正定）。**所以 $z=re^{i\theta}$ 与 $A=QS$ 是同一个等式的两种编码**：$r$ 记成 $S=rI$，$e^{i\theta}$ 记成 $Q=R(\theta)$。
+>
+> **「1 by 1」这个说法其实不严谨。** 若按**实** $1\times1$ 理解，equation 是错的：实 $1\times1$ 正交矩阵只有 $+1$ 和 $-1$，$e^{i\theta}$ 根本不在里面。两条严格的路：其一走复数 $1\times1$，把 orthogonal 换成 unitary（酉），则 $Q=z/|z|=e^{i\theta}$ 逐字成立；其二走上面的实 $2\times2$，全程实数、最干净。**原书实际用的是第二条，却只写了「1 by 1」三个字，省掉了「复数 $1\times1$ 即实 $2\times2$」这个换算。**
+>
+> **推广真正加了什么：一个缩放变成 $n$ 个方向各自缩放。** 复数情形 $S=rI$ 是纯量阵——各向同性，单位圆映成半径 $r$ 的圆，各方向同一个系数。一般方阵必须让第 $i$ 个主轴各乘一个 $\sigma_i$，单位球映成 ellipsoid（椭球），所以 $S$ 不能是 $rI$，只能是
+>
+> ```math
+> S=V\Sigma V^T
+> ```
+>
+> 用式 (28) 的例题 $A=\begin{bmatrix}3&0\\ 4&5\end{bmatrix}$ 对比：$\sigma=(6.7082,\ 2.2361)$，长短轴比 $3$；若强行令 $S=rI$，两个奇异值就必须相等——这里 $6.708\ne 2.236$，所以做不到。**这就是「推广」二字全部的内容：把各向同性拉伸换成一组正交主轴上的各向异性拉伸。**
+>
+> **存在性，四步走完。** 由 SVD 有 $A=U\Sigma V^T$，$\sigma_i\ge0$。取 $Q=UV^T$、$S=V\Sigma V^T$，则
+>
+> ```math
+> Q^TQ=VU^TUV^T=V(V^T)=I
+> ```
+>
+> （用 $U^TU=I$）；$S^T=V\Sigma^TV^T=V\Sigma V^T=S$；半正定性由对任意 $x=Vy$ 有
+>
+> ```math
+> x^TSx=y^T\Sigma y=\sum_{i=1}^{n}\sigma_i y_i^2\ge0
+> ```
+>
+> （每个 $\sigma_i\ge0$、$y_i^2\ge0$）；最后 $QS=U(V^TV)\Sigma V^T=U\Sigma V^T=A$。**顺带把原书那句「$S$ 是 $A^TA$ 的平方根」也算出来**：$S^2=V\Sigma^2V^T$，而 $A^TA=V\Sigma U^T U\Sigma V^T=V\Sigma^2V^T$，两者相等；且 $Sv_i=V\Sigma V^Tv_i=V\Sigma e_i=\sigma_i v_i$，所以 $S$ 的特征值就是 $\sigma_i$、特征向量就是 $v_i$（即「极分解与 SVD 共享 $v$」的全部内容）。
+>
+> **为什么「半正定」三个字不能删。** 取 $M=\mathrm{diag}(-1,-3)$，它同时有两个分解：$Q=I,\ S=\mathrm{diag}(-1,-3)$ 与 $Q=-I,\ S=\mathrm{diag}(1,3)$，两者都满足「$Q$ 正交 + $S$ 对称 + $QS=A$」，但 $S$ 不同。差别是记账方式：前者把负号算进拉伸（反向拉伸），后者把负号塞进 $Q$（先转半圈再正向拉伸）。**只有规定 $\sigma_i\ge0$，才让 $Q$ 独占所有旋转/反射、$S$ 只负责正数缩放，分解才唯一。** 唯一性的证明是一条 Lemma：若 $T_1,T_2$ 都是对称半正定且 $T_1^2=T_2^2=W$，则 $T_1=T_2$。证法是把 $W$ 对角化成 $\Lambda^2$，令 $M=P^TT_2P$，由 $M^2=\Lambda^2$ 得 $M\Lambda^2=MM^2=M^3=\Lambda^2M$，故 $M$ 保持 $\Lambda^2$ 的每个特征子空间不变；在该子空间上 $M^2=\lambda^2I$ 且 $M$ 半正定，特征值只能是非负的 $\lambda$，故 $M=\lambda I$，$M=\Lambda$，$T_2=T_1$。有了它，$S$ 由 $A^TA=S^2$ 唯一确定，$Q=AS^{-1}$（$A$ 可逆时）随之唯一——**这正是定理里「若 $A$ 可逆则 $S$ 正定」那句的作用：可逆 $\Rightarrow\sigma_i>0\Rightarrow S$ 可逆 $\Rightarrow S^{-1}$ 存在。$A$ 奇异时 $S$ 只有半正定、$S^{-1}$ 不存在，$Q$ 在 nullspace（零空间）上可以任选正交基，不唯一。**
+>
+> **为什么有两个顺序 $A=QS$ 与 $A=KQ$。** 因为一般矩阵的 $Q$ 与 $S$ **不交换**：例题实测 $\|QS-SQ\|=2\ne0$。于是插 $V^TV$ 得 $QS$，插 $UU^T$ 得 $KQ$（$K=U\Sigma U^T$ 是 $AA^T$ 的平方根），两种括号是两个不同的东西。**而复数只有一个极形式，恰恰因为 $S=rI$ 是纯量阵、跟谁都交换**（实测 $\|QS-SQ\|=0$）。这是从复数推广到矩阵所付的代价：交换性丢了，必须额外规定半正定来消除歧义，并且要承认有两种括号。
+>
+> **逐列读法。** 由 $Av_i=\sigma_iu_i$、$Sv_i=\sigma_iv_i$、$Qv_i=u_i$ 得 $Q(Sv_i)=\sigma_i(Qv_i)=\sigma_iu_i=Av_i$。于是 $A$ 的作用 $=$ 先沿 $v_i$ 拉伸 $\sigma_i$ 倍（$S$，仍在输入空间），再把 $v_i$ 转到 $u_i$（$Q$，纯旋转/反射、不改长度）。与 SVD 的差别：**SVD 是「换到 $v$ 坐标—缩放—换到 $u$ 坐标」三段，极分解把前后两次换坐标粘成一个 $Q$，两段。** 代价是这个「粘合」只对方阵成立——$m\ne n$ 时 $Q=UV^T$ 不是方阵，不再是同一空间里的正交变换，所以矩形矩阵只有 SVD，没有极分解。
+>
+> **例题数值核对。** $A=\begin{bmatrix}3&0\\ 4&5\end{bmatrix}$ 给出
+>
+> ```math
+> Q=\frac{1}{\sqrt5}\begin{bmatrix}2&-1\\ 1&2\end{bmatrix},\qquad S=\sqrt5\begin{bmatrix}2&1\\ 1&2\end{bmatrix}
+> ```
+>
+> 实跑验证：$\|Q^TQ-I\|=6.7\times10^{-16}$、$\|S-S^T\|=0$、$\mathrm{eig}(S)=(2.2361,\ 6.7082)$ 与奇异值逐一相同且非负、$\|S^2-A^TA\|=7.1\times10^{-15}$、$\|QS-A\|=1.8\times10^{-15}$、$\det Q=+1$（纯旋转而非反射）、旋转角 $\arccos(2/\sqrt5)=26.5651^\circ$（原书写作 $26.6^\circ$）。
+>
+> **历史一句。** Beltrami（1873）与 Jordan（1874）只处理实可逆方阵（出发点是对角化，方阵是前提）；Autonne（1902）把 SVD 推到复矩阵并给出 $A=HU$ 的 Hermitian 半正定形式，这是极分解在现代矩阵论里的来源；Golub–Kahan（1965）的双对角化才让它变得可算。**从复数到矩阵、从"存在"到"能算"，这两段间隔各以数十年计；而你现在读到的「省掉一步」的写法，代价就落在学生身上。**
+>
+> **跨课程锚点。** 这个 $S=V\Sigma V^T$ 就是 Strang 18.06 的 spectral theorem（谱定理）$S=Q\Lambda Q^T$ 的一次具体使用，对角元恰好取奇异值；而「半正定平方根唯一」正是 18.06 讲 $A^TA$ 时那句「正定矩阵有唯一的正定平方根」——上面那条 Lemma 与它是同一个证明，不是两件事。**极分解没有引入 18.06 之外的任何新定理，它只是把 SVD 与谱定理拼在一起。** 更一般的版本（任意有界算子 $T=U|T|$，$U$ 为 partial isometry（部分等距），不需方阵、不需可逆）现在用不上：它会把「$Q$ 在 $N(A)$ 上不唯一」放大成理论主线，反而盖掉这里的几何直觉。
+>
+> 一句话收束：**复数只有一个缩放系数，所以 $Q$ 与 $S$ 可交换、极形式唯一；矩阵有 $n$ 个方向各不相同的缩放系数，交换性丢失，于是必须用「$S$ 半正定」钉死记账方式，并接受 $QS$ 与 $KQ$ 两种括号并存。**
+
 ---
 
 ---

@@ -441,7 +441,7 @@ $X^2$ 的最大值是 $1/9$。shorter axis（较短轴）的端点处有 $X = 1/
 
 <!-- page 057: 书页 52, Problem Set 1.7（习题 1-7，保留英文原文） -->
 
-> <span style="color:#7f8c8d;"> p 52 ｜Problem Set 1.7（习题 1-7，保留英文原文）</span>
+> <span style="color:#7f8c8d;"> p 52 ｜ Problem Set 1.7（习题 1-7，保留英文原文）</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -527,7 +527,7 @@ It is not even diagonalizable: eigenvalues = $0$ and $0$. $A^T = A$ is not such 
 
 <!-- page 058: 书页 53, Problem Set 1.7 续（习题 8-14，保留英文原文） -->
 
-> <span style="color:#7f8c8d;"> p 53 ｜Problem Set 1.7 续（习题 8-14，保留英文原文）</span>
+> <span style="color:#7f8c8d;"> p 53 ｜ Problem Set 1.7 续（习题 8-14，保留英文原文）</span>
 
 > 本页为 **Problem Set 1.7（习题集 1.7）** 的延续（习题 8-14），按习题页规范保留英文原文，仅补结构标签与题号；OCR 乱码已按数学上下文修正。
 
@@ -602,7 +602,7 @@ S = 4x_1^2 + 2x_2^2 + x_3^2 + 2x_1x_2
 
 <!-- page 059: 书页 54, Problem Set 1.7 续（习题 15-23，保留英文原文） -->
 
-> <span style="color:#7f8c8d;"> p 54 ｜Problem Set 1.7 续（习题 15-23，保留英文原文）</span>
+> <span style="color:#7f8c8d;"> p 54 ｜ Problem Set 1.7 续（习题 15-23，保留英文原文）</span>
 
 > 本页为 Problem Set 1.7 的延续（习题 15-23），按习题页规范保留英文原文，仅补结构标签与题号；OCR 乱码已按数学上下文修正。
 
@@ -1741,7 +1741,7 @@ S = V\Sigma V^T = \sqrt{5}\begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}
 
 <!-- page 073: 书页 68, Problem Set 1.8 (题 1-9) -->
 
-> <span style="color:#7f8c8d;"> p 68 ｜Problem Set 1.8 (题 1-9)</span>
+> <span style="color:#7f8c8d;"> p 68 ｜ Problem Set 1.8 (题 1-9)</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
@@ -1798,7 +1798,7 @@ For this $A$, the orthogonal matrices $U$ and $V$ are permutation matrices.
 
 <!-- page 074: 书页 69, Problem Set 1.8 (题 9 续 + 题 10-13) -->
 
-> <span style="color:#7f8c8d;"> p 69 ｜Problem Set 1.8 (题 9 续 + 题 10-13)</span>
+> <span style="color:#7f8c8d;"> p 69 ｜ Problem Set 1.8 (题 9 续 + 题 10-13)</span>
 
 <span style="color:#2471a3;">**[exercise]**</span> **Problem Set 1.8（续）**——奇异值与奇异向量（Singular Values and Singular Vectors in the SVD）· 保留英文原文，不翻译。
 
@@ -1881,7 +1881,7 @@ The same bug appears in simple proofs of the spectral theorem $S = Q\Lambda Q^T$
 
 <!-- page 075: 书页 70, Problem Set 1.8 (续) -->
 
-> <span style="color:#7f8c8d;"> p 70 ｜Problem Set 1.8 (续)</span>
+> <span style="color:#7f8c8d;"> p 70 ｜ Problem Set 1.8 (续)</span>
 
 <span style="color:#2471a3;">**[section]**</span> **Problem Set 1.8**（续）——本页习题围绕 SVD 的自由参数计数、SVD 与 eigenvalue（特征值）/eigenvector（特征向量）的联系、以及 reduced SVD（约化 SVD）的验证。
 
@@ -2650,7 +2650,7 @@ $A$ 与 $S$ 的“有效秩”（effective rank）是位于 noise（噪声）淹
 
 <!-- page 085: 书页 80, Figure I.14 图注 + Problem Set 1.9 -->
 
-> <span style="color:#7f8c8d;"> p 80 ｜Figure I.14 图注 + Problem Set 1.9</span>
+> <span style="color:#7f8c8d;"> p 80 ｜ Figure I.14 图注 + Problem Set 1.9</span>
 
 ---
 
@@ -3093,7 +3093,7 @@ R(v) = \frac{v^T S v}{v^T M v}
 
 <!-- page 092: 书页 87, Problem Set 1.10 -->
 
-> <span style="color:#7f8c8d;"> p 87 ｜Problem Set 1.10</span>
+> <span style="color:#7f8c8d;"> p 87 ｜ Problem Set 1.10</span>
 
 ### 1.10 · Rayleigh Quotients and Generalized Eigenvalues
 

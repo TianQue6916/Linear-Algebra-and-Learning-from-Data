@@ -1,4 +1,5 @@
 <!-- page 051: 书页 46, §I.7 Symmetric Positive Definite Matrices（对称正定矩阵） -->
+
 > <span style="color:#7f8c8d;"> p 46 ｜ §I.7 Symmetric Positive Definite Matrices（对称正定矩阵）</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
@@ -57,7 +58,7 @@ c^T S c = 2c_1^2 + 8c_1c_2 + 9c_2^2 = 2(c_1 + 2c_2)^2 + c_2^2 > 0
 ## 注 1 — 能量定义为何是一个好的定义
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 作者称 energy test（能量检验）$c^T S c > 0$ 是正定矩阵的一个好定义（正文作 a good definition），这个说法值得从设计角度追问：为什么是 $c^T S c$，而不是别的二次型？答案的第一层是，这个量在物理系统中天然出现——弹簧系统的弹性势能 $\frac{1}{2}x^T K x$、电路中的功率耗散 $I^T R I$、统计中的 Mahalanobis 距离平方 $(x-\mu)^T \Sigma^{-1}(x-\mu)$，都是同一个形式。它不是为了考试而发明的判定式，而是系统自身携带的能量量纲的量。第二层更关键：这个定义不需要对称性之外的任何假设。不必先求特征值，不必算行列式，不必做消元；对任意向量 $c$ 做一次矩阵乘法、再做一次内积即可检验。一个定义越少依赖中间工具，就越适合充当根定义。
 > 从第一性原理看，energy test（能量检验）的可靠性可以拆成两步。第一步：任何形如 $A^T A$（$A$ 列独立）的矩阵自动满足 $c^T S c = c^T A^T A c = \|Ac\|^2 \ge 0$，且等号只在 $Ac = 0$ 即 $c = 0$ 时成立；这里只用到了内积与范数，没有引入任何新机器。第二步：正定矩阵总能写成 $A^T A$（Cholesky 分解），所以这个检验不是碰巧成立的抽样，而是等价刻画。于是 §I.7 的五种检验中，energy test（能量检验）扮演根定义的角色：当 $Sc = \lambda c$ 时 $c^T S c = \lambda c^T c$，能量的符号直接翻译成特征值的符号；其余四种检验则可以看作由这个能量判断派生出的计算接口，分别服务手算、消元、最小二乘等不同场景。
 > 思想实验：想象一组由弹簧连接的质点，$K$ 是刚度矩阵。正定问题等价于问：是否存在非零位移模式 $c$，使系统总势能 $\frac{1}{2}c^T K c$ 为零或为负？若存在，说明系统在某个位移模式下不储存能量甚至释放能量，平衡态就不稳定。energy test（能量检验）的物理含义因此是：任何非零位移都必须给系统注入正能量。这个实验也解释了为什么只检查特征向量不够——特征向量只是少数特殊位移模式，而稳定性要求所有可能的位移模式能量都为正；对称矩阵的正交特征基恰好保证了「特殊方向上的正性」能扩张成「所有方向上的正性」。
@@ -70,6 +71,7 @@ c^T S c = 2c_1^2 + 8c_1c_2 + 9c_2^2 = 2(c_1 + 2c_2)^2 + c_2^2 > 0
 ---
 
 <!-- page 052: 书页 47, §I.7 Symmetric Positive Definite Matrices（对称正定矩阵） -->
+
 > <span style="color:#7f8c8d;"> p 47 ｜ §I.7 Symmetric Positive Definite Matrices（对称正定矩阵）</span>
 
 把 $c = c_1x_1 + \cdots + c_nx_n$ 代入 energy（能量），并利用 $Sx_i = \lambda_ix_i$，就完成了上一页的证明：
@@ -140,6 +142,7 @@ S = A^T A = \begin{bmatrix}2&3&4\\3&5&7\\4&7&10\end{bmatrix}
 ---
 
 <!-- page 053: 书页 48, §I.7 Symmetric Positive Definite Matrices -->
+
 > <span style="color:#7f8c8d;"> p 48 ｜ §I.7 Symmetric Positive Definite Matrices</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
@@ -208,9 +211,9 @@ S = LU
 ## 注 2 — Cholesky 分解：对称版的 LU
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > > 
-> 
+>
 > 第 053 页 的三行等式 $S = LU = LDL^T = A^T A$ 值得逐行品味。第一行是标准 LU 消元（Strang Part I 前半已详述）；第二行关键：当 $S$ 对称时，$U$ 的对角线恰好是 pivots（主元）$d_1, \dots, d_n$，把每个 pivot（主元）抽出来放进对角矩阵 $D$，剩下的因子自然变成 $L^T$——因为对称性保证 $U = D L^T$。这正是 Gaussian elimination（高斯消元）对对称矩阵的「免费午餐」：存储量减半，计算量减半。第三行 $S = A^T A$ 更进一步：取 $A = \sqrt{D} L^T$（上三角），pivot（主元）的平方根出现在 $A$ 的对角线上。这与标准 Cholesky factorization（乔列斯基分解）形式 $S = L L^T$（$L$ 下三角，对角元为 $\sqrt{d_i}$）是转置关系。
 > 为什么对称性会自动给出 $U = D L^T$？这里的证明模板可以命名为「唯一分解夹逼法」。把对称矩阵写成 $S = L D U_1$，其中 $L$ 是单位下三角、$U_1$ 是单位上三角、$D$ 是对角；两边取转置得 $S = S^T = U_1^T D L^T$。由于「单位下三角、对角、单位上三角」这种分解在非零主元时是唯一的，比较两式就得到 $U_1^T = L$，即 $U_1 = L^T$，于是 $S = L D L^T$。核心工具只有两个：转置不改变 $S$，以及分解的唯一性（这是 LU 分解的基本定理，本注未能一手核实其定理号，只保留按第一列归纳的思路）；没有任何一个新概念。对称性在这里做的事情是：把本需要单独存储的 $U$ 变成 $L^T$，也就是把上三角因子的信息全部编码进下三角因子。
 > 具体例子：$S = \begin{bmatrix} 2 & 4 \\ 4 & 9 \end{bmatrix}$。消元一步得到乘数 $2$、主元 $d_1 = 2$、$d_2 = 9 - 2 \cdot 4 = 1$，于是 $L = \begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix}$、$U = \begin{bmatrix} 2 & 4 \\ 0 & 1 \end{bmatrix}$，而 $L^T = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}$ 恰好与 $U$ 只差一个对角因子 $D = \operatorname{diag}(2, 1)$。取平方根得 $A = \sqrt{D} L^T$，能量变成 $c^T S c = \|Ac\|^2$。关于作者「对平方根不放心」的直觉，数值上确实有对应：若某个主元 $d_k$ 非常小，$\sqrt{d_k}$ 作为除数会把绝对舍入误差放大；这直接回到 condition number（条件数）问题。
@@ -225,6 +228,7 @@ S = LU
 ---
 
 <!-- page 054: 书页 49, §I.7 Symmetric Positive Definite Matrices -->
+
 > <span style="color:#7f8c8d;"> p 49 ｜ §I.7 Symmetric Positive Definite Matrices</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.7 对称正定矩阵（Symmetric Positive Definite Matrices）（续）</span>
@@ -300,9 +304,9 @@ S = LU
 ## 注 3 — 五个等价检验作为证明策略模板
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > > 
-> 
+>
 > 第 054 页 总结的五种等价检验是线性代数中一个经典证明策略模板的展演：多重表征法。核心思想是，对一个数学对象给出若干看似不同但逻辑等价的刻画，然后按任务选用最便利的那一个。正定矩阵的五种刻画——(1) 正特征值、(2) $c^T S c > 0$、(3) $S = A^T A$（$A$ 列独立）、(4) 正 leading determinants（前导行列式）、(5) 正 pivots（主元）——各自擅长不同场景：检验 (2) 最适合理论推导（证明 $S_1 + S_2$ 正定时不需要算特征值）；检验 (4) 最适合手算 $3 \times 3$ 以下矩阵；检验 (5) 连通消元法的计算流程；检验 (3) 连通最小二乘（$A^T A$ 的法方程矩阵）。
 > 为什么「同一个对象有多个等价定义」是好的证明工具？可以把它想成接口抽象：每个检验暴露不同的计算接口，但背后是同一个数据类型。证明 $A \Rightarrow B$ 时，你不需要从 (1) 硬推到 (2)，而是沿着循环路径走：$c^T S c = x^T (Q \Lambda Q^T) x$ 把能量写成特征值的加权平方和，于是 (1) 直接给出 (2)；$S = A^T A$ 给出 $c^T S c = \|Ac\|^2$，于是 (3) 给出 (2)；Gauss 消元给出 $S = L D L^T$，能量的配方形式出现正主元平方，于是 (5) 给出 (2)。这些路径的终点都是 energy test（能量检验），说明它确实是根定义。这也解释了为什么等价性证明通常组织成循环蕴含：不必逐一证明两两等价，只要把五个结点串成一个环，环上任两点都能顺箭头和逆箭头到达，这在 6.042J 的关系与证明里是同一个套路。
 > 具体验证：$S = \begin{bmatrix} 2 & 4 \\ 4 & 9 \end{bmatrix}$ 用五种接口各查一遍。特征值 $\lambda = \frac{11 \pm \sqrt{73}}{2}$ 近似 $10.77$ 与 $0.23$，为正；$c^T S c = 2c_1^2 + 8c_1 c_2 + 9c_2^2 = 2(c_1 + 2c_2)^2 + c_2^2 > 0$；$S = A^T A$ 取 $A = \sqrt{D} L^T$；leading determinants（前导行列式）为 $2$ 与 $2$；pivots（主元）为 $2$ 与 $1$。同一句话，五种说法。而接口选择的经济性可以当场演示：若要证明 $S_1 + S_2$ 正定，直接写 $c^T(S_1+S_2)c = c^T S_1 c + c^T S_2 c > 0$，一行结束；若改用特征值检验，两个矩阵的特征向量未必相同，$S_1 + S_2$ 的特征值无法由 $S_1$ 与 $S_2$ 的特征值直接读出，证明会立刻卡住。
@@ -316,9 +320,9 @@ S = LU
 ## 注 4 — 正定矩阵与最小值的桥梁：Hessian
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > > 
-> 
+>
 > 第 054 页 末尾建立了微积分与线性代数最直接的桥梁：多元函数 $f(x, y)$ 在某点取极小值的二阶充分条件：若 Hessian matrix（海森矩阵）在该点正定，则该点必为严格极小值。直觉链条是：一阶导数为零保证该点水平（切平面是平的）；二阶导数矩阵的正定性保证该点朝所有方向向上弯曲——即「碗的底部」。单变量情形 $f''(x_0) > 0$ 是熟悉的抛物线开口向上；多元情形则是二次型 $(dx)^T H (dx) > 0$ 对所有微扰 $dx \neq 0$ 成立，这正是 energy test（能量检验）的微积分版本。
 > 这个桥梁的论证可以拆成三块，构成一个可复用的证明模板。第一块是一阶条件：一阶偏导全为零意味着梯度 $\nabla f = 0$，函数在切平面上静止。第二块是二阶展开：在驻点附近写出带 Lagrange 余项的二阶 Taylor 展开，沿方向 $v$ 的变化为 $f(x_0 + v) - f(x_0) = \frac{1}{2} v^T H(\xi) v$，其中 $\xi$ 在 $x_0$ 与 $x_0 + v$ 之间。第三块是关键：对二次型应用「特征分解加范数下界」。当 $H(x_0)$ 正定且二阶偏导连续时，$H(\xi)$ 在充分小的邻域内仍正定；把 $H(\xi) = Q \Lambda Q^T$ 对角化，令 $y = Q^T v$ 得 $v^T H(\xi) v = \sum_i \lambda_i y_i^2 \ge \lambda_{\min} \|v\|^2 > 0$。这个下界一旦成立，正曲率就覆盖了所有方向，极小值从「看起来像」变成「证明是」。这一串用到的全部工具——对称性、正交对角化、范数非负性、连续性——都来自你已经掌握的 Strang 与 TBB 内容。这条链是标准多元微积分的二阶充分条件定理（若 Hessian 正定，则驻点取极小）；本注未能一手核实 TBB 或 Strang《Calculus》的具体定理号，故只保留这条最小事实链，不冒充新证明。
 > 具体例子：$f(x, y) = x^2 + 3y^2$ 在原点一阶导数为零，$H = \begin{bmatrix} 2 & 0 \\ 0 & 6 \end{bmatrix}$ 正定，原点确实是极小值。更有趣的是「只有一阶信息会骗人」的例子：$g(x, y) = x^2 - y^2$ 在原点一阶导数为零，但 $H = \begin{bmatrix} 2 & 0 \\ 0 & -2 \end{bmatrix}$ 有负特征值，沿 $y$ 轴方向曲面向下弯，原点不是极小值。这就是为什么必须检验所有方向，而二次型恰好提供全方向的统一检验。
@@ -333,6 +337,7 @@ S = LU
 ---
 
 <!-- page 055: 书页 50, §I.7 结尾 — Optimization and Machine Learning / The Ellipse x^TAx = 1 -->
+
 > <span style="color:#7f8c8d;"> p 50 ｜ §I.7 结尾 — Optimization and Machine Learning / The Ellipse x^TAx = 1</span>
 
 ### Highlights of Linear Algebra（线性代数要点）
@@ -382,6 +387,7 @@ S = LU
 ---
 
 <!-- page 056: 书页 51, §I.7 结尾 — The Ellipse x^TAx = 1 与主轴定理 -->
+
 > <span style="color:#7f8c8d;"> p 51 ｜ §I.7 结尾 — The Ellipse x^TAx = 1 与主轴定理</span>
 
 <!-- 页眉: 1.7 Symmetric Positive Definite Matrices（对称正定矩阵） -->
@@ -415,9 +421,9 @@ $X^2$ 的最大值是 $1/9$。shorter axis（较短轴）的端点处有 $X = 1/
 ## 注 5 — 椭圆与主轴定理：从 $xy$ 项到几何直觉
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > > 
-> 
+>
 > 第 055–056 页 的椭圆 $5x^2 + 8xy + 5y^2 = 1$ 是主轴定理的绝佳可视化：$xy$ 交叉项使椭圆倾斜，但通过 $S = Q\Lambda Q^T$ 做变量替换 $\mathbf{x} = Q\mathbf{X}$，交叉项消失，方程变为 $9X^2 + Y^2 = 1$。本质是：$S$ 的特征向量给出椭圆自然对齐的方向（主轴），特征值的倒数平方根给出半轴长度 $1/\sqrt{\lambda}$。注意一个反直觉的现象：较大的特征值对应较短的轴——$\lambda = 9$ 给出半轴 $1/3$，$\lambda = 1$ 给出半轴 $1$。这是因为方程是 $x^T S x = 1$ 而非 $x^T S^{-1} x = 1$：在主轴方向上，$S$ 的「刚度」越大（$\lambda$ 越大），为保持能量为 1，在该方向的位移必须越小。这可以类比力学：硬弹簧在相同能量下振幅小。
 > 第一性原理展开：为什么变量替换 $x = QX$ 能消掉交叉项？把二次型写成 $x^T S x = (QX)^T S (QX) = X^T (Q^T S Q) X$。因为 $S = Q \Lambda Q^T$ 且 $Q$ 正交，$Q^T Q = I$，中间括号恰好是 $\Lambda$。这里没有配方的巧劲，只有矩阵乘法的结合律与 $Q^T Q = I$ 这两个已知工具。交叉项 $8xy$ 来自 $S$ 的非对角元；对角化把非对角元清零，等价于把坐标轴旋转到特征向量方向。这正是「主轴定理」名字的来历：主成分方向加轴长。
 > 配方法与对角化的差别值得单独看。配方 $5x^2 + 8xy + 5y^2 = 5(x + \frac{4}{5}y)^2 + \frac{9}{5}y^2$ 同样消去了交叉项，得到平方和，但留下的两个方向不是正交的：新坐标轴一个沿 $(1, 0)$、一个沿 $(-4/5, 1)$，椭圆依然「斜着」看。而特征分解给出的 $9X^2 + Y^2$ 是新坐标轴恰为 $q_1$ 与 $q_2$ 的正交系，椭圆被真正摆正。可见消交叉项只是门槛要求，主轴定理额外要求「用正交变换消」，这正是 $Q^T Q = I$ 的几何含义——不改变长度与夹角，只做 rotation（旋转）或 reflection（反射）；本题 $Q$ 的 $\det = -1$，它其实是关于 $22.5^\circ$ 方向直线的 reflection（反射），不是纯 rotation（旋转）。
@@ -434,6 +440,7 @@ $X^2$ 的最大值是 $1/9$。shorter axis（较短轴）的端点处有 $X = 1/
 ---
 
 <!-- page 057: 书页 52, Problem Set 1.7（习题 1-7，保留英文原文） -->
+
 > <span style="color:#7f8c8d;"> p 52, Problem Set 1.7（习题 1-7，保留英文原文）</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
@@ -519,6 +526,7 @@ It is not even diagonalizable: eigenvalues = $0$ and $0$. $A^T = A$ is not such 
 ---
 
 <!-- page 058: 书页 53, Problem Set 1.7 续（习题 8-14，保留英文原文） -->
+
 > <span style="color:#7f8c8d;"> p 53, Problem Set 1.7 续（习题 8-14，保留英文原文）</span>
 
 > 本页为 **Problem Set 1.7（习题集 1.7）** 的延续（习题 8-14），按习题页规范保留英文原文，仅补结构标签与题号；OCR 乱码已按数学上下文修正。
@@ -593,6 +601,7 @@ S = 4x_1^2 + 2x_2^2 + x_3^2 + 2x_1x_2
 ---
 
 <!-- page 059: 书页 54, Problem Set 1.7 续（习题 15-23，保留英文原文） -->
+
 > <span style="color:#7f8c8d;"> p 54, Problem Set 1.7 续（习题 15-23，保留英文原文）</span>
 
 > 本页为 Problem Set 1.7 的延续（习题 15-23），按习题页规范保留英文原文，仅补结构标签与题号；OCR 乱码已按数学上下文修正。
@@ -670,6 +679,7 @@ S = \begin{bmatrix} 1 & 1 & 1 \\ 1 & 2 & 2 \\ 1 & 2 & 7 \end{bmatrix}
 ---
 
 <!-- page 060: 书页 55, §I.7 结尾 The Minimum of Function F(c1,c2)（正文，完整翻译）+ Problem Set 1.7 续（习题 24-28，保留英文） -->
+
 > <span style="color:#7f8c8d;"> p 55 ｜ §I.7 结尾 The Minimum of Function F(c1,c2)（正文，完整翻译）+ Problem Set 1.7 续（习题 24-28，保留英文）</span>
 
 ### The Minimum of Function $F(c_1, c_2)$（函数 $F(c_1, c_2)$ 的最小值）
@@ -747,6 +757,7 @@ Another way to 28(c): Maximize $c^T S c$ subject to the condition $c^T c = 1$. T
 ---
 
 <!-- page 061: 书页 56, §I.8 The Singular Value Decomposition（奇异值分解）—— 为什么需要 SVD、data matrix、AV=UΣ -->
+
 > <span style="color:#7f8c8d;"> p 56 ｜ §I.8 The Singular Value Decomposition（奇异值分解）—— 为什么需要 SVD、data matrix、AV=UΣ</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
@@ -806,7 +817,7 @@ AV = U\Sigma \tag{2}
 ## 注 6 — SVD 为什么需要两组基：列空间与行空间的分离
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 第 061 页开篇是整本教材最重要的「为什么」之一。real symmetric matrix（实对称矩阵）的 eigendecomposition（特征分解）之所以优雅，是因为 spectral theorem（谱定理）管住了它：$S$ 对称（自伴 self-adjoint）就保证存在一组正交基 $Q$ 使 $S = Q\Lambda Q^T$——列空间与行空间重合只是对称性的副产品，不是可正交对角化的原因。但对于一般的 $m \times n$ 矩形矩阵 $A$，输入空间是 $\mathbb{R}^n$，输出空间是 $\mathbb{R}^m$——这是两个不同的向量空间。$Av = \lambda v$ 对于非方阵根本没有意义：左侧 $Av \in \mathbb{R}^m$，右侧 $\lambda v \in \mathbb{R}^n$，维度不匹配。SVD 用 $Av_i = \sigma_i u_i$ 解决了这个问题：前 $r$ 个 $v_i$ 活在输入空间 $\mathbb{R}^n$（这组 right singular vector（右奇异向量）张成 row space（行空间），要全部 $n$ 个 $v_i$ 才张成 $\mathbb{R}^n$），$u_i$ 活在输出空间 $\mathbb{R}^m$（前 $r$ 个是 left singular vector（左奇异向量），张成 column space（列空间），要全部 $m$ 个才张成 $\mathbb{R}^m$），$\sigma_i$ 作为标量桥梁连接两个空间。这正是线性映射的本质：$A: \mathbb{R}^n \to \mathbb{R}^m$ 在两个不同的空间操作，自然需要两组坐标基。建议将此处的 $V$（$n \times n$）和 $U$（$m \times m$）分别与四个基本子空间做映射：$V$ 的前 $r$ 列张成 row space（行空间），后 $n-r$ 列张成 nullspace（零空间）；$U$ 的前 $r$ 列张成 column space（列空间），后 $m-r$ 列张成 left nullspace（左零空间）。
 > 从第一性原理重新推导一遍，就能看清两组基为什么不可避免。给定线性映射 $A: \mathbb{R}^n \to \mathbb{R}^m$，我们的目标是把 $A$ 表示成「最干净」的形式——即每个基向量只被拉伸一个倍数，不旋转到别的方向。在同一个空间里做这件事（方阵情形），只选一组基即可；但在两个不同空间里，输入端和输出端各需要一组坐标轴，因为输入端某个方向在输出端长什么样，必须用输出端的坐标系来描述。$Av_i = \sigma_i u_i$ 正是这种「输入坐标 $v_i$ 加输出坐标 $u_i$ 加标量拉伸 $\sigma_i$」的逐方向记账。四个基本子空间恰好由这两组基自然切开：row space（行空间）是 $A$ 真正能「看到」的输入维度，nullspace（零空间）是被 $A$ 压成零向量的输入冗余；column space（列空间）是 $A$ 真正能达到的输出维度，left nullspace（左零空间）是输出端够不着的维度。SVD 的 $V$ 和 $U$ 分别把输入端和输出端的这四个子空间一次性配齐。
 > 一个具体例子能把维度错配看得更清楚。取 $A = \begin{bmatrix} 3 & 0 & 0 \\ 0 & 2 & 0 \end{bmatrix}$，它把 $\mathbb{R}^3$ 映到 $\mathbb{R}^2$。三个输入标准基向量 $e_1, e_2, e_3$ 分别被映成 $3u_1$、$2u_2$ 和零向量：前两个方向各得到一个正奇异值 $\sigma_1 = 3$、$\sigma_2 = 2$，第三个方向落进 nullspace（零空间），$\sigma_3 = 0$。这里的细节正是「两组基」的要义：输入端有 3 个坐标，但输出端只有 2 个方向可以承接拉伸后的像，多出来的那一维只能被消灭。反过来想，若硬套 $Av = \lambda v$，方程左侧是 2 维向量、右侧是 3 维向量，就像把「2 元返回值」和「3 元参数列表」放在等号两边比较，类型系统直接拒绝——这不是数值问题，而是结构性不允许。$e_3$ 被压成零这件事，在特征值语言里勉强对应 $\lambda = 0$，但矩形矩阵根本写不出这个方程，SVD 用 $\sigma_3 = 0$ 把它接住了。
@@ -818,6 +829,7 @@ AV = U\Sigma \tag{2}
 ---
 
 <!-- page 062: 书页 57, §I.8 SVD（续）—— Example 1、A=UΣV^T、Pieces of the SVD、Reduced Form -->
+
 > <span style="color:#7f8c8d;"> p 57 ｜ §I.8 SVD（续）—— Example 1、A=UΣV^T、Pieces of the SVD、Reduced Form</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
@@ -890,6 +902,7 @@ A = U_r \Sigma_r V_r^T \tag{5}
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
 <!-- page 063: 书页 58, §1.8 奇异值与奇异向量（SVD 续）, §I.7 -->
+
 > <span style="color:#7f8c8d;"> p 58 ｜ §1.8 奇异值与奇异向量（SVD 续）, §I.7</span>
 
 ### <span style="color:#c0392b;">Highlights of Linear Algebra（线性代数要点）</span>
@@ -919,12 +932,12 @@ A_k = \sigma_1 u_1 v_1^T + \cdots + \sigma_k u_k v_k^T \qquad \text{Eckart-Young
 要理解这句话，你需要知道符号 $\|A - B\|$ 的含义：这就是矩阵 $A - B$ 的 norm（范数），一个衡量其大小的度量（就像数的 absolute value（绝对值）一样）。Eckart-Young（埃克特-扬）定理将在 Section 1.9（第 1.9 节）中证明。
 
 > <span style="color:#1e8449;">**[note] Note（译者注：Eckart–Young 为什么在两个范数下都最优）:**</span>
-> 
+>
 > 这里 $\|A - B\|$ 可取 spectral norm（谱范数）或 Frobenius norm（弗罗贝尼乌斯范数）；Eckart-Young（埃克特-扬）定理说的是：截断 SVD 得到的 $A_k$ 在两种范数下都是最优的秩 $k$ 近似，这正是 principal component analysis（主成分分析）的理论基础。
 > 两个范数的定义差别很大：谱范数 $\|A\|_2 = \sigma_1$，只问「所有方向里最大放大倍数是多少」，是 operator norm（算子范数）；Frobenius 范数 $\|A\|_F = \sqrt{\sigma_1^2 + \cdots + \sigma_r^2}$，把矩阵摊平成 $mn$ 维向量求欧氏长度。一个只看最大值，一个看全部奇异值的平方和，可它们的最优秩 $k$ 近似是同一个 $A_k$——这不是巧合。
 > 机制在这里：两个范数都是 unitarily invariant（酉不变）的，左乘、右乘正交矩阵都不改变它们。把 $A = U\Sigma V^T$ 代入，$\|A - B\| = \|\Sigma - U^T B V\|$，问题立刻被搬到「对角矩阵 $\Sigma$ 与秩不超过 $k$ 的矩阵之差」上。秩约束使它最多只有 $k$ 个非零奇异值，于是 $\Sigma$ 的 $r$ 个对角元里至少有 $r-k$ 个必须原样计入误差。谱范数下这给出下界 $\sigma_{k+1}$，Frobenius 范数下给出下界 $\sqrt{\sigma_{k+1}^2 + \cdots + \sigma_r^2}$；截断 SVD 恰好同时达到这两个下界——一个解，两种度量，各自都碰到自己的地板。
 > 用 numpy 真跑一个 $4 \times 3$ 的例子（`np.random.default_rng(0)`）：奇异值 $\sigma = (2.233497,\ 0.924972,\ 0.334825)$。取 $k = 2$：
-> 
+>
 > ```
 > ||A - A_2||_2  = 0.334825 = sigma_3
 > ||A - A_2||_F  = 0.334825 = sqrt(sigma_3^2)
@@ -932,7 +945,7 @@ A_k = \sigma_1 u_1 v_1^T + \cdots + \sigma_k u_k v_k^T \qquad \text{Eckart-Young
 >   谱范数     0.803125
 >   Frobenius  0.875360
 > ```
-> 
+>
 > 随机搜索二十万次，两个范数下都没碰到 $A_2$ 的成绩，还差两倍以上；而 $A_2$ 的误差分别精确等于 $\sigma_3$ 与 $\sqrt{\sigma_3^2}$——两个下界同时取等，这就是「同一个解、两种度量」的可算证据。
 > 史实坐标：这条定理的两个版本在历史上分开署名——Eckart 与 Young（1936）给的是 Frobenius 版本，谱范数版本通常按 Schmidt（1907）与 Mirsky（1960）署名；本注未能一手核实这几篇的卷期页码，故只保留机制与上面的数值验证。
 > 跨课程连接：在 Strang 18.06 与本书 §I.11 的语言里，$\|A\|_2$ 是算子范数（最大增长因子），$\|A\|_F$ 不是算子范数而是 Hilbert–Schmidt norm（希尔伯特-施密特范数），后者就是 $mn$ 维欧氏范数。6.042J 的三角不等式两者都满足，但只有谱范数同时是「最坏情况放大」的精确上界。CSAPP 第 2 章的浮点视角给这条定理划出边界：若 $\sigma_{k+1}$ 小到与 $\epsilon_{\text{mach}}\|A\|$ 同量级，两个范数算出来的「最优」在双精度下已经不可分辨，截断秩取多少就成了数据问题而非定理问题。
@@ -961,7 +974,7 @@ A A^T = (U\Sigma V^T)(V\Sigma^T U^T) = U\Sigma \Sigma^T U^T \tag{8}
 ## 注 7 — $A^T A$ 与 $AA^T$ 的对称性：SVD 证明的心脏
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 核心机制：主文本要分解的 $A$ 一般不对称、甚至不是方阵，而手头成熟的谱定理只对对称矩阵生效。设计问题因而是：如何把 $A$ 的信息无损搬进一个对称矩阵？答案是把 $A$ 与 $A^T$ 相乘，得到 $A^T A$（$n \times n$）与 $AA^T$（$m \times m$）。对称性可直接验证：$(A^T A)^T = A^T A$；更关键的是它们自动半正定——对任意 $x$，$x^T A^T A x = (Ax)^T(Ax) = \|Ax\|^2 \ge 0$，即长度平方非负。于是谱定理保证 $A^T A$ 拥有完整的标准正交特征向量组，这正是 $V$ 的来源；$AA^T$ 同理给出 $U$。半正定性还自动保证所有特征值非负，开方得到 $\sigma_i$ 才有意义。
 > 第一性原理：这个策略可命名为**Symmetrization Reduction（对称化归约法）**——非对称问题先对称化，用已知工具解决，再映射回原问题。映射回去不丢信息的根据是：若 $A^T A v = \lambda v$ 且 $\lambda \ne 0$，则 $u = Av/\sqrt{\lambda}$ 满足 $AA^T u = \lambda u$；反过来同理。这把两个矩阵的非零特征向量一一配对，非零特征值 $\sigma_i^2$ 因此完全相同。这是 6.042J 里「构造双射证明两集合等大」的思想，只是用在谱上而非元素个数上。二者只差在零特征值：$A^T A$ 有 $n-r$ 个零，$AA^T$ 有 $m-r$ 个零，其中 $r$ 是 $A$ 的秩，多出的零来自输入与输出空间的维数差。另一个信息保真的事实：$A^T A x = 0$ 推出 $\|Ax\|^2 = x^T A^T A x = 0$，进而 $Ax = 0$，所以 $A^T A$ 与 $A$ 的零空间相同——平方没有把任何非零向量压成零，只是把缩放因子平方了。这正是「借力」的代价与收益：奇异值变成 $\sigma_i^2$（非负，本身无符号可丢）；真正的符号自由度在奇异向量上——$A^T A$ 与 $AA^T$ 各自单独决定 $V$ 与 $U$（各差一个 $\pm 1$），所以主文本必须再用（下一页的）方程 (9) 把 $u_k$ 与 $v_k$ 的符号对齐；若某个 $\sigma^2$ 是二重特征值，还要在特征平面里用 $Av = \sigma u$ 选出一致的方向。
 > 思想实验：取 $3 \times 2$ 矩阵 $A = \begin{bmatrix}1&0\\0&2\\0&0\end{bmatrix}$。手算得 $A^T A = \begin{bmatrix}1&0\\0&4\end{bmatrix}$，$AA^T = \begin{bmatrix}1&0&0\\0&4&0\\0&0&0\end{bmatrix}$。两者共享非零特征值 $1$ 与 $4$（即 $\sigma_1^2 = 4$、$\sigma_2^2 = 1$），而 $3 \times 3$ 的 $AA^T$ 多出一个零特征值：输出空间多了一维，而 $A$ 的像只有二维。这个具体例子里，「共同非零谱」与「多余的零来自维数差」同时落地。再从 $A^T A$ 出发按（下一页的）方程 (9) 恢复：$v_1 = e_2$ 给出 $u_1 = A e_2/2 = e_2'$，$v_2 = e_1$ 给出 $u_2 = A e_1/1 = e_1'$，其中 $e_1', e_2'$ 是输出空间的前两个坐标向量，$A$ 的 SVD 由此拼出；在 $v_k$ 的正方向选定之后，$u_k$ 的符号没有任何歧义。工程上还有一个自由选择：当 $m \gg n$ 时，$A^T A$ 只有 $n \times n$，在 $A^T A$ 上做特征分解通常比在 $m \times m$ 的 $AA^T$ 上做更省——优先选择尺寸小的那个对称化对象。
@@ -974,7 +987,7 @@ A A^T = (U\Sigma V^T)(V\Sigma^T U^T) = U\Sigma \Sigma^T U^T \tag{8}
 ## 注 8 — Eckart-Young：为什么截断 SVD 是最佳低秩近似
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 核心机制：Eckart-Young（埃克特-扬）回答的是一个带约束的优化问题：在所有秩不超过 $k$ 的矩阵 $B$ 中，谁离 $A$ 最近？度量是 Frobenius norm（弗罗贝尼乌斯范数）$\|A-B\|_F$，即把 $m \times n$ 矩阵当作 $mn$ 维向量求欧氏长度；注意 Eckart-Young（埃克特-扬）定理在 spectral norm（谱范数）下同样成立，最优误差是 $\sigma_{k+1}$，本注只走 Frobenius 这一条路径。设计上的难点是秩约束：$B$ 的列只能张成不超过 $k$ 维的子空间，问题因此等价于「用 $k$ 个方向最多能保留 $A$ 的多少能量」。所谓能量是严格可算的：$\|A\|_F^2 = \sum_i \sum_j a_{ij}^2 = \operatorname{tr}(A^T A)$，而且等于奇异值平方和 $\sum_i \sigma_i^2$。这个恒等式把「矩阵的整体大小」与「每个方向上的放大倍率」接了起来，是 SVD 能作为压缩工具的第一块基石。
 > 第一性原理：证明模板可命名为**Diagonalize-then-Sort（对角化后排序）**。第一步用 Frobenius norm（弗罗贝尼乌斯范数）的正交不变性：当 $Q, Z$ 为正交矩阵时 $\|QAZ\|_F = \|A\|_F$，因为 $\|A\|_F^2$ 是各列长度平方和，左乘正交矩阵保持各列长度；同理它也是各行长度平方和，右乘保持各行长度（更紧凑地 $\|AZ\|_F^2 = \operatorname{tr}(Z^T A^T A Z) = \operatorname{tr}(A^T A)$，用了迹的循环性）。取 $Q = U^T$、$Z = V$，问题就化成最干净的形式：找秩不超过 $k$ 的矩阵 $B'$，使 $\|\Sigma - B'\|_F$ 最小，其中 $\Sigma$ 是对角矩阵。对角元之间互不干扰，误差按平方累加，于是直觉上只剩下「从 $r$ 个非负数 $\sigma_i$ 中保留 $k$ 个，使被丢弃者的平方和最小」——排序后保留最大的 $k$ 个。严格证明留给 §I.9，但这里已经把「矩阵问题」化成了「排序问题」。贪心能取到全局最优的深层原因是正交性：各秩一片之间在 Frobenius inner product（弗罗贝尼乌斯内积）$\operatorname{tr}(B_i^T B_j)$ 意义下两两正交，能量可以逐片相加，互不拖累，前一步的选择不会让后一步付出额外代价。
 > 思想实验：取 $\Sigma = \begin{bmatrix}10&0&0\\0&3&0\\0&0&0.1\end{bmatrix}$。定理保证任何秩 $2$ 矩阵与它的 Frobenius 距离至少为 $0.1$，而截断 SVD 取 $\Sigma_2 = \operatorname{diag}(10,3,0)$ 恰好达到 $0.1$。第三个奇异值 $0.1$ 就是「几乎可由前两个方向解释」的冗余：它在总能量 $109.01$ 中只占约万分之零点九，丢弃它几乎无损。反过来说，若强行保留 $\sigma_1$ 与 $\sigma_3$ 而丢掉 $\sigma_2$，误差就是 $3$，远非最优——这正面说明「前 $k$ 个」里的排序不是仪式，而是最优性的实质。
@@ -987,6 +1000,7 @@ A A^T = (U\Sigma V^T)(V\Sigma^T U^T) = U\Sigma \Sigma^T U^T \tag{8}
 ---
 
 <!-- page 064: 书页 59, §1.8 奇异值与奇异向量（SVD 续）, §I.7 -->
+
 > <span style="color:#7f8c8d;"> p 59 ｜ §1.8 奇异值与奇异向量（SVD 续）, §I.7</span>
 
 ### <span style="color:#c0392b;">Singular Values and Singular Vectors（奇异值与奇异向量）</span>
@@ -1028,6 +1042,7 @@ u_j^T u_k = \frac{(A v_j)^T (A v_k)}{\sigma_j \sigma_k} = \frac{v_j^T (A^T A) v_
 ---
 
 <!-- page 065: 书页 60, §I.8 SVD（续）—— Highlights of Linear Algebra 与 Example 1 详解 -->
+
 > <span style="color:#7f8c8d;"> p 60 ｜ §I.8 SVD（续）—— Highlights of Linear Algebra 与 Example 1 详解</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
@@ -1098,6 +1113,7 @@ A = \sigma_1 u_1 v_1^T + \sigma_2 u_2 v_2^T
 ---
 
 <!-- page 066: 书页 61, §I.8（续）奇异值与奇异向量在 SVD 中——Highlights 问题与回答 -->
+
 > <span style="color:#7f8c8d;"> p 61 ｜ §I.8（续）奇异值与奇异向量在 SVD 中——Highlights 问题与回答</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.8（续）奇异值与奇异向量在 SVD 中（Singular Values and Singular Vectors in the SVD）</span>
@@ -1159,7 +1175,7 @@ x = c_1 x_1 + c_2 x_2 + \cdots
 ## 注 11 — K-L 变换与 PCA：SVD 的随机版本
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 核心机制：K-L 变换要解决的设计问题是去相关。给定零均值随机向量 $x$，协方差矩阵 $K$ 的对角元是各分量的方差，非对角元是两两协方差；非对角元非零意味着分量线性相关，一个分量的取值携带另一个分量的信息。变换的思路是换到 $K$ 的特征基：设 $K = Q\Lambda Q^T$，令 $y = Q^T x$，则 $y$ 的协方差矩阵变成 $Q^T K Q = \Lambda$，对角矩阵意味着新坐标两两不相关。这里每一步都只用你已经掌握的工具：对称矩阵正交对角化，加上「线性变换后的协方差 = $Q^T K Q$」这一条矩阵乘法规则。
 > 第一性原理：这一操作的证明模板可命名为**Decorrelation by Diagonalization（对角化去相关）**。先把坐标变换与协方差变换写成同一个矩阵方程，再去读它的两个含义：$K$ 的特征向量给出方向，$K$ 的特征值给出沿该方向的方差。方向与方差被一次对角化同时解耦，而不是分开估计。特征值降序 $\lambda_1 \ge \lambda_2 \ge \cdots$ 因此自动产生「重要性排序」：第一个坐标方差最大，第二个坐标在正交于第一个方向的前提下方差最大，依此类推——这正是 $A = \sigma_1 u_1 v_1^T + \cdots + \sigma_r u_r v_r^T$ 的逐层剥离结构（本页问题 5 的秩一矩阵是全式的第一片，注 8 的 Eckart–Young 排序则说明为什么永远保留最大的那几片），只是这里写在协方差语言里。一个边界要分清：对角协方差消灭的是线性相关，并不自动消灭一切统计依赖，主文本里的 independent（独立）是随机过程情形的简化表述；对只做方差解释的 PCA 而言，不相关已经足够。
 > 思想实验：取二维零均值分布，协方差 $K = \begin{bmatrix}5&2\\2&2\end{bmatrix}$。$K$ 的特征值为 $6$ 与 $1$，最大特征值对应方向 $v_1 = (2,1)^T/\sqrt{5}$。把数据投影到 $v_1$ 上，投影系数的方差恰好是 $6$；沿正交方向 $v_2$ 的方差恰好是 $1$。两个分量的原始方差分别是 $5$ 与 $2$，任何单方向投影的方差都不会超过 $6$——第一主成分不是「挑分量」，而是找到方差最大的线性组合；若数据沿直线 $x_2 = x_1/2$ 高度相关，这条直线正是 $v_1$ 的方向，投影后各点在新坐标下的两两样本协方差为零（线性不相关）。用算子范数的语言，$6$ 就是 $K$ 在单位球面上的最大二次型值，与 TBB（Thomson–Bruckner–Bruckner《Elementary Real Analysis》）的算子范数、上确界语言完全对齐。
@@ -1172,7 +1188,7 @@ x = c_1 x_1 + c_2 x_2 + \cdots
 ## 注 12 — 谱范数与特征值不等式：矩阵「大小」的两种度量
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 核心机制：要比较两种「矩阵大小」的度量：特征值模与奇异值。特征值衡量的是 $A$ 在自身特征方向上的缩放，若特征方向缺失或退化，特征值就看不见 $A$ 的某些行为；奇异值则来自单位球面上 $\|Ac\|$ 的全局最大值，扫描所有方向。设计问题在于：为什么全局扫描得到的 $\sigma_1$ 会压过任何特征值？答案藏在定义里：$\sigma_1$ 是所有方向放大倍数的最大值，而任何特征方向的放大倍数只是其中一个候选，最大者自然不小于任何候选。
 > 第一性原理：证明模板是**Orthogonal Invariance Argument（正交不变性论证）**。设 $A = U\Sigma V^T$，单位向量 $v$ 满足 $Av = \lambda v$。取范数得 $|\lambda| = \|Av\| = \|U\Sigma V^T v\|$。$U$ 正交保长度，所以 $= \|\Sigma (V^T v)\|$；$V^T v$ 仍是单位向量，而 $\Sigma$ 是各奇异值为对角元的对角矩阵，它在单位向量上的最大作用就是最大的对角元 $\sigma_1$，于是 $|\lambda| \le \sigma_1$。整个论证只用了「正交矩阵保长度」与「对角矩阵的最大放大 = 最大对角元」两条最小事实，没有引入任何新名词。由此还能凑成一条链：$|\lambda| \le \sigma_1 \le \|A\|_F$，因为 $\|A\|_F^2 = \sum_i \sigma_i^2 \ge \sigma_1^2$——谱范数是「最坏方向的放大」，Frobenius 范数是「所有方向放大的平方和的根」，前者被后者包住。本段其实是本页正文 Problem 4（$|\lambda| \le \sigma_1$）的最小事实版；更完整的论述见 §I.8 的 Problem Set。
 > 回到不等式本身：设 $c_0$ 是单位球上使 $\|Ac\|$ 最大的向量，即 $\sigma_1 = \|Ac_0\|$；对任何单位向量 $v$ 都有 $\|Av\| \le \sigma_1$。现在让 $v$ 是一个单位特征向量，代入即得 $|\lambda| = \|Av\| \le \sigma_1$——这条捷径连 SVD 都不必引用，只用了「最大值不小于任何候选」。真正把候选提升为定理的是下一步：正交对角化保证了 $\sigma_1$ 确实被某个方向取到，而下文的方程 (15) 保证这个方向就是 $v_1$。
@@ -1185,6 +1201,7 @@ x = c_1 x_1 + c_2 x_2 + \cdots
 # Strang LaLFD Part I（线性代数与从数据中学习）
 
 <!-- page 067: 书页 62, §1.8 The Geometry of the SVD（SVD 的几何）, §I.8 -->
+
 > <span style="color:#7f8c8d;"> p 62 ｜ §1.8 The Geometry of the SVD（SVD 的几何）, §I.8</span>
 
 ### SVD 的几何（The Geometry of the SVD）
@@ -1221,19 +1238,19 @@ A = U\Sigma V^T =
 ## 注 9 补一 — 式 (14) 的展开与反解（答「这个式子怎么来的、参数之间有没有等式」）
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > **核心机制：式 (14) 不是新假设，它是 SVD 定理 $A=U\Sigma V^T$ 在 $2\times2$ 的显式展开。** 其中 $U$ 是输出侧的 rotation matrix（旋转矩阵），$V$ 是输入侧的 rotation matrix（旋转矩阵），所以 $\theta$ 是 $U$ 的角、$\varphi$ 是 $V$ 的角。主文本先证 SVD 存在，再在 $2\times2$ 把两个 orthogonal matrix（正交矩阵）写成显式的三角函数形式，目的是把「旋转—拉伸—旋转」画出来。下面把每一步写成可验算的形式，并给出四个参量之间的全部等式关系。
-> 
+>
 > **第一性原理：正交性把四个分量压成一个角。** $2\times2$ 的 orthogonal matrix（正交矩阵）有四个分量，约束 $Q^TQ=I$ 给出三个独立方程，只剩 1 个自由度；在 $\det=+1$ 的那个分支上，这唯一的自由度就是角度，参数化唯一：
-> 
+>
 > ```math
 > Q=\begin{bmatrix}\cos t&-\sin t\\ \sin t&\cos t\end{bmatrix}
 > ```
-> 
+>
 > 这就是式 (14) 里 $U$ 与 $V$ 长那样的全部理由——行列式为 $+1$ 的 $2\times2$ orthogonal matrix（正交矩阵）没有第二种写法。
-> 
+>
 > **乘开：四组等式（这就是「参数之间的等式」的完整清单）。** 本节按主文本的约定假定 $\det A>0$：式 (14) 两边都是 rotation matrix（旋转矩阵），$\det U=\det V=1$，于是 $\det A=\sigma_1\sigma_2>0$。若 $\det A<0$，同一乘开过程给出的是**带符号**的 $\sigma_2<0$，等价于把 $V$ 的第二列取反、让 $V$ 变成 reflection（反射）；把符号并回 $V$ 之后 $\sigma_i$ 仍取绝对值。先算 $U\Sigma$ 再右乘 $R(\varphi)^T$，得到四个分量，再用 product-to-sum formula（积化和差）重排：
-> 
+>
 > ```math
 > \begin{aligned}
 > a+d&=(\sigma_1+\sigma_2)\cos(\theta-\varphi)\\
@@ -1242,101 +1259,101 @@ A = U\Sigma V^T =
 > b-c&=-(\sigma_1+\sigma_2)\sin(\theta-\varphi)
 > \end{aligned}
 > ```
-> 
+>
 > 结构一眼可读：真正的自变量是 $\theta+\varphi$ 与 $\theta-\varphi$ 两个组合量，$\theta$ 与 $\varphi$ 本身不单独出现——$a+d$ 与 $b-c$ 只由两角之差控制，$a-d$ 与 $b+c$ 只由两角之和控制。
-> 
+>
 > **反解：4 个方程、4 个未知数。** 由上四式读出两个平方和，再开方：
-> 
+>
 > ```math
 > \sigma_{1,2}=\frac{\sqrt{(a+d)^2+(b-c)^2}\pm\sqrt{(a-d)^2+(b+c)^2}}{2}
 > ```
-> 
+>
 > ```math
 > \theta+\varphi=\operatorname{atan2}(b+c,\ a-d),\qquad \theta-\varphi=\operatorname{atan2}(c-b,\ a+d)
 > ```
-> 
+>
 > 两式相加再除以 2 得 $\theta$，相减再除以 2 得 $\varphi$。在 $\det A>0$ 的前提下 $\sigma_1\ge\sigma_2\ge0$ 自动满足，四个参量被定死到只差一个离散自由度：$(\theta,\varphi)$ 同时加 $\pi$ 给的是同一个 $A$（因为 $R(\theta+\pi)=-R(\theta)$，两个负号抵消），等价于 $\theta\pm\varphi$ 各取模 $2\pi$ 的代表。
-> 
+>
 > **三个与角度无关的恒等式。** 在 $\det A>0$ 下，determinant（行列式）与 Frobenius norm（弗罗贝尼乌斯范数）各给一条，再加对称特例一条：
-> 
+>
 > ```math
 > \sigma_1\sigma_2=|\det A|,\qquad \sigma_1^2+\sigma_2^2=a^2+b^2+c^2+d^2=\|A\|_F^2
 > ```
-> 
+>
 > 第一条是几何的：orthogonal matrix（正交矩阵）只旋转、不改面积（$|\det R|=1$），面积缩放率全部由 $\Sigma$ 承担。第二条来自 Frobenius norm（弗罗贝尼乌斯范数）在正交变换下的不变性。再加对称特例——**仅当两个 eigenvalue（特征值）都为正时**才有 $\theta=\varphi$；有负 eigenvalue（特征值）时见注 9 补二。
-> 
+>
 > **思想实验（可当场复核）。** 取教材 Example 1 的 $A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$（$\det A=15>0$），上面那套闭式公式给出：
-> 
+>
 > ```
 > sigma1=6.708204  (教材 3*sqrt5=6.708204)
 > sigma2=2.236068  (教材 sqrt5=2.236068)
 > theta=71.5651 deg, phi=45.0000 deg
 > 重建残差 = 2.52e-16 ;  sigma1*sigma2 = 15.0 = |det A|
 > ```
-> 
+>
 > 两个角都有具体落点：$\varphi=45^\circ$ 正是 $A^TA$ 主 eigenvector（特征向量）$(1,1)/\sqrt2$ 的方向（$v_1=(\cos\varphi,\sin\varphi)$），$\theta=71.565^\circ$ 正是 $u_1=(0.3162,0.9487)$ 的方向。**$\varphi$ 是 right singular vector（右奇异向量）的朝向，$\theta$ 是 left singular vector（左奇异向量）的朝向**——两者一般不等，这正是 $U\ne V$ 的几何含义。另取 200 个 $\det>0$ 的随机 $2\times2$ 矩阵代入那四组等式，最大误差小于 $10^{-9}$，全部成立。
-> 
+>
 > **一个可核验的视角：退化边界。** 若 $\sigma_1=\sigma_2$（矩阵是某个 orthogonal matrix（正交矩阵）的标量倍），四组等式里 $\sigma_1-\sigma_2=0$，只剩 $\theta-\varphi$ 被固定，两角之和完全自由：取 $B=2R(53.13^\circ)=\begin{bmatrix}1.2&-1.6\\1.6&1.2\end{bmatrix}$，它的 singular value（奇异值）是 $(2,2)$，闭式解给出 $\theta=26.57^\circ,\varphi=-26.57^\circ$（$\theta-\varphi=53.13^\circ$）——这只是 $\operatorname{atan2}$ 的一个代表，两角可任意重分配只要差不变。同理 $S=2I$ 时任何旋转都给出同一个矩阵，参数计数从 3 掉到 2。**参数计数只在非退化点成立。**
-> 
+>
 > **跨课程连接。** 四组等式的结构是 6.042J 里「双射存在 ⟺ 两边等势」的连续版本：$(a,b,c,d)$ 与 $(\theta,\varphi,\sigma_1,\sigma_2)$ 都是 4 维，所以映射可能存在；乘开后的等式就是构造这张映射的显式公式，只是它到 $(\theta,\varphi)$ 的各加 $\pi$ 为止是**局部双射**，商掉那个离散自由度后才是双射。与 Boyd 的语言对照：$b=c$ 是一个 equality constraint（等式约束），每加一个独立 equality constraint（等式约束），可行集维数减一——同一套计数规则，只是那里作用在 $\theta$ 与 $\varphi$ 上。算法侧，CLRS 里「解 $n$ 个方程定 $n$ 个未知数」在这里是一个可以闭式写出的实例，不需要迭代。
-> 
+>
 > **一句话收束：** 式 (14) 是 SVD 在二维的显式坐标化——两个角分别管输入基与输出基的朝向，两个 $\sigma$ 管长度；四组等式把这四个参量（连同 $a,b,c,d$ 的两个组合量 $\theta\pm\varphi$）一一锁死。
 
 ## 注 9 补二 — 对称矩阵为什么恰好少一个参数（答上方问句；与注 9 的极分解一段对照阅读）
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > **核心机制：被消掉的那一维，就是 $U$ 与 $V$ 之间的相对旋转。** 式 (14) 把 $2\times2$ 可逆矩阵写成「旋转 $\theta$ × 拉伸 $\sigma_1,\sigma_2$ × 旋转 $\varphi$」，四个连续参数。一般矩阵的输入基与输出基各转各的，$\theta$ 与 $\varphi$ 互相独立；而 symmetric matrix（对称矩阵）的输入基与输出基是**同一组 eigenvector（特征向量）**，两个角被焊成一个，于是 $4\to 3$：剩下 $\theta,\sigma_1,\sigma_2$。
-> 
+>
 > **第一性原理：谱定理把两个角焊死。** symmetric matrix（对称矩阵）有实 eigenvalue（特征值）与 orthonormal（标准正交）的 eigenvector（特征向量）：$S=Q\Lambda Q^T$，$Q$ 是一个 rotation matrix（旋转矩阵），记其角为 $\theta$。把它硬写成 SVD 的形状，分两种情形：
-> 
+>
 > ```math
 > \lambda_i>0\ \text{全成立}:\quad S=(Q)(\Lambda)(Q)^T=U\Sigma V^T,\quad \theta=\varphi
 > ```
-> 
+>
 > ```math
 > \text{存在}\ \lambda_i<0:\quad S=(QD)\Sigma Q^T=U\Sigma V^T,\quad U=QD,\ V=Q
 > ```
-> 
+>
 > 第二式里 $\sigma_i=|\lambda_i|$、$D=\operatorname{diag}(\operatorname{sign}\lambda_i)$，且 $\lambda$ 与 $\sigma$ 都按同一顺序降序排列。$D$ 的元素只能取 $\pm1$，是**离散符号**，不占连续自由度。所以无论 eigenvalue（特征值）正负，连续参数始终是三个：$\theta$、$\sigma_1$、$\sigma_2$。
-> 
+>
 > 注意这里有一个容易踩的坑：主文本说「保持行列式为正以避免反射」，那是针对一般矩阵的约定；对含负 eigenvalue（特征值）的 symmetric matrix（对称矩阵），**当负 eigenvalue（特征值）的个数为奇数时**，$U$ 或 $V$ 之一必然是 reflection（反射，$\det=-1$），这个 reflection（反射）是**被迫**的，不是可选的。个数为偶数时两个负号相消，例如 $S=\operatorname{diag}(-1,-3)$ 可以取 $U=I$、$\Sigma=\operatorname{diag}(1,3)$、$V=-I$，两边行列式都是 $+1$。
-> 
+>
 > **思想实验（可当场复核）。** 取 $S=\begin{bmatrix}3&1\\1&3\end{bmatrix}$：三个数是 $a=d=3$、$b=c=1$。它的 spectral decomposition（谱分解）给出 $\lambda_1=4$、$\lambda_2=2$，且 $Q$ 是 $45^\circ$ 的 rotation matrix（旋转矩阵）：
-> 
+>
 > ```math
 > Q=R(45^\circ)=\frac{1}{\sqrt2}\begin{bmatrix}1&-1\\1&1\end{bmatrix}
 > ```
-> 
+>
 > 于是 $\sigma_1=4,\ \sigma_2=2,\ \theta=\varphi=45^\circ$——四个参数里 $\theta$ 与 $\varphi$ 撞在一起，只剩三个独立的。真跑验算：
-> 
+>
 > ```
 > S = [[3,1],[1,3]]
 > eigenvalues: [2. 4.]
 > U - V 的最大差: 2.2e-16     <- theta == phi，一个角
 > S = U Sigma V^T ?  True
 > ```
-> 
+>
 > 再取一个含负 eigenvalue（特征值）的 $S=\begin{bmatrix}1&2\\2&1\end{bmatrix}$：$\lambda=(3,-1)$（降序），于是 $\sigma=(3,1)$、$D=\operatorname{diag}(1,-1)$、$Q=R(45^\circ)$。此时 $V=Q$ 是 rotation matrix（旋转矩阵），$U=QD=\begin{bmatrix}0.707&0.707\\0.707&-0.707\end{bmatrix}$ 含 reflection（反射，$\det=-1$），但 $U^TU$ 仍是 $I$、$U\Sigma V^T$ 仍等于 $S$。连续参数仍然只有三个，负号全部被那个 $\pm1$ 对角矩阵吸收掉了。
-> 
+>
 > **一个可核验的视角：三个数 ↔ 三个数的显式映射。** 给定 $S=\begin{bmatrix}a&b\\b&d\end{bmatrix}$，三个参数可以闭式写出：
-> 
+>
 > ```math
 > \tan 2\theta=\frac{2b}{a-d},\qquad \lambda_{1,2}=\frac{a+d}{2}\pm\sqrt{\left(\frac{a-d}{2}\right)^2+b^2},\qquad \sigma_i=|\lambda_i|
 > ```
-> 
+>
 > $(a,b,d)$ 与 $(\theta,\sigma_1,\sigma_2)$ 在非退化点上一一对应，这就是「3 个参数」的确切含义。两个集合分别看作 3 维的 manifold（流形），SVD 在 symmetric matrix（对称矩阵）那张子流形上给出的是一张 3 维到 3 维的**局部双射**（$\theta$ 与 $\theta+\pi$ 给同一张 $S$，商掉这个离散自由度后才是双射）；一般矩阵那张是 4 维到 4 维。**维数差 1，差的就是 $\varphi-\theta$ 这个相对角度。**
-> 
+>
 > **退化边界（非例子）：$S=2I$ 时三个参数塌成两个。** 这里 $a=d=2$、$b=0$，任何 rotation matrix（旋转矩阵）都满足 $S=R(\theta)\cdot 2I\cdot R(\theta)^T$：
-> 
+>
 > ```
 > theta=0.0 : True      theta=0.3 : True      theta=1.0 : True
 > ```
-> 
+>
 > 角度完全自由，参数计数从 3 掉到 2。所以「symmetric matrix（对称矩阵）有 3 个参数」是**一般位置（generic）**的说法，在重 eigenvalue（特征值）处失效——那里的 stabilizer（稳定子）变大了。同一个现象在 SVD 一侧就是 $\sigma_1=\sigma_2$ 时 $U$ 与 $V$ 可以整体一起转一个角而 $A$ 不变。
-> 
+>
 > **跨课程连接。** 这与 6.042J 的计数论证同构：两个集合等势就给双射，这里两个参数空间都是 3 维，于是映射可能存在；退化点上映射断开，是因为约束变强、维数塌了。想要一眼看到这个自由度在几何上是什么，就回到注 9 的 polar decomposition（极分解）：$S=QP$ 中 $P$ 是 symmetric positive definite matrix（对称正定矩阵）、$Q$ 是 orthogonal matrix（正交矩阵），且 $QP=PQ$，两者共享 eigenvector（特征向量），所以「输入侧旋转」与「输出侧旋转」必须是同一个——一般矩阵没有这条交换性，两个 rotation matrix（旋转矩阵）才得以独立。
-> 
+>
 > **一句话收束：** 对称性把输入基与输出基焊成同一组，两个 rotation matrix（旋转矩阵）的角度因此少一个；剩下的三个是「一个朝向 + 两个长度」。
 
 ### 第一个奇异向量（The First Singular Vector）
@@ -1358,7 +1375,7 @@ Maximize（最大化）如下比值（15）：
 ## 注 9 — SVD 的几何：旋转-拉伸-旋转与极坐标类比
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 核心机制：给定 $2 \times 2$ 可逆矩阵 $A$，四个分量 $a,b,c,d$ 与四个几何参数——两个旋转角 $\theta,\varphi$ 与两个伸缩因子 $\sigma_1,\sigma_2$——之间的替换，是 SVD 作为「正交 × 对角 × 正交」的几何再编码。设计动机：$A$ 的原始分量把旋转与伸缩搅在一起，我们希望在输入侧和输出侧分别选择两个正交基，让 $A$ 的作用在基之间变成纯对角缩放。参数守恒（四个换四个）不是巧合：可逆 $2 \times 2$ 矩阵构成一个四维空间，而 $U$ 的角度、$V$ 的角度与两个奇异值正好是一组四参数坐标。
 > 第一性原理：可以把它看作「把复数极形式推广为矩阵」。非零复数 $z = re^{i\theta}$ 作用于 $\mathbb{R}^2$ 是「缩放 $r$ 倍再旋转 $\theta$」；复数的乘法满足交换律，所以缩放与旋转谁先谁后无所谓。对矩阵，输入与输出的旋转不再相同，SVD 的 $A = U\Sigma V^T$ 就是把一个旋转拆成输入侧旋转 $V^T$ 与输出侧旋转 $U$，中间夹一个缩放 $\Sigma$。极分解的来历可以直接算：$A = U\Sigma V^T = (UV^T)(V\Sigma V^T)$，令 $Q = UV^T$、$P = V\Sigma V^T$，则 $Q$ 正交、$P$ 对称半正定，这就是 $A = QP$；SVD 比极分解多出的正是把 $V$ 从 $P$ 中分离出来，从而能同时看到输入与输出两个坐标系。主文本括号里的问题也由此可答：对称矩阵 $S$ 满足 $S = Q\Lambda Q^T$，输入与输出的两组基由同一个 $Q$ 给出（$S$ 半正定时 $U = V = Q$；有负特征值时 $U$ 与 $V$ 只差符号），参数从四个减为三个——一个角度加两个特征值。
 > 思想实验：取 $A = \begin{bmatrix}2&0\\0&1\end{bmatrix}$ 这样的对角矩阵，SVD 平凡：$U = V = I$，$\Sigma = A$。但把 $A$ 旋转 $45^\circ$ 后变为 $B = Q A Q^T$（$Q$ 是旋转矩阵），$B$ 的四个分量全非零，而它的 SVD 不过是 $\sigma_1 = 2$、$\sigma_2 = 1$，$U = V = Q$——椭圆只是整体转了个方向，长短半轴没变。这解释了一个重要事实：单位圆在 $A$ 下像的椭圆，其长短半轴与奇异值有关，而与坐标系选择无关；坐标旋转只改 $U$ 与 $V$，不改 $\Sigma$。反方向的退化情形同样直观：若 $\sigma_2 = 0$，椭圆压成线段，像空间只剩一维，$A$ 不可逆——秩亏缺在几何上就是椭圆塌缩。
@@ -1371,7 +1388,7 @@ Maximize（最大化）如下比值（15）：
 ## 注 10 — Rayleigh 商与奇异值的变分刻画
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 核心机制：问题在于不先构造 $A^T A$，直接用比值 $\|Ac\|/\|c\|$ 刻画最大奇异值 $\sigma_1$。这是 variational（变分）思想：把对象定义为一个优化问题的解，而不是先解一个辅助方程。设计动机是「测量」与「构造」分离：要回答「$A$ 最多能把向量放大多少」，只需在单位球面上取上确界，不必先算出 $V$ 与 $\Sigma$。
 > 第一性原理：与瑞利商的对偶可以写成一条恒等式：$\|Ac\|^2/\|c\|^2 = (c^T A^T A c)/(c^T c)$。左边是「$A$ 对向量 $c$ 的拉伸比的平方」，右边是「对称矩阵 $A^T A$ 的瑞利商」；平方是单调的，两个最大化问题因此完全等价。于是特征值语言与奇异值语言之间的翻译只有一步：$S$ 的特征值最大化 $c^T S c/c^T c$，而 $A$ 的奇异值平方正是 $S = A^T A$ 的特征值。若把一阶条件写出来，用商法则对 $R(c) = (c^T S c)/(c^T c)$ 求导，令分子 $\nabla(c^T S c) - R\,\nabla(c^T c) = 0$，即得 $2S c - 2R c = 0$，也就是 $S c = R c$——最大点 $c$ 是 $S$ 的特征向量。求导在这里只是确认，不是发明：瑞利商的加权平均结构已经预先决定了答案。
 > 更值得记住的是这个变分刻画可迭代：剥掉 $v_1$ 方向后，在正交补空间上再最大化同一比值，就得到 $\sigma_2$，依此类推。这个「逐层剥离」模板与注 8 的排序结构严格对齐：$A_k$ 的每一片都是在「与前几片正交」的约束下使剩余能量最大化，因此贪心选出的一层层恰好拼成全局最优——这也是 §I.9 证明的核心直觉。
@@ -1385,6 +1402,7 @@ Maximize（最大化）如下比值（15）：
 ---
 
 <!-- page 068: 书页 63, §1.8 奇异值与奇异向量（Singular Values and Singular Vectors in the SVD）, §I.8 -->
+
 > <span style="color:#7f8c8d;"> p 63 ｜ §1.8 奇异值与奇异向量（Singular Values and Singular Vectors in the SVD）, §I.8</span>
 
 ## 1.8 奇异值与奇异向量（Singular Values and Singular Vectors in the SVD）
@@ -1439,7 +1457,7 @@ Sc = \lambda c
 同理，每一个奇异向量 $v_{k+1}$ 都是在与前面 $v_1, \ldots, v_k$ 垂直的所有向量中使比值取到最大的那个。左奇异向量则来自最大化 $\|A^Tu\|/\|u\|$——这总是在寻找一个 ellipsoid（椭球）的轴，以及对称矩阵 $A^TA$ 或 $AA^T$ 的特征向量。
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 瑞利商 $R(c)=c^T S c/c^T c$ 的设计问题不是“怎么求导”，而是“为什么最大化它恰好给出最大特征方向”。答案藏在平均值结构里。把 $c$ 在 $S$ 的正交特征向量基 $x_1,\ldots,x_n$ 上展开为 $c=\sum c_i x_i$，利用 $x_i^T x_j=0$（$i\ne j$）与 $S x_i=\lambda_i x_i$，立即得到 $R(c)=\sum c_i^2\lambda_i/\sum c_i^2$（完整计算见 Problem 1, page_073）。系数 $c_i^2$ 非负且总和等于分母，因此 $R(c)$ 是特征值的加权平均，权重归一化后就是凸组合——$p_i=c_i^2/\sum c_j^2$ 满足 $p_i\ge0$、$\sum p_i=1$，这正是 6.042J 里概率质量的定义——比值被锁在 $[\lambda_n,\lambda_1]$ 内。又因 $R(\alpha c)=R(c)$（$\alpha\ne0$），比值只看方向、不看长度，把定义域限制到单位球不损失任何信息；这就是“$\|c\|=1$”不是额外假设而是归一化自由度的原因。从 6.042J 等价关系看，$c\sim\alpha c$ 把非零向量分成方向类，瑞利商是这些等价类上的良定义函数，单位球不过是给每个类取一个代表元。
 > 为什么这个代数式子正是正文（15）的几何问题？因为 $\|Ac\|^2=c^T(A^TA)c=c^T S c$，而单位球约束让分母恒为 $1$。所以“单位球上找最大拉伸方向”逐字等于“最大化瑞利商”；$A$ 本身不必对称，对称性由 $S=A^TA$ 承担。最大值的取得不需要微积分，只需要一次“全押”：有界随机变量的期望永远夹在最大值与最小值之间，且取到最大值当且仅当分布退化——全部质量落在最大特征值 $\lambda_1$ 上，即 $c$ 落在 $\lambda_1$ 的特征子空间；若 $\lambda_1$ 单重，就是与 $x_1$ 共线。这就是 SVD 第一块拼图的全部内容。
 > 用 $2\times2$ 对角阵 $S=\operatorname{diag}(3,1)$ 做思想实验。单位向量写成 $c=(\cos\theta,\sin\theta)$，则 $R(c)=3\cos^2\theta+\sin^2\theta=1+2\cos^2\theta$，在 $\cos^2\theta=1$（$\theta=0$ 或 $\pi$，即 $x_1$ 轴）取最大 $3$，在 $\cos^2\theta=0$（$x_2$ 轴）取最小 $1$。这与你从微积分得到的驻点一致，但完全不需要求导：目标值只依赖方向与各特征轴的夹角。费曼式直觉：瑞利商是一张按“方向与各特征轴的夹角”给自己发的期望奖金，想拿最多就把概率全押在最大奖 $\lambda_1$ 上。
@@ -1453,6 +1471,7 @@ Sc = \lambda c
 ---
 
 <!-- page 069: 书页 64, §I.8 SVD 续：A Different Symmetric Matrix Also Produces the SVD -->
+
 > <span style="color:#7f8c8d;"> p 64 ｜ §I.8 SVD 续：A Different Symmetric Matrix Also Produces the SVD</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
@@ -1511,7 +1530,7 @@ S = \begin{bmatrix} 0 & A \\ A^T & 0 \end{bmatrix}
 注意，如果 B 是方阵且可逆，那么 $B^{-1}(BA)B = AB$。这说明 BA 与 AB similar（相似）：有相同的特征值。但我们的第一个证明允许 A 与 B 分别是 $m \times n$ 与 $n \times m$。这就覆盖了 SVD 中 $B = A^T$ 的重要例子。在这种情况下，$A^T A$ 与 $AA^T$ 都引出 A 的 singular values（奇异值）。如果 $m > n$，那么与 BA 相比，AB 多出 $m - n$ 个额外的零特征值。
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 核心机制是“加倍嵌入”：把 $m\times n$ 的矩形矩阵 $A$ 焊进 $(m+n)\times(m+n)$ 的对称矩阵 $S=\begin{bmatrix} 0 & A \\ A^T & 0 \end{bmatrix}$，让本没有特征值的 $A$ 借 $S$ 获得特征值。分块规则直白：$A$ 与 $A^T$ 只占据副对角线，主对角线留零。这个形状自带一个符号翻转相似：取 $P=\operatorname{diag}(I_m,-I_n)$，左乘把下块变号，右乘把右块变号，于是 $PSP^{-1}=-S$。相似变换不改变谱，而 $\lambda$ 是 $-S$ 的特征值当且仅当 $-\lambda$ 是 $S$ 的特征值，所以非零特征值只能成对出现为 $\pm\sigma_k$。更有用的是：若 $Sx=\lambda x$，则 $S(Px)=-\lambda(Px)$，即 $P$ 把每个正特征向量自动送到负特征向量，配对不是巧合，而是结构强制的。
 > 展开单个特征向量：设 $Av=\sigma u$、$A^T u=\sigma v$，则 $S\begin{bmatrix} u \\ v \end{bmatrix}=\begin{bmatrix} Av \\ A^T u \end{bmatrix}=\sigma\begin{bmatrix} u \\ v \end{bmatrix}$；换成 $[u;-v]$ 得 $-\sigma$。同一个 $\sigma$ 的两个符号各管一半：正号向量把 $u$ 与 $v$ 同向并置，负号向量把它们反向并置。再平方就退耦：$S^2=\operatorname{diag}(AA^T,A^TA)$，特征值统一为 $\sigma_k^2$，每个重数加倍。平方在这里的作用是“去符号、验证配对”：它把 $\pm\sigma$ 折叠成 $\sigma^2$，同时把 $u$ 子问题与 $v$ 子问题分块存放，便于与 $A^TA$、$AA^T$ 的谱核对一致。反过来这也说明为何 SVD 不直接算 $A^TA$：平方丢失了 $\sigma$ 的符号信息，还把条件数平方为 $\kappa(A)^2$，对小奇异值而言等于在浮点表示中把下溢与舍入误差放大；直接对 $A$ 或 $S$ 工作才数值稳定。
 > 具体例子：取 $A=\begin{bmatrix} 2 & 0 \\ 0 & 1 \\ 0 & 0 \end{bmatrix}$（$3\times2$，秩 $2$）。$S$ 是 $5\times5$，非零特征值为 $\pm2,\pm1$，外加一个零特征值；特征向量分别是 $[e_1;e_1]$、$[e_1;-e_1]$、$[e_2;e_2]$、$[e_2;-e_2]$ 与 $[0,0,1,0,0]^T$。逐块验证 $[e_1;e_1]$：上块 $Ae_1$ 是第一列 $[2,0,0]^T$，下块 $A^T e_1=[2,0]^T$，整体恰为 $2$ 倍自身。零特征向量则来自左零空间：$A^T u_3=0$，$v$ 侧没有贡献。一般地，零特征值个数是 $(m-r)+(n-r)=m+n-2r$，即左、右零空间维数之和——这正是 Strang 线性代数四个基本子空间维数公式的直接应用，也解释了为何加倍后“多出来”的谱空间全由零特征值填满。
@@ -1523,6 +1542,7 @@ S = \begin{bmatrix} 0 & A \\ A^T & 0 \end{bmatrix}
 ---
 
 <!-- page 070: 书页 65, §I.8 Singular Values and Singular Vectors in the SVD -->
+
 > <span style="color:#7f8c8d;"> p 65 ｜ §I.8 Singular Values and Singular Vectors in the SVD</span>
 
 ### §I.8 SVD 中的奇异值与奇异向量（Singular Values and Singular Vectors in the SVD）
@@ -1566,7 +1586,7 @@ A(\cos kt) = \frac{1}{k}\sin kt \qquad \text{然后} \qquad D(\sin kt) = k\cos k
 ```
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 不等式 $\sigma_1(B)\le\sigma_1(A)$（方程 22）的设计问题：为什么删掉行和列之后，最大拉伸能力不可能变大？答案可以压缩成一句话——可行域缩小、范数投影只会缩短。可命名模板为“限制—投影单调法”：要比较两个最大化问题，先把小问题的每个可行解嵌入大问题的可行域，再证明嵌入后目标值不大于原目标值，两边同时取最大即得不等式。
 > 第一性原理展开。出发点是 $\sigma_1(A)=\max_{\|x\|=1}\|Ax\|$。设 $B$ 保留 $A$ 的 $M$ 行、$N$ 列。第一步限制定义域：只考虑在 $N$ 列之外分量为零的单位向量，这些向量构成单位球的子集，子集上的最大值不超过全集上的最大值。第二步投影值域：对这样的 $x$，$Ax$ 是长向量，$Bx_N$ 恰好是 $Ax$ 中 $M$ 个坐标组成的子向量，模长平方少加若干非负项，故 $\|Bx_N\|\le\|Ax\|$。两步合起来就是 $\sigma_1(B)\le\sigma_1(A)$。矩阵语言更干净：$B=PAQ$，$P$ 是行选取（$\|Pz\|\le\|z\|$），$Q$ 是列选取且 $Q^TQ=I$（$\|Qy\|=\|y\|$），于是任意 $y$ 满足 $\|By\|=\|PAQy\|\le\|AQy\|\le\sigma_1(A)\|Qy\|=\sigma_1(A)\|y\|$。
 > 用具体数字验证：$A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$，删成 $B=[1]$。显然 $\sigma_1(B)=|1|=1$；而取 $e_1$ 得 $\sigma_1(A)\ge\|Ae_1\|=\sqrt{1^2+3^2}=\sqrt{10}>1$。这条链正是证明的微缩版：$e_1$ 是列限制后的单位向量，$Ae_1=(1,3)^T$ 删去第二行得到 $B$ 的输入输出。取等条件同样可读：当被删的部分对最大拉伸毫无贡献时等式成立，例如 $A$ 的谱范数由被保留的块单独达到。
@@ -1579,6 +1599,7 @@ A(\cos kt) = \frac{1}{k}\sin kt \qquad \text{然后} \qquad D(\sin kt) = k\cos k
 ---
 
 <!-- page 071: 书页 66, §I.8 结尾 Highlights of Linear Algebra：Finite Differences 与 DST/DCT -->
+
 > <span style="color:#7f8c8d;"> p 66 ｜ §I.8 结尾 Highlights of Linear Algebra：Finite Differences 与 DST/DCT</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
@@ -1643,7 +1664,7 @@ U = \begin{bmatrix}
 <span style="color:#2471a3;">**[note]**</span> 这些就是著名的 DST 与 DCT 矩阵——Discrete Sine Transform（离散正弦变换）与 Discrete Cosine Transform（离散余弦变换）。DCT 矩阵一直是 JPEG image compression（JPEG 图像压缩）的 backbone（骨干）。实际上 JPEG 把矩阵增大到 8 by 8，从而减少了图像的 "blockiness"（块状感）。8 by 8 的 blocks of pixels（像素块）先经 two-dimensional DCT（二维 DCT）变换，再被压缩与传输。这些矩阵的 orthogonality（正交性）正是 Section IV.4（§IV.4）的关键。
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 有限差分矩阵 $D$（方程 25，$4\times3$ 向后差分）为什么天然带出 DST 与 DCT？核心机制是边界条件决定特征函数。计算 $D^TD=\begin{bmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{bmatrix}$ 与 $DD^T=\begin{bmatrix}1&-1&0&0\\-1&2&-1&0\\0&-1&2&-1\\0&0&-1&1\end{bmatrix}$（方程 26）。$D^TD$ 对应两端取零的离散二阶差分（Dirichlet 条件），特征向量是离散正弦——$\sin$ 在两端取零；$DD^T$ 对应两端自由的离散二阶差分（Neumann 条件），特征向量是离散余弦——$\cos$ 在两端导数为零。书上列出的非零特征值 $\lambda=2-\sqrt2,2,2+\sqrt2$ 就是 $\sigma_k^2$；于是 $Dv_k=\sigma_k u_k$ 成为 $D(\sin kt)=k\cos kt$ 的离散版，与 page_070 的积分/导数算子 SVD 完全同构。也可以反向看：$D^T$ 是逐分量累计求和，是积分的离散近似，所以 $D^TD$ 是“先积分再求导”的离散二阶差分。联系 page_070：连续情形中积分算子的输入是偶函数 $\cos$、输出是奇函数 $\sin$；离散情形中 $D^TD$ 生成离散正弦、$DD^T$ 生成离散余弦，偶/奇对应被有限差分完整保留下来。
 > JPEG 选 DCT 而非 DFT，关键在块边界。$8\times8$ 块独立变换、独立量化；若直接对块做 DFT，隐式假设块周期重复，周期延拓在左右边界会出现灰度跳跃，人为制造高频，量化重建后块缝处出现 discontinuity，即 blocking artifacts。DCT-II 的等价实现是先把 8 点块对称反射成 16 点偶信号再做 DFT：偶对称使正弦分量两两抵消只剩余弦，更重要的是反射后的周期延拓在边界处连续，能量集中在低频，量化误差不再集中在块缝。这就是“隐含 Neumann 反射边界条件”的含义。为什么不选 DST？DST 隐含奇反射，两端强制为零，等于强迫块边缘像素变黑；DCT 的偶反射允许边界取任意灰度值，对自然图像块边缘更可接受。
 > 能量集中是压缩真正的来源。自然图像块内灰度变化平缓，DCT 后大部分能量集中在左上角低频系数；量化把高频系数大多归零。量化后的系数按 zigzag 顺序从低频到高频扫描，配合游程编码把连续零段压缩成计数——这是 JPEG 基线流程的标准做法。若用 DFT，周期延拓在块边界制造的跳跃本身就是高频，量化丢弃后误差恰好落在块缝，正是视觉最敏感处。所以 DCT 不是比 DFT“更正确”的变换，而是对有限块做延拓时边界假设更正确的变换：它把块边缘的不连续性折叠成光滑的偶延拓。
@@ -1656,6 +1677,7 @@ U = \begin{bmatrix}
 ---
 
 <!-- page 072: 书页 67, §I.8：Fourier 与 LTI；The Polar Decomposition A = QS 与 Example -->
+
 > <span style="color:#7f8c8d;"> p 67 ｜ §I.8：Fourier 与 LTI；The Polar Decomposition A = QS 与 Example</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> 我们的目标是展示美丽的 Singular Value Decomposition（奇异值分解）$D(\sin) = \sigma(\cos)$ 的离散形式。你完全可以说这只是一个例子。但对于常系数（constant coefficients）线性方程，Fourier（傅里叶）总是会出现——而且总是重要的。
@@ -1704,7 +1726,7 @@ S = V\Sigma V^T = \sqrt{5}\begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}
 > <span style="color:#7f8c8d;">Strang §I.8, p.67</span>
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 极分解 $A=QS$ 的设计问题：如何把任意方阵的作用拆成“旋转/反射”与“拉伸”两个可独立理解的部分？第一性原理来自 SVD：$A=U\Sigma V^T$，在中间插入 $V^TV=I$，得 $A=(UV^T)(V\Sigma V^T)$。$Q=UV^T$ 是正交矩阵之积，仍正交；$S=V\Sigma V^T$ 与 $A^TA$ 同对角化，特征值为奇异值 $\sigma_i\ge0$，故半正定，且 $S^2=A^TA$。逐列看更清楚：$Av_i=\sigma_i u_i$ 拆成两步——$Sv_i=\sigma_i v_i$ 沿 $v_i$ 拉伸 $\sigma_i$ 倍，随后 $Qv_i=u_i$ 把拉伸后的轴转到 $u_i$。注意极分解只对方阵成立；矩形矩阵只有 SVD，没有极分解，因为 $m\ne n$ 时 $UV^T$ 不再是方阵上的正交变换。当 $A$ 可逆时，$S$ 正定且 $Q=AS^{-1}$ 唯一；$\det(A)=\det(Q)\det(S)=\pm\prod\sigma_i$ 说明拉伸因子的乘积是体积缩放率，反射只贡献符号。
 > 反向顺序 $A=KQ$ 只是换一种括号结合：$A=U\Sigma V^T=(U\Sigma U^T)(UV^T)=KQ$，其中 $K=U\Sigma U^T$ 是 $AA^T$ 的对称平方根。$A=QS$ 是“先在 $v$ 坐标拉伸、再转到输出坐标”；$A=KQ$ 是“先转到输出坐标、再在 $u$ 坐标拉伸”；两者共享同一个 $Q$，因为旋转夹在中间并不改变两端的坐标选择。这个 $S$ 还是唯一的：若 $T$ 半正定且 $T^2=A^TA$，把 $A^TA$ 在 $v$ 基下对角化后，$T$ 的特征值只能是 $\sigma_i$（非负平方根的唯一选择）。从 Strang 的矩阵分解视角，$A=QS$ 与 LU、QR 的分工不同：LU/QR 服务消元与正交化，极分解服务几何解释，三者在各自舞台上把“形状”与“动作”分离。
 > 与复数极形式 $z=re^{i\theta}$ 的类比不是比喻而是同构：$r=|z|=\sqrt{\bar z z}$ 对应 $S=(A^TA)^{1/2}$，$e^{i\theta}=z/|z|$ 对应 $Q=AS^{-1}$（可逆时）。$1\times1$ 情形下正交矩阵只能是 $\pm1$ 或 $e^{i\theta}$，半正定矩阵只能是 $r\ge0$，极分解逐字退化为 $z=re^{i\theta}$。
@@ -1718,6 +1740,7 @@ S = V\Sigma V^T = \sqrt{5}\begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}
 ---
 
 <!-- page 073: 书页 68, Problem Set 1.8 (题 1-9) -->
+
 > <span style="color:#7f8c8d;"> p 68, Problem Set 1.8 (题 1-9)</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
@@ -1774,6 +1797,7 @@ For this $A$, the orthogonal matrices $U$ and $V$ are permutation matrices.
 ---
 
 <!-- page 074: 书页 69, Problem Set 1.8 (题 9 续 + 题 10-13) -->
+
 > <span style="color:#7f8c8d;"> p 69, Problem Set 1.8 (题 9 续 + 题 10-13)</span>
 
 <span style="color:#2471a3;">**[exercise]**</span> **Problem Set 1.8（续）**——奇异值与奇异向量（Singular Values and Singular Vectors in the SVD）· 保留英文原文，不翻译。
@@ -1856,6 +1880,7 @@ The same bug appears in simple proofs of the spectral theorem $S = Q\Lambda Q^T$
 ---
 
 <!-- page 075: 书页 70, Problem Set 1.8 (续) -->
+
 > <span style="color:#7f8c8d;"> p 70, Problem Set 1.8 (续)</span>
 
 <span style="color:#2471a3;">**[section]**</span> **Problem Set 1.8**（续）——本页习题围绕 SVD 的自由参数计数、SVD 与 eigenvalue（特征值）/eigenvector（特征向量）的联系、以及 reduced SVD（约化 SVD）的验证。
@@ -1901,6 +1926,7 @@ Show that an $m$ by $n$ matrix of rank $r$ has $r(m + n - r)$ free parameters in
 ---
 
 <!-- page 076: 书页 71, §I.9 Principal Components and the Best Low Rank Matrix -->
+
 > <span style="color:#7f8c8d;"> p 71 ｜ §I.9 Principal Components and the Best Low Rank Matrix</span>
 
 ### I.9 Principal Components and the Best Low Rank Matrix（§I.9 主成分与最佳低秩矩阵）
@@ -1942,7 +1968,7 @@ $A_k$ 求解的是一个矩阵优化问题——我们就从这里开始。最�
 不仅如此，任何矩阵 $A$ 的 spectral norm（谱范数）、Frobenius norm（弗罗贝尼乌斯范数）和 nuclear norm（核范数），在 $A$ 与一个正交矩阵相乘（无论在哪一侧）后都保持不变。
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 三种范数共享的深层性质是酉不变性：$\|Q_1AQ_2\|=\|A\|$。第一性原理：$Q_1AQ_2=(Q_1U)\Sigma(V^TQ_2)$，而 $Q_1U$ 与 $Q_2^TV$ 仍是正交矩阵，所以左右乘正交矩阵只是换一组奇异向量，$\Sigma$ 不动。奇异值向量 $(\sigma_1,\ldots,\sigma_n)$ 是矩阵在正交等价下的形状指纹，任何只依赖它的对称函数都自动酉不变。谱范数读最大分量，Frobenius 读平方和的平方根，核范数读总和——三种读法从同一指纹提取不同信息。
 > 三者构成链 $\sigma_1\le\sqrt{\sum\sigma_i^2}\le\sum\sigma_i$，即把 $\ell_\infty$、$\ell_2$、$\ell_1$ 依次作用于奇异值向量。两个不等号都可用脚手架验证：第一个平方后是 $\sigma_1^2\le\sum\sigma_i^2$；第二个平方后化为 $\sum\sigma_i^2\le(\sum\sigma_i)^2=\sum\sigma_i^2+2\sum_{i\lt j}\sigma_i\sigma_j$，交叉项非负。反向界也可以用 Cauchy-Schwarz（柯西-施瓦茨）直接得到：$\|A\|_*=\langle\sigma,\mathbf1\rangle\le\|\sigma\|_2\|\mathbf1\|_2=\sqrt n\,\|A\|_F$，其中 $\mathbf1$ 是全 1 向量；等号当且仅当 $\sigma$ 与 $\mathbf1$ 平行，即所有奇异值相等，与下面的方差论证一致。
 > 用均值—方差把三者读清楚：设 $\mu=\|A\|_*/n$ 为奇异值均值，则 $\|A\|_F^2=n(\mu^2+\operatorname{Var}(\sigma))$。核范数只读总数（均值），Frobenius 额外读出奇异值的离散程度，谱范数读最大值。于是链 $\sigma_1\le\|A\|_F\le\|A\|_*$ 读作“最大半轴不超过能量平方根，能量平方根不超过总拉伸量”。6.042J 的方差非负 $E[\sigma^2]\ge(E[\sigma])^2$ 给出 $(\sum\sigma_i)^2\le n\sum\sigma_i^2$，与 Cauchy-Schwarz（柯西-施瓦茨）是同一个事实的两种写法。若 $A$ 秩为 1，则只有一个非零奇异值，三种范数重合为该值；这验证了链在退化情形的紧性。与上页极分解相扣：对方阵 $A=QS$，$S$ 的特征值恰是奇异值，所以 $\operatorname{tr}(S)=\|A\|_*$、$\operatorname{tr}(S^2)=\|A\|_F^2$——核范数与 Frobenius 范数正是在读拉伸因子的一次幂和与二次幂和。
@@ -1956,6 +1982,7 @@ $A_k$ 求解的是一个矩阵优化问题——我们就从这里开始。最�
 ---
 
 <!-- page 077: 书页 72, §I.9 Principal Components and the Best Low Rank Matrix -->
+
 > <span style="color:#7f8c8d;"> p 72 ｜ §I.9 Principal Components and the Best Low Rank Matrix</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
@@ -2021,6 +2048,7 @@ B_2 = \begin{pmatrix} 3.5&3.5&0&0\\ 3.5&3.5&0&0\\ 0&0&1.5&1.5\\ 0&0&1.5&1.5 \end
 ---
 
 <!-- page 078: 书页 73, §I.9 Principal Components and the Best Low Rank Matrix -->
+
 > <span style="color:#7f8c8d;"> p 73 ｜ §I.9 Principal Components and the Best Low Rank Matrix</span>
 
 > <span style="color:#7f8c8d;">**§I.9 Principal Components and the Best Low Rank Matrix**（书页 73）</span>
@@ -2080,9 +2108,9 @@ B_2 = \begin{pmatrix} 3.5&3.5&0&0\\ 3.5&3.5&0&0\\ 0&0&1.5&1.5\\ 0&0&1.5&1.5 \end
 ```
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > > 
-> 
+>
 > 先把这个证明的引擎拆开看：目标是给任意秩不超过 $k$ 的竞争者 $B$ 一个无法逃避的下界 $\|A-B\|_2 \ge \sigma_{k+1}$。策略模板可以命名为**维数对撞法**——构造两个子空间，让它们的维数之和超过外围空间的维数，从而迫使交集非平凡。第一个子空间是 $\ker(B)$。由秩-零化度定理，$B$ 有 $n$ 列且秩 $\le k$，所以 $\dim \ker(B) = n - \operatorname{rank}(B) \ge n-k$。第二个子空间是前 $k+1$ 个右奇异向量张成的 $V_{k+1} = \operatorname{span}\{v_1,\ldots,v_{k+1}\}$，维数为 $k+1$。两者相加 $(n-k)+(k+1) = n+1 > n$，于是交集中存在非零向量 $c$。这是 6.042J 鸽巢原理的线性代数版：把 $n$ 维空间想象成 $n$ 个房间，两个子空间分别占了至少 $n-k$ 个和 $k+1$ 个自由度，自由度总数超过房间数，必然有重叠。
 > 维数对撞的算术可以一般化：对任意两个子空间 $U,W$，有 $\dim(U\cap W)\ge\dim U+\dim W-n$，这来自 $\dim(U+W)\le n$ 与 $\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$ 两式相消，与容斥原理同形。Eckart-Young（埃克特-扬）的构造正是让两项维数之和等于 $n+1$，逼出至少一维的交集。
 > 关键在第二步：这个 $c$ 同时满足两个性质，恰好构成对 $B$ 的双重打击。一方面 $c \in \ker(B)$，所以 $(A-B)c = Ac$——误差矩阵在这个方向上完全暴露为 $A$ 本身的作用。另一方面 $c \in V_{k+1}$，而 $A$ 在 $V_{k+1}$ 上的最小增益就是 $\sigma_{k+1}$：把 $c = \sum_{i=1}^{k+1} \alpha_i v_i$ 代入，得 $\|Ac\|^2 = \sum_{i=1}^{k+1} \sigma_i^2 \alpha_i^2 \ge \sigma_{k+1}^2 \sum_{i=1}^{k+1} \alpha_i^2 = \sigma_{k+1}^2 \|c\|^2$。合起来就是 $\|(A-B)c\| = \|Ac\| \ge \sigma_{k+1}\|c\|$，再由算子范数定义 $\|A-B\|_2 = \max_{\|x\|=1}\|(A-B)x\|$ 推出下界。注意论证的优美之处：$B$ 的列空间怎么选、零空间长什么样，我们一概不知道，也不需要知道——无论 $B$ 怎么躲，$V_{k+1}$ 与 $\ker(B)$ 的交都逼出一个见证方向。
@@ -2097,6 +2125,7 @@ B_2 = \begin{pmatrix} 3.5&3.5&0&0\\ 3.5&3.5&0&0\\ 0&0&1.5&1.5\\ 0&0&1.5&1.5 \end
 ---
 
 <!-- page 079: 书页 74, §I.9：Eckart-Young in the Frobenius Norm -->
+
 > <span style="color:#7f8c8d;"> p 74 ｜ §I.9：Eckart-Young in the Frobenius Norm</span>
 
 ### Eckart-Young in the Frobenius Norm（Frobenius 范数下的 Eckart-Young）
@@ -2164,9 +2193,9 @@ U^TBV = \begin{bmatrix} D & 0 \\ 0 & 0 \end{bmatrix}
 > <span style="color:#1e8449;">**译者注**</span>：方程 (17) 中的 $C$ 保留了左下分块 $H$，使得 $A - C$ 在左下块处为零；$C$ 的后 $n - r$ 列全为零，故其秩显然为 $r$（OCR 此处误作 "zero rows"，按数学应为 "zero columns"）。证明末尾的右下残差块记为 $K$（OCR 显示为 $H$），它与步骤 1 中已被证明为零的左下块 $H$ 是不同位置的两个块；$K$ 承载 $A$ 的最小的 $m - r$ 个奇异值（此处假设 $m \le n$，故奇异值依次为 $\sigma_1 \ge \cdots \ge \sigma_m$）。
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > > 
-> 
+>
 > 这条注的任务是把 Stewart 证明里的两个零件位置讲清楚，因为它们正是新手读证明时最容易卡住的地方。先建立坐标：在 $B$ 的 SVD 基底 $U, V$ 下，把 $U^T A V$ 切成四块——左上 $E$、右上 $L$、左下 $H$、右下 $K$；而最优的 $B$ 在同一个基底下只有左上块 $D$ 非零，其余三块全为零。竞争者 $C$ 的定义是：左上块取 $D+L$，右上块取零，左下块**保留** $H$，右下块取零。这里有个反直觉的细节：$C$ 与 $A$ 在左下块完全一致，所以 $A-C$ 的左下块恰好为零；而右上块 $L$ 与右下块 $K$ 仍留在 $A-C$ 里。
 > 为什么 $C$ 的秩显然不超过 $r$？注意 $C$ 的后 $n-r$ 列全为零：它的列空间被前 $r$ 列张成，秩至多 $r$。这就是表示的力量——把矩阵写成零列块形式，秩约束从列之间是否线性相关这种需要计算的问题，降级为数一数非零列块这种一眼可见的问题。这也正是原注指出的 OCR 勘误的价值：若误读成后 $n-r$ zero rows（行全为零），秩不超过 $r$ 的结论根本不成立，因为列空间的维数由列决定；数学上必须是零**列**。这类文字方向性错误在矩阵证明里危害极大，因为行与列的不对称正是秩概念的核心。
 > 支撑这套块论证的计算事实值得单独点破：Frobenius 范数的平方等于四个块范数平方之和，因为 $\|M\|_F^2=\sum_{ij}m_{ij}^2$ 对任何分块求和都没有交叉项；于是 $\|A-C\|_F^2$ 与 $\|A-B\|_F^2$ 可以逐块比较。谱范数没有这种逐块可加性，所以同一结论对谱范数要走注 19 的维数对撞路线——两条路线互为补充。
@@ -2181,6 +2210,7 @@ U^TBV = \begin{bmatrix} D & 0 \\ 0 & 0 \end{bmatrix}
 ---
 
 <!-- page 080: 书页 75, §I.9 续：Minimizing the Frobenius Distance；Principal Component Analysis 开始 -->
+
 > <span style="color:#7f8c8d;"> p 75 ｜ §I.9 续：Minimizing the Frobenius Distance；Principal Component Analysis 开始</span>
 
 ### Minimizing the Frobenius Distance（最小化 Frobenius 距离）$\|A - B\|_F$
@@ -2241,7 +2271,7 @@ A^T A R^T = R^T D \qquad \text{（逐列：} A^T A\, r_j = d_j\, r_j \text{，} 
 **图 I.11（Figure I.11）：** 数据点（$A$ 的列）通常靠近 $\mathbb{R}^2$ 中的一条直线或 $\mathbb{R}^m$ 中的一个子空间。
 
 > 图中并列注明的 SVD 结构：
-> 
+>
 > - 矩阵 $A$ 是 $2 \times n$ 的（large nullspace，大零空间）
 > - 矩阵 $AA^T$ 是 $2 \times 2$ 的（small matrix，小矩阵）
 > - 矩阵 $A^TA$ 是 $n \times n$ 的（large matrix，大矩阵）
@@ -2254,6 +2284,7 @@ A^T A R^T = R^T D \qquad \text{（逐列：} A^T A\, r_j = d_j\, r_j \text{，} 
 ---
 
 <!-- page 081: 书页 76, §I.9 The Statistics Behind PCA（PCA 背后的统计学） -->
+
 > <span style="color:#7f8c8d;"> p 76 ｜ §I.9 The Statistics Behind PCA（PCA 背后的统计学）</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
@@ -2345,9 +2376,9 @@ $S$ 的特征向量就是 $A_c$ 的 singular vectors（奇异向量）。
 > <span style="color:#7f8c8d;">Strang §I.9, p.76</span>
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > > 
-> 
+>
 > 先从第一性原理把 $S = A_c A_c^T/(n-1)$ 与方差/协方差之间的等号焊死。设 $A_c$ 的第 $i$ 行是变量 $i$ 的 $n$ 个中心化观测值，记为 $x_i = (x_{i1},\ldots,x_{in})$，其均值为零。回忆 6.042J：随机变量 $X$ 的方差是 $\operatorname{Var}(X) = E[(X-\mu)^2]$，协方差是 $\operatorname{Cov}(X,Y) = E[(X-\mu_X)(Y-\mu_Y)]$。把期望换成对 $n$ 个样本的平均，$(A_c A_c^T)_{ij} = x_i \cdot x_j = \sum_t x_{it} x_{jt}$。当 $i = j$ 时这是平方距离之和，除以 $n-1$ 得到样本方差；当 $i \ne j$ 时这是点积之和，除以 $n-1$ 得到样本协方差。所以 $S$ 不是某种代数巧合，它就是把方差定义逐条填进矩阵的产物。
 > 用一个三样本的小例子把等号焊到数字上：变量一取 $1,3,5$（均值 3，中心化后 $-2,0,2$），变量二取 $2,4,6$（均值 4，中心化后 $-2,0,2$）。于是 $A_c=\begin{bmatrix}-2&0&2\\-2&0&2\end{bmatrix}$，$A_cA_c^T=\begin{bmatrix}8&8\\8&8\end{bmatrix}$，除以 $n-1=2$ 得 $S=\begin{bmatrix}4&4\\4&4\end{bmatrix}$；变量一方差 $4$、协方差 $4$，与矩阵逐元一致。
 > 分母为何是 $n-1$？中心化条件 $\sum_t x_{it} = 0$ 意味着这 $n$ 个数只有 $n-1$ 个是自由的——给定前 $n-1$ 个，最后一个被强制确定。这就是 degrees of freedom（自由度）的直观含义：均值本身是从数据里估计出来的，消耗掉一个自由度。除以 $n$ 会系统性低估总体方差，除以 $n-1$ 恰好把偏差补回来（Bessel 校正）。对 PCA 而言，$n-1$ 还是 $n$ 只整体缩放 $S$ 的特征值，不改变特征向量，因此不改变主成分方向；但理解 $n-1$ 的来历，才能理解为什么总方差公式 (21) 的分母是 $n-1$ 而不是 $n$。
@@ -2362,6 +2393,7 @@ $S$ 的特征向量就是 $A_c$ 的 singular vectors（奇异向量）。
 ---
 
 <!-- page 082: 书页 77, §I.9 Principal Components and the Best Low Rank Matrix（主成分与最佳低秩矩阵） -->
+
 > <span style="color:#7f8c8d;"> p 77 ｜ §I.9 Principal Components and the Best Low Rank Matrix（主成分与最佳低秩矩阵）</span>
 
 在本例中，$S$ 的 eigenvalues（特征值）接近 57 与 3。
@@ -2435,9 +2467,9 @@ a_i = (v_1^T a_i)\, v_1 + (v_2^T a_i)\, v_2 \tag{20}
 线性代数告诉我们，这个迹等于样本协方差矩阵 $S$ 的特征值 $\sigma_i^2/(n-1)$ 之和。
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > > 
-> 
+>
 > 标准最小二乘与 PCA 的区别，根子不在几何而在**模型假设**。标准 LS（Strang §II.2）的设定是：设计矩阵 $A$ 精确已知，只有观测向量 $b$ 带噪声，误差只发生在竖直方向；于是残差 $b - Ax$ 的每一维都垂直于 $A$ 的列空间，最优解由正规方程 $A^T A x = A^T b$ 给出。PCA 的正交回归设定是：**所有坐标都可能含测量误差**，竖直方向没有任何特权。此时再去最小化竖直距离，就等于单方面相信横坐标、把横坐标的噪声也算到纵坐标头上，拟合结果会系统性偏向水平方向。垂直距离是唯一对坐标旋转不偏心的选择。
 > 为什么最小化垂直距离会自动变成最大化投影方差？只需要勾股定理。把每个数据点 $a_i$ 对直线方向 $v$ 做正交分解 $a_i = P a_i + (a_i - P a_i)$，其中 $P a_i = (v^T a_i) v$ 是投影，残差垂直于 $v$。于是 $\|a_i\|^2 = \|P a_i\|^2 + \|a_i - P a_i\|^2$。对所有点求和：$\sum_i \|a_i\|^2 = \sum_i (v^T a_i)^2 + \sum_i \|a_i - P a_i\|^2$。左边是数据的固定总能量，不随 $v$ 变化；因此**最小化残差平方和（右边第二项）与最大化投影平方和（右边第一项）是同一个问题**。而 $\sum_i (v^T a_i)^2 = v^T (A_c A_c^T) v$，这正是瑞利商。这就是原注所说的对偶性：不是两条独立的优化路径，而是勾股定理把剩下多少误差与抓住多少方差绑定成互补关系。
 > 正交回归的闭式解也值得写下来：最优方向 $v$ 是 $S=A_cA_c^T$ 的最大特征向量，因为最大化 $\sum_i(v\cdot a_i)^2=v^T S v$ 正是瑞利商；若直线不要求过原点，先对数据中心化（减均值），PCA 直线自动过均值点——这与最小二乘中带截距项等价于先中心化再回归是同一个道理。
@@ -2452,6 +2484,7 @@ a_i = (v_1^T a_i)\, v_1 + (v_2^T a_i)\, v_2 \tag{20}
 ---
 
 <!-- page 083: 书页 78, §I.9 Principal Components and the Best Low Rank Matrix（主成分与最佳低秩矩阵）续 -->
+
 > <span style="color:#7f8c8d;"> p 78 ｜ §I.9 Principal Components and the Best Low Rank Matrix（主成分与最佳低秩矩阵）续</span>
 
 $S$ 的 trace（迹）把 total variance（总方差）与各 principal component（主成分）的方差之和联系了起来：
@@ -2515,7 +2548,7 @@ $A$ 与 $S$ 的“有效秩”（effective rank）是位于 noise（噪声）淹
 但对于秩，我们却是理解的。
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 碎石图的"肘点"是一个数值秩的判据，先把它的第一性原理摆出来。SVD 把 $A$ 的能量按方向分解：$\|A\|_F^2 = \sigma_1^2 + \cdots + \sigma_m^2$（正文方程 14），奇异值按降序排列。如果前 $k$ 个奇异值大且下降陡峭，说明数据能量集中在少数方向，这 $k$ 个方向承载结构；如果第 $k$ 个之后奇异值小且几乎平坦，说明剩余能量在各个方向上均匀摊薄——这正是随机噪声的特征：噪声没有偏好方向，所以对应的奇异值曲线是平的。肘点就是"陡降"与"平台"的接缝，它的索引 $k$ 称为有效秩：数值上，$A$ 表现得像一个秩 $k$ 矩阵。
 > 希尔伯特矩阵的例子值得把数值算清楚。$\operatorname{hilb}(40)$ 的条件数约 $10^{19}$，而双精度的机器精度 $\epsilon_{\text{mach}} \approx 2.2 \times 10^{-16}$。二者的乘积逻辑是：一个矩阵在浮点运算中能可靠分辨的最小相对尺度约为 $\sigma_1 \times \epsilon_{\text{mach}}$。$\sigma_1 \approx 1.6$，所以噪声地板约为 $10^{-16}$ 量级；$\sigma_{17}$ 恰好落在这个地板上，而 $\sigma_{18}$ 到 $\sigma_{40}$ 更小，已与舍入噪声无法区分。这就是为什么 Figure I.12 在 $\sigma_{17} \approx 10^{-16}$ 处出现平台——不是希尔伯特矩阵真的只有 17 个非零奇异值，而是**双精度浮点只能保证看到前 17 个**。CSAPP §2.4 里灾难性抵消让减法结果的有效位消失，这里是同一现象的矩阵级放大：条件数 $10^{19}$ 意味着求解或分解过程中，输入的最小相对扰动会被放大 $10^{19}$ 倍，小奇异值的信息在放大途中就被舍入误差吞掉了。
 > 一个思想实验可以帮你记住"平台即噪声"：生成一个秩 $2$ 的 $100 \times 100$ 矩阵 $A = 100\,u_1 v_1^T + 10\,u_2 v_2^T$，再加一个各项独立同分布的小噪声矩阵，奇异值谱会呈现 $100, 10$ 两个大值，随后是一段缓慢下降的平坦尾巴。你不可能从尾巴里读出任何"方向"，因为它本质上是各向同性的；把秩 $2$ 截断 $A_2 = 100\,u_1 v_1^T + 10\,u_2 v_2^T$ 拿来重构，噪声几乎被完整剥离。这正是 Eckart-Young（埃克特-扬）定理的去噪用法：$A_k$ 是"保留信号、丢弃噪声"的最佳秩 $k$ 逼近，而碎石图告诉你该把 $k$ 放在肘点。
@@ -2527,6 +2560,7 @@ $A$ 与 $S$ 的“有效秩”（effective rank）是位于 noise（噪声）淹
 ---
 
 <!-- page 084: 书页 79, §I.9 Principal Components and the Best Low Rank Matrix（主成分与最佳低秩矩阵）续 -->
+
 > <span style="color:#7f8c8d;"> p 79 ｜ §I.9 Principal Components and the Best Low Rank Matrix（主成分与最佳低秩矩阵）续</span>
 
 图 1.13（Figure 1.13）画出了三种形状：square（方形）、triangle（三角形）与 quarter circle（四分之一圆）。
@@ -2615,6 +2649,7 @@ $A$ 与 $S$ 的“有效秩”（effective rank）是位于 noise（噪声）淹
 ---
 
 <!-- page 085: 书页 80, Figure I.14 图注 + Problem Set 1.9 -->
+
 > <span style="color:#7f8c8d;"> p 80, Figure I.14 图注 + Problem Set 1.9</span>
 
 ---
@@ -2676,6 +2711,7 @@ than $\sigma_1 u_1 v_1^T$ in that norm.
 ---
 
 <!-- page 086: 书页 81, §I.10 Rayleigh Quotients and Generalized Eigenvalues -->
+
 > <span style="color:#7f8c8d;"> p 81 ｜ §I.10 Rayleigh Quotients and Generalized Eigenvalues</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
@@ -2736,9 +2772,9 @@ R(c) = \frac{c^T S c}{c^T M c} \tag{5}
 > <span style="color:#7f8c8d;">Strang §I.10, p.81</span>
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > > 
-> 
+>
 > 先把瑞利商从一个代数恒等式读成一个完整的约束优化问题，因为这才是它真正的工作方式。目标函数 $R(c) = c^T S c / c^T c$；可行域可以取单位球面 $\|c\|_2 = 1$（因为 $R$ 对缩放不变，分子分母同时乘 $t^2$ 不改变值）；最优性条件由一阶必要条件给出。直接对 $R(c)$ 求梯度（把分母视为常数后逐分量求导）：$\partial R/\partial c = 2(Sc - R(c)\,c)/(c^T c)$。令其为零，得到 $Sc = R(c)\,c$——**特征方程**。注意这个闭环：驻点处的 $R(c)$ 值恰好就是特征值 $\lambda$，于是求最大瑞利商与求最大特征值是同一个问题的两种叙述。这就是 6.006 优化范式目标函数 → 可行域 → 最优性条件在特征值问题上的完整落地。补充一个藏在梯度里的几何事实：$c^T(Sc - R(c)c) = c^TSc - R(c)c^Tc = 0$，所以当 $\|c\|=1$ 时梯度自动躺在单位球面的切平面上——它本来就是球面上的合法移动方向，不必再做投影修正。
 > 幂法应当从这个梯度视角去理解，但要精确。$R(c)$ 的梯度是 $Sc - R(c)\,c$，其中 $R(c)\,c$ 一项与 $c$ 平行，只改变长度不改变方向；去掉这一项后的主导方向就是 $Sc$。所以幂迭代 $c_{k+1} = Sc_k / \|Sc_k\|$ 不是严格意义上的梯度上升，而是沿梯度的**主导分量** $Sc$ 移动后再投影回单位球面——它朝着使二次型 $c^T S c$ 增长最快的方向走。更精细地说，把幂迭代的切向位移投影到切平面，得 $(I - cc^T)(Sc/\|Sc\| - c) = (Sc - (c^TSc)c)/\|Sc\|$，它与投影梯度 $\nabla_S R = 2(Sc - (c^TSc)c)$ 只差一个正标量因子 $1/(2\|Sc\|)$；因此幂迭代可以视为单位球面上的投影梯度上升，只是步长由 $\|Sc\|$ 归一化决定，而不是自由选取的固定步长。收敛性的证明只用你已有的展开工具：设 $c_0 = \sum_i \alpha_i q_i$，则 $S^t c_0 = \sum_i \alpha_i \lambda_i^t q_i$。当 $|\lambda_1| > |\lambda_2|$ 且 $\alpha_1 \ne 0$ 时，$\lambda_1^t$ 项指数级地压过其余各项，归一化后 $c_t \to q_1$，$R(c_t) \to \lambda_1$，收敛比率为 $|\lambda_2 / \lambda_1|$。这就是反复左乘 $S$ 等价于朝 $\lambda_1$ 爬山的精确含义：不是每步都严格沿梯度，但每步都把 $q_1$ 分量相对放大 $\lambda_1 / \lambda_2$ 倍。
 > 一个被初学者忽略的第二层收敛：$R(c_t)$ 逼近 $\lambda_1$ 的误差是 $c_t$ 逼近 $q_1$ 的误差的平方，收敛比率由 $|\lambda_2/\lambda_1|$ 平方为 $|\lambda_2/\lambda_1|^2$。原因是驻点处梯度为零：把 $c = q_1 + \varepsilon v$（$\varepsilon$ 小）代入 $R$，一阶项消失，误差 $\lambda_1 - R(c) = O(\varepsilon^2)$。用展开验证：设 $c = \alpha_1 q_1 + \alpha_2 q_2$（已归一化），则 $R(c) = \lambda_1 \alpha_1^2 + \lambda_2 \alpha_2^2 = \lambda_1 - (\lambda_1-\lambda_2)\alpha_2^2$，而 $\alpha_2$ 正是特征向量误差的一阶量，故 $R$ 的误差是 $\alpha_2$ 的平方。这条“二次精确性”就是 Rayleigh-Ritz 提取敢用粗特征向量报高精度特征值的底气，后面 Lanczos 方法中特征值先于特征向量收敛的现象也源于此。
@@ -2750,7 +2786,7 @@ R(c) = \frac{c^T S c}{c^T M c} \tag{5}
 ---
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 核心机制：把“为什么 $q_k$ 处既非极大也非极小”这一逐点困惑，转化为一个全局变分刻画，也就是 Courant-Fischer 极小极大定理。设计问题可以这样提：如果不先解出全部特征向量，我们凭什么还能谈论“第 $k$ 个特征值”？先注意 Rayleigh 商是尺度不变的：$R(\alpha c)=\alpha^2 c^T S c/(\alpha^2 c^T c)=R(c)$，所以把 $c$ 限制在单位球上不损失任何信息。把 $c=\sum_i\alpha_i q_i$ 代入 $R(c)$，得到 $R(c)=\sum_i\lambda_i\alpha_i^2/\sum_i\alpha_i^2$。这不是普通分式，而是特征值的加权平均：归一化后权重 $\alpha_i^2$ 满足 $\sum_i\alpha_i^2=1$，正是 $c$ 在方向 $q_i$ 上投入的能量份额。于是整个 Rayleigh 商的值域被夹在 $\lambda_n$ 与 $\lambda_1$ 之间，而 $q_k$ 处权重全部集中在第 $k$ 项上，取到 $\lambda_k$。用凸组合的眼光看，鞍点的存在根本不是意外，而是加权平均的固有结构：一个取值在 $\lambda_1$ 与 $\lambda_n$ 之间的加权平均，其第 $k$ 个端点位置自然对更小下标的方向是低点、对更大下标的方向是高点。
 > 鞍点性质可以精确到二阶。令 $c=(q_k+\varepsilon q_j)/\sqrt{1+\varepsilon^2}$，代入得 $R(c)=(\lambda_k+\varepsilon^2\lambda_j)/(1+\varepsilon^2)$，整理为 $R(c)=\lambda_k+\varepsilon^2(\lambda_j-\lambda_k)/(1+\varepsilon^2)$。这个式子读出了全部信息：一阶项完全消失，说明 $q_k$ 是驻点；二阶项的符号由 $\lambda_j-\lambda_k$ 决定，沿 $j\lt k$ 的方向微扰（混入更大的特征值）函数值上升，沿 $j>k$ 的方向微扰（混入更小的特征值）函数值下降。另一个方向用梯度验证：$\nabla R(c)=2(Sc-R(c)c)/(c^T c)$，在 $q_k$ 处 $Sc=\lambda_k q_k$ 且 $R(c)=\lambda_k$，故 $\nabla R=0$——驻点条件恰好等价于特征方程，这就是为什么求 $R$ 的驻点会回到特征值问题。数字特例：$S=\operatorname{diag}(3,2,1)$，在 $q_2=(0,1,0)$ 处 $R=2$；沿 $q_1$ 方向微扰得 $R=(3\varepsilon^2+2)/(1+\varepsilon^2)>2$，沿 $q_3$ 方向微扰得 $R=(2+\varepsilon^2)/(1+\varepsilon^2)<2$。一升一降就是鞍点的全部内容：不需要 Hessian 矩阵，只需要比较相邻特征值谁大谁小。
 > Courant-Fischer 的直觉可以用天花板来想：$\lambda_k$ 等于所有 $k$ 维子空间上 $R$ 的最小值的最大值。顺序不能颠倒：先在每个子空间内部取最小（内层对手在你的子空间里挑最坏方向），再在所有子空间之间取最大（外层你挑最好的子空间），这是一个两层博弈。为什么天花板恰好落在 $\lambda_k$？一方面取 $V=\operatorname{span}(q_1,\dots,q_k)$，这个子空间上的最小值就是 $\lambda_k$，因为最坏方向是 $q_k$。另一方面，任意 $k$ 维子空间 $U$ 必与 $\operatorname{span}(q_k,\dots,q_n)$（维数 $n-k+1$）有非零交集，这是维数公式 $\dim(U\cap W)\ge\dim U+\dim W-n$ 的直接结论，本质上是 6.042J 鸽巢原理的向量空间版：$k+(n-k+1)=n+1$ 个维度塞进 $n$ 维空间必有重叠。交集中的非零向量只含 $\lambda_k,\dots,\lambda_n$ 的分量，故 $R$ 在 $U$ 上的最小值不超过 $\lambda_k$。两边一夹，天花板恰好是 $\lambda_k$。
@@ -2761,6 +2797,7 @@ R(c) = \frac{c^T S c}{c^T M c} \tag{5}
 ---
 
 <!-- page 087: 书页 82, §I.10 Rayleigh Quotients and Generalized Eigenvalues（续） -->
+
 > <span style="color:#7f8c8d;"> p 82 ｜ §I.10 Rayleigh Quotients and Generalized Eigenvalues（续）</span>
 
 # Strang LaLFD Part I（线性代数与从数据中学习）
@@ -2812,9 +2849,9 @@ M = Q\Lambda Q^T \ \text{has} \ \Lambda > 0, \quad \text{then} \ M^{1/2} = Q\Lam
 ---
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > > 
-> 
+>
 > 设计问题可以这样提：广义问题 $Sx=\lambda Mx$ 若直接左乘 $M^{-1}$，得到 $M^{-1}Sx=\lambda x$。这个矩阵 $M^{-1}S$ 一般不对称，于是“实特征值、标准内积下正交、谱分解”这套对称矩阵工具箱不能直接套用，数值算法也得绕远路。我们想要一个坐标变换，既保持特征值不变，又把问题变回对称形式。第一性原理是：变换不是随便猜的，而是盯住内积。定义 $M$-内积 $\langle x,y\rangle_M=x^T M y$。先确认这个名字名正言顺：$M$ 正定保证 $x^T M x>0$（$x\ne0$），$M$ 对称保证 $\langle x,y\rangle_M=\langle y,x\rangle_M$，双线性来自矩阵乘法对加法的分配律——三条内积公理全满足，于是所有依赖内积的结论都可以在这个新度量里重跑。虽然 $M^{-1}S$ 在标准坐标下不对称，但它关于这个加权内积是自伴的：$\langle M^{-1}Sx,y\rangle_M=(M^{-1}Sx)^T My=x^T S y$，而 $\langle x,M^{-1}Sy\rangle_M=x^T M M^{-1} S y=x^T S y$，两步都只用 $S,M$ 的对称性。这说明不对称只是坐标假象：算子没有坏，是度量选错了。
 > Strang 的变换 $y=M^{1/2}x$（等价地 $x=M^{-1/2}y$）正是把度量修好：$\langle x,y\rangle_M=x^T M y=(M^{1/2}x)^T(M^{1/2}y)$，即 $M$-内积在 $y$ 坐标下退化回标准点积。于是关于 $M$-内积的自伴性在 $y$ 坐标下自动变成标准对称性，得到 $H=M^{-1/2}SM^{-1/2}$。验证只需照抄定义：把 $x=M^{-1/2}y$ 代入 $Sx=\lambda Mx$ 得 $SM^{-1/2}y=\lambda MM^{-1/2}y$，左乘 $M^{-1/2}$ 即 $Hy=\lambda y$。为什么特征值一个都没丢？因为 $H=M^{1/2}(M^{-1}S)M^{-1/2}$，$H$ 与 $M^{-1}S$ 相似，相似矩阵共享全部特征值。正定性保证 $M^{1/2}$ 存在：由谱分解 $M=Q\Lambda Q^T$（全部 $\lambda_i>0$），定义 $M^{1/2}=Q\Lambda^{1/2}Q^T$。几何图景是：$y=M^{1/2}x$ 把椭球面 $x^T M x=1$ 映成单位球面 $y^T y=1$，换度量就是换坐标尺。
 > 对称化到底赢得了什么？先看第一个红利：实特征值。设 $Hy=\lambda y$，允许 $y$ 为复向量，用共轭转置 $y^H$ 左乘得 $\lambda=y^H H y/(y^H y)$；分母是正实数，分子 $y^H H y$ 在 $H$ 实对称时等于自身的共轭，故 $\lambda$ 必为实数。第二个红利是特征向量在标准内积下正交——那正是注 27 的对称相减模板。换句话说，$M^{-1/2}$ 变换把实谱与正交谱两条性质同时搬运回来。从第一性原理追问一句：为什么 $M^{-1}S$ 明明不对称，却仍有实特征值？因为实谱证明的原料不是“矩阵对称”这个表象，而是“关于某个正定内积自伴”——$M^{-1}S$ 关于 $M$-内积自伴，所以同样的证明在 $M$-度量下原样成立。特征向量也同理：$H$ 的标准正交基 $\{y_i\}$ 拉回 $x$ 坐标得 $x_i=M^{-1/2}y_i$，满足 $x_i^T M x_j = y_i^T y_j = \delta_{ij}$，这就是注 27 要证的 $M$-正交性——换度量不是丢掉正交性，而是把正交的定义一起换掉。若 $M$ 只是半正定，开方仍存在但不可逆，坐标变换失效，这也是主教材假定正定的原因。
@@ -2826,6 +2863,7 @@ M = Q\Lambda Q^T \ \text{has} \ \Lambda > 0, \quad \text{then} \ M^{1/2} = Q\Lam
 ---
 
 <!-- page 088: 书页 83, §I.10 Rayleigh Quotients and Generalized Eigenvalues（续） -->
+
 > <span style="color:#7f8c8d;"> p 83 ｜ §I.10 Rayleigh Quotients and Generalized Eigenvalues（续）</span>
 
 <span style="color:#2471a3;">**[example]**</span> **Example 1（例 1）**
@@ -2885,7 +2923,7 @@ x_2^T S x_1 = \lambda_1 x_2^T M x_1 \quad \text{and} \quad x_1^T S x_2 = \lambda
 > <span style="color:#7f8c8d;">Strang §I.10, p.83</span>
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 设计问题：已知两个特征方程 $Sx_i=\lambda_i Mx_i$ 与 $Sx_j=\lambda_j Mx_j$，还有 $S,M$ 的对称性，如何把关于 $S$ 的信息转换成关于 $M$ 的结论，证明 $\lambda_i\neq\lambda_j$ 时 $x_i^T M x_j=0$？答案是给这套动作命名，便于复用：对称相减模板。第一步，用 $x_j^T$ 与 $x_i^T$ 分别左乘两个方程，得到两个标量等式 $x_j^T S x_i=\lambda_i x_j^T M x_i$ 与 $x_i^T S x_j=\lambda_j x_i^T M x_j$。第二步是模板的引擎：任何标量都等于自己的转置，故 $x_j^T S x_i=(x_j^T S x_i)^T=x_i^T S^T x_j=x_i^T S x_j$，对称性允许矩阵在点积中自由换边；同理 $x_j^T M x_i=x_i^T M x_j$。两个左端对齐后相减，$S$ 项抵消，剩下 $(\lambda_i-\lambda_j)x_i^T M x_j=0$。第三步用 $\lambda_i\neq\lambda_j$ 消去系数，即得 $M$-正交性；把它代回原式又立刻得到 $x_i^T S x_j=0$。
 > 第一性原理追问：为什么最后一步能消去 $\lambda_i-\lambda_j$？因为我们在实数域上工作，任何非零实数都有乘法逆，从 $(\lambda_i-\lambda_j)z=0$ 推出 $z=0$ 是免费的。这恰好是 6.042J 数论里模 $m$ 不能随便消去的镜像：在 $\mathbb{Z}_6$ 中，$3\cdot2\equiv3\cdot4\pmod6$ 都等于 $0$，但 $2\not\equiv4\pmod6$，原因是 $3$ 与 $6$ 不互素，是零因子。模板之所以如此简洁，正是因为我们站在域上——代数结构决定证明工具，这是同一句“两边消去”在不同结构中真伪不同的微型实例。若 $\lambda_i=\lambda_j$，消去一步失效，但重特征值情形可在特征子空间内做 $M$-内积下的 Gram-Schmidt 正交化补救：$M$ 正定保证这个内积是真正的内积，正交化程序照常运转。
 > 把注 26 与注 27 串成一条线的统一视角：记 $T=M^{-1}S$，则广义特征方程 $Sx=\lambda Mx$ 就是 $Tx=\lambda x$，而注 26 已证明 $T$ 关于 $M$-内积自伴。于是广义特征向量的 $M$-正交性，无非就是“自伴算子关于它所自伴的那个内积，不同特征值的特征向量正交”这条标准定理——标准对称矩阵情形只是 $M=I$ 的特例。这一视角也解释了为什么不是普通的 $x_i^T x_j=0$：正交性的定义跟着内积走，而这里的物理内积是 $M$-加权的。
@@ -2897,6 +2935,7 @@ x_2^T S x_1 = \lambda_1 x_2^T M x_1 \quad \text{and} \quad x_1^T S x_2 = \lambda
 ---
 
 <!-- page 089: 书页 84, §I.10 续——Generalized Eigenvectors are M-orthogonal（Example 2）与 Positive Semidefinite M: Not Invertible -->
+
 > <span style="color:#7f8c8d;"> p 84 ｜ §I.10 续——Generalized Eigenvectors are M-orthogonal（Example 2）与 Positive Semidefinite M: Not Invertible</span>
 
 <span style="color:#2471a3;">**[example]**</span> **Example 2（例 2）**
@@ -2956,6 +2995,7 @@ $\alpha = 0$ 这种情况会在我们拥有 clusters of data（数据簇）时�
 ---
 
 <!-- page 090: 书页 85, §I.10 续——The Generalized SVD (Simplified)（简化版广义奇异值分解） -->
+
 > <span style="color:#7f8c8d;"> p 85 ｜ §I.10 续——The Generalized SVD (Simplified)（简化版广义奇异值分解）</span>
 
 ### The Generalized SVD (Simplified)（简化版广义奇异值分解）
@@ -2999,7 +3039,7 @@ $S = A^T A$ 的对称性与 $M = B^T B$ 的正定性，使得同一个 $Z$ 能�
 > <span style="color:#7f8c8d;">Strang §I.10, p.85</span>
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 设计问题：$S,M$ 两个正定矩阵各自都能被正交对角化，但两次用的是两个不同的正交矩阵，无法统一。简化版 GSVD 问的是：能否找一个公共可逆矩阵 $Z$，用同一个坐标变换把两个二次型同时变成无交叉项？第一性原理先认清相合变换的几何身份：令 $x=Zy$，则 $x^T S x=y^T(Z^T S Z)y$。所以 $Z^T S Z$ 不是线性映射的变换，而是二次型的换元——它保持二次型在每一点的符号与取值结构，却不保持特征值本身。这正是主教材强调的 congruence 与 similarity 的分野。还要先回答一个更尖锐的问题：为什么不能要求 $Z$ 正交？因为若正交矩阵 $Z$ 同时把 $S,M$ 对角化，则 $S=ZD_1Z^T$ 且 $M=ZD_2Z^T$，立即推出 $SM=ZD_1D_2Z^T=ZD_2D_1Z^T=MS$；反过来可交换的正定矩阵也有公共正交特征基。所以正交同时对角化只对可交换矩阵开放，我们这里必须放弃正交性才能覆盖任意两个正定矩阵。
 > 证明可整理成三步流水线，模板名：先标准化一个，再对角化另一个。第一步用 $S$ 的谱分解 $S=Q\Lambda Q^T$ 得到 $Q^T S Q=\Lambda$。第二步用对角缩放 $D=\Lambda^{-1/2}$ 把 $S$ 变成单位阵：$(QD)^T S(QD)=D\Lambda D=I$。第三步，变换后的 $M'=(QD)^T M(QD)$ 仍对称正定——正定性在可逆相合变换下保持，因为 $y^T M' y=(QDy)^T M(QDy)>0$ 对任何 $y\neq0$ 成立——再对 $M'$ 做谱分解 $M'=Q_2\Lambda_2 Q_2^T$。合成 $Z=QDQ_2$ 后，$Z^T S Z=I$ 且 $Z^T M Z=\Lambda_2$。三步只用谱分解、对角缩放、正定性保持这些已会工具，没有任何黑箱。这里正定的作用要看清：若 $A$ 列秩亏，$S=A^T A$ 只是半正定，$\Lambda^{-1/2}$ 不存在，简化版需要先把问题压缩到列空间再走同样三步。
 > 用这两个结果可以直接读出广义特征值：$Z^T S Z=I$ 给出 $S=Z^{-T}Z^{-1}$，$Z^T M Z=\Lambda_2$ 给出 $M=Z^{-T}\Lambda_2Z^{-1}$，于是 $M^{-1}S=Z\Lambda_2^{-1}Z^{-1}$，即 $M^{-1}S$ 相似于对角阵 $\Lambda_2^{-1}$。所以 $(S,M)$ 的广义特征值正是 $\Lambda_2^{-1}$ 的对角元，同一个 $Z$ 既完成了同时对角化，也把广义特征值全部摆在明面上。剩下的缩放自由度也值得算清楚：若已有 $Z^T S Z=D_1$ 与 $Z^T M Z=D_2$ 都是正对角阵，把 $Z$ 的第 $j$ 列乘以 $c_j$，则 $D_1$ 与 $D_2$ 的第 $j$ 个对角元同时乘以 $c_j^2$。于是选 $c_j=(d_{1j}+d_{2j})^{-1/2}$ 就能让两个新对角元之和为 $1$，这正对应 $\Sigma_A^T\Sigma_A+\Sigma_B^T\Sigma_B=I$：两组奇异值的平方在同一尺度上相加为一，保证彼此可比较。这里每列只有一个待定缩放参数，却要满足两个目标，之所以能同时做到，是因为两个目标被同一个 $c_j^2$ 同步控制——这是对角结构的红利。
@@ -3008,6 +3048,7 @@ $S = A^T A$ 的对称性与 $M = B^T B$ 的正定性，使得同一个 $Z$ 能�
 ---
 
 <!-- page 091: 书页 86, §1.10 续: Fisher's Linear Discriminant Analysis (LDA), §I.10 -->
+
 > <span style="color:#7f8c8d;"> p 86 ｜ §1.10 续: Fisher's Linear Discriminant Analysis (LDA), §I.10</span>
 
 ### Fisher's Linear Discriminant Analysis（LDA）
@@ -3039,7 +3080,7 @@ R(v) = \frac{v^T S v}{v^T M v}
 > <span style="color:#1e8449;">**译者注**</span>：本节是 §1.10（Rayleigh Quotients and Generalized Eigenvalues，瑞利商与广义特征值）的统计应用。LDA 把两个总体之间的判别问题化为广义特征值问题 $S v = \lambda M v$：$S$ 捕捉 between-class scatter（类间散布），$M = \Sigma_1 + \Sigma_2$ 捕捉 within-class scatter（类内散布），最优方向即 $v = M^{-1}(m_1 - m_2)$。
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 设计问题：为什么判别准则必须是比值，而不是投影后的均值差本身？因为方向 $v$ 的尺度没有意义：$v$ 与 $2v$ 给出同一条判决直线，只是阈值 $c$ 翻倍。任何合理准则都必须对 $v$ 的缩放不变，即它是零次齐次函数；分子分母各是 $v$ 的二次型，比值恰好把尺度约掉。这一观察把找方向的问题自动归入广义 Rayleigh 商框架：分子放我们想要的类间分离，分母放我们要压制的类内噪声，问题结构自己浮出水面。
 > 第一性原理从投影的矩入手。投影后一维数据的均值是 $v^T m_i$，方差是 $v^T\Sigma_i v$——后者正是 6.042J 中方差概念的向量升级：方差从标量的二阶中心矩变成方向上的二次型，量的是数据沿 $v$ 方向铺开的平均平方距离。于是分子 $(v^T(m_1-m_2))^2$ 写成 $v^T S v$，其中 $S=(m_1-m_2)(m_1-m_2)^T$ 是秩一外积；分母是 $v^T(\Sigma_1+\Sigma_2)v$。$R(v)$ 就是投影后的信噪比：信号是均值差的平方，噪声是两类方差之和。用 Lagrange 乘子可一步确认最优性条件：在约束 $v^T M v=1$ 下最大化 $v^T S v$，令 $L=v^T S v-\lambda(v^T M v-1)$，梯度为零给出 $2Sv-2\lambda Mv=0$，即 $Sv=\lambda Mv$——这正是注 25 中“驻点条件等价于特征方程”的广义版本。
 > 秩一带来的红利值得单独命名，模板：秩一外积即单方向投影。$S v=(m_1-m_2)[(m_1-m_2)^T v]$，中括号是标量，故 $S v$ 永远落在 $m_1-m_2$ 这一条直线上。广义特征方程 $Sv=\lambda Mv$ 于是强制 $Mv$ 也落在这条直线上，直接读出 $v\propto M^{-1}(m_1-m_2)$，把一个 $n$ 维特征值问题降成一次 $n\times n$ 线性方程组求解，比求全部特征向量便宜得多。再用注 26 的对称化眼光：令 $u=M^{1/2}v$，准则化为 $u^T H u/u^T u$，其中 $H=M^{-1/2}SM^{-1/2}$ 的顶特征向量是 $u\propto M^{-1/2}(m_1-m_2)$，所以最优方向等于先把噪声白化、再连接两均值——先除以类内尺度，再对准类间方向。
@@ -3051,6 +3092,7 @@ R(v) = \frac{v^T S v}{v^T M v}
 ---
 
 <!-- page 092: 书页 87, Problem Set 1.10 -->
+
 > <span style="color:#7f8c8d;"> p 87, Problem Set 1.10</span>
 
 ### 1.10 · Rayleigh Quotients and Generalized Eigenvalues
@@ -3100,6 +3142,7 @@ R_1(v) = \frac{v^T S v}{5a^2 + 8ab + 5b^2} \qquad \text{and} \qquad R_2(f) = \fr
 ---
 
 <!-- page 093: 书页 88, §I.11 Norms of Vectors and Functions and Matrices -->
+
 > <span style="color:#7f8c8d;"> p 88 ｜ §I.11 Norms of Vectors and Functions and Matrices</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.11 向量、函数与矩阵的范数（Norms of Vectors and Functions and Matrices）</span>
@@ -3162,7 +3205,7 @@ $p = 1/2$ 的失败出在三角不等式上：$(1, 0)$ 和 $(0, 1)$ 的范数都
 > <span style="color:#7f8c8d;">Strang §I.11, p.88</span>
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 设计问题：$p=1/2$ 时正定性与齐次性都成立，为什么偏偏三角不等式崩了？第一性原理的答案是：三角不等式等价于单位球是凸集。两个方向都值得亲手验一遍。正方向：若 $\|u\|\le1$、$\|w\|\le1$ 且 $0\le t\le1$，则 $\|tu+(1-t)w\|\le t\|u\|+(1-t)\|w\|\le1$，故单位球内任意两点的连线仍留在球内。反方向：设单位球凸，任取非零 $v,w$，把 $v/\|v\|$ 与 $w/\|w\|$ 作凸组合，权重 $t=\|v\|/(\|v\|+\|w\|)$，所得点恰好是 $(v+w)/(\|v\|+\|w\|)$；凸性保证其范数不超过 $1$，移项即得三角不等式。所以范数与以原点为内点、关于原点对称的有界凸体是同一件事的两种说法：前者给代数，后者给几何。这里“有界”对应的是正定性——“有界”保范数不为零，否则凸体无限伸展的方向会把非零向量量成零；“关于原点对称”对应齐次性里的因子 $-1$ 情形。三条公理各自在几何上认领了一个岗位。
 > 先看 $p\ge1$ 时三角不等式为什么成立，这能反衬 $p=1/2$ 的失败。$p=1$：$|v_i+w_i|\le|v_i|+|w_i|$ 逐坐标相加即可。$p=2$：展开 $\|v+w\|_2^2=\|v\|_2^2+2v^T w+\|w\|_2^2\le\|v\|_2^2+2\|v\|_2\|w\|_2+\|w\|_2^2=(\|v\|_2+\|w\|_2)^2$，中间那一步就是你已会用的 Cauchy-Schwarz（柯西-施瓦茨）。$p=\infty$：$\max_i|v_i+w_i|\le\max_i|v_i|+\max_i|w_i|$，取最大值的下标逐个夹住即可。一般的 $p>1$ 需要 Hölder 不等式这条 Cauchy-Schwarz（柯西-施瓦茨）的推广，现在只需知道你的脚手架正是它的特例。
 > 具体验证 $p=1/2$：单位球 $|v_1|^{1/2}+|v_2|^{1/2}=1$ 在 $(1,0)$ 与 $(0,1)$ 之间向原点凹陷（图 L15）。取两个端点的中点 $(1/2,1/2)$：其 $p=1/2$ 范数为 $(\sqrt{1/2}+\sqrt{1/2})^2=2$，而端点范数各为 $1$，凸组合的范数 $2$ 大于 $\frac12\cdot1+\frac12\cdot1=1$，三角不等式被违反。边界在第一象限的方程是 $y=(1-\sqrt{x})^2$，其二阶导数为 $\frac12 x^{-3/2}>0$，是凸函数，图像躺在弦线下方——球体沿对角线方向被削去一块，中点连线自然穿出球外。更一般地，齐次性意味着整个范数由单位球唯一决定：$\|v\|$ 就是把 $v$ 缩放到单位球边界所需的倍数；球有凹陷，正是三角不等式失效的几何画面。
@@ -3174,6 +3217,7 @@ $p = 1/2$ 的失败出在三角不等式上：$(1, 0)$ 和 $(0, 1)$ 的范数都
 ---
 
 <!-- page 094: 书页 89, §I.11 Norms of Vectors and Functions and Matrices -->
+
 > <span style="color:#7f8c8d;"> p 89 ｜ §I.11 Norms of Vectors and Functions and Matrices</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.11（续）向量、函数与矩阵的范数</span>
@@ -3217,7 +3261,7 @@ $p = 1/2$ 的失败出在三角不等式上：$(1, 0)$ 和 $(0, 1)$ 的范数都
 精彩的观察是：我们能够用 1 范数找到 $Ax = b$ 的 sparsest solution（最稀疏解）。我们已把沿两个坐标轴的那个 0 骨架"convexified（凸化了）"。我们填满了那个骨架，结果就是 1 范数的菱形。
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > 把这条注记当作一个可复用模板来记：**凸包松弛模板**——面对一个组合计数式的目标（$\ell_0$），先画出它的单位球，再取凸包，就得到离它最近的可解凸目标（$\ell_1$）。为什么“取凸包”恰好给出菱形？一个集合的凸包，就是把这个集合里任意有限个点做非负加权平均（权重加起来为 1）所得全部点的集合。$\ell_0$ 单位球由坐标轴骨架上的 $\pm e_1,\ldots,\pm e_n$ 构成，把这些点拿去做加权平均：第 $i$ 个坐标只能来自 $+e_i$ 与 $-e_i$ 的贡献相互抵消，其绝对值被分配给这两个顶点的权重之和控制，而所有权重总和不超过 1，于是得到的所有向量恰好满足 $\sum|x_i|\le1$。菱形就是骨架的凸包。高维的 $\ell_1$ 单位球是交叉多面体：由 $\pm e_i$ 这 $2n$ 个顶点围成，每个顶点只有 1 个非零坐标。这个模板的关键是：凸化把“数非零个数”这种不可微、不凸的计数，替换成“绝对值之和”这种分段线性凸函数，后者可用线性规划高效求解。原注说接触点“几乎必然”落在顶点，直觉是：膨胀的菱形要与直线相切，只有直线的法方向恰好与菱形某条边的法方向完全平行时才会撞在边上，这要求一个方向精确取到某个值，相当于在连续的角度集合中抽中一个点，概率为零；其余情形都是角先撞线。
 > 思想实验：把二维坐标轴十字骨架想象成四根在原点相连的铁丝，用一根橡皮筋绷紧套住它们，橡皮筋收缩后的边界正是菱形——四个尖角分别落在四个坐标方向。换成三维，$\ell_1$ 单位球是正八面体，六个顶点是 $\pm e_1,\pm e_2,\pm e_3$；此时 $Ax=b$ 是一个平面，膨胀的正八面体几乎总是先以一个顶点碰到平面，于是解里至多一个坐标非零，其余两个坐标自动为零。维度越高，顶点的“尖”越极端：$n$ 维顶点只有 1 个非零坐标，其余 $n-1$ 个全是零，稀疏性自动出现。对比 $\ell_2$：球面处处光滑，任何方向都是圆的，接触点的坐标通常同时非零且大小相仿——这正是正文所说最小二乘解“有许多小而无聊的分量”的几何来源。
 > 跨课程连接：这条几何直觉在本书 §III.4 基追踪与 §III.5 压缩感知中落地为算法。联系 CSAPP 第 2 章的 IEEE 754：最小二乘把分量平方后再求和，$10^{-10}$ 量级的分量平方后是 $10^{-20}$，把它加进量级为 1 的和里会被舍入吞掉（双精度机器精度约 $10^{-16}$），小分量的信息被平方操作挤压到可表示范围之外；而 $\ell_1$ 直接对绝对值求和，线性尺度不挤压小分量，从数值角度也更尊重“小但可能重要”的信号。联系 CLRS 的分治视角：稀疏解把 $n$ 维问题压缩到 $k$ 个非零坐标，等价于先做变量选择、再在选出的坐标上做估计，LASSO 一次求解同时完成这两件事，机制正在于此。一句话收束：膨胀的菱形先撞角，撞角即稀疏；凸包把不可解的计数问题变成可解的凸问题。
@@ -3227,6 +3271,7 @@ $p = 1/2$ 的失败出在三角不等式上：$(1, 0)$ 和 $(0, 1)$ 的范数都
 ---
 
 <!-- page 095: 书页 90, §I.11 续, Inner Products and Angles（内积与夹角）/ Inner Products and S-Norms（内积与 S-范数）; 正文页 -->
+
 > <span style="color:#7f8c8d;"> p 90 ｜ §I.11 续, Inner Products and Angles（内积与夹角）/ Inner Products and S-Norms（内积与 S-范数）; 正文页</span>
 
 > <span style="color:#7f8c8d;">Highlights of Linear Algebra（线性代数亮点）</span>
@@ -3290,9 +3335,9 @@ v \perp w \iff \cos\theta = 0 \iff (v, w) = 0 \tag{4}
 我们知道，每个 positive definite matrix（正定矩阵）$S$ 都可以分解为 $A^T A$。于是，对 $v$ 与 $w$ 而言，S-norm（S-范数）与 S-inner product（S-内积）恰好就是 $Av$ 与 $Aw$ 的标准 2-norm（二范数）与标准 inner product（内积）：
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > > 
-> 
+>
 > 把这个证明命名为**判别式模板**：要证一个内积不等式，先构造一个显含待证量的非负二次函数，再用判别式非正来收网。第一性原理只有两条。其一，内积的正定性给出 $\|v-tw\|^2\ge0$ 对一切实数 $t$ 成立；其二，二次函数 $at^2+bt+c$（$a>0$）在整个实轴上非负，当且仅当判别式 $\Delta=b^2-4ac\le0$——否则它有两个实根，在两根之间函数值为负。把 $f(t)=\|v-tw\|^2$ 按范数平方展开，一次项系数与常数项正好把 $(v,w)$、$\|v\|^2$、$\|w\|^2$ 组装出来，于是“非负”这个几何事实瞬间翻译成代数不等式 $(v,w)^2\le\|v\|^2\|w\|^2$。逐项写出更清楚：$f(t)=t^2\|w\|^2-2t(v,w)+\|v\|^2$，即 $a=\|w\|^2$、$b=-2(v,w)$、$c=\|v\|^2$，判别式 $\Delta=4(v,w)^2-4\|v\|^2\|w\|^2\le0$，移项即得。退化情形也要处理：$w=0$ 时 $a=0$，二次函数退化成常数 $\|v\|^2\ge0$，不等式两边都是 $0$，结论平凡成立——TBB 式的严谨会单独抠出这一点。等号情形也由模板顺带解决：判别式为零意味着 $f$ 有重根 $t_0$，即 $\|v-t_0 w\|^2=0$，再由正定性得 $v=t_0 w$，两向量共线。同一模板再走一步就是三角不等式：$\|v+w\|^2=\|v\|^2+2(v,w)+\|w\|^2\le\|v\|^2+2\|v\|\|w\|+\|w\|^2=(\|v\|+\|w\|)^2$，两边开方即得——所以 Cauchy-Schwarz（柯西-施瓦茨）与三角不等式是同一条判别式的两个直接推论，这也是 TBB 里内积空间的标配推导。这个模板的力量在于它不挑坐标系、不挑具体内积：只要空间里有满足正定性的内积，整个证明原样照搬。
 > 思想实验：把同一模板用在概率空间。设 $X,Y$ 是期望有限的随机变量，以协方差 $\operatorname{Cov}(X,Y)=\mathbb{E}[(X-\mu_X)(Y-\mu_Y)]$ 为内积。对任意实数 $t$，方差非负：$\operatorname{Var}(X-tY)=\operatorname{Var}(X)-2t\operatorname{Cov}(X,Y)+t^2\operatorname{Var}(Y)\ge0$。这又是一个关于 $t$ 的非负二次函数，判别式非正直接给出 $\operatorname{Cov}(X,Y)^2\le\operatorname{Var}(X)\operatorname{Var}(Y)$，即相关系数 $\rho=\operatorname{Cov}/(\sigma_X\sigma_Y)$ 落在 $[-1,1]$。取 $X$ 在 $\pm1$ 上均匀取值、$Y=X$，则 $\rho=1$，对应“夹角余弦为 1”；取 $Y=-X$ 则 $\rho=-1$。再加一个“正交”情形：$X,Y$ 独立时 $\operatorname{Cov}(X,Y)=0$、$\rho=0$，对应夹角 $90^\circ$。等号条件的概率版本同样由重根传递：$\rho=\pm1$ 当且仅当 $Y$ 是 $X$ 的仿射函数（以概率 1 成立），即存在 $a,b$ 使 $Y=aX+b$——这正是 $v=tw$ 在随机变量语言里的化身。你在 6.042J 概率论里学到的相关系数界限，其代数内核就是这条判别式模板——它与欧氏空间的 Cauchy-Schwarz（柯西-施瓦茨）是同一个证明在概率空间里的第二次出现。
 > 回到本节正文：S-范数无非是给空间换了一把尺子。因为正定矩阵 $S$ 可分解为 $A^T A$，所以 $(v,w)_S=v^T S w=(Av,Aw)$，即 S-内积就是把向量先经过线性映射 $A$、再取标准点积；于是正文 (5) 的全部不等式对 S-范数自动成立，因为它们对 $Av$、$Aw$ 已经成立。给个具体数字：取 $S=\operatorname{diag}(4,9)$，即 $A=\operatorname{diag}(2,3)$，则 $\|v\|_S=\sqrt{4v_1^2+9v_2^2}$ 就是先把坐标按 $(2,3)$ 拉伸再取欧氏长度。$v=(1,1)$、$w=(1,-1)$ 时，$(v,w)_S=4-9=-5$，$\|v\|_S^2=\|w\|_S^2=13$，不等式断言 $25\le169$ 成立——这两个向量在标准内积下本应垂直，S-度量把它们掰成了钝角，说明 Cauchy-Schwarz（柯西-施瓦茨）只认内积公理，不认具体几何形状。你已在 TBB 实分析中把范数公理当工具使用，而这里它们成了证明的唯一原料——这正说明好的公理系统会反复产出结论。到本书后面处理加权最小二乘与正则化时，$S$ 取加权矩阵或协方差矩阵的情形会一再出现，Cauchy-Schwarz（柯西-施瓦茨）只是这套语言的第一课。一句话收束：记住判别式模板——把不等式包装成“某平方和恒非负”，再用判别式收网。
@@ -3302,6 +3347,7 @@ v \perp w \iff \cos\theta = 0 \iff (v, w) = 0 \tag{4}
 ---
 
 <!-- page 096: 书页 91, §I.11 续, Norms and Inner Products of Functions（函数的范数与内积）; 正文页 -->
+
 > <span style="color:#7f8c8d;"> p 91 ｜ §I.11 续, Norms and Inner Products of Functions（函数的范数与内积）; 正文页</span>
 
 承接上页：每个正定矩阵 $S$ 的分解 $S = A^T A$ 使我们得到：
@@ -3321,19 +3367,19 @@ v \perp w \iff \cos\theta = 0 \iff (v, w) = 0 \tag{4}
 它是 $\mathbb{R}^4$ 上的一个 true norm（真范数）或 metric（度量）。
 
 > <span style="color:#1e8449;">**[note] Note（译者注：Lorentz 间隔为什么不是范数）:**</span>
-> 
+>
 > Lorentz 间隔 $\Delta s^2 = \Delta x^2 + \Delta y^2 + \Delta z^2 - c^2 \Delta t^2$ 中时间项带负号，它可以为正、为零或为负，严格说并不是正定的 norm（范数），而是 Lorentzian metric（洛伦兹度量）/ pseudometric（伪度量）；Strang 在此是沿用物理学中「为时空中的 length（长度）与 distance（距离）重新下定义」这一通俗说法。
 > 范数要满足三条：正定性 $\|v\| \ge 0$ 且仅当 $v = 0$ 取等；齐次性 $\|cv\| = |c|\,\|v\|$；三角不等式 $\|v + w\| \le \|v\| + \|w\|$。Lorentz 间隔的齐次性成立（二次型是二次齐次的），正定性在类时区直接崩掉：$\Delta s^2$ 可以是负数。更深一层，三角不等式不是「不成立」而是「反号成立」——对两个同向类时位移，双曲三角不等式给的是 $\tau(x + z) \ge \tau(x) + \tau(z)$：走惯性直线的那条世界线固有时最长，这正是双生子佯谬的几何内容。
 > 机制可以说得更干净：§I.11 的 $S$-范数定义为 $\|v\|_S^2 = v^T S v$，它成为范数的充要条件是 $S$ 正定。把 Minkowski 度规写成矩阵 $G = \operatorname{diag}(1, 1, 1, -c^2)$，它的特征值是 $(1, 1, 1, -c^2)$，有一个负号，所以二次型 $v^T G v$ 不定号；它定义的不是内积，而是一个 signature（号差）为 $(3, 1)$ 的对称双线性型。内积一旦不定，「长度」就不再是非负数，Schwarz 不等式也跟着反向。
 > 用 python 真跑四个位移（取 $c = 1$）：
-> 
+>
 > ```
 > ds2(dt=1, dx=0.5) = -0.75   timelike 类时
 > ds2(dt=1, dx=2.0) =  3.00   spacelike 类空
 > ds2(dt=1, dx=1.0) =  0.00   null 类光
 > ds2(dt=2, dx=3.0) =  5.00   spacelike 类空
 > ```
-> 
+>
 > 同一个二次型按符号把事件对分成三类：类时区给出 proper time（固有时）$\tau = \sqrt{-\Delta s^2}/c = 0.866$（$c = 1$ 时），类空区给出 proper length（固有长度）$\sqrt{\Delta s^2}$，类光则两者皆零——「间隔为零的两个不同事件」这件事本身就说明它不是度量。
 > 跨课程连接：TBB 的度量公理要求 $d(x, y) = 0 \Rightarrow x = y$ 与三角不等式，Lorentz 间隔两条都破（类光分离）。Strang 18.06 在 §I.11 里反复强调 $S$-范数需要 $S$ 正定（比如 $S = A^T A$ 才配叫范数），这里正好是反面教材：同一个 $v^T S v$ 模板，$S$ 一不定号，就从范数退化成 quadratic form（二次型）。6.042J 的关系视角补最后一块：类时间隔把事件集分成「过去光锥 / 未来光锥 / 类空」，这是一种 partial order（偏序）而非全序，因果结构靠这个偏序定义，而不是靠「距离」。
 > 去掉条件会塌成什么：若把号差改成 $\operatorname{diag}(1, 1, 1, c^2)$（欧氏化），三角不等式与度量公理都恢复，但光速不变与光锥结构一起消失——所有事件都有正的「距离」，同时性变成绝对的，狭义相对论的全部几何内容归零。若强行给类时位移开平方根，得到的是虚数长度，那已经不是范数，而是把 $\Delta s^2$ 当坐标在用。
@@ -3371,9 +3417,9 @@ v \perp w \iff \cos\theta = 0 \iff (v, w) = 0 \tag{4}
 - 空间 $L^\infty[0, 1]$ 是带范数 $\|f\|_\infty$（即 $|f(x)|$ 的 supremum（上确界））的 Banach space（Banach 空间）。
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > > 
-> 
+>
 > 初学者读到这里容易只记住“Banach 有范数、Hilbert 有内积”的分类标签，而漏掉真正的关键词：**完备性**。设计问题是：一个空间对“取极限”这个操作是否封闭？回顾 TBB 实分析，$\mathbb{R}$ 的完备性保证每个 Cauchy 序列都有极限，这是微积分里一切极限操作合法性的根基。函数空间换的是范数——范数决定“两个函数有多近”，而不同的范数会给同一个函数集合带来不同的完备性：同一个集合在一种范数下完备，在另一种范数下可能不完备。先看一个正面对照：同一个 $C[0,1]$ 配上 $\|f\|_\infty=\max_{t\in[0,1]}|f(t)|$ 却是完备的，因为 TBB 的定理说连续函数的一致收敛极限仍是连续函数，所以按 $\|\cdot\|_\infty$ 构造的 Cauchy 序列的极限逃不出 $C[0,1]$——完备与否不是空间的名字决定的，而是范数决定的。检验完备性的标准动作是一个**完备性压力测试模板**：构造一个 Cauchy 序列（项与项之间按范数越来越近），再看它的极限是否还留在这个空间里。若极限溜出了空间，该空间就在这个范数下不完备。
 > 思想实验：取 $C[0,1]$（$[0,1]$ 上连续函数全体）配 $L^2$ 范数 $\|f\|_2=(\int_0^1 f^2)^{1/2}$。构造 $f_n$：在 $[0,\frac12-\frac1n]$ 上取 0，在 $[\frac12+\frac1n,1]$ 上取 1，中间一段用直线连接。每个 $f_n$ 都连续；当 $n,m$ 都很大时，两个函数只在一段长度约为 $2/n$ 的小区间内有差异，且差异有界，平方积分按 $O(1/n)$ 趋于零，所以 $\{f_n\}$ 是 $L^2$ 意义下的 Cauchy 序列。把误差写得更精确：$n\lt m$ 时，$|f_n(t)-f_m(t)|\le1$ 且只在 $[\frac12-\frac1n,\frac12+\frac1n]$（长度 $2/n$）内非零，于是 $\|f_n-f_m\|_2^2\le 2/n\to0$，Cauchy 性落到了纸面上。它的极限在 $[0,\frac12)$ 上为 0、在 $(\frac12,1]$ 上为 1，在 $\frac12$ 处发生跳跃——不存在连续函数能在这个范数意义下充当它的极限。为什么连续函数一定当不了极限？若连续 $g$ 满足 $\|f_n-g\|_2\to0$，则 $g$ 必须在 $[0,\frac12)$ 上几乎处处为 0、在 $(\frac12,1]$ 上几乎处处为 1，这与 $g$ 在 $\frac12$ 处的连续性矛盾（左极限 0，右极限 1，接不上）。压力测试失败：$C[0,1]$ 在 $L^2$ 范数下不完备。
 > 补齐这个空间的办法是把极限对象本身收进来：$L^2[0,1]$ 正是 $C[0,1]$ 在 $L^2$ 范数下的完备化。这个“补洞”故事与 $\mathbb{Q}\to\mathbb{R}$ 完全平行：$\mathbb{Q}$ 中 Cauchy 序列 $1,1.4,1.41,\ldots$ 的极限 $\sqrt2$ 溜出了 $\mathbb{Q}$，于是我们把所有极限对象收进来得到 $\mathbb{R}$；这里 $f_n$ 的极限阶梯函数溜出了 $C[0,1]$，于是把这类极限收进来得到 $L^2[0,1]$。这也是 Lebesgue 积分理论取代 Riemann 积分的核心动机之一：Riemann 可积函数空间在 $L^2$ 范数下同样不完备，必须扩大函数类、放宽“逐点定义”的约束，才能让取极限封闭；Riesz–Fischer 定理保证 $L^2$ 完备，这是整个构造的落脚点。在 18.065 的有限元方法中，解空间 $H^1$（函数本身与其一阶导数的平方都可积）配上能量范数是完备的，因此 Galerkin 近似序列不会收敛到空间之外的怪物，误差估计才有意义；若在不完备的空间里做数值偏微分方程，你无法保证迭代极限仍是合法解。一句话收束：完备性是空间对“取极限”的封闭性，换范数可能丢掉或获得它，数值方法必须选在完备空间里运行。
@@ -3383,6 +3429,7 @@ v \perp w \iff \cos\theta = 0 \iff (v, w) = 0 \tag{4}
 ---
 
 <!-- page 097: 书页 92, §I.11 向量、函数与矩阵的范数（续）：函数光滑性、矩阵范数 -->
+
 > <span style="color:#7f8c8d;"> p 92 ｜ §I.11 向量、函数与矩阵的范数（续）：函数光滑性、矩阵范数</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.11（续）向量、函数与矩阵的范数</span>
@@ -3468,6 +3515,7 @@ function space（函数空间）有许多类型。
 ---
 
 <!-- page 098: 书页 93, §I.11 向量、函数与矩阵的范数（续）：Frobenius 范数及其性质 -->
+
 > <span style="color:#7f8c8d;"> p 93 ｜ §I.11 向量、函数与矩阵的范数（续）：Frobenius 范数及其性质</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.11（续）向量、函数与矩阵的范数</span>
@@ -3529,15 +3577,15 @@ Frobenius norm（弗罗贝尼乌斯范数）的定义是
 不等式 $\|AB\| \leq \|A\| \, \|B\|$ 将 built in（内建）在接下来要讲的矩阵范数之中。
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > > 
-> 
+>
 > 把这条证明命名为**列乘行分解模板**：要证矩阵乘积的范数不等式，先把乘积拆成秩一组件，用向量范数的三角不等式与 Cauchy-Schwarz（柯西-施瓦茨）组装，最后把组件范数之和还原成矩阵范数之积。第一性原理链条只有四环。第一，矩阵乘法按列乘行展开 $AB=\sum_{k=1}^n a_k b_k^T$（$a_k$ 是 $A$ 的第 $k$ 列，$b_k^T$ 是 $B$ 的第 $k$ 行），这是矩阵乘法定义的直接重写——逐元素看 $(AB)_{ij}=\sum_k a_{ik}b_{kj}=\sum_k(a_kb_k^T)_{ij}$，所以不是近似而是恒等。第二，Frobenius 范数是范数，满足三角不等式 $\|A+B\|_F\le\|A\|_F+\|B\|_F$。第三，秩一矩阵 $ab^T$ 的元素是 $a_i b_j$，平方和恰好是 $(\sum a_i^2)(\sum b_j^2)=\|a\|_2^2\|b\|_2^2$，即 $\|ab^T\|_F=\|a\|_2\|b\|_2$。第四，对两个由列范数与行范数组成的向量应用 Cauchy-Schwarz（柯西-施瓦茨）。把第二、三、四环组装成一条显式不等式链：$\|AB\|_F=\|\sum_k a_kb_k^T\|_F\le\sum_k\|a_kb_k^T\|_F=\sum_k\|a_k\|_2\|b_k\|_2=\langle u,v\rangle\le\|u\|_2\|v\|_2$，其中 $u=(\|a_1\|,\ldots,\|a_n\|)$、$v=(\|b_1\|,\ldots,\|b_n\|)$，而 $\|u\|_2^2=\sum_k\|a_k\|_2^2=\|A\|_F^2$、$\|v\|_2^2=\sum_k\|b_k\|_2^2=\|B\|_F^2$，最后一步正是 $\|A\|_F\|B\|_F$。一个自然的第一性原理追问：这个不等式为什么不能免费获得？因为 Frobenius 范数不是由向量范数诱导的算子范数。诱导范数 $\|A\|=\max_{\|x\|=1}\|Ax\|$ 的次可乘性由定义直接送：$\|ABx\|\le\|A\|\|Bx\|\le\|A\|\|B\|\|x\|$；而 Frobenius 范数没有这条免费链路，必须回到秩一分解自己去挣。四环咬合，$\|AB\|_F\le\|A\|_F\|B\|_F$ 就出来了。
 > 思想实验（全链验证）：取 $A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$，$B=\begin{bmatrix}0&1\\1&0\end{bmatrix}$，则 $AB=\begin{bmatrix}2&1\\4&3\end{bmatrix}$，$\|AB\|_F=\sqrt{30}$。列乘行分解给出 $AB=\begin{bmatrix}1\\3\end{bmatrix}\begin{bmatrix}0&1\end{bmatrix}+\begin{bmatrix}2\\4\end{bmatrix}\begin{bmatrix}1&0\end{bmatrix}$。三角不等式给出 $\|AB\|_F\le\sqrt{10}\cdot1+\sqrt{20}\cdot1=\sqrt{10}+\sqrt{20}$；对向量 $(\sqrt{10},\sqrt{20})$ 与 $(1,1)$ 用 Cauchy-Schwarz（柯西-施瓦茨）给出 $\sqrt{10}+\sqrt{20}\le\sqrt{(10+20)(1+1)}=\sqrt{60}$；而 $\sqrt{60}=\sqrt{30}\cdot\sqrt2=\|A\|_F\|B\|_F$。三个数 $\sqrt{30}\approx5.48$、$\sqrt{10}+\sqrt{20}\approx7.63$、$\sqrt{60}\approx7.75$ 逐级放宽，每一步都有损耗，说明等号只在两个秩一组件“同向”且列范数向量与行范数向量共线的特殊情形下才出现。另一个极端：$A=\begin{bmatrix}1&0\\0&0\end{bmatrix}$、$B=\begin{bmatrix}0&0\\0&1\end{bmatrix}$ 时 $AB=0$，$\|AB\|_F=0<\|A\|_F\|B\|_F=1$——列空间与行空间正交时乘积塌缩为零，不等式取到最松。三个不等号逐级收紧，完整演示“拆成秩一组件→三角不等式→Cauchy-Schwarz（柯西-施瓦茨）→还原为矩阵范数”的路径。
 > 跨课程连接：这个模板与你在 CLRS 学到的分治同构——把大对象（矩阵乘积）拆成小对象（秩一矩阵），分别用已知工具（向量范数）处理，再合并结果。公式 (16)(17) 又把 Frobenius 范数接到 SVD：$\|A\|_F^2=\sum\sigma_i^2$ 说明它是奇异值向量的 $\ell_2$ 范数，而奇异值向量正是 $A$ 在列空间与行空间上的“伸缩谱”。次可乘性还有一个被低估的用途：它让矩阵范数成为代数范数，于是 $\|A^k\|\le\|A\|^k$ 让矩阵幂的估计完全回到标量等比级数的套路，18.065 中 $\|e^{A}\|\le e^{\|A\|}$、$(I-A)^{-1}=I+A+A^2+\cdots$ 在 $\|A\|<1$ 时收敛等结论都靠它背书。到 §I.11 核范数时，把 $\ell_2$ 换成 $\ell_1$ 就得到凸的低秩代理——这条升级路径与注 31 的 $\ell_0\to\ell_1$ 完全平行。TBB 中的范数公理在这里不是抽象摆设：三角不等式是组装的第一颗螺丝。
-> 
+>
 > 为什么这套模板值得反复调用？因为它把「矩阵范数不等式」这种看起来高阶的对象，还原成你在 6.042J 里已经熟练的两件工具：三角不等式与 Cauchy-Schwarz（柯西-施瓦茨）。前者处理「和的范数不超过范数的和」，后者处理「两个向量的内积有界」，而矩阵乘积 $AB$ 恰好被拆成这些初等对象的和——于是矩阵世界的不等式证明，变成了向量世界里你已经会做的放缩练习。这种「把新对象拆回旧工具」的思路，与你在 CLRS 中反复见到的分治策略同构：遇到不会直接处理的大结构，先找到能把它切成已知小结构的分解方式。对 Frobenius 范数成立，对谱范数 $\|AB\|_2\le\|A\|_2\|B\|_2$ 也成立（用奇异值链 $\sigma_1(AB)\le\sigma_1(A)\sigma_1(B)$ 同样可证），这暗示次可乘性是范数的「普遍性格」而非 Frobenius 的巧合。
-> 
+>
 > 一句话收束：矩阵→秩一组件→向量范数→Cauchy-Schwarz（柯西-施瓦茨）→组装回矩阵范数，五步模板可复用于任何矩阵范数不等式。
 
 ---
@@ -3545,6 +3593,7 @@ Frobenius norm（弗罗贝尼乌斯范数）的定义是
 ---
 
 <!-- page 099: 书页 94, §I.11 Norms of Vectors and Functions and Matrices -->
+
 > <span style="color:#7f8c8d;"> p 94 ｜ §I.11 Norms of Vectors and Functions and Matrices</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.11（续）由向量范数诱导的矩阵范数（Matrix Norms from Vector Norms）</span>
@@ -3588,6 +3637,7 @@ Frobenius norm（弗罗贝尼乌斯范数）的定义是
 ---
 
 <!-- page 100: 书页 95, §I.11 Norms of Vectors and Functions and Matrices -->
+
 > <span style="color:#7f8c8d;"> p 95 ｜ §I.11 Norms of Vectors and Functions and Matrices</span>
 
 ### <span style="color:#2471a3;">**[section]**</span> <span style="color:#c0392b;">§I.11（续）核范数（The Nuclear Norm）</span>
@@ -3631,9 +3681,9 @@ Frobenius norm（弗罗贝尼乌斯范数）的定义是
 > <span style="color:#7f8c8d;">Strang §I.11, p.95</span>
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > > 
-> 
+>
 > 这是全书最重要的一张**奇异值范数对应表**：向量的稀疏度对应矩阵的低秩，$\ell_1$ 范数对应核范数。机制：先对 $A$ 做 SVD（Strang §I.8），得到非负奇异值 $\sigma_1\ge\cdots\ge\sigma_r>0$；秩就是正奇异值的个数，即奇异值向量的 $\ell_0$；核范数 $\|A\|_*=\sum\sigma_i$ 是奇异值向量的 $\ell_1$。于是“最小化秩”与“最小化核范数”的关系，精确复刻了注 31 中“最小化 $\ell_0$”与“最小化 $\ell_1$”的关系：前者是 NP-难的组合计数问题，后者是凸优化问题。为什么核范数是凸的而秩不是？凸性的试金石是“两点连线的中点仍在集合里”：$A=e_1e_1^T$ 与 $B=e_2e_2^T$ 都秩 1，但 $(A+B)/2=\operatorname{diag}(\frac12,\frac12)$ 秩 2，所以“秩不超过 $r$”的集合不是凸集，在其上优化没有 6.006 凸优化那套收敛保证；核范数 $\|A\|_*=\sum\sigma_i$ 是矩阵空间上的一个范数（三角不等式与齐次性都成立），而任何范数都是凸函数，因此可以用现成算法求全局最优。设计问题：给定矩阵 $M$ 的少量观测元素，约束 $\mathcal{P}_\Omega(A)=\mathcal{P}_\Omega(M)$（观测位置上必须一致），求最低秩的补全。凸包松弛模板给出：用 $\min\|A\|_*$ 替代 $\min\operatorname{rank}(A)$。
 > 思想实验：秩一的 $2\times2$ 矩阵 $M=\begin{bmatrix}1&2\\3&6\end{bmatrix}$ 由两列成比例刻画，只有 3 个自由度。把自由度算法化：秩一矩阵可写成 $uv^T$，$u,v$ 各 2 个参数，但 $(tu)(v/t)$ 给出同一个矩阵，扣除 1 个缩放自由度，得 3，与公式 $r(2n-r)$ 在 $n=2,r=1$ 时的值一致。若观测到其中 3 个元素（例如 $(1,1),(1,2),(2,1)$），第 4 个元素被“行列式为零”强制为 6：低秩意味着行列之间存在线性依赖，缺失元素被这些依赖方程锁定——写出来就是 $ad=bc$，代入 $a=1,b=2,c=3$ 得 $d=6$。一般 $n\times n$ 秩 $r$ 矩阵的自由度是 $r(2n-r)$——SVD 中有 $r$ 个奇异值、左右奇异向量共 $2nr$ 个参数，再减去两侧各 $r(r+1)/2$ 个正交性约束，数量级是 $O(nr)$，所以恢复它天然只需要 $O(nr)$ 量级的观测。代入 $n=100$ 看实感：$r=1$ 时自由度 $199$（约占 $n^2=10^4$ 的 2%），$r=10$ 时自由度 $1900$（约 19%）——低秩矩阵的“有效信息量”远小于表面上的 $n^2$ 个元素，这是少量观测能恢复全矩阵的第一性原理。但抽样有陷阱：若秩一矩阵恰好是 $e_1e_1^T$（只有左上角一个非零元），随机抽到它的概率几乎为零。Candès–Recht 的非相干性条件正是排除这种“能量集中在少数坐标”的病态情形：要求左右奇异向量都充分铺开，不能只压在个别标准基向量上。
 > 在这个条件下，Candès–Recht（2009）证明了：对秩不超过 $n^{1/5}$ 的 $n\times n$ 矩阵，随机观测约 $m\ge C n^{6/5}r\log n$ 个元素，核范数最小化就能以高概率精确恢复整个矩阵。把 $n=1000$、$r=1$ 代入：$n^{6/5}\approx3981$，$\log n\approx6.9$，故 $m\approx C\cdot2.7\times10^4$，只占 $n^2=10^6$ 的约 3%（常数 $C$ 略大于 1）——远少于全观测，但比 $nr\log n$ 多出的因子 $n^{1/5}$ 来自非相干性的集中不等式，保证每个行、列都被抽到足够多次。注意 $n^{1/5}$ 增长极慢（$n=10^{10}$ 时才 100），所以渐近上观测数仍接近 $O(n\log n)$。这里的“高概率”就是 6.042J 中的概率收敛：抽样次数增加，失败概率趋于零。最反直觉的一点是凸松弛竟然是精确的：一般凸松弛只是近似（例如整数规划的 LP 松弛通常不给出原问题的精确最优解），而这里在随机抽样加非相干条件下，松弛是紧的——定理断言核范数最小的解就是原秩最小问题唯一正确的补全。Netflix 问题正是这样：用户-电影评分矩阵中约 1% 的观测值对应巨大的稀疏抽样，而“用户口味由少数潜在因素决定”就是低秩假设。你已在 Strang §I.8 学过截断 SVD 是“给定完整矩阵时的最优低秩逼近”，核范数最小化把它升级为“只给部分观测时的精确恢复”。一句话收束：低秩就是奇异值的稀疏，秩/核范数对偶是向量 $\ell_0/\ell_1$ 对偶的矩阵版本。
@@ -3641,9 +3691,9 @@ Frobenius norm（弗罗贝尼乌斯范数）的定义是
 ---
 
 > <span style="color:#1e8449;">**[note] Note（译者注）:**</span>
-> 
+>
 > > 
-> 
+>
 > 检验一个候选范数的标准动作是**公理反例模板**：拿三条公理当测试套件，逐一找反例。谱半径 $\rho(A)=\max|\lambda_i|$ 的第一宗罪是正定性：$A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ 非零，但特征值全为 0，$\rho(A)=0$。第二宗罪是三角不等式：取 $B=\begin{bmatrix}0&0\\1&0\end{bmatrix}$，则 $\rho(A)=\rho(B)=0$，但 $A+B=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ 的特征值是 $\pm1$，故 $\rho(A+B)=1>0+0$。第三宗罪是次可乘性：同组 $A,B$ 有 $AB=\begin{bmatrix}1&0\\0&0\end{bmatrix}$，$\rho(AB)=1>0\cdot0$。顺带把第四条公理也验掉：齐次性 $\rho(tA)=|t|\rho(A)$ 其实成立——谱半径离范数只差正定性与三角不等式这两条，但公理是整包出售的，缺一条即出局，这正说明反例模板的价值在于精准定位“哪条挂了”。为什么特征值会漏掉东西？第一性原理：特征值只回答“在特征方向 $v$ 上，$Av=\lambda v$ 拉伸了多少倍”；若矩阵把向量平移进另一个方向（幂零行为），特征值完全看不见。$A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ 把 $e_2$ 送到 $e_1$，没有任何方向被拉伸，却实实在在地改变了空间。算一次平方就更清楚：$A^2=0$——两次平移后一切都归零，但从特征值上看它和零矩阵毫无区别。若学过 Jordan 形，幂零部分就藏在次对角的那一串 1 里，而特征值只读对角元，次对角上的 1 在谱上不留下任何痕迹。
 > 思想实验：算 $A^k$。上例 $A^2=0$，$A^k\to0$ 且 $\rho(A)=0<1$，两者一致。取 $\lambda=0.9$ 的对角块，$\lambda^k$ 按几何级数衰减；即便叠加一个幂零部分，幂零部分在有限步内精确归零（上例两步），剩下的几何衰减最终获胜——这就是 $\rho(A)<1\Rightarrow A^k\to0$ 的直觉。精确版本要把 Jordan 块也纳入：块 $\lambda I+N$ 的 $k$ 次幂按二项式展开为 $\sum_{j=0}^{s-1}\binom{k}{j}\lambda^{k-j}N^j$，其范数至多按 $k^{s-1}|\lambda|^k$ 增长，而 $|\lambda|<1$ 时“多项式乘几何级数”仍趋于零（TBB 中 $n^p x^n\to0$ 的矩阵版），所以幂零部分最多拖慢收敛，不能阻止收敛。反过来，若有 $|\lambda|\ge1$，取相应特征向量 $v$，$\|A^k v\|=|\lambda|^k\|v\|$ 不衰减，故 $A^k\not\to0$。这条充要条件在正文的幂法里是隐藏主角：$A^k x$ 的各分量中，$|\lambda|$ 最大的特征方向按几何级数主导其余方向，幂法正是靠反复归一化把这一方向提取出来。顺便连接 CSAPP 第 2 章：不做归一化地反复乘，$|\lambda|>1$ 会溢出到 $+\infty$，$|\lambda|<1$ 会下溢到 0——IEEE 754 的有限指数范围与幂迭代在此直接碰撞。
 > 跨课程连接：在 §II.1 的 Jacobi、Gauss-Seidel 迭代中，误差向量每步乘以迭代矩阵 $G$，收敛当且仅当 $\rho(G)<1$，选择松弛参数就是在调小谱半径。给个实感数字：误差每轮按 $\rho$ 缩小，$\rho=0.9$ 时把误差砍到 $10^{-1}$ 需要 $\log_{0.9}0.1\approx22$ 轮，$\rho=0.99$ 则需要约 230 轮——谱半径离 1 多近，直接决定迭代法值不值得用。在 §V.6 的 Markov 链中，转移矩阵总有特征值 1（稳态），投影掉稳态后误差部分的谱半径小于 1，决定 $P^k$ 收敛到稳态的速度，幂法与稳态分析在此合流。把谱半径与矩阵幂彻底焊死的是 Gelfand 公式 $\rho(A)=\lim_{k\to\infty}\|A^k\|^{1/k}$：它说谱半径就是矩阵幂的长期平均增长率，且对任意矩阵范数给出同一个极限——这正是“$\rho(A)<1$ 当且仅当 $A^k\to0$”的最一般背书。注 34 的列乘行模板与这里的公理反例模板互为镜像：一个用分解证明好东西成立，一个用构造证明坏东西不成立。一句话收束：特征值只报告特征方向上的拉伸，幂零部分要靠范数或矩阵幂本身才能看见；检验候选范数，先拿严格上三角矩阵试刀。

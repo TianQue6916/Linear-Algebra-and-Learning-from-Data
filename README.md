@@ -2,13 +2,15 @@
 
 Gilbert Strang, *Linear Algebra and Learning from Data*, Wellesley-Cambridge Press, 2019；配套 MIT 18.065 *Matrix Methods in Data Analysis, Signal Processing, and Machine Learning*（MIT OpenCourseWare, Spring 2018）。
 
-本仓库是这本书的**中英双语逐句译本**：正文译文、习题课详解、课堂视频字幕三部分。中文为主体，英文术语行内保留，公式保持 LaTeX 原样；英文原文不整句复现（版权原因），原书英文电子版不在仓库内。
+本仓库是这本书的**中英双语逐句译本**：正文译文、习题课详解、课堂视频字幕三部分。中文为主体，英文术语行内保留，公式保持 LaTeX 原样；英文原文不整句复现（版权原因）。
+
+另附**教材原版 PDF**（`01-教材/Strang_LaLFD_教材原版_600dpi_A4_448页.pdf`）：原书 600 dpi 扫描重排版心到 A4，与译文 md 的页码一一对齐，用于对照原文与定位。**仅供个人学习，请勿再分发**；需要正式使用请购买正版。
 
 ## 目录结构
 
 | 目录 | 里面是什么 | 文件数 |
 | --- | --- | --- |
-| `01-教材/` | 正文双语译文 `.md`（正文 9 个 + p418–419 附录 1 个）与对应的排版渲染 PDF | 10 md + 4 pdf |
+| `01-教材/` | 正文双语译文 `.md`（正文 9 个 + p418–419 附录 1 个）、排版渲染 PDF，以及教材原版扫描 PDF | 10 md + 4 pdf + 1 原版 pdf |
 | `04-题目/作业/` | MIT OCW 官方 Problem Set 原题 PDF | 6 pdf |
 | `04-题目/题解/` | 习题课双语详解（题面 + 推导 + 答案），`.md` | 33 md |
 | `视频/` | 课堂视频字幕，中文译文 `.zh.srt` 与部分原始 `.srt` | 38 srt |
@@ -95,4 +97,5 @@ Gilbert Strang, *Linear Algebra and Learning from Data*, Wellesley-Cambridge Pre
 
 - 全部内容为个人学习整理的双语笔记，非官方发布物。
 - 教材版权归 Gilbert Strang 与 Wellesley-Cambridge Press；视频字幕来自 MIT OpenCourseWare，按 Creative Commons 许可分发。需要原文请购买正版。
-- 仓库只收录译文、题解与字幕，不收录原书 PDF 与视频文件。
+- 仓库收录译文、题解与字幕，外加一份教材原版扫描 PDF（`01-教材/Strang_LaLFD_教材原版_600dpi_A4_448页.pdf`）供对照页码与定位原文；视频文件不收录。
+- **原版 PDF 的版权归 Gilbert Strang 与 Wellesley-Cambridge Press 所有**，仓库收录它不构成任何授权；如权利人要求，会立即移除。

@@ -1,2008 +1,3498 @@
-1
-00:00:01,620 --> 00:00:06,160
-The following content is provided under a
-Creative Commons license. Your support will
+﻿1
+00:00:01,543 --> 00:00:05,172
+The following content is provided
+under a Creative Commons license.
+
+2
+00:00:05,297 --> 00:00:07,382
+Your support will help
+MIT OpenCourseWare
+
+3
+00:00:07,507 --> 00:00:11,470
+continue to offer high quality
+educational resources for free.
+
+4
+00:00:11,595 --> 00:00:14,056
+To make a donation or
+to view additional materials
+
+5
+00:00:14,181 --> 00:00:19,019
+from hundreds of MIT courses, visit
+MIT OpenCourseWare at ocw.mit.edu.
+
+6
+00:00:23,148 --> 00:00:28,612
+GILBERT STRANG: So I've got a
+list of things I'm hoping to do today.
+
+7
+00:00:28,737 --> 00:00:32,324
+I'll begin with a few final
+words about saddle points.
+
+8
+00:00:32,449 --> 00:00:34,993
+The reason I'm
+interested in saddle points
+
+9
+00:00:35,118 --> 00:00:42,668
+is when we get to this
+deep learning direction,
+
+10
+00:00:42,793 --> 00:00:45,754
+you know that the
+big step there is
+
+11
+00:00:45,879 --> 00:00:52,886
+finding a minimum of the
+total cost function and gradient
+
+12
+00:00:53,011 --> 00:00:55,222
+descent, which
+we'll certainly discuss
+
+13
+00:00:55,347 --> 00:01:00,394
+as the usual method or
+stochastic gradient descent.
 
 14
-00:00:06,160 --> 00:00:10,700
-help MIT OpenCourseWare continue to offer
-high -quality educational resources for
+00:01:00,519 --> 00:01:04,231
+And all kinds of
+issues arise, what
+
+15
+00:01:04,356 --> 00:01:11,738
+happens if you have a saddle
+point or a degenerate minimum?
+
+16
+00:01:11,863 --> 00:01:17,452
+All these possibilities and the
+understanding of deep learning
+
+17
+00:01:17,577 --> 00:01:20,747
+is focusing more
+and more on what
+
+18
+00:01:20,872 --> 00:01:24,584
+does that the gradient
+descent algorithm produce.
+
+19
+00:01:24,710 --> 00:01:31,049
+So I just thought minima
+and maxima we know about.
+
+20
+00:01:31,174 --> 00:01:34,136
+Saddle points are
+kind of a little hazier.
+
+21
+00:01:38,098 --> 00:01:41,184
+So this is a
+perfect example.
+
+22
+00:01:41,310 --> 00:01:43,312
+And I'll just say a few
+more words about it.
+
+23
+00:01:43,437 --> 00:01:50,444
+Then, I want to talk about the Lab
+3 that I boldly posted on the Stellar
+
+24
+00:01:54,906 --> 00:02:00,829
+and also about projects, just
+to get us thinking about those.
 
 25
-00:00:10,700 --> 00:00:15,180
-free. To make a donation or to view
-additional materials from hundreds of MIT
+00:02:00,954 --> 00:02:07,961
+And then my real math
+topic for today and this week
+
+26
+00:02:09,880 --> 00:02:17,054
+is basic ideas of statistics,
+particularly the covariance matrix.
+
+27
+00:02:17,179 --> 00:02:19,348
+I'm sure you've met
+mean and variance.
+
+28
+00:02:19,473 --> 00:02:21,350
+Those are the
+most used words.
+
+29
+00:02:21,475 --> 00:02:23,018
+And we'll use
+them again.
+
+30
+00:02:23,143 --> 00:02:26,063
+But then I want to
+go on to covariance.
+
+31
+00:02:26,188 --> 00:02:27,939
+So that's what's
+coming today--
+
+32
+00:02:28,065 --> 00:02:35,030
+a few words on saddle points, a lot
+of words about the lab and anything
+
+33
+00:02:36,198 --> 00:02:42,954
+you want to ask about projects,
+and then some basic statistics.
+
+34
+00:02:43,080 --> 00:02:49,795
+OK, saddle point so the example
+I'm taking is this Rayleigh quotient.
+
+35
+00:02:52,297 --> 00:02:55,175
+And I'm taking
+a simple matrix S.
+
+36
+00:02:55,300 --> 00:02:59,054
+I might as well take
+a diagonal matrix.
+
+37
+00:02:59,179 --> 00:03:00,639
+It's symmetric,
+of course.
+
+38
+00:03:00,764 --> 00:03:04,893
+And any symmetric matrix I
+could just change variables
 
 39
-00:00:15,180 --> 00:00:20,500
-courses, visit MIT
-OpenCourseWare at ocw .mit .edu.
+00:03:05,018 --> 00:03:10,399
+by a cube matrix, an orthogonal
+matrix to get to something like that.
+
+40
+00:03:10,524 --> 00:03:13,735
+And then the
+x, we're in 3D.
+
+41
+00:03:13,860 --> 00:03:17,781
+So we got a sort of
+manageable size here.
+
+42
+00:03:17,906 --> 00:03:22,786
+And the x
+vector is uvw.
+
+43
+00:03:22,911 --> 00:03:26,998
+So this is
+the quotient.
+
+44
+00:03:27,124 --> 00:03:30,335
+x transpose x, you
+see is just exactly
+
+45
+00:03:30,460 --> 00:03:35,674
+5 u squareds, 3 v
+squareds, and 1 w squared.
+
+46
+00:03:35,799 --> 00:03:39,678
+And I divide by the
+length to normalize things.
 
 47
-00:00:23,300 --> 00:00:30,020
-So I've got a little list of things I'm
-hoping to do today. I'll begin with a few
+00:03:39,803 --> 00:03:43,265
+So what are the main
+facts that we know that I'm
+
+48
+00:03:43,390 --> 00:03:46,768
+not going to prove, but
+what are the main facts?
+
+49
+00:03:46,893 --> 00:03:50,522
+What's the
+maximum value of R?
+
+50
+00:03:50,647 --> 00:03:55,902
+What's the minimum
+value of R, of that function?
+
+51
+00:03:56,027 --> 00:03:59,448
+And is there a
+saddle point?
+
+52
+00:03:59,573 --> 00:04:05,829
+So saddle of R.
+
+53
+00:04:05,954 --> 00:04:08,165
+OK, what's the
+maximum value?
+
+54
+00:04:08,290 --> 00:04:11,251
+How large could you
+make that ratio, capital R?
+
+55
+00:04:11,376 --> 00:04:18,467
+I just think, you know, this
+isn't a standard topic in 18.06.
+
+56
+00:04:18,592 --> 00:04:22,762
+But with an example like
+this, you'll see the whole point.
+
+57
+00:04:22,888 --> 00:04:26,933
+OK, so how large
+could I make R?
+
+58
+00:04:27,058 --> 00:04:28,768
+Yeah, go ahead
+and say it.
+
+59
+00:04:28,894 --> 00:04:29,644
+AUDIENCE: Sigma.
+
+60
+00:04:29,769 --> 00:04:30,645
+GILBERT
+STRANG: Sigma 1.
+
+61
+00:04:30,770 --> 00:04:31,646
+And what
+is it here?
+
+62
+00:04:31,771 --> 00:04:34,524
+Let's just do with
+these numbers.
+
+63
+00:04:34,649 --> 00:04:37,235
+How big can I
+make that ratio R?
+
+64
+00:04:37,360 --> 00:04:41,615
+And what choice
+of uvw makes it big?
 
 65
-00:00:30,020 --> 00:00:36,560
-final words about saddle points. The reason
-I'm interested in saddle points is when we
+00:04:41,740 --> 00:04:43,825
+So how big I
+can get it is?
+
+66
+00:04:43,950 --> 00:04:44,576
+AUDIENCE: 5.
+
+67
+00:04:44,701 --> 00:04:45,744
+GILBERT STRANG: 5.
+
+68
+00:04:45,869 --> 00:04:49,039
+That ratio can't
+be more than 5.
+
+69
+00:04:49,164 --> 00:04:50,999
+You see it
+would be 5.
+
+70
+00:04:51,124 --> 00:04:52,417
+Well, how
+do I get to 5?
+
+71
+00:04:52,542 --> 00:04:55,045
+Maximum of R is 5.
+
+72
+00:04:55,170 --> 00:04:58,840
+And what is
+the uvw that--
+
+73
+00:04:58,965 --> 00:05:00,884
+so I'll say at--
+
+74
+00:05:01,009 --> 00:05:05,055
+what choice of uvw
+would give us 5 here?
+
+75
+00:05:05,180 --> 00:05:10,101
+You see it
+immediately, 1, 0, 0.
+
+76
+00:05:10,227 --> 00:05:12,270
+And what about
+the minimum of R?
+
+77
+00:05:12,395 --> 00:05:16,441
+The minimum of this ratio,
+how do I make that ratio small?
+
+78
+00:05:16,566 --> 00:05:22,030
+Well, I put I load stuff on the w
+instead of loading it up on to u.
+
+79
+00:05:22,155 --> 00:05:24,115
+It's just clear.
 
 80
-00:00:36,560 --> 00:00:39,370
-get to this deep
-learning direction,
+00:05:24,241 --> 00:05:26,284
+So what is the
+minimum value of R?
+
+81
+00:05:26,409 --> 00:05:27,744
+AUDIENCE: 1.
+
+82
+00:05:27,869 --> 00:05:32,082
+GILBERT STRANG: 1, because
+I'll load everything into w.
+
+83
+00:05:32,207 --> 00:05:34,125
+So the minimum
+value will be 1.
+
+84
+00:05:34,251 --> 00:05:37,420
+And that will be
+at the vector 0, 0, 1.
+
+85
+00:05:37,546 --> 00:05:39,673
+I've loaded
+everything there.
 
 86
-00:00:42,100 --> 00:00:52,600
-you know that the big step there is finding
-a minimum of the total cost function and
+00:05:39,798 --> 00:05:43,385
+And then the point
+of this short discussion
+
+87
+00:05:43,510 --> 00:05:48,306
+is, is there another place
+where the derivatives,
+
+88
+00:05:48,431 --> 00:05:51,560
+first derivatives,
+of R are all zero?
+
+89
+00:05:51,685 --> 00:05:58,692
+That's where, of course, the first
+derivatives are 0 at the max, at the min.
+
+90
+00:06:00,527 --> 00:06:04,155
+But we also have
+three variables here.
+
+91
+00:06:04,281 --> 00:06:07,242
+And we're going
+to find a third point.
+
+92
+00:06:07,367 --> 00:06:08,660
+And what is
+that point?
+
+93
+00:06:08,785 --> 00:06:10,996
+You probably guess.
+
+94
+00:06:11,121 --> 00:06:13,665
+And what will be
+the saddle value?
+
+95
+00:06:13,790 --> 00:06:18,378
+So you have to see some
+kind of a surface that--
+
+96
+00:06:18,503 --> 00:06:19,671
+I guess, what
+are we in?
+
+97
+00:06:19,796 --> 00:06:21,131
+4D.
+
+98
+00:06:21,256 --> 00:06:27,929
+So we have base
+coordinates, uvw.
+
+99
+00:06:28,054 --> 00:06:31,224
+And R goes
+vertically.
+
+100
+00:06:31,349 --> 00:06:33,768
+And we plot
+that surface.
+
+101
+00:06:33,893 --> 00:06:40,442
+And we don't really understand it unless
+we think a lot about it, which we haven't.
+
+102
+00:06:40,567 --> 00:06:43,695
+But we can pretty
+well guess what's what.
 
 103
-00:00:52,600 --> 00:00:58,080
-gradient descent, which we'll certainly
-discuss is the usual method, or stochastic
+00:06:43,820 --> 00:06:46,615
+And so what do you
+think is the saddle value?
+
+104
+00:06:46,740 --> 00:06:50,660
+And where is it
+going to be reached?
+
+105
+00:06:50,785 --> 00:06:52,829
+Everybody is going
+to tell me correctly.
+
+106
+00:06:52,954 --> 00:06:54,831
+Saddle value
+would be?
+
+107
+00:06:54,956 --> 00:06:57,417
+Three at this
+middle point.
+
+108
+00:07:03,465 --> 00:07:07,802
+And what are these three
+with respect to the matrix?
+
+109
+00:07:07,927 --> 00:07:10,013
+They're its
+eigenvectors.
+
+110
+00:07:10,138 --> 00:07:13,600
+What are these three numbers
+with respect to the matrix?
+
+111
+00:07:13,725 --> 00:07:15,977
+There its
+eigenvalues.
+
+112
+00:07:16,102 --> 00:07:20,690
+That's why that Rayleigh quotient
+is such an important function.
+
+113
+00:07:20,815 --> 00:07:22,901
+It's kind of a
+messy function.
+
+114
+00:07:23,026 --> 00:07:24,819
+If you take its
+derivative, you've
 
 115
-00:00:58,340 --> 00:01:06,000
-gradient descent. And all kinds of issues
-arise. What happens if you have a saddle
+00:07:24,944 --> 00:07:31,576
+got to use the quotient rule
+or use Lagrange multiplier.
+
+116
+00:07:31,701 --> 00:07:34,496
+That's the way to make
+it more manageable.
+
+117
+00:07:34,621 --> 00:07:35,664
+But it's kind
+of messy.
+
+118
+00:07:35,789 --> 00:07:38,208
+But the results
+could not be better.
+
+119
+00:07:38,333 --> 00:07:43,171
+The values there
+are the eigenvalues.
+
+120
+00:07:43,296 --> 00:07:46,966
+And the places where you
+reach them are the eigenvectors.
+
+121
+00:07:47,092 --> 00:07:50,387
+And so the max is
+the most important.
+
+122
+00:07:50,512 --> 00:07:54,015
+So that's sigma 1.
+
+123
+00:07:54,140 --> 00:07:58,520
+Here's sigma 3-- or
+lambda and sigma,
+
+124
+00:07:58,645 --> 00:08:01,648
+because the matrix is
+symmetric positive definite.
+
+125
+00:08:01,773 --> 00:08:04,776
+And here in the
+middle is sigma 2.
+
+126
+00:08:04,901 --> 00:08:09,739
+And if we want to compute
+eigenvectors, which I'm
+
+127
+00:08:09,864 --> 00:08:14,911
+not planning to do today,
+just to make this remark--
+
+128
+00:08:15,036 --> 00:08:20,208
+computing eigenvectors, getting
+the largest one or the smallest
+
+129
+00:08:20,333 --> 00:08:27,799
+one is a lot quicker in general than
+getting these ones in the middle.
 
 130
-00:01:06,000 --> 00:01:06,320
-point?
+00:08:27,924 --> 00:08:34,931
+You have to use good
+codes and pay attention
 
 131
-00:01:09,160 --> 00:01:17,100
-Or a degenerate minimum? All these
-possibilities and the understanding of deep
+00:08:36,474 --> 00:08:39,352
+to computing those
+saddle point values.
+
+132
+00:08:39,477 --> 00:08:44,482
+So is there anything nice I
+can do with saddle points?
+
+133
+00:08:44,607 --> 00:08:46,735
+How does one think
+about saddle points?
+
+134
+00:08:46,860 --> 00:08:53,825
+So again, saddle point is defined
+by first derivatives equals 0.
+
+135
+00:08:56,828 --> 00:09:00,248
+That's-- and the
+second derivatives--
+
+136
+00:09:03,877 --> 00:09:06,337
+OK, so that's
+a matrix.
+
+137
+00:09:06,463 --> 00:09:09,299
+Here's a vector,
+the gradient vector.
+
+138
+00:09:09,424 --> 00:09:10,925
+The derivative
+with respect to u,
+
+139
+00:09:11,050 --> 00:09:15,513
+the derivative with respect
+to v, NDR DW, just a vector.
+
+140
+00:09:15,638 --> 00:09:19,017
+And all those
+components are zero.
+
+141
+00:09:19,142 --> 00:09:21,269
+The gradient
+vector is zero.
+
+142
+00:09:21,394 --> 00:09:24,063
+But what about
+second derivatives?
 
 143
-00:01:17,120 --> 00:01:23,420
-learning is focusing more and more on
-what does that gradient descent algorithm
-
-156
-00:01:23,420 --> 00:01:25,810
-produce. I just thought,
-
-160
-00:01:28,100 --> 00:01:35,070
-minima and maxima we know about. Saddle
-points are kind of a little hazier, right?
-
-175
-00:01:35,920 --> 00:01:44,800
-So this is a perfect example, and I'll just
-say a few more words about it. Then I want
-
-194
-00:01:44,800 --> 00:01:56,820
-to talk about the lab 3 that I boldly
-posted on Stellar. And also about projects,
-
-210
-00:01:58,040 --> 00:02:09,039
-just to get us thinking about those. And
-then my real math topic for today and this
-
-227
-00:02:09,039 --> 00:02:17,480
-week is basic ideas of statistics,
-particularly the covariance matrix. I'm
-
-238
-00:02:17,580 --> 00:02:22,380
-sure you've met mean and variance. Those
-are the most used words, and we'll use them
-
-254
-00:02:22,380 --> 00:02:27,360
-again. But then I want to go on to
-covariance. OK, so that's what's coming
-
-269
-00:02:27,360 --> 00:02:36,760
-today. A few words on saddle points, a lot
-of words about the lab, and anything you
-
-286
-00:02:36,760 --> 00:02:45,200
-can want to ask about projects, and then
-some basic statistics. OK, saddle point. So
-
-301
-00:02:45,200 --> 00:02:49,940
-the example I'm taking
-is this Rayleigh quotient.
-
-309
-00:02:52,500 --> 00:02:58,240
-And I'm taking a simple matrix S. I might
-as well take a diagonal matrix, because
-
-325
-00:02:58,280 --> 00:03:04,380
-it's symmetric, of course. And any
-symmetric matrix, I could just change
-
-337
-00:03:04,420 --> 00:03:10,760
-variables by a Q matrix, an orthogonal
-matrix, to get to something like that. And
-
-352
-00:03:10,760 --> 00:03:19,280
-then the x, we're in 3D. So we've got a
-sort of manageable size here. And the x
-
-370
-00:03:20,340 --> 00:03:31,340
-vector is uvw. So this is the quotient.
-x transpose x, you see, is just exactly 5u
-
-387
-00:03:31,340 --> 00:03:39,880
-squareds, 3v squareds, and 1w squared. And
-I divide by the length to normalize things.
-
-402
-00:03:39,960 --> 00:03:45,560
-So what are the main facts that we know
-that I'm not going to prove? But what are
-
-420
-00:03:45,560 --> 00:03:54,360
-the main facts? What's the maximum value of
-r? What's the minimum value of r, of that
-
-437
-00:03:54,360 --> 00:04:00,420
-function? And is there a
-saddle point? So saddle
-
-446
-00:04:03,500 --> 00:04:10,940
-of r. OK, what's the maximum value? How
-large could you make that ratio, capital R?
-
-462
-00:04:11,500 --> 00:04:20,480
-I just think this isn't a standard topic
-in 1806. But with an example like this,
-
-478
-00:04:20,579 --> 00:04:25,220
-you'll see the whole point.
-OK, so how large could I make r?
-
-491
-00:04:27,280 --> 00:04:33,280
-Yeah, go ahead and say it. Sigma 1. But
-what is it here? Let's just do with these
-
-509
-00:04:33,280 --> 00:04:42,180
-numbers. How big can I make that ratio, r?
-And what choice of uvw makes it big? So how
-
-528
-00:04:42,180 --> 00:04:51,420
-big I can get it is? 5. That ratio can't be
-more than 5. You see it would be 5. Well,
-
-549
-00:04:51,420 --> 00:05:00,060
-how do I get to 5? Maximum of r is 5. And
-what is the uvw that at? So I'll say at.
-
-571
-00:05:01,120 --> 00:05:07,960
-What choice of uvw would give us 5
-here? You see it immediately, 1, 0, 0.
-
-587
-00:05:10,300 --> 00:05:15,100
-And what about the minimum of r? The
-minimum of this ratio. How do I make that
-
-604
-00:05:15,100 --> 00:05:22,260
-ratio small? Well, I load stuff onto w
-instead of loading it up onto u. Right?
-
-620
-00:05:22,260 --> 00:05:31,100
-It's clear. So what is the minimum value of
-r? 1. Because I'll load everything into w.
-
-637
-00:05:32,380 --> 00:05:38,100
-So the minimum value will be 1. And that
-will be at the vector 0, 0, 1. I've loaded
-
-656
-00:05:38,500 --> 00:05:45,420
-everything there. And then the point of
-this short discussion is, is there another
-
-670
-00:05:45,420 --> 00:05:53,440
-place where the derivatives, first
-derivatives, of r are all 0? That's where,
-
-683
-00:05:53,980 --> 00:06:02,680
-of course, the first derivatives are 0 at
-the max, at the min. But we have three
-
-700
-00:06:02,680 --> 00:06:09,000
-variables here. And we're going to find the
-third point. And what is that point? You
-
-716
-00:06:09,140 --> 00:06:16,400
-probably guess. And what will be the saddle
-value? So you have to see some kind of a
-
-734
-00:06:16,540 --> 00:06:25,600
-surface that, I guess, what are we in?
-4d. So we have vectors. We have base
-
-750
-00:06:25,760 --> 00:06:36,260
-coordinates uvw. And r goes vertically. And
-we plot that surface. And we don't really
-
-765
-00:06:36,260 --> 00:06:41,960
-understand it, unless we think a lot about
-it, which we haven't. But we can pretty
-
-781
-00:06:41,960 --> 00:06:48,800
-well guess what's what. So what do you
-think is the saddle value? And where is it
-
-798
-00:06:48,860 --> 00:06:55,460
-going to be reached? Everybody's going to
-tell me correctly. Saddle value would be 3
-
-813
-00:06:55,460 --> 00:06:57,990
-at this middle point.
-
-817
-00:07:01,120 --> 00:07:08,860
-OK. And what are these three with respect
-to the matrix? They're its eigenvectors.
-
-831
-00:07:10,260 --> 00:07:14,860
-What are these three numbers with respect
-to the matrix? These are its eigenvalues.
-
-845
-00:07:15,440 --> 00:07:20,540
-It's just like that's why that Rayleigh
-quotient is such an important function.
-
-858
-00:07:21,020 --> 00:07:25,580
-It's kind of a messy function. If you take
-its derivative, you know, you've got to use
-
-875
-00:07:25,580 --> 00:07:33,180
-a quotient rule or use a Lagrange
-multiplier to make it. That's the way to
-
-890
-00:07:33,180 --> 00:07:37,700
-make it more manageable. But it's kind of
-messy. But the results could not be better.
-
-906
-00:07:39,260 --> 00:07:45,620
-The values there are the eigenvalues.
-And the places where you reach them are the
-
-921
-00:07:45,620 --> 00:07:55,100
-eigenvectors. And so the max is the most
-important. So that's sigma 1. Here's sigma
-
-936
-00:07:55,100 --> 00:08:02,380
-3, or lambda and sigma, because the matrix
-is symmetric positive definite. And here in
-
-951
-00:08:02,380 --> 00:08:08,600
-the middle is sigma 2. And if
-we want to compute eigenvectors,
-
-963
-00:08:10,940 --> 00:08:16,560
-which I'm not planning to do today just to
-make this remark, computing eigenvectors,
-
-977
-00:08:17,420 --> 00:08:24,860
-getting the largest one or the smallest one
-is a lot quicker in general than getting
-
-993
-00:08:24,860 --> 00:08:37,640
-these ones in the middle. You have to use
-good codes and pay attention to computing
-
-1009
-00:08:37,640 --> 00:08:42,320
-those saddle point values. So is there
-anything nice I can do with saddle point?
-
-1024
-00:08:42,740 --> 00:08:51,860
-How does one think about saddle points?
-So again, saddle point is defined by first
-
-1039
-00:08:52,740 --> 00:08:53,480
-derivatives
-
-1040
-00:08:55,540 --> 00:09:00,140
-equals 0. And the
-second derivatives,
-
-1046
-00:09:03,980 --> 00:09:10,340
-OK, so that's a matrix. Here's a vector,
-the gradient vector. The derivative with
-
-1060
-00:09:10,400 --> 00:09:17,240
-respect to u, the derivative with respect
-to v, and dr, dw, just a vector. And all
-
-1077
-00:09:17,240 --> 00:09:22,780
-those components are 0. The gradient vector
-is 0. But what about second derivatives?
-
-1091
-00:09:24,200 --> 00:09:31,000
-Well, that's getting more. There are nine
-of those now, because I've got r, u, u,
-
-1107
-00:09:31,600 --> 00:09:37,680
-second derivative with respect to u,
-second. But I've got mixed derivatives,
-
-1119
-00:09:38,040 --> 00:09:46,340
-second derivative of r with respect to du,
-dv. So I have a 3 by 3 matrix. Fortunately,
-
-1137
-00:09:46,440 --> 00:09:54,020
-that matrix is symmetric, because we're
-blessed by that wonderful fact that the
-
-1150
-00:09:54,020 --> 00:10:00,580
-derivative with respect to u and then v
-is the same as v and then u. So we get a
-
-1170
-00:10:00,600 --> 00:10:01,340
+00:09:24,189 --> 00:09:25,523
+Well, that's
+getting more.
+
+144
+00:09:25,648 --> 00:09:28,318
+There are nine of
+those now, because I've
+
+145
+00:09:28,443 --> 00:09:36,326
+got Ruu, second
+derivative with respect to u.
+
+146
+00:09:36,451 --> 00:09:37,744
+But I've got
+mixed derivative.
+
+147
+00:09:37,869 --> 00:09:42,665
+Second derivative of R
+with respect to Du Dv.
+
+148
+00:09:42,791 --> 00:09:45,627
+So I have a
+3 by 3 matrix.
+
+149
+00:09:45,752 --> 00:09:49,297
+Fortunately, that
+matrix is symmetric,
+
+150
+00:09:49,422 --> 00:09:54,803
+because we're blessed by that
+wonderful fact that the derivative
+
+151
+00:09:54,928 --> 00:09:59,641
+with respect to u and then v
+is the same as v and then u.
+
+152
+00:09:59,766 --> 00:10:01,309
+So we get a
 symmetric matrix.
 
-1172
-00:10:03,890 --> 00:10:18,680
-And it's, well, I won't write it down. But
-it's going to have a, you know, it's got
-
-1190
-00:10:18,720 --> 00:10:25,240
-the maximum, minimum, and saddle
-information built in. Here's this one
-
-1201
-00:10:25,240 --> 00:10:31,000
-additional thought that I want to
-communicate about saddle points.
-
-1211
-00:10:33,140 --> 00:10:40,660
-Because it's really nice to somehow get
-back to maxima and minima. So the idea of
-
-1227
-00:10:40,660 --> 00:10:48,500
-this idea for a saddle point is to be able
-to write it as the maximum of a minimum. In
-
-1247
-00:10:50,440 --> 00:10:55,260
-a way, yeah. So let me do
-that. And then I'm all done. OK.
-
-1261
-00:10:57,500 --> 00:11:06,440
-So that value is the maximum of over
-something of the minimum over something of
-
-1276
-00:11:06,440 --> 00:11:09,160
-x transpose of our function.
-
-1281
-00:11:13,240 --> 00:11:18,260
-OK. Now, of course, I have to tell you
-what you're maximizing over and what you're
-
-1297
-00:11:18,260 --> 00:11:25,240
-minimizing over. But that's the idea, is
-that one way to get into that middle place
-
-1313
-00:11:25,240 --> 00:11:31,800
-there where the saddles are sitting is to
-have a maximum of a minimum. And that
-
-1329
-00:11:31,800 --> 00:11:37,940
-leads, this what I'm about to complete
-here, would lead you, for example, very
-
-1343
-00:11:38,120 --> 00:11:46,340
-quickly to the interlacing theorem
-that I spoke about for eigenvalues and for
-
-1356
-00:11:46,340 --> 00:11:54,260
-singular values of when you perturb s or
-when you throw away a row and column of s.
-
-1374
-00:11:55,560 --> 00:12:03,740
-The eigenvalues go in between. That is the
-kind of conclusion that this max min stuff
-
-1390
-00:12:03,740 --> 00:12:09,780
-is set up to produce. So here, let me just
-tell you what it would be. I'm aiming to
-
-1409
-00:12:09,780 --> 00:12:21,320
-get lambda 2. OK. So I'm going to take a
-maximum over 2D, two -dimensional spaces,
-
-1425
-00:12:26,080 --> 00:12:29,780
-subspaces of R3. We're in 3D.
-
-1431
-00:12:32,000 --> 00:12:38,840
-So you can see that sort of like two
--dimensional spaces. Let me give that
-
-1446
-00:12:41,460 --> 00:12:47,280
-subspace a name like v. Yeah, that'll do.
-Cap v, everybody can see that that's a cap
-
-1463
-00:12:47,280 --> 00:12:56,600
-v. And then this will be the
-minimum over v. So it's kind of tricky.
-
-1478
-00:12:58,760 --> 00:13:05,340
-So I take any subspace that's two
--dimensional. And I'll take one in a
-
-1492
-00:13:05,340 --> 00:13:13,960
-moment. And I'll figure out the minimum.
-Well, suppose I take the subspace v, which
-
-1507
-00:13:14,000 --> 00:13:22,100
-is spanned by the first two. It's supposed
-to be a 2D subspace. Spanned by the first,
-
-1524
-00:13:22,900 --> 00:13:39,740
-suppose I try example here. Example. The
-span of 1, 0, 0 and 0, 1, 0. OK. In other
-
-1543
-00:13:39,740 --> 00:13:51,980
-words, all vectors u, v, 0. That's
-a 2D space. What is the minimum
-
-1557
-00:13:54,320 --> 00:14:01,340
-of that Rayleigh quotient over that two
--dimensional space? So now I'm taking a
-
-1571
-00:14:01,340 --> 00:14:07,780
-minimum. I don't have to think about saddle
-points. So I'm in all. So I'm looking at
-
-1588
-00:14:07,780 --> 00:14:15,220
-the thing. But w is 0 now. Everybody sees
-that I've squeezed it down to 2D. So w is
-
-1607
-00:14:15,220 --> 00:14:24,160
-0. So what is the minimum now? So this
-thing would become, for this space, would
-
-1623
-00:14:24,160 --> 00:14:31,780
-become the 5u squared and the 3v squared
-over the u squared plus the v squared. But
-
-1640
-00:14:32,080 --> 00:14:41,120
-the w is 0. So what's the minimum of
-that? 3. 3. OK. The minimum is 3 for this
-
-1659
-00:14:41,340 --> 00:14:44,770
-particular space. Let
-me call it v special.
-
-1667
-00:14:46,920 --> 00:14:53,980
-For that particular space, the minimum is
-3. Correct? Everybody sees that. Because I
-
-1681
-00:14:53,980 --> 00:14:59,780
-just have u and v to play with, the 5 and
-the 3. So if I put everything into v, I get
-
-1703
-00:14:59,780 --> 00:15:08,240
-the 3. And now I take the maximum. So I've
-learned that this, so the maximum is at
-
-1721
-00:15:08,240 --> 00:15:16,660
-least 3. Because this particular choice of
-v gave me the answer 3. And now I'm taking
-
-1738
-00:15:16,660 --> 00:15:24,680
-the maximum of all possible 2D spaces.
-And I'll certainly, I got 3 for one of the
-
-1755
-00:15:24,680 --> 00:15:30,160
-possible spaces of v. And I might get
-higher than 3 for some other one. But
-
-1771
-00:15:30,160 --> 00:15:37,760
-actually, I don't. The truth is that this
-turns out to be 3, which is, of course,
-
-1788
-00:15:38,060 --> 00:15:45,660
-exactly what we wanted. So I'm saying that
-this particular 2 -dimensional space, the
-
-1802
-00:15:45,660 --> 00:15:54,200
-minimum over that, minimum, the minimum
-there is 3. And now I maximize over all
-
-1817
-00:15:54,200 --> 00:16:03,400
-others. And so the idea is that for any
-other one, the minimum value will be below
-
-1834
-00:16:03,400 --> 00:16:11,180
-3. And therefore, when I go for the max
-of the mins, I get 3. So I just repeat that
-
-1854
-00:16:11,180 --> 00:16:18,880
-and then be quiet about this whole subject.
-So it's a maximum over subspaces of a
-
-1870
-00:16:18,880 --> 00:16:24,400
-minimum of the Rayleigh quotient. If that
-subspace is exactly the perfect choice,
-
-1883
-00:16:25,360 --> 00:16:30,940
-this one, I get the value 3. And I'm
-claiming that's the biggest value I can
-
-1899
-00:16:30,940 --> 00:16:37,920
-get. Because if I pick any other subspace,
-what if I picked a subspace that, suppose,
-
-1915
-00:16:39,520 --> 00:16:46,240
-another v would
-be all vectors 0vw?
-
-1922
-00:16:50,080 --> 00:16:57,020
-What would be the minimum? What would I get
-for the minimum of this thing? But now w
-
-1940
-00:16:57,020 --> 00:17:02,080
-is in the picture. And u is not in the
-picture. What would I get for the minimum
-
-1958
-00:17:02,080 --> 00:17:08,880
-there? 1. I'd get 1. The minimum would be
-when I put everything into w and I got 1.
-
-1977
-00:17:09,319 --> 00:17:16,119
-And then when I take the max, it's not a
-winner. It's thrown out. The winner will be
-
-1995
-00:17:16,180 --> 00:17:23,700
-that space and the 3. So I guess I'm hoping
-that you sort of see in this small example
-
-2014
-00:17:24,339 --> 00:17:33,360
-that you can express this middle saddle
-value as a it's reasonable to think of it
-
-2030
-00:17:33,360 --> 00:17:38,860
-as a maximum in some directions and a
-minimum in another. Think of the, well, try
-
-2046
-00:17:38,860 --> 00:17:46,560
-to think of some surface which is going
-up in some directions. So it's a minimum in
-
-2063
-00:17:46,560 --> 00:17:51,840
-those directions. And it's going down
-in other directions. So it's a max in those
-
-2078
-00:17:51,840 --> 00:18:00,200
-directions. And the saddle point is perched
-in there at that, right at that place at
-
-2094
-00:18:00,340 --> 00:18:05,680
-the saddle point. You know, if you're
-like hiking from here to California or
-
-2108
-00:18:05,680 --> 00:18:11,100
-something, you're going to pass a saddle
-point. Actually, you see it on the mass.
-
-2123
-00:18:11,420 --> 00:18:19,560
-The Mass Pike has an amazing little sign.
-I don't know if you've noticed it. If you
-
-2140
-00:18:19,620 --> 00:18:26,100
-drive west on the Mass Pike, pretty
-far west of Boston, there's a little sign
-
-2155
-00:18:26,160 --> 00:18:31,880
-telling you the altitude or elevation,
-whatever. And it says there, this is the
-
-2169
-00:18:31,880 --> 00:18:39,600
-highest point until you reach the Rockies,
-basically. That seemed like, OK. Midwest is
-
-2183
-00:18:39,700 --> 00:18:40,860
-pretty flat, right?
-
-2186
-00:18:43,500 --> 00:18:49,500
-Because that's a long way away. You don't
-think of Massachusetts as like really in
-
-2201
-00:18:49,500 --> 00:18:55,260
-the big league with high spots. But there
-it is. It's the highest one until you get,
-
-2218
-00:18:55,740 --> 00:19:02,180
-and I think it tells you where the next one
-will be in Colorado. Anyway, those highest
-
-2235
-00:19:02,340 --> 00:19:09,840
-points are tend to be saddles. The
-very, very highest point, where is that? In
-
-2250
-00:19:09,880 --> 00:19:15,760
-Alaska or somewhere. That's a max, of
-course, by definition. But there are a lot
-
-2265
-00:19:15,760 --> 00:19:25,300
-of saddle points in other places. And those
-would be maxima of minima or minima of
-
-2281
-00:19:25,300 --> 00:19:33,680
-maxima. Good. I'm stopping there. We
-might see this again when we start gradient
-
-2295
-00:19:33,680 --> 00:19:34,280
-descent.
-
-2296
-00:19:36,540 --> 00:19:41,380
-But at least, because saddle points
-don't come up much in teaching calculus, I
-
-2310
-00:19:41,500 --> 00:19:43,640
-thought that was good. OK.
-
-2315
-00:19:46,340 --> 00:19:50,060
-Second point is models, lab 3,
-
-2321
-00:19:52,240 --> 00:19:58,640
-and projects, anything you'd like to
-ask about projects. So please, this is your
-
-2335
-00:19:58,640 --> 00:20:02,940
-chance to ask. You
-could also ask by email.
-
-2344
-00:20:06,200 --> 00:20:16,020
-Idea for a project, let me encourage you or
-a team to work on it or just yourself. And
-
-2363
-00:20:16,080 --> 00:20:22,280
-if you want to think, OK, shall I get some
-feedback of does this sound sensible, any
-
-2380
-00:20:22,280 --> 00:20:31,780
-suggestions, send me an email. Yeah. I'll
-be happy to. Because I'm a total beginner
-
-2395
-00:20:31,780 --> 00:20:35,040
-here, too. When I
-created this lab 3,
-
-2403
-00:20:37,240 --> 00:20:47,520
-I was desperate. Not for model 1. For model
-1, have you looked at the, it's online,
-
-2420
-00:20:47,940 --> 00:20:54,440
-it's reached stellar. And it's only one
-printed page. But people had a look at
-
-2435
-00:20:54,440 --> 00:21:06,460
-this. So I'll just repeat quickly. Model 1
-is an example of overfitting. And what's
-
-2450
-00:21:06,480 --> 00:21:10,100
-going on with model
-1? So model 1 says take
-
-2460
-00:21:14,580 --> 00:21:22,020
-5 would be enough. But I probably said 10
-or something. So I'll make it 6 points. And
-
-2478
-00:21:22,180 --> 00:21:32,820
-put approximate, put a curve through them.
-So if you put a curve, and the curve is
-
-2495
-00:21:32,840 --> 00:21:39,560
-going to be a polynomial. So
-we're going to fit by polynomial.
-
-2507
-00:21:41,860 --> 00:21:47,720
-Everybody knows polynomial
-is C0 plus C1x plus whatever.
-
-2516
-00:21:52,000 --> 00:21:54,400
-Ckx to the k, let's say.
-
-2522
-00:21:56,640 --> 00:22:03,800
-For k equals 0, well, I don't know if I
-even asked 0. That would be the best
-
-2540
-00:22:03,940 --> 00:22:09,580
-straight line. That would be run along
-the average. k equal to 1, that would be a
-
-2557
-00:22:09,580 --> 00:22:15,640
-straight line fit. And you would compute
-that by least squares. Because of course,
-
-2571
-00:22:16,980 --> 00:22:20,700
-no straight line is going to go through
-all the points. You're going to have some
-
-2587
-00:22:20,700 --> 00:22:29,180
-error by least squares. 2 would be fitting
-by a parabola. Again, you'll have some
-
-2602
-00:22:29,180 --> 00:22:37,060
-error, but smaller, since parabolas include
-straight lines. So we reduce the total sum
-
-2616
-00:22:37,060 --> 00:22:45,280
-of squares error by going to degree 2,
-degree 3, and up to how many points? So we
-
-2634
-00:22:45,280 --> 00:22:49,140
-take 1, 2. Let me just use
-the same letter I've used here.
-
-2647
-00:22:52,880 --> 00:23:00,140
-Probably have, oh. Well, the m is the
-number of points. But m varies between one
-
-2663
-00:23:00,140 --> 00:23:15,840
-point, I guess, and probably n. Points.
-Yeah. Or maybe k here. Up to n. Up to 6,
-
-2681
-00:23:16,260 --> 00:23:27,580
-let's say. OK. And I want to make a comment
-about 6. No, 5 would do it. Won't. Degree
-
-2700
-00:23:27,580 --> 00:23:35,660
-5 will fit the 6 points. We've got 6 points
-here. But if I stop at degree 5, I was
-
-2720
-00:23:35,940 --> 00:23:41,600
-better there. Because degree 5 polynomial
-also has a constant term. So it really has
-
-2735
-00:23:41,600 --> 00:23:48,240
-6 coefficients. So there's a degree.
-There's a 1 degree 5 polynomial with 6
-
-2749
-00:23:48,240 --> 00:23:55,980
-numbers, 6 coefficients, that goes through
-those 6 points. So it's a perfect fit. That
-
-2764
-00:23:55,980 --> 00:24:02,620
-would be an exact fit of the data. So
-here's the data. Create a polynomial of
-
-2780
-00:24:02,640 --> 00:24:09,000
-degree 5 that goes through those points
-exactly and look at the result. And what
-
-2795
-00:24:09,000 --> 00:24:15,180
+153
+00:10:07,941 --> 00:10:14,948
+Well, I won't write
+it down, but it's
+
+154
+00:10:18,368 --> 00:10:24,040
+got the maximum, minimum,
+and saddle information built in.
+
+155
+00:10:24,165 --> 00:10:31,172
+Here's this one additional thought that I
+want to communicate about saddle points,
+
+156
+00:10:32,841 --> 00:10:38,429
+because it's really nice to somehow
+get back to maxima and minima.
+
+157
+00:10:38,555 --> 00:10:43,268
+So this idea for
+a saddle point is
+
+158
+00:10:43,393 --> 00:10:46,980
+to be able to write it as
+the maximum of a minimum.
+
+159
+00:10:51,568 --> 00:10:55,280
+So let me do that,
+and then I'm all done.
+
+160
+00:10:55,405 --> 00:10:59,242
+So I'm going to say
+that lambda 2, that value,
+
+161
+00:10:59,367 --> 00:11:05,206
+is the maximum of over something
+of the minimum over something
+
+162
+00:11:05,331 --> 00:11:09,294
+of x trans of
+our function.
+
+163
+00:11:13,464 --> 00:11:17,468
+Now, of course, I have to tell
+you what you're maximizing over
+
+164
+00:11:17,594 --> 00:11:19,095
+and what you're
+minimizing over.
+
+165
+00:11:19,220 --> 00:11:25,560
+But that's the idea is that one way to
+get into the middle place there where
+
+166
+00:11:25,685 --> 00:11:31,024
+the saddles are sitting is to
+have a maximum of a minimum.
+
+167
+00:11:31,149 --> 00:11:35,570
+And that leads-- that's what
+I'm about to complete here--
+
+168
+00:11:35,695 --> 00:11:38,364
+would lead you, for
+example, very quickly
+
+169
+00:11:38,489 --> 00:11:45,538
+to the interlacing theorem that
+I spoke about for eigenvalues
+
+170
+00:11:45,663 --> 00:11:51,544
+and for singular values
+of when you perturb S
+
+171
+00:11:51,669 --> 00:11:55,214
+or when you throw away
+a row and column of S.
+
+172
+00:11:55,340 --> 00:11:58,051
+The eigenvalues
+go in between.
+
+173
+00:11:58,176 --> 00:12:05,350
+That is the kind of conclusion that
+this max min stuff is set up to produce.
+
+174
+00:12:05,475 --> 00:12:08,478
+So here, let me just tell
+you what it would be.
+
+175
+00:12:08,603 --> 00:12:10,647
+I'm aiming to
+get lambda 2.
+
+176
+00:12:13,232 --> 00:12:20,239
+So I'm going to take a maximum
+over two dimensional spaces--
+
+177
+00:12:27,205 --> 00:12:28,665
+subspaces of R3.
+
+178
+00:12:28,790 --> 00:12:31,584
+We're in 3D.
+
+179
+00:12:31,709 --> 00:12:37,215
+So you can see that's sort
+of like 2-dimensional spaces.
+
+180
+00:12:37,340 --> 00:12:44,847
+Let me give that subspace
+a name like V. That'll do.
+
+181
+00:12:44,973 --> 00:12:48,685
+Cap V, everybody can
+see that that's a cap V.
+
+182
+00:12:48,810 --> 00:12:53,564
+And then this will be
+the minimum over V.
+
+183
+00:12:53,690 --> 00:12:58,653
+So it's is
+kind of tricky.
+
+184
+00:12:58,778 --> 00:13:03,574
+So I take any subspace
+that's two dimensional.
+
+185
+00:13:03,700 --> 00:13:06,536
+And I'll take
+one in a moment.
+
+186
+00:13:06,661 --> 00:13:08,287
+And I'll figure
+out the minimum.
+
+187
+00:13:08,413 --> 00:13:15,420
+Well, suppose I take this subspace
+V, which is spanned by the first two--
+
+188
+00:13:18,423 --> 00:13:20,633
+it's supposed to
+be a 2D subspace--
+
+189
+00:13:20,758 --> 00:13:23,136
+spanned
+by the first.
+
+190
+00:13:23,261 --> 00:13:24,929
+Suppose I
+try example.
+
+191
+00:13:28,975 --> 00:13:35,982
+The span of 1,
+0, 0, and 0, 1, 0.
+
+192
+00:13:39,360 --> 00:13:46,367
+In other words,
+all vectors u, v, 0.
+
+193
+00:13:47,785 --> 00:13:50,747
+That's a 2D space.
+
+194
+00:13:50,872 --> 00:13:57,879
+What is the minimum of that Rayleigh
+quotient over that two-dimensional space?
+
+195
+00:14:00,298 --> 00:14:01,591
+So now I'm
+taking a minimum.
+
+196
+00:14:01,716 --> 00:14:03,509
+I don't have to think
+about saddle points.
+
+197
+00:14:06,637 --> 00:14:09,766
+So I'm looking at the
+thing, but w is zero now.
+
+198
+00:14:09,891 --> 00:14:14,145
+Everybody sees that I've
+squeezed it down to 2D.
+
+199
+00:14:14,270 --> 00:14:15,646
+So w is zero.
+
+200
+00:14:15,772 --> 00:14:18,399
+So what is the
+minimum now?
+
+201
+00:14:18,524 --> 00:14:21,944
+So this thing
+would become--
+
+202
+00:14:22,070 --> 00:14:26,532
+for this space-- would
+become the 5u squared
+
+203
+00:14:26,657 --> 00:14:33,623
+and the 3v squared over the u squared
+plus the v squared, but the W is 0.
+
+204
+00:14:33,748 --> 00:14:35,416
+So what's the
+minimum of that?
+
+205
+00:14:35,541 --> 00:14:35,917
+AUDIENCE: 3.
+
+206
+00:14:36,042 --> 00:14:36,793
+GILBERT STRANG: 3.
+
+207
+00:14:36,918 --> 00:14:38,086
+3.
+
+208
+00:14:38,211 --> 00:14:42,632
+OK, the minimum is 3
+for this particular space.
+
+209
+00:14:42,757 --> 00:14:46,928
+Let me call
+it V special.
+
+210
+00:14:47,053 --> 00:14:51,974
+For that particular space,
+the minimum is 3, correct?
+
+211
+00:14:52,100 --> 00:14:53,434
+Everybody
+sees that.
+
+212
+00:14:53,559 --> 00:14:57,063
+Because I just have u and v
+to play with, the 5 and the 3.
+
+213
+00:14:57,188 --> 00:15:00,566
+So if I put everything
+into v, I get to 3.
+
+214
+00:15:00,691 --> 00:15:02,610
+And now, I take
+the maximum.
+
+215
+00:15:06,864 --> 00:15:12,161
+So the maximum is at least 3,
+because this particular choice
+
+216
+00:15:12,286 --> 00:15:15,623
+of V gave me
+the answer 3.
+
+217
+00:15:15,748 --> 00:15:20,795
+And now, I'm taking the maximum
+over all possible 2D spaces.
+
+218
+00:15:20,920 --> 00:15:26,342
+And I got 3 for one of
+the possible spaces of V.
+
+219
+00:15:26,467 --> 00:15:29,762
+And I might get higher
+than 3 for some other one.
+
+220
+00:15:29,887 --> 00:15:32,014
+But actually
+I don't.
+
+221
+00:15:32,140 --> 00:15:35,518
+The truth is that
+this turns out to be
+
+222
+00:15:35,643 --> 00:15:39,397
+3 which is, of course,
+exactly what we wanted.
+
+223
+00:15:39,522 --> 00:15:43,234
+So I'm saying that this
+particular two-dimensional
+
+224
+00:15:43,359 --> 00:15:50,366
+space, the minimum of over that,
+minimum, the minimum there is 3.
+
+225
+00:15:52,201 --> 00:15:54,954
+And now, I maximize
+over all others.
+
+226
+00:15:55,079 --> 00:16:02,086
+And so the idea is that for any other
+one, the minimum value will be below 3.
+
+227
+00:16:04,338 --> 00:16:09,552
+And, therefore, when I go
+for the max of the mins, I get 3.
+
+228
+00:16:09,677 --> 00:16:14,765
+So I just repeat that and then
+be quiet about this whole subject.
+
+229
+00:16:14,891 --> 00:16:21,397
+So it's a maximum over subspaces of
+a minimum of the Rayleigh quotient.
+
+230
+00:16:21,522 --> 00:16:28,279
+If that subspace is exactly the perfect
+choice, this one, I get the value 3.
+
+231
+00:16:28,404 --> 00:16:31,532
+And I'm claiming that's
+the biggest value I can get,
+
+232
+00:16:31,657 --> 00:16:33,701
+because if I pick
+any other subspace--
+
+233
+00:16:33,826 --> 00:16:37,079
+what if I picked
+a subspace that--
+
+234
+00:16:37,205 --> 00:16:44,212
+suppose another v
+would be all vectors 0, v, w.
+
+235
+00:16:49,926 --> 00:16:56,015
+What would I get for the
+minimum of this thing?
+
+236
+00:16:56,140 --> 00:17:00,603
+But now w is in the picture
+and u is not in the picture.
+
+237
+00:17:00,728 --> 00:17:02,521
+What I get for the
+minimum there?
+
+238
+00:17:02,647 --> 00:17:03,022
+AUDIENCE: 1.
+
+239
+00:17:03,147 --> 00:17:03,773
+GILBERT STRANG: 1.
+
+240
+00:17:03,898 --> 00:17:04,982
+I'd get 1.
+
+241
+00:17:05,107 --> 00:17:09,111
+The minimum would be when I
+put everything into w and I got one.
+
+242
+00:17:09,237 --> 00:17:11,989
+And then when I take
+the max, it's not a winner.
+
+243
+00:17:12,114 --> 00:17:13,616
+It's thrown out.
+
+244
+00:17:13,741 --> 00:17:18,913
+The winner will be the
+that space and the 3.
+
+245
+00:17:19,038 --> 00:17:22,250
+So I guess I'm hoping
+that you sort of see
+
+246
+00:17:22,375 --> 00:17:29,382
+in this small example that you can
+express this middle saddle value as--
+
+247
+00:17:32,009 --> 00:17:35,096
+it's reasonable to think of it as
+a maximum in some directions
+
+248
+00:17:35,221 --> 00:17:36,764
+and a minimum
+in another.
+
+249
+00:17:36,889 --> 00:17:42,270
+Think of the-- well, try to
+think of some surface, which
+
+250
+00:17:42,395 --> 00:17:45,231
+is going up in
+some direction.
+
+251
+00:17:45,356 --> 00:17:47,817
+So it's a minimum
+in those directions.
+
+252
+00:17:47,942 --> 00:17:50,236
+And it's going down
+in other directions.
+
+253
+00:17:50,361 --> 00:17:52,822
+So it's a max in
+those directions.
+
+254
+00:17:52,947 --> 00:17:59,954
+And saddle points is perched in there
+right at that place, at the saddle point.
+
+255
+00:18:02,164 --> 00:18:05,793
+You know, if you're like
+hiking from here to California
+
+256
+00:18:05,918 --> 00:18:09,171
+or something, you're
+going to pass a saddle point.
+
+257
+00:18:09,297 --> 00:18:11,173
+Actually, you see
+it on the Mass--
+
+258
+00:18:11,299 --> 00:18:16,846
+the Mass Pike has
+an amazing little sign.
+
+259
+00:18:16,971 --> 00:18:19,015
+I don't know if
+you've noticed it.
+
+260
+00:18:19,140 --> 00:18:23,477
+If you drive west on the
+Mass Pike, pretty far west
+
+261
+00:18:23,602 --> 00:18:29,358
+of Boston, there's a little sign telling
+you the altitude or elevation, whatever.
+
+262
+00:18:29,483 --> 00:18:33,070
+And it says there this
+is the highest point
+
+263
+00:18:33,195 --> 00:18:36,240
+until you reach the
+Rockies basically.
+
+264
+00:18:36,365 --> 00:18:40,911
+I'd say like, OK, Midwest
+is pretty flat, right?
+
+265
+00:18:44,999 --> 00:18:46,167
+Because that's
+a long way away.
+
+266
+00:18:46,292 --> 00:18:52,006
+You don't think of Massachusetts as like
+really in the big league with high spots.
+
+267
+00:18:52,131 --> 00:18:53,466
+But there it is.
+
+268
+00:18:53,591 --> 00:18:55,509
+It's the highest
+one until you get--
+
+269
+00:18:55,634 --> 00:18:59,430
+and I think it tells you where
+the next one will be in Colorado.
+
+270
+00:18:59,555 --> 00:19:06,020
+Anyway, those highest
+points tend to be saddles.
+
+271
+00:19:06,145 --> 00:19:08,439
+The very, very
+highest point--
+
+272
+00:19:08,564 --> 00:19:11,650
+where's that in
+Alaska or somewhere--
+
+273
+00:19:11,776 --> 00:19:14,904
+that's a max, of
+course, by definition.
+
+274
+00:19:15,029 --> 00:19:21,243
+But there are a lot of
+saddle points in other places.
+
+275
+00:19:21,369 --> 00:19:25,581
+And those would be maxima
+of minima or minima of maxima.
+
+276
+00:19:25,706 --> 00:19:26,082
+Good.
+
+277
+00:19:26,207 --> 00:19:29,126
+I'm stopping there.
+
+278
+00:19:29,251 --> 00:19:34,715
+We might see this again
+when we start gradient descent.
+
+279
+00:19:34,840 --> 00:19:38,719
+But at least, because
+saddle points don't come up
+
+280
+00:19:38,844 --> 00:19:42,807
+much in teaching calculus,
+I thought that was good.
+
+281
+00:19:42,932 --> 00:19:49,939
+OK, second point
+is models, Lab 3,
+
+282
+00:19:52,149 --> 00:19:56,779
+and projects, anything you'd
+like to ask about projects.
+
+283
+00:19:56,904 --> 00:20:00,241
+So, please, this is
+your chance to ask.
+
+284
+00:20:00,366 --> 00:20:03,911
+You could also
+ask by email.
+
+285
+00:20:04,036 --> 00:20:07,998
+If you have suggested
+or idea for our project,
+
+286
+00:20:08,124 --> 00:20:15,756
+let me encourage you or a
+team to work on it or just yourself.
+
+287
+00:20:15,881 --> 00:20:18,008
+And if you want
+to think, OK, shall I
+
+288
+00:20:18,134 --> 00:20:21,762
+get some feedback of
+does this sound sensible?
+
+289
+00:20:21,887 --> 00:20:23,764
+Any suggestions?
+
+290
+00:20:23,889 --> 00:20:25,891
+Send me an email.
+
+291
+00:20:26,016 --> 00:20:27,768
+I'd be happy to--
+
+292
+00:20:27,893 --> 00:20:32,440
+of course, I'm a total
+beginner here, too.
+
+293
+00:20:32,565 --> 00:20:39,572
+When I created this Lab 3, I was
+like desperate, not for model 1.
+
+294
+00:20:42,741 --> 00:20:47,580
+For model 1, have
+you looked at--
+
+295
+00:20:47,705 --> 00:20:49,748
+it's reached
+Stellar.
+
+296
+00:20:49,874 --> 00:20:52,293
+And it's only
+one printed page.
+
+297
+00:20:52,418 --> 00:20:55,296
+Have people
+had a look at this?
+
+298
+00:20:55,421 --> 00:20:57,798
+So I'll just
+repeat quickly.
+
+299
+00:20:57,923 --> 00:21:05,473
+Model 1 is an example
+where of overfitting.
+
+300
+00:21:05,598 --> 00:21:08,309
+And what's going
+on with model 1?
+
+301
+00:21:08,434 --> 00:21:10,019
+So model 1
+says take--
+
+302
+00:21:14,482 --> 00:21:18,277
+5 would be enough, but I
+probably said 10 or something.
+
+303
+00:21:18,402 --> 00:21:21,322
+So I'll make
+it six points.
+
+304
+00:21:21,447 --> 00:21:29,205
+And put a curve
+through them.
+
+305
+00:21:29,330 --> 00:21:31,665
+So if you
+put a curve--
+
+306
+00:21:31,790 --> 00:21:34,835
+and the curve is going
+to be a polynomial.
+
+307
+00:21:34,960 --> 00:21:41,634
+So we're going to
+set a fit by polynomial.
+
+308
+00:21:41,759 --> 00:21:48,766
+Everybody knows polynomial is C0 plus C1x
+plus whatever CK x to the K, let's say.
+
+309
+00:21:56,482 --> 00:22:02,655
+For K equals 0-- well, I
+don't know if I even ask 0.
+
+310
+00:22:02,780 --> 00:22:04,532
+That would be the
+best straight line.
+
+311
+00:22:04,657 --> 00:22:07,076
+That would run
+along the average.
+
+312
+00:22:07,201 --> 00:22:11,163
+K equal to 1, that would
+be a straight line fit.
+
+313
+00:22:11,288 --> 00:22:14,792
+And you would compute
+that by least squares,
+
+314
+00:22:14,917 --> 00:22:19,713
+because of course no straight line
+is going to go through all the points.
+
+315
+00:22:19,838 --> 00:22:23,008
+You're going to have
+some error by least squares.
+
+316
+00:22:23,133 --> 00:22:27,846
+2 would be fitting
+by a parabola.
+
+317
+00:22:27,972 --> 00:22:33,394
+Again, you'll have some error, but smaller
+since parabolas include straight lines.
+
+318
+00:22:33,519 --> 00:22:40,693
+So you can only reduce the total sum of
+squares error by going to a degree two.
+
+319
+00:22:40,818 --> 00:22:43,654
+Degree 3
+and up to--
+
+320
+00:22:43,779 --> 00:22:45,364
+how many points
+shall we take?
+
+321
+00:22:45,489 --> 00:22:49,159
+1, 2-- let me just use the
+same letter I've used here.
+
+322
+00:22:54,248 --> 00:22:57,126
+Well, m is the number
+of points, but m
+
+323
+00:22:57,251 --> 00:23:04,258
+varies between 1 point I
+guess and probably n point.
+
+324
+00:23:07,219 --> 00:23:09,305
+Maybe K here.
+
+325
+00:23:09,430 --> 00:23:16,437
+Up to n-- up
+to 6, let's say.
+
+326
+00:23:19,398 --> 00:23:24,570
+And I want to make
+a comment about 6.
+
+327
+00:23:24,695 --> 00:23:27,031
+No, 5 would do it.
+
+328
+00:23:27,156 --> 00:23:33,120
+Degree 5 will fit the 6 points
+that we've got 6 points here.
+
+329
+00:23:33,245 --> 00:23:36,749
+But if I stop at degree
+5, I was better there,
+
+330
+00:23:36,874 --> 00:23:40,502
+because degree 5 polynomial
+also has a constant term.
+
+331
+00:23:40,628 --> 00:23:42,963
+So it really has
+six coefficients.
+
+332
+00:23:43,088 --> 00:23:47,968
+So there is a 1 degree 5
+polynomial with six numbers,
+
+333
+00:23:48,093 --> 00:23:52,931
+six coefficients, that goes
+through those six points.
+
+334
+00:23:53,057 --> 00:23:55,643
+And so it's
+a perfect fit.
+
+335
+00:23:55,768 --> 00:23:58,520
+That would be an
+exact fit of the data.
+
+336
+00:23:58,646 --> 00:24:00,356
+So here's the data.
+
+337
+00:24:00,481 --> 00:24:06,028
+Create a polynomial of degree 5
+that goes through those points exactly.
+
+338
+00:24:06,153 --> 00:24:12,076
+And look at the result. And what
 would you see if you look at the result?
-Would it be smooth? Of course. It's a
 
-2812
-00:24:15,180 --> 00:24:24,040
-polynomial. Would it be nice? No. It'll be
-horrible. To get through those points, did
+339
+00:24:12,201 --> 00:24:13,577
+Would it be smooth?
 
-2827
-00:24:24,640 --> 00:24:31,700
-I get 6 points? Yeah. To get through those
-points, I'm guessing that that fifth degree
+340
+00:24:13,702 --> 00:24:16,246
+Of course, it's
+a polynomial.
 
-2843
-00:24:31,700 --> 00:24:38,100
-polynomial, the perfect fit, is an example
-that occurs to practically everybody of
+341
+00:24:16,372 --> 00:24:18,832
+Would it be nice?
 
-2856
-00:24:38,100 --> 00:24:46,040
-overfitting. Because making that decision,
-perfect fit, learn the data, training data
+342
+00:24:18,957 --> 00:24:21,168
+No, it will
+be horrible.
 
-2868
-00:24:46,040 --> 00:24:53,260
-exactly, will send a polynomial. I don't
-know what it looks like. I don't want to.
+343
+00:24:21,293 --> 00:24:24,338
+To get through
+those points--
 
-2884
-00:24:53,420 --> 00:24:56,920
-Well, I do want to know, but
-not right now. Anyway, craziness.
+344
+00:24:24,463 --> 00:24:25,964
+did I get
+six points?
 
-2896
-00:25:00,610 --> 00:25:07,260
-Of course, I'm going to ask. It doesn't
-look like that, probably. I'm going to ask
+345
+00:24:26,090 --> 00:24:26,715
+Yeah.
 
-2912
-00:25:07,460 --> 00:25:13,140
-you to plot the results. What's the least
-squares error when you fit by a straight
+346
+00:24:26,840 --> 00:24:30,135
+To get through those
+points, I'm guessing
 
-2928
-00:25:13,140 --> 00:25:19,880
-line, when you fit by a horizontal line, a
-constant, fit by a straight line, move up
+347
+00:24:30,260 --> 00:24:33,639
+that that fifth degree
+polynomial, the perfect fit,
 
-2945
-00:25:19,880 --> 00:25:26,500
-to parabolas, move up to cubics? But when
-you hit this, you're not making any error
+348
+00:24:33,764 --> 00:24:40,771
+is an example that occurs to practically
+everybody of overfitting, because
 
-2961
-00:25:26,500 --> 00:25:34,240
-at all. You're not really needing to use
-least squares. You can solve Ax equal b, Ac
+349
+00:24:40,896 --> 00:24:44,983
+making that decision,
+perfect fit, learn the data,
 
-2978
-00:25:34,240 --> 00:25:46,680
-equal b equals b. So this is the b thing.
-And c is the vector of coefficients. And
+350
+00:24:45,109 --> 00:24:49,822
+training data exactly
+will send a polynomial--
 
-2996
-00:25:46,680 --> 00:25:56,540
-the matrix A is bad news when it's 6 by
-6, when you get up to a complete fit. And I
+351
+00:24:49,947 --> 00:24:52,366
+I don't know
+what it looks like.
 
-3017
-00:25:56,540 --> 00:26:04,460
-guess what I wanted just to see is, a lot
-of things I don't know. Suppose I change 6
+352
+00:24:52,491 --> 00:24:55,577
+I don't want to-- well, I do
+want to know, but not right now.
 
-3036
-00:26:04,460 --> 00:26:12,880
-to 20 or something. Then I'm pretty sure
-that out there at 18, 19, 20, this thing is
+353
+00:24:55,703 --> 00:24:59,748
+Anyway, craziness.
 
-3054
-00:26:12,900 --> 00:26:14,590
+354
+00:24:59,873 --> 00:25:03,377
+And, of course,
+I'm going to ask--
+
+355
+00:25:03,502 --> 00:25:06,171
+it doesn't look
+like that probably--
+
+356
+00:25:06,296 --> 00:25:09,258
+I'm going to ask you
+to plot the results.
+
+357
+00:25:09,383 --> 00:25:13,929
+Well, what's the least squares
+error when you fit by a straight line?
+
+358
+00:25:14,054 --> 00:25:17,850
+When you fit by
+horizontal line, a constant,
+
+359
+00:25:17,975 --> 00:25:21,895
+fit by a straight line, move up to
+parabolas, move up to a cubics?
+
+360
+00:25:22,020 --> 00:25:27,067
+But when you hit this, you're
+not making any error at all.
+
+361
+00:25:27,192 --> 00:25:30,362
+You're not really needing
+to use least squares.
+
+362
+00:25:30,487 --> 00:25:36,493
+You can solve Ax
+equals B. Ac equal b.
+
+363
+00:25:36,618 --> 00:25:39,913
+So this is
+the b thing.
+
+364
+00:25:40,038 --> 00:25:45,961
+And c is the vector
+of coefficients.
+
+365
+00:25:46,086 --> 00:25:53,719
+And the matrix A is bad
+news when it's a 6 by 6,
+
+366
+00:25:53,844 --> 00:25:55,846
+when you get up
+to a complete fit.
+
+367
+00:25:55,971 --> 00:25:59,975
+And I guess what I
+wanted just to see is--
+
+368
+00:26:00,100 --> 00:26:06,607
+a lot of things I don't know, like
+suppose I change six to 20 or something.
+
+369
+00:26:06,732 --> 00:26:11,528
+Then I'm pretty sure that
+out there at 18, 19, 20,
+
+370
+00:26:11,653 --> 00:26:13,864
+this thing is
 really off the map.
-And you could
 
-3061
-00:26:17,530 --> 00:26:24,460
-compute its max. And you'd see a very
-big number. But I don't know where. But of
+371
+00:26:13,989 --> 00:26:20,996
+And you could compute its max
+and you'd see a very big number.
 
-3078
-00:26:24,460 --> 00:26:30,640
-course, for a straight line, that would
-be pretty safe. The slope would be pretty
+372
+00:26:24,041 --> 00:26:28,545
+But, of course, for a straight
+line, that would be pretty safe.
 
-3093
-00:26:30,640 --> 00:26:39,600
-moderate. And I don't know where you. So
-that's probably underfitting, to try to fit
+373
+00:26:28,670 --> 00:26:32,674
+The slope would
+be pretty moderate.
 
-3108
-00:26:39,600 --> 00:26:46,660
-this by a straight line. It's not as close
-as you would want. But fitting by a full
+374
+00:26:32,800 --> 00:26:35,969
+And I don't
+know where you--
 
-3126
-00:26:46,900 --> 00:26:51,920
-perfect fitting, it's a high degree
-polynomial, is certainly overfitting. Where
+375
+00:26:36,094 --> 00:26:41,183
+so that's probably underfitting
+to try to fit this by a straight line.
 
-3137
-00:26:51,920 --> 00:26:58,100
-is the boundary? I'm sure people know about
-this. But I think it is something we could
+376
+00:26:41,308 --> 00:26:44,144
+It's not as close
+as you would want.
 
-3154
-00:26:58,100 --> 00:26:58,520
-learn from.
+377
+00:26:44,269 --> 00:26:48,941
+But fitting by a full
+perfect filling, a high degree
 
-3156
-00:27:00,860 --> 00:27:07,760
-So that's what that model 1 is about. And
-just to make one final comment, that matrix
+378
+00:26:49,066 --> 00:26:51,401
+polynomial, is
+certainly overfitting.
 
-3173
-00:27:07,820 --> 00:27:15,180
-A has a name in the case where it's
-a square matrix, where you're fitting
+379
+00:26:51,527 --> 00:26:52,861
+Where is the
+boundary?
 
-3188
-00:27:15,180 --> 00:27:22,600
-exactly, interpolating would
-be the word. So that exact fit,
+380
+00:26:52,986 --> 00:27:00,577
+I'm sure people know about this, but I
+think it is something we could learn from.
 
-3198
-00:27:27,220 --> 00:27:30,160
+381
+00:27:00,702 --> 00:27:04,414
+So that's what that
+model 1 is about.
+
+382
+00:27:04,540 --> 00:27:10,295
+And just to make one final comment,
+that matrix A has a name in the case
+
+383
+00:27:10,420 --> 00:27:16,844
+where it's a square matrix,
+where you're fitting exactly--
+
+384
+00:27:16,969 --> 00:27:19,054
+interpolating
+would be the word.
+
+385
+00:27:19,179 --> 00:27:26,186
+So that exact fit,
 that corresponds
-to square matrix A.
 
-3204
-00:27:32,980 --> 00:27:36,760
-And the word for
-it is interpolation.
+386
+00:27:28,021 --> 00:27:35,028
+to square matrix A. And the
+word for it is interpolation.
 
-3211
-00:27:42,080 --> 00:27:45,100
-And I guess it's Lagrange again,
+387
+00:27:41,952 --> 00:27:46,915
+And I guess it's
+Lagrange again.
 
-3217
-00:27:47,220 --> 00:27:54,840
-seeing that guy too often here. The
-Lagrange interpolation. But the matrix has
+388
+00:27:47,040 --> 00:27:50,168
+Seeing that guy
+too often here.
 
-3230
-00:27:54,840 --> 00:27:58,380
-a different name. And whose
-name is associated with that matrix?
+389
+00:27:50,294 --> 00:27:52,087
+So it would be
+Lagrange interpretation.
 
-3241
-00:28:00,560 --> 00:28:07,580
-Vandermonde. Vandermonde. So this is the
-square matrix, which was, so let me write
+390
+00:27:52,212 --> 00:27:55,799
+But the matrix has
+a different name.
 
-3255
-00:28:07,580 --> 00:28:10,020
-it. This is called a
+391
+00:27:55,924 --> 00:27:58,635
+And whose name is
+associated with that matrix?
+
+392
+00:27:58,760 --> 00:27:59,553
+AUDIENCE:
+Vandermonde.
+
+393
+00:27:59,678 --> 00:28:01,179
+GILBERT STRANG:
+Vandermonde.
+
+394
+00:28:01,305 --> 00:28:02,556
+Vandermonde.
+
+395
+00:28:02,681 --> 00:28:06,602
+So this is the square
+matrix, which was--
+
+396
+00:28:06,727 --> 00:28:07,978
+so let me write it.
+
+397
+00:28:08,103 --> 00:28:09,897
+It's called a
 Vandermonde matrix.
 
-3262
-00:28:18,680 --> 00:28:26,980
-And it's a matrix that has a crazy large
-inverse. Because just as I'm saying, the C
+398
+00:28:18,614 --> 00:28:22,993
+And it's a matrix that
+has a crazy large inverse,
 
-3279
-00:28:26,980 --> 00:28:32,000
-that comes out from the perfect fit, from
-the interpolation, from the square matrix,
+399
+00:28:23,118 --> 00:28:27,664
+because just as I'm
+saying, the C that comes out
 
-3293
-00:28:32,580 --> 00:28:41,540
-the C is going to be giant. And so you
-could write, you'll be able to, you will
+400
+00:28:27,789 --> 00:28:30,542
+from the perfect fit,
+from the interpolation,
 
-3311
-00:28:41,540 --> 00:28:49,400
-construct a matrix, of course, to do this.
-And it will be identical to the, so we've
+401
+00:28:30,667 --> 00:28:35,172
+from the square matrix,
+the C is going to be giant.
 
-3328
-00:28:49,400 --> 00:28:54,800
-heard this word Vandermonde matrix
-in this class within the last week. Anybody
+402
+00:28:35,297 --> 00:28:42,262
+And so you will construct a
+matrix, of course, to do this,
 
-3341
-00:28:54,800 --> 00:29:02,480
-remember where the word Vandermonde came
-up in class? It was in Professor Townsend's
+403
+00:28:44,890 --> 00:28:48,769
+and it will be
+identical to the--
 
-3355
-00:29:02,480 --> 00:29:02,720
-lecture.
+404
+00:28:48,894 --> 00:28:54,274
+so we've heard this word Vandermonde
+matrix in this class within the last week.
 
-3356
-00:29:05,380 --> 00:29:12,220
-It was in his video, if you wanted, as an
-example of a matrix which had a horrible
+405
+00:28:54,399 --> 00:29:00,447
+Anybody remember where the
+word Vandermonde came up in class?
 
-3374
-00:29:12,220 --> 00:29:18,820
-inverse, a giant matrix. The Hilbert matrix
-was another example. I think he did two
+406
+00:29:00,572 --> 00:29:03,700
+It was in professor
+Townsend's lecture.
 
-3389
-00:29:18,820 --> 00:29:24,640
-examples, Vandermonde and Hilbert. So this
-Vandermonde matrix, I could write it down,
+407
+00:29:03,825 --> 00:29:10,832
+So you could go back to that video if
+you wanted as an example of a matrix which
 
-3402
-00:29:24,660 --> 00:29:34,100
-but I'll leave that to you, has a big
-inverse. And its eigenvalues, well, no,
+408
+00:29:10,958 --> 00:29:15,212
+had a horrible
+inverse, a giant matrix.
 
-3417
-00:29:34,100 --> 00:29:41,820
-singular values, it's not symmetric. Its
-singular values are way scattered. It has
+409
+00:29:15,337 --> 00:29:17,589
+The Hilbert matrix
+was another example.
 
-3430
-00:29:42,000 --> 00:29:48,100
-tiny little singular values, plus an
-ordinary size singular values. So that's
+410
+00:29:17,714 --> 00:29:21,343
+I think he did two examples,
+Vandermonde and Hilbert.
 
-3442
-00:29:48,100 --> 00:29:55,260
-the example that I just think you could go
-with. And as far as I can see, sending it
+411
+00:29:21,468 --> 00:29:23,428
+So this
+Vandermonde matrix--
 
-3461
-00:29:55,300 --> 00:30:03,820
-to autograder as a Julia file, it'll be
-even worse than usual, sending it to
+412
+00:29:23,553 --> 00:29:28,058
+I could write it down,
+but I'll leave that to you--
 
-3476
-00:30:03,820 --> 00:30:09,180
-autograder. They won't, I think it wouldn't
-know what to do, as far as I can see. So
+413
+00:29:28,183 --> 00:29:30,268
+has a big inverse.
 
-3494
-00:30:09,180 --> 00:30:16,840
-I'm thinking of some submissions coming to
-Gradescope. And I'm thinking of some plots
+414
+00:29:30,394 --> 00:29:37,192
+And its eigenvalues-- well, no singular
+values, because it's not symmetric--
 
-3508
-00:30:16,840 --> 00:30:27,000
-to show what happens as k increases, and
-some tables of data, maybe, and then maybe
+415
+00:29:37,317 --> 00:29:41,321
+it's singular values
+are way scattered.
 
-3524
-00:30:27,000 --> 00:30:36,540
-a paragraph of conclusion, like what degree
-is safe. And when does it become risky,
+416
+00:29:41,446 --> 00:29:47,327
+It has tiny little singular values
+plus an ordinary sized singular values.
 
-3539
-00:30:36,540 --> 00:30:45,220
-and when does it become disaster? So stuff
-like that. It's really, these are sort of
+417
+00:29:47,452 --> 00:29:52,082
+So that's the example that I
+just think you could go with.
 
-3555
-00:30:45,220 --> 00:30:55,380
-open -ended labs, and you use any language.
-Questions about that example? Which is
+418
+00:29:52,207 --> 00:29:58,046
+And as far as I can see, sending
+it to auto grader as a Julia
 
-3569
-00:30:55,380 --> 00:31:07,320
-really, that's what I'm expecting to
-be ready, and quite a good example for
+419
+00:29:58,171 --> 00:30:05,637
+file, it would be even worse than
+usual, sending it to auto grader.
 
-3583
-00:31:07,960 --> 00:31:09,160
-Wednesday after the break.
+420
+00:30:05,762 --> 00:30:08,765
+I think it wouldn't know
+what to do as far as I can see.
 
-3587
-00:31:12,260 --> 00:31:21,040
-Question or, anyway, you could email
-me. You should probably see what the model
+421
+00:30:08,890 --> 00:30:13,395
+So I'm thinking of submissions
+coming to Gradescope.
 
-3601
-00:31:21,040 --> 00:31:31,300
-looks like. Then the second one, I've taken
-a first jump into networks. Made a very
+422
+00:30:13,520 --> 00:30:18,066
+And I'm thinking of
+some plots to show
 
-3617
-00:31:31,300 --> 00:31:37,100
-simple network without a lot of, without
-any hidden layers at all, actually. And
+423
+00:30:18,191 --> 00:30:25,198
+what happens as K increases
+and some tables of data maybe
 
-3631
-00:31:37,100 --> 00:31:45,380
-just wrote down what I think might work.
-But you may find that you want to modify
+424
+00:30:26,324 --> 00:30:33,665
+and then maybe a paragraph
+of conclusion, like what degree
 
-3648
-00:31:45,380 --> 00:31:56,960
-model 2, go for it. I don't have any patent
-or personal stake in the way model 2 is
+425
+00:30:33,790 --> 00:30:39,046
+is safe and when does it become
+risky and when does it become disaster.
 
-3667
-00:31:56,960 --> 00:32:07,080
-written. But the idea is fit data. And
-well, start with data. But don't make it
+426
+00:30:39,171 --> 00:30:42,090
+So stuff like that.
 
-3683
-00:32:07,080 --> 00:32:15,380
-too perfect, because we don't want, we want
-some learning to happen here. And so it's
+427
+00:30:42,215 --> 00:30:49,848
+Really, these are sort of open-ended
+labs and you use any language.
 
-3699
-00:32:15,380 --> 00:32:24,220
-the classification problem. So it won't be
-least squares with variables like u and v
+428
+00:30:49,973 --> 00:30:54,436
+Questions about
+that example?
 
-3714
-00:32:24,220 --> 00:32:31,840
-and w. It's just plus 1 or minus 1,
-or 1, 0, or cat and dog, whatever the
+429
+00:30:54,561 --> 00:30:59,941
+Which is really that's what
+I'm expecting to be ready
 
-3732
-00:32:31,880 --> 00:32:37,480
-classification is. So that's the basic,
-basic problem to start with in deep
+430
+00:31:00,067 --> 00:31:07,074
+and quite a good example
+for Wednesday after the break.
 
-3745
-00:32:37,480 --> 00:32:43,440
-learning. For quite a long time, that's the
-natural problem. So it's a classification
+431
+00:31:12,496 --> 00:31:13,830
+Question?
 
-3759
-00:32:43,440 --> 00:32:52,000
-problem. And the description here suggests
-one way to set up the training data.
+432
+00:31:13,955 --> 00:31:16,917
+Anyway, you
+can email me.
 
-3773
-00:32:55,600 --> 00:33:08,940
-And execute a neural net -like experiment,
-but without getting very far away from
+433
+00:31:17,042 --> 00:31:21,713
+You probably see that see
+what the model looks like.
 
-3787
-00:33:09,100 --> 00:33:16,720
-ordinary linear algebra. Yeah. So if you
-want to, as I say, if you want to change
+434
+00:31:21,838 --> 00:31:28,845
+Then the second one I've taken
+that first jump into, networks.
 
-3804
-00:33:16,720 --> 00:33:18,780
-this, develop it further,
+435
+00:31:30,472 --> 00:31:36,645
+Made a very simple network without
+any hidden layers at all actually.
 
-3808
-00:33:21,920 --> 00:33:27,020
-get some ideas about it, that's what,
+436
+00:31:36,770 --> 00:31:41,108
+And just wrote down
+what I think might work.
+
+437
+00:31:41,233 --> 00:31:46,113
+But you may find that you
+want to modify model 2.
+
+438
+00:31:46,238 --> 00:31:48,198
+Go for it.
+
+439
+00:31:48,323 --> 00:31:55,330
+I don't have any patent or personal
+stake in the way model 2 is written.
+
+440
+00:31:57,415 --> 00:32:01,711
+But the idea
+is fit data--
+
+441
+00:32:01,837 --> 00:32:07,884
+well, start with data, but
+don't make it too perfect,
+
+442
+00:32:08,009 --> 00:32:14,724
+because we want some
+learning to happen here.
+
+443
+00:32:14,850 --> 00:32:16,935
+So it's the
+classification problem.
+
+444
+00:32:17,060 --> 00:32:24,067
+So it won't be least squares
+with variables like u and v and w.
+
+445
+00:32:25,152 --> 00:32:29,447
+It's just plus 1 or
+minus 1, or 1, 0,
+
+446
+00:32:29,573 --> 00:32:32,742
+or cat and dog, whatever
+that classification is.
+
+447
+00:32:32,868 --> 00:32:38,665
+So that's the basic problem
+to start with in deep learning.
+
+448
+00:32:38,790 --> 00:32:42,085
+For quite a long time,
+that's the natural problem.
+
+449
+00:32:42,210 --> 00:32:45,755
+So it's a
+classification problem.
+
+450
+00:32:45,881 --> 00:32:50,177
+And the description
+here suggests one way
+
+451
+00:32:50,302 --> 00:32:57,309
+to set up that training data
+and execute a neural net
+
+452
+00:33:01,897 --> 00:33:08,904
+like experiment, but without getting very
+far away from ordinary linear algebra.
+
+453
+00:33:11,156 --> 00:33:17,996
+So as I say, if you want
+to change this, develop it
+
+454
+00:33:18,121 --> 00:33:25,128
+further, get some ideas about it,
 that's what the whole point is here.
 
-3822
-00:33:29,640 --> 00:33:37,440
-Actually, the faculty meeting on this week,
-maybe today, what's today? Wednesday?
+455
+00:33:29,507 --> 00:33:35,013
+Actually, the faculty meeting
+this week, maybe today--
 
-3834
-00:33:38,560 --> 00:33:44,720
-Yeah, so it's this afternoon. Faculty
-doesn't come too much, but of course, it's
+456
+00:33:35,138 --> 00:33:35,889
+what's today?
 
-3848
-00:33:44,820 --> 00:33:53,540
-late in the afternoon. But faculty meeting
-this afternoon is about MIT's plans for
+457
+00:33:36,014 --> 00:33:36,723
+AUDIENCE:
+Wednesday.
 
-3862
-00:33:53,540 --> 00:34:01,560
-requirements or courses in computational
-thinking. And in a way, this course within
+458
+00:33:36,848 --> 00:33:38,475
+GILBERT STRANG:
+Wednesday?
 
-3875
-00:34:01,560 --> 00:34:08,920
-the math department is among the ones that
-are in that direction. Of course, in other
+459
+00:33:38,600 --> 00:33:40,644
+Yeah, so it's
+this afternoon.
 
-3891
-00:34:08,920 --> 00:34:12,659
-departments, those are
-further along. Anyway,
+460
+00:33:40,769 --> 00:33:43,021
+And the faculty
+doesn't come to much.
 
-3897
-00:34:17,310 --> 00:34:26,620
-when Raj Rao taught the course last spring,
-he had the Julia system better developed.
+461
+00:33:43,146 --> 00:33:45,982
+Of course, it's late
+in the afternoon.
 
-3912
-00:34:27,040 --> 00:34:36,219
-And it was a chance to bring computers and
-bring laptops and do things in class. And
+462
+00:33:46,107 --> 00:33:49,236
+But faculty meeting
+this afternoon
 
-3929
-00:34:36,320 --> 00:34:39,460
-you'll have that chance again
-when he visits in a month.
+463
+00:33:49,361 --> 00:33:56,368
+is about MIT's plans for requirements
+or courses in computational thinking.
 
-3940
-00:34:41,860 --> 00:34:52,139
-OK, enough. And I'm open to questions about
-the project. Maybe ask you to email me a
+464
+00:33:58,620 --> 00:34:02,332
+And in a way, this course
+within the math department
 
-3957
-00:34:52,139 --> 00:34:58,760
-rough idea of a project. And tell me if
-you were in a group or if you would like to
+465
+00:34:02,457 --> 00:34:07,128
+is among the ones
+that are in that direction.
 
-3977
-00:34:58,780 --> 00:35:06,440
-find a group of maybe two or three people.
-I'm not thinking of groups of 50. Two or
+466
+00:34:07,254 --> 00:34:11,800
+Of course, in other departments,
+those are further along.
 
-3995
-00:35:06,460 --> 00:35:08,380
-three would be sensible.
+467
+00:34:11,925 --> 00:34:18,932
+Anyway, when Raj Rao
+taught the course last spring,
 
-3999
-00:35:10,700 --> 00:35:18,420
-Questions about projects? I mean, I just
-introduced this idea of a project. And I
+468
+00:34:20,892 --> 00:34:26,606
+he had the Julia
+system better developed.
 
-4014
-00:35:18,440 --> 00:35:26,360
-apologize for it. Not bringing it up
-the first week. But I just couldn't see. I
+469
+00:34:26,731 --> 00:34:33,738
+And it was a chance to bring computers
+and bring laptops and do things in class.
 
-4030
-00:35:26,360 --> 00:35:32,120
-don't want to do exams on linear algebra.
-We've passed that point. So this seemed the
+470
+00:34:35,907 --> 00:34:41,371
+And you'll have that chance
+again when he visits in a month.
 
-4046
-00:35:32,120 --> 00:35:41,880
-right way to go. But I'm not looking for
-a PhD thesis here. Questions? Thoughts?
+471
+00:34:41,496 --> 00:34:43,999
+OK, enough.
 
-4061
-00:35:44,300 --> 00:35:50,340
-I guess I hope you know you can ask. Yeah,
-oh, good. So could you maybe describe the
+472
+00:34:44,124 --> 00:34:48,712
+And I'm open to
+questions about the project.
 
-4079
-00:35:50,340 --> 00:35:56,180
-scope of the project? The scope does not
-mean . GILBERT STRANGER. Right. How will I?
+473
+00:34:48,837 --> 00:34:54,509
+Should I maybe ask you to
+email me a rough idea of a project?
 
-4095
-00:35:58,460 --> 00:36:07,500
-I think, yeah, so the scope is connected to
-the time that you would devote to it. And
+474
+00:34:54,634 --> 00:34:57,345
+And tell me if
+you are in a group
 
-4113
-00:36:09,140 --> 00:36:13,890
-what should I say about scope? Maybe the
-equivalent of three homeworks or something?
+475
+00:34:57,470 --> 00:35:02,809
+or if you would like to find a
+group, maybe two or three people.
 
-4127
-00:36:21,700 --> 00:36:23,640
-Because I'd give an idea that
+476
+00:35:02,934 --> 00:35:05,228
+I'm not thinking
+of groups of 50.
 
-4133
-00:36:25,920 --> 00:36:35,160
-it's not infinite, but it's not something
-tiny and trivial. Yeah, go ahead. Do you
+477
+00:35:05,353 --> 00:35:10,692
+Two or three
+would be sensible.
 
-4148
-00:36:35,160 --> 00:36:39,920
-have any example projects? Or past years?
-GILBERT STRANGER. Well, that's the thing.
+478
+00:35:10,817 --> 00:35:13,320
+Questions
+about projects?
 
-4161
-00:36:40,080 --> 00:36:45,080
-There aren't really past
-years. We are the ones.
+479
+00:35:13,445 --> 00:35:17,782
+I mean, I just introduced
+this idea of our project,
 
-4170
-00:36:49,620 --> 00:36:56,880
-So I will have next year if you
+480
+00:35:17,907 --> 00:35:24,289
+and I apologize for not
+bringing it up the first week.
+
+481
+00:35:24,414 --> 00:35:25,999
+But I just
+couldn't see--
+
+482
+00:35:26,124 --> 00:35:28,710
+I don't want to do
+exams on linear algebra.
+
+483
+00:35:28,835 --> 00:35:30,378
+We passed
+that point.
+
+484
+00:35:30,503 --> 00:35:34,090
+So this seemed
+the right way to go.
+
+485
+00:35:34,215 --> 00:35:40,722
+But I'm not looking
+for a PhD thesis here.
+
+486
+00:35:40,847 --> 00:35:41,389
+Questions?
+
+487
+00:35:41,514 --> 00:35:44,059
+Thoughts?
+
+488
+00:35:44,184 --> 00:35:46,561
+I guess I hope you
+know you can ask.
+
+489
+00:35:46,686 --> 00:35:47,729
+Yeah, oh good.
+
+490
+00:35:47,854 --> 00:35:54,361
+AUDIENCE: So could you maybe
+describe the scope of the project?
+
+491
+00:35:54,486 --> 00:35:55,278
+GILBERT
+STRANG: Right.
+
+492
+00:35:55,403 --> 00:36:02,410
+How will I-- yeah, so the
+scope is connected to the time
+
+493
+00:36:04,746 --> 00:36:06,831
+that you would
+devote to it.
+
+494
+00:36:06,956 --> 00:36:10,585
+And what should
+I say about scope?
+
+495
+00:36:10,710 --> 00:36:14,089
+Maybe the equivalent of
+three homeworks or something.
+
+496
+00:36:14,214 --> 00:36:21,471
+Because I'll tamp down homeworks
+as project date gets closer.
+
+497
+00:36:21,596 --> 00:36:22,555
+Does that
+give an idea?
+
+498
+00:36:25,558 --> 00:36:32,899
+So it's not infinite, but it's
+not something tiny and trivial.
+
+499
+00:36:33,024 --> 00:36:34,025
+Yeah, good.
+
+500
+00:36:34,150 --> 00:36:38,530
+AUDIENCE: Do you have an example
+projects of what were done in past years?
+
+501
+00:36:38,655 --> 00:36:40,156
+GILBERT STRANG:
+Well, that's the thing.
+
+502
+00:36:40,281 --> 00:36:42,492
+There aren't
+really past years.
+
+503
+00:36:42,617 --> 00:36:46,704
+We are the ones.
+
+504
+00:36:46,830 --> 00:36:53,837
+So I will have next year if
 contribute some good ideas.
 
-4182
-00:36:59,620 --> 00:37:08,020
-Maybe I should ask Professor Rao to maybe
-send us the projects he uses in Michigan.
+505
+00:36:59,217 --> 00:37:03,555
+Maybe I should I
+ask Professor Rao
 
-4198
-00:37:08,460 --> 00:37:15,940
-That would be some ideas. But remember
-that he hasn't, up to now anyway, moved the
+506
+00:37:03,680 --> 00:37:08,226
+to maybe send us the
+projects he uses in Michigan?
 
-4214
-00:37:15,980 --> 00:37:23,100
-course toward deep learning. He did other
-topics, all of which would be fine. But
+507
+00:37:08,351 --> 00:37:10,186
+That would
+be some ideas.
 
-4229
-00:37:23,120 --> 00:37:30,640
-then quite a few people have had some
-6036 or know something about convolutional
+508
+00:37:10,311 --> 00:37:15,024
+But remember that he
+hasn't, up to now anyway,
 
-4243
-00:37:30,640 --> 00:37:37,540
-neural nets. And I'm certainly excited to
-get to that topic. So the project could get
+509
+00:37:15,150 --> 00:37:18,111
+moved the course
+toward deep learning.
 
-4259
-00:37:37,540 --> 00:37:45,520
-there or it could not. Both totally fine.
-OK, that's a good idea. I'll ask Raj for
+510
+00:37:18,236 --> 00:37:22,782
+He did other topics, all
+of which would be fine.
 
-4276
-00:37:45,760 --> 00:37:51,780
-just the projects and you'll recognize a
-couple because you've done a couple. But
+511
+00:37:22,907 --> 00:37:26,870
+But quite a few people
+have had some 6.036
 
-4290
-00:37:51,880 --> 00:37:59,040
-there are a bunch more. Yeah. Yeah, then
-there was another question or thought. And
+512
+00:37:26,995 --> 00:37:31,166
+or know something about
+conventional neural nets.
 
-4305
-00:37:59,040 --> 00:38:06,660
-I'm remembering that there was, I think
-maybe everybody got an email or a stellar
+513
+00:37:31,291 --> 00:37:36,129
+And I'm certainly excited
+to get to that topic.
 
-4320
-00:38:06,660 --> 00:38:13,000
-announcement that some members of the class
-took an initiative, which was wonderful,
+514
+00:37:36,254 --> 00:37:38,756
+So the project could
+get there or it could not.
 
-4333
-00:38:14,160 --> 00:38:20,700
-to open the possibility of people just
-showing up an evening a week in the Media
+515
+00:37:38,882 --> 00:37:40,758
+Both totally fine.
 
-4349
-00:38:20,700 --> 00:38:28,960
-Lab, was it? Or was there a location? And
-has it happened? Or is it a future event?
+516
+00:37:40,884 --> 00:37:42,385
+OK, that's
+a good idea.
 
-4367
-00:38:29,820 --> 00:38:37,460
-It happened. It happened. OK. But people,
-I hadn't mentioned it in class. So probably
+517
+00:37:42,510 --> 00:37:48,266
+I'll ask Raj for
+just the projects--
 
-4382
-00:38:37,460 --> 00:38:43,100
-you didn't have and were not really into
-projects yet. So it was probably a quiet
+518
+00:37:48,391 --> 00:37:51,352
+and you'll recognize a couple,
+because you've done a couple.
 
-4398
-00:38:43,100 --> 00:38:50,400
-evening. Yeah. Yeah. And that's productive
-but quiet. OK. So will it happen again?
+519
+00:37:51,478 --> 00:37:55,356
+But there are
+a bunch more.
 
-4412
-00:38:51,300 --> 00:38:56,540
-Sure. I think maybe now we'll be looking
-after spring break. After spring break. OK.
+520
+00:37:55,482 --> 00:37:58,651
+Then there was another
+question or thought?
 
-4427
-00:38:57,060 --> 00:39:06,640
-So post again on Stellar the plan for the
-next meeting that people could come to. So
+521
+00:37:58,776 --> 00:38:03,865
+And I'm remembering that I
+think maybe everybody got
 
-4444
-00:39:06,640 --> 00:39:14,000
-this is David Anderton. So you'll recognize
-his name. And did you have the meeting in
+522
+00:38:03,990 --> 00:38:07,243
+an email or a Stellar
+announcement
 
-4460
-00:39:14,000 --> 00:39:20,520
-the Media Lab? Yeah, we had it on the
-Thursday and the Friday. OK. So with the
+523
+00:38:07,368 --> 00:38:12,165
+that some members of the
+class took an initiative, which
 
-4477
-00:39:20,520 --> 00:39:31,400
-break coming and spring hopefully coming
-after today's potential storm, yeah, when
+524
+00:38:12,290 --> 00:38:17,086
+was wonderful, to open
+the possibility of people
 
-4489
-00:39:31,400 --> 00:39:39,200
-we come back, good. OK. Is that good? I
-hope some of that is helpful. You get an
+525
+00:38:17,212 --> 00:38:21,257
+just showing up one evening
+a week in the Media Lab was it?
 
-4507
-00:39:39,200 --> 00:39:44,680
-idea. You're seeing about as much as
-I know, which is model one is definitely
+526
+00:38:21,382 --> 00:38:24,135
+Or was there
+a location?
 
-4522
-00:39:44,680 --> 00:39:52,160
-doable. And very significant. And van
-der Maan matrices and so on are truly
+527
+00:38:24,260 --> 00:38:29,182
+And has it happened
+or is it a future event?
 
-4536
-00:39:52,160 --> 00:39:56,150
-important. And their
-instability is a big issue.
+528
+00:38:29,307 --> 00:38:30,683
+AUDIENCE:
+It happened.
 
-4544
-00:39:58,220 --> 00:40:07,620
-But then moving toward weights and training
-data and test data is where we want to go.
+529
+00:38:30,808 --> 00:38:33,269
+GILBERT STRANG:
+It happened.
 
-4561
-00:40:08,440 --> 00:40:18,220
-Good. So do I have some time? I do. Just
-to speak about mean and variance, the two
+530
+00:38:33,394 --> 00:38:38,566
+But I hadn't mentioned it in
+class, so probably you didn't have--
 
-4579
-00:40:18,820 --> 00:40:26,840
-golden words of statistics, and covariance,
-the matrix, the intersection of linear
+531
+00:38:38,691 --> 00:38:43,780
+and we're not really into projects
+yet, so it was probably a quiet evening?
 
-4591
-00:40:26,840 --> 00:40:33,060
-algebra with statistics. And then some
-famous inequality. So I'll continue with
+532
+00:38:43,905 --> 00:38:44,364
+AUDIENCE: Yep.
 
-4603
-00:40:33,060 --> 00:40:39,340
-this on Friday and post some of the
-material. So that's coming from a later
+533
+00:38:44,489 --> 00:38:45,240
+GILBERT
+STRANG: Yeah.
 
-4618
-00:40:39,760 --> 00:40:40,920
-section of notes. OK.
+534
+00:38:45,365 --> 00:38:46,115
+Yeah, and that's--
 
-4622
-00:41:12,360 --> 00:41:19,460
-So what is the mean? So I
-have n possible outcomes
+535
+00:38:46,241 --> 00:38:46,950
+AUDIENCE:
+Productive but quiet.
 
-4633
-00:41:21,730 --> 00:41:23,560
+536
+00:38:47,075 --> 00:38:48,243
+GILBERT STRANG:
+Productive but quiet.
+
+537
+00:38:48,368 --> 00:38:48,952
+OK.
+
+538
+00:38:49,077 --> 00:38:51,246
+So will it
+happen again?
+
+539
+00:38:51,371 --> 00:38:54,541
+AUDIENCE: Sure, I think maybe now
+we'll be looking after spring break.
+
+540
+00:38:54,666 --> 00:38:56,000
+GILBERT STRANG:
+After spring break.
+
+541
+00:38:56,125 --> 00:39:02,465
+OK, so post again on Stellar
+the plan for the next meeting
+
+542
+00:39:02,590 --> 00:39:06,344
+that people
+could come to.
+
+543
+00:39:06,469 --> 00:39:11,933
+So this is David Anderton,
+so you'll recognize his name.
+
+544
+00:39:12,058 --> 00:39:14,852
+And did you have the
+meeting in the Media Lab?
+
+545
+00:39:14,978 --> 00:39:18,314
+AUDIENCE: Yeah, we had it
+on the Thursday and Friday.
+
+546
+00:39:18,439 --> 00:39:19,190
+GILBERT STRANG: OK.
+
+547
+00:39:19,315 --> 00:39:22,819
+So with the break
+coming and spring
+
+548
+00:39:22,944 --> 00:39:29,909
+hopefully coming after today's
+potential storm, when we come back, good.
+
+549
+00:39:33,580 --> 00:39:34,372
+OK.
+
+550
+00:39:34,497 --> 00:39:36,499
+Is that good?
+
+551
+00:39:36,624 --> 00:39:37,959
+I hope some of
+that is helpful.
+
+552
+00:39:38,084 --> 00:39:39,711
+You'll get an idea.
+
+553
+00:39:39,836 --> 00:39:42,255
+You're seeing about
+as much as I know,
+
+554
+00:39:42,380 --> 00:39:48,553
+which is model 1 is definitely
+doable and very significant.
+
+555
+00:39:48,678 --> 00:39:53,349
+And Vandermonde matrices
+and so on are truly important.
+
+556
+00:39:53,474 --> 00:39:55,893
+And their instability
+is a big issue.
+
+557
+00:39:58,521 --> 00:40:06,237
+But then moving toward weights
+and training data and test data
+
+558
+00:40:06,362 --> 00:40:08,156
+is where we
+want to go.
+
+559
+00:40:08,281 --> 00:40:08,740
+Good.
+
+560
+00:40:08,865 --> 00:40:10,033
+OK.
+
+561
+00:40:10,158 --> 00:40:11,409
+So do I have
+some time?
+
+562
+00:40:11,534 --> 00:40:16,873
+I do just to speak about
+mean and variance,
+
+563
+00:40:16,998 --> 00:40:21,336
+the two golden
+words of statistics--
+
+564
+00:40:21,461 --> 00:40:24,922
+and covariance, the
+matrix, the intersection
+
+565
+00:40:25,048 --> 00:40:31,387
+of linear algebra with statistics,
+and then some famous inequality.
+
+566
+00:40:31,512 --> 00:40:37,518
+So I'll continue with this on
+Friday and post some other material.
+
+567
+00:40:37,644 --> 00:40:40,480
+So that it's coming from
+a later section of notes.
+
+568
+00:40:40,605 --> 00:40:47,612
+OK, can I just so I either
+have probabilities P1 up to Pn
+
+569
+00:40:51,741 --> 00:40:56,663
+adding to 1, or I have
+our continuous distribution
+
+570
+00:40:56,788 --> 00:41:01,709
+of probabilities, maybe
+from all x's from minus infinity
+
+571
+00:41:01,834 --> 00:41:04,837
+to infinity,
+again, giving 1.
+
+572
+00:41:04,962 --> 00:41:06,881
+Let me work with
+the discrete example.
+
+573
+00:41:07,006 --> 00:41:09,884
+That's where
+people naturally start.
+
+574
+00:41:10,009 --> 00:41:14,389
+So what is
+the mean?
+
+575
+00:41:14,514 --> 00:41:21,521
+So I've n possible outcomes
 with those probabilities.
 
-4636
-00:41:25,920 --> 00:41:30,670
-And I can ask you
-about the sample mean.
+576
+00:41:25,400 --> 00:41:32,407
+And I can ask you about the sample mean
+or I can ask you about the expected mean.
 
-4645
-00:41:35,470 --> 00:41:42,220
-Or I can ask you about
-the expected mean. OK.
+577
+00:41:45,211 --> 00:41:47,672
+So the sample means,
+we've done an experiment.
 
-4655
-00:41:45,380 --> 00:41:50,260
-So the sample means we've done an
-experiment. We've got some output. The
+578
+00:41:47,797 --> 00:41:49,882
+We've got
+some output.
 
-4668
-00:41:50,260 --> 00:41:58,480
-expected mean means we know probabilities,
-but we haven't used them yet. So this uses
+579
+00:41:50,007 --> 00:41:51,718
+The expected mean
+means we know
 
-4683
-00:41:58,480 --> 00:42:06,070
-actual output. And the sample
-mean is simply, shall I just say,
+580
+00:41:51,843 --> 00:41:54,387
+probabilities, but we
+haven't used them yet.
 
-4695
-00:42:09,440 --> 00:42:19,240
-m for mean? Well, these two are importantly
-different. One is something where you've
+581
+00:41:57,390 --> 00:42:01,018
+So this uses
+actual output.
 
-4709
-00:42:19,240 --> 00:42:25,000
-done the experiment. And this is before
-you do the experiment. And the letters get
+582
+00:42:01,144 --> 00:42:04,355
+And the sample
+mean is simply--
 
-4724
-00:42:25,000 --> 00:42:27,340
-maybe mu. I'll change to mu.
+583
+00:42:04,480 --> 00:42:11,487
+shall I just say, m for mean-- well,
+these two are importantly different.
 
-4730
-00:42:29,780 --> 00:42:36,760
-I don't want to use s because s gets
-used with variance. OK. So it's just the
+584
+00:42:15,950 --> 00:42:19,996
+One is something where
+you've done the experiment.
 
-4747
-00:42:36,760 --> 00:42:39,640
-average. Average
-output from the sample.
+585
+00:42:20,121 --> 00:42:23,166
+And this is before
+you do the experiment.
 
-4753
-00:42:43,580 --> 00:42:52,420
-So like I flipped a coin a million times,
-and the output was 0 or 1. So I got a
+586
+00:42:23,291 --> 00:42:27,170
+And the letters get-- maybe
+mu, I'll change it to mu.
 
-4773
-00:42:52,420 --> 00:42:59,100
-million 1s and 0s. And I take the average.
-And I'm expecting a number like half a
+587
+00:42:29,756 --> 00:42:34,343
+I don't want to use S because
+S gets used with variance.
 
-4790
-00:42:59,170 --> 00:43:06,020
-million because I'm thinking of a fair
-coin. And the law of large numbers would
+588
+00:42:34,469 --> 00:42:39,515
+So it's just the average,
+average output from the sample.
 
-4805
-00:43:06,020 --> 00:43:16,660
-say that this sample mean does approach
-1 half. With probability 1 as the number of
+589
+00:42:44,771 --> 00:42:47,940
+Like I've flipped a
+coin a million times.
 
-4821
-00:43:16,680 --> 00:43:22,620
-samples gets larger. So sample mean is
-straightforward. The expected mean means
+590
+00:42:48,065 --> 00:42:51,486
+And the output
+was 0 or 1.
 
-4833
-00:43:22,620 --> 00:43:27,160
-we, these are actual
+591
+00:42:51,611 --> 00:42:55,072
+So I got a
+million 1s and 0s.
+
+592
+00:42:55,198 --> 00:42:59,994
+And I take the average, and I'm
+expecting a number like half a million.
+
+593
+00:43:00,119 --> 00:43:03,498
+Of course, I'm
+thinking of a fair coin.
+
+594
+00:43:03,623 --> 00:43:05,792
+And the law of
+large numbers would
+
+595
+00:43:05,917 --> 00:43:12,924
+say that this sample mean does
+approach 1/2 with probability 1
+
+596
+00:43:15,426 --> 00:43:17,929
+as the number of
+samples gets larger.
+
+597
+00:43:18,054 --> 00:43:21,098
+So sample mean
+is straightforward.
+
+598
+00:43:21,224 --> 00:43:22,934
+The expected
+mean means--
+
+599
+00:43:23,059 --> 00:43:27,188
+these are actual
 sample outputs.
 
-4839
-00:43:32,680 --> 00:43:39,660
-They happened. Whereas the expected
-mean is just the, and I'll use m for that.
+600
+00:43:32,527 --> 00:43:37,949
+They happened, whereas
+the expected mean is just the--
 
-4854
-00:43:41,840 --> 00:43:47,940
-The probability of the first output times
-that output plus the probability of the
+601
+00:43:38,074 --> 00:43:39,992
+and I'll use
+m for that--
 
-4868
-00:43:47,940 --> 00:43:59,160
-second output times that output plus plus
-pn xn. OK. So it's the, that will approach
+602
+00:43:40,117 --> 00:43:46,290
+it's the probability of the
+first output times that output
 
-4884
-00:43:59,220 --> 00:44:07,540
-that with probability 1 as this number,
-capital N. Notice the difference. Capital N
+603
+00:43:46,415 --> 00:43:52,380
+plus the probability of the second
+output times that output plus, plus Pn xn.
 
-4898
-00:44:07,720 --> 00:44:15,680
-here is the number of samples, the number
-of trials. And it gets big. We keep doing
+604
+00:43:56,676 --> 00:44:03,683
+So that will approach that
+with probability 1 as this number
 
-4915
-00:44:15,680 --> 00:44:20,400
-things more and more. This is just,
-this little n is the number of possible
+605
+00:44:05,142 --> 00:44:06,644
+capital N-- notice
+the difference.
 
-4930
-00:44:20,400 --> 00:44:25,760
-different outputs with their probabilities.
-And there you see it. And of course, in
+606
+00:44:06,769 --> 00:44:12,191
+Capital N here is the number
+of samples, the number of trials.
 
-4944
-00:44:25,760 --> 00:44:30,480
-the continuous case, we would
-take the integral of x, p of x dx.
+607
+00:44:12,316 --> 00:44:14,527
+And it gets big.
 
-4958
-00:44:33,790 --> 00:44:41,560
-So let me just, by analogy, you should know
-what the continuous version is and what
+608
+00:44:14,652 --> 00:44:17,572
+We keep doing
+things more and more.
 
-4974
-00:44:42,200 --> 00:44:50,900
-the discrete version is. That's the mean.
-OK. Now for variance. Sample variance.
+609
+00:44:17,697 --> 00:44:20,241
+This little n is the
+number of possible
 
-4987
-00:44:55,940 --> 00:45:03,060
-And shall I say expected variance? I don't
-know. Just variance is what people would
+610
+00:44:20,366 --> 00:44:23,035
+different outputs
+with their probabilities.
 
-5002
-00:45:03,180 --> 00:45:03,480
-usually say.
+611
+00:44:23,160 --> 00:44:24,787
+And there
+you see it.
 
-5004
-00:45:05,640 --> 00:45:10,500
-I don't know if I've remembered the right
-word there. Sample variance. It's a, what
+612
+00:44:24,912 --> 00:44:30,376
+And, of course, in the continuous case,
+we would take the interval of x p of x dx.
 
-5019
-00:45:10,500 --> 00:45:22,480
-is that? I included this topic in the
-linear algebra book. Anyway, yeah. OK. So
+613
+00:44:34,463 --> 00:44:38,926
+So let me just, by analogy,
+that you should know what the
 
-5034
-00:45:22,520 --> 00:45:23,780
-what's the sample variance?
+614
+00:44:39,051 --> 00:44:43,306
+continuous version is and
+what the discrete version is.
 
-5038
-00:45:28,240 --> 00:45:38,620
-So I guess I'm, whew. Yeah. So what is the
-sample variance? What's the variance about,
+615
+00:44:43,431 --> 00:44:44,891
+OK, that's
+the mean.
 
-5054
-00:45:39,020 --> 00:45:46,480
-anyway? What's the key point of variance?
-It's the distance from the mean. So it'll
+616
+00:44:47,768 --> 00:44:49,729
+Now, for variance.
 
-5069
-00:45:46,480 --> 00:45:50,740
-be, this will be a distance from the sample
-mean. And this will be a distance from the
+617
+00:44:49,854 --> 00:44:56,861
+Sample variance-- and,
+shall I say, expected variance?
 
-5087
-00:45:50,900 --> 00:45:51,620
-expected mean.
+618
+00:45:00,114 --> 00:45:00,823
+I don't know.
 
-5089
-00:45:54,840 --> 00:46:02,320
-So not distance from 0, but distance from
-mu and m, from the center of the thing. OK.
+619
+00:45:00,948 --> 00:45:05,328
+Just variance is what
+people would usually say.
 
-5107
-00:46:02,420 --> 00:46:09,620
-So the sample variance. So again, we have
-n samples. But for some wonderful reason in
+620
+00:45:05,453 --> 00:45:10,583
+I don't know if I've remembered
+the right word there, sample variance.
 
-5123
-00:46:09,620 --> 00:46:17,760
-statistics, you divide by n minus 1 this
-time. And the reason has to do with the
+621
+00:45:10,708 --> 00:45:17,673
+Is that-- I included this
+topic in linear algebra book.
 
-5140
-00:46:17,760 --> 00:46:26,940
-fact that you used 1. This will involve
-the mean. So this would be the first output
+622
+00:45:19,759 --> 00:45:21,177
+Anyway, yeah.
 
-5157
-00:46:27,000 --> 00:46:35,600
+623
+00:45:21,302 --> 00:45:21,844
+OK.
+
+624
+00:45:21,969 --> 00:45:23,554
+So what's the
+sample variance?
+
+625
+00:45:28,017 --> 00:45:32,813
+So I guess I'm--
+
+626
+00:45:32,939 --> 00:45:37,693
+hm-- yeah, so what
+is the sample variance?
+
+627
+00:45:37,818 --> 00:45:39,278
+What's the variance
+about anyway?
+
+628
+00:45:39,403 --> 00:45:42,865
+What's the key
+point of variance?
+
+629
+00:45:42,990 --> 00:45:46,077
+It's the distance
+from the mean.
+
+630
+00:45:46,202 --> 00:45:48,913
+So this will be a distance
+from the sample mean,
+
+631
+00:45:49,038 --> 00:45:51,499
+and this will be a distance
+from the expected mean.
+
+632
+00:45:54,585 --> 00:45:59,131
+So not distance from zero,
+but distance from mu and m,
+
+633
+00:45:59,256 --> 00:46:02,134
+from the center
+of the thing.
+
+634
+00:46:02,259 --> 00:46:04,220
+So the sample
+variance--
+
+635
+00:46:04,345 --> 00:46:06,681
+so, again, we
+have n samples.
+
+636
+00:46:06,806 --> 00:46:11,185
+But for some wonderful
+reason in statistics
+
+637
+00:46:11,310 --> 00:46:14,689
+you divide by n
+minus 1 this time.
+
+638
+00:46:14,814 --> 00:46:19,360
+And the reason has to do
+with the fact that you used one--
+
+639
+00:46:19,485 --> 00:46:21,404
+this will involve
+the mean.
+
+640
+00:46:21,529 --> 00:46:26,742
+So this would
+be the first output
+
+641
+00:46:26,867 --> 00:46:33,833
 minus mu squared up to the
-nth output minus mu squared.
+n-th output minus mu squared.
 
-5168
-00:46:37,840 --> 00:46:44,760
-So it's the average distance from mu,
-average squared distance from mu, but with
+642
+00:46:37,753 --> 00:46:41,382
+So it's the average
+distance from mu--
 
-5182
-00:46:44,820 --> 00:46:50,240
-this little twist that, of course, when
-n is large, it's not a very significant
+643
+00:46:41,507 --> 00:46:44,010
+average squared
+distance from mu--
 
-5197
-00:46:50,240 --> 00:46:54,080
-difference between n and n
-minus 1. I think that's about right.
+644
+00:46:44,135 --> 00:46:48,347
+but with this little twist that,
+of course, when n is large,
 
-5209
-00:46:56,180 --> 00:47:01,680
-All this is that I'm just doing one
-experiment over and over. Covariance,
+645
+00:46:48,472 --> 00:46:52,476
+it's not a very significant
+difference between n and n minus 1.
 
-5222
-00:47:03,780 --> 00:47:09,780
-which is the deeper idea. The deeper idea
-is where linear algebra comes in. I have a
+646
+00:46:52,601 --> 00:46:56,063
+I Think that's
+about right.
 
-5239
-00:47:09,780 --> 00:47:15,400
-matrix. Because why? Because I'm doing
-several, multiple experiments at the same
+647
+00:46:56,188 --> 00:47:00,818
+All this is that I'm just doing
+one experiment over and over.
 
-5251
-00:47:15,400 --> 00:47:26,480
-time. I'm flipping two coins. I'm flipping
-15 coins. I'm doing other things. So that
+648
+00:47:00,943 --> 00:47:07,950
+Covariance, which is the deeper
+idea, is where linear algebra comes in.
 
-5266
-00:47:26,480 --> 00:47:32,920
-will be covariances, when I'm doing several
-experiments at once. That will involve
+649
+00:47:09,201 --> 00:47:11,537
+I have a matrix
+because why?
 
-5279
-00:47:32,920 --> 00:47:34,340
+650
+00:47:11,662 --> 00:47:17,334
+Because I'm doing multiple
+experiments at the same time.
+
+651
+00:47:17,460 --> 00:47:20,046
+I'm flipping
+two coins.
+
+652
+00:47:20,171 --> 00:47:22,131
+I'm flipping
+15 coins.
+
+653
+00:47:22,256 --> 00:47:25,843
+I'm doing
+other things.
+
+654
+00:47:25,968 --> 00:47:31,849
+So that will be covariances when
+I'm doing several experiments at once.
+
+655
+00:47:31,974 --> 00:47:35,561
+That will involve
 matrices of that size.
 
-5283
-00:47:36,900 --> 00:47:43,760
-That's the variance. I should have given
-you the usual notation, the expected value
+656
+00:47:35,686 --> 00:47:38,814
+So what's
+the variance?
 
-5297
-00:47:43,760 --> 00:47:53,760
-of x. That's what's the mean. And here I'm
-looking at the expected value of what? So
+657
+00:47:38,939 --> 00:47:42,234
+I should have given
+you the usual notation.
 
-5314
-00:47:54,320 --> 00:48:00,520
-when I'm computing a variance using
-probabilities, so I'm using expectations,
+658
+00:47:42,359 --> 00:47:47,573
+The expected value of
+x, that's what's the mean.
 
-5325
-00:48:01,460 --> 00:48:09,960
-not trial runs. Expectations means use the
-probabilities. And what is the expectation
+659
+00:47:47,698 --> 00:47:53,162
+And here, I'm looking at
+the expected value of what?
 
-5338
-00:48:09,960 --> 00:48:16,750
-of the distance from x
-to the mean squared?
+660
+00:47:53,287 --> 00:47:58,751
+So when I'm computing a
+variance, using probabilities--
 
-5347
-00:48:19,660 --> 00:48:28,420
-And that is, when I'm doing an expectation
-for a discrete set, I think of the
+661
+00:47:58,876 --> 00:48:04,381
+so I'm using expectations,
+not trial runs--
 
-5363
-00:48:28,420 --> 00:48:32,880
-probability, the first probability,
-that goes with an output x1
+662
+00:48:04,507 --> 00:48:07,760
+expectations means
+use the probabilities.
 
-5373
-00:48:35,660 --> 00:48:43,440
-and a second probability that goes with an
-output x2. And each time, I subtract from
+663
+00:48:07,885 --> 00:48:14,892
+And it's the expectation of the
+distance from x to the mean squared.
 
-5389
-00:48:43,440 --> 00:48:50,900
-the mean and square. So that's the variance
-that everybody calls sigma squared.
+664
+00:48:19,980 --> 00:48:27,404
+And that is when I'm doing is
+an expectation for a discrete set,
 
-5402
-00:48:54,520 --> 00:49:05,440
-Now, two minutes left is enough to say two.
-A few more words about covariance. Oh, to
+665
+00:48:27,530 --> 00:48:30,574
+I think of the probability,
+the first probability,
 
-5419
-00:49:05,440 --> 00:49:10,540
-get to covariance, I really have to speak
-about joint probabilities. That's a key
+666
+00:48:30,699 --> 00:48:37,706
+that goes with an output x1 and a second
+probability that goes with an output x2.
 
-5433
-00:49:10,540 --> 00:49:15,700
-idea, joint probabilities. So I'm
-doing two experiments at once.
+667
+00:48:41,001 --> 00:48:48,092
+And each time I subtract
+from the mean and square.
 
-5443
-00:49:18,660 --> 00:49:29,580
-So each one has its own probabilities. But
-together, I have to ask, so here are two
+668
+00:48:48,217 --> 00:48:51,095
+So that's the variance that
+everybody calls sigma squared.
 
-5460
-00:49:29,580 --> 00:49:36,440
-easy cases. Suppose I'm flipping two coins.
-So I might get heads, heads. I may get
+669
+00:48:54,598 --> 00:49:01,605
+Now, two minutes left is enough to
+say a few more words about covariance.
 
-5476
-00:49:36,440 --> 00:49:41,320
-heads, tails, tails, heads, or tails,
-tails. Four possibilities, four possible
+670
+00:49:04,650 --> 00:49:09,321
+Oh, to get to covariance, I really
+have to speak about joint probabilities.
 
-5487
-00:49:41,320 --> 00:49:48,760
-outputs there, four possible pairs. And if
-you're flipping one coin and I'm flipping
+671
+00:49:09,446 --> 00:49:11,365
+That's a key idea--
 
-5501
-00:49:48,760 --> 00:49:55,000
-another one, those are independent results.
-Those are independent results. There won't
+672
+00:49:11,490 --> 00:49:13,033
+joint
+probabilities.
 
-5513
-00:49:55,000 --> 00:50:04,120
-be a covariance where some, where by
-knowing what my flip was, I would know more
+673
+00:49:13,159 --> 00:49:15,327
+So I'm doing two
+experiments at once.
 
-5529
-00:50:04,120 --> 00:50:05,220
-about your flip.
+674
+00:49:18,455 --> 00:49:22,585
+So each one has
+its own probabilities.
 
-5532
-00:50:07,560 --> 00:50:11,960
+675
+00:49:22,710 --> 00:49:27,631
+But together,
+I have to ask--
+
+676
+00:49:27,756 --> 00:49:30,634
+so here are
+two easy cases.
+
+677
+00:49:30,759 --> 00:49:33,888
+Suppose I'm
+flipping two coins.
+
+678
+00:49:34,013 --> 00:49:35,639
+So that I might
+get heads heads.
+
+679
+00:49:35,764 --> 00:49:40,311
+I may get heads tails, tails
+heads, or tails tails, four possibility,
+
+680
+00:49:40,436 --> 00:49:44,773
+four possible outputs
+there, four possible pairs.
+
+681
+00:49:44,899 --> 00:49:49,403
+And if you're flipping one coin
+and I'm flipping another one,
+
+682
+00:49:49,528 --> 00:49:52,114
+those are
+independent results.
+
+683
+00:49:52,239 --> 00:49:54,366
+Those are
+independent results.
+
+684
+00:49:54,491 --> 00:49:59,788
+There won't be a covariance
+where by knowing what
+
+685
+00:49:59,914 --> 00:50:04,960
+my flip was I would
+know more about your flip.
+
+686
+00:50:07,421 --> 00:50:12,009
 But now, the other possibility
 would be to glue the coins together.
 
-5544
-00:50:14,780 --> 00:50:23,180
-Now, if I do a flip, they always come up,
-heads and heads or tails and tails. So the
+687
+00:50:14,803 --> 00:50:22,603
+Now, if I do a flip, they always come
+up heads and heads or tails and tails.
 
-5563
-00:50:23,180 --> 00:50:30,180
-heads, tails combination is not possible.
-In fact, one output is totally dependent on
+688
+00:50:22,728 --> 00:50:26,106
+So the heads tails
+combination is not possible.
 
-5577
-00:50:30,180 --> 00:50:35,520
-the other output. So that's the other
-extreme. We have independent outputs with
+689
+00:50:26,232 --> 00:50:30,861
+In fact, one output is totally
+dependent on the other outputs.
 
-5590
-00:50:35,560 --> 00:50:42,440
-covariance 0. And we have totally dependent
-outputs when the things are just glued
+690
+00:50:30,986 --> 00:50:32,655
+So that's the
+other extreme.
 
-5604
-00:50:42,440 --> 00:50:48,900
-together, when one result tells us what the
-other result is. Then that situation where
+691
+00:50:32,780 --> 00:50:36,825
+We have independent
+outputs with covariance 0,
 
-5619
-00:50:48,900 --> 00:50:56,460
-the covariance is a maximum. Couldn't
-be bigger than that. If you were polling a
+692
+00:50:36,951 --> 00:50:40,788
+and we have totally
+dependent outputs
 
-5634
-00:50:56,460 --> 00:51:08,550
-family, say political polling, well, there
-would be some covariance expected there.
+693
+00:50:40,913 --> 00:50:44,500
+when the things are just glued
+together, when one result tells
 
-5646
-00:51:09,820 --> 00:51:16,420
-The two or three or five people living in
-the same house wouldn't be independent,
+694
+00:50:44,625 --> 00:50:46,835
+us what the other
+result is, then
 
-5661
-00:51:17,160 --> 00:51:23,340
-entirely independent. But they, nor would
-they always say all five give the same
+695
+00:50:46,961 --> 00:50:51,215
+that's a situation where
+the covariance is a maximum.
 
-5675
-00:51:23,340 --> 00:51:35,260
-answer. So the covariance matrix would be,
-have some off diagonal, but it would still
+696
+00:50:51,340 --> 00:50:53,175
+It couldn't be
+bigger than that.
 
-5690
-00:51:35,260 --> 00:51:40,380
-be not invertible. And actually, what I
-want to tell you about next time at the
+697
+00:50:53,300 --> 00:50:58,222
+And say in polling, if
+you were polling a family,
 
-5706
-00:51:40,580 --> 00:51:46,020
-start is that covariance matrix, which I
-have to define for you, will be symmetric
+698
+00:50:58,347 --> 00:51:05,354
+say political polling, well, there would
+be some covariance expected there.
 
-5721
-00:51:46,020 --> 00:51:52,760
-positive definite. Or semi -definite.
-What's the semi -definite case? Of course,
+699
+00:51:10,109 --> 00:51:17,074
+The two or three or five people that
+are living in the same house wouldn't be
 
-5733
-00:51:52,760 --> 00:52:00,760
-that's the case where the coins are glued
-together. OK, thanks. So you know what's
+700
+00:51:17,199 --> 00:51:24,248
+independent, entirely independent, but
+nor would all five give the same answer.
 
-5748
-00:52:00,760 --> 00:52:08,100
-coming Friday. I know that holiday is also
-coming Friday. And you'll make a good plan.
+701
+00:51:24,373 --> 00:51:31,547
+So their covariance matrix
+would have some off diagonal,
 
-5764
-00:52:08,220 --> 00:52:12,100
-And I'll move on
-after the break. Good.
+702
+00:51:31,672 --> 00:51:36,844
+but it would
+still be invertible.
+
+703
+00:51:36,969 --> 00:51:39,888
+And actually, what I wanted
+to tell you about next time
+
+704
+00:51:40,014 --> 00:51:42,766
+at the start is that
+covariance matrix, which
+
+705
+00:51:42,891 --> 00:51:46,562
+I have to define for
+you, will be symmetric
+
+706
+00:51:46,687 --> 00:51:49,565
+positive definite,
+or semidefinite.
+
+707
+00:51:49,690 --> 00:51:52,067
+What's the
+semidefinite case?
+
+708
+00:51:52,192 --> 00:51:57,489
+Of course, that's the case where
+the coins are glued together.
+
+709
+00:51:57,614 --> 00:51:59,700
+OK, thanks.
+
+710
+00:51:59,825 --> 00:52:01,368
+So you know what's
+coming Friday.
+
+711
+00:52:01,493 --> 00:52:04,330
+I know that holiday
+is also coming Friday.
+
+712
+00:52:04,455 --> 00:52:11,712
+And just you'll make a good plan,
+and I'll move on after the break.
+
+713
+00:52:11,837 --> 00:52:13,380
+Good.
 

@@ -1,0 +1,3330 @@
+﻿1
+00:00:01,543 --> 00:00:05,172
+The following content is provided
+under a Creative Commons license.
+
+2
+00:00:05,297 --> 00:00:07,382
+Your support will help
+MIT OpenCourseWare
+
+3
+00:00:07,507 --> 00:00:11,470
+continue to offer high quality
+educational resources for free.
+
+4
+00:00:11,595 --> 00:00:14,056
+To make a donation or
+to view additional materials
+
+5
+00:00:14,181 --> 00:00:19,019
+from hundreds of MIT courses, visit
+MIT OpenCourseWare at ocw.mit.edu.
+
+6
+00:00:23,273 --> 00:00:26,109
+GILBERT STRANG: Well,
+so three things to mention.
+
+7
+00:00:26,235 --> 00:00:33,408
+One was you remember last
+time I made a list of six or seven
+
+8
+00:00:33,533 --> 00:00:39,706
+different situations where Ax equal
+b and problems that could arise?
+
+9
+00:00:39,831 --> 00:00:44,836
+The last one was when A was
+just way too big to fit into core.
+
+10
+00:00:44,962 --> 00:00:48,090
+But in the middle
+were other methods.
+
+11
+00:00:48,215 --> 00:00:51,885
+So other issues,
+like the columns
+
+12
+00:00:52,010 --> 00:00:58,767
+being nearly dependent when
+Gram-Schmidt will come up.
+
+13
+00:00:58,892 --> 00:01:03,188
+First, I want to say that I know
+there are typos in the two pages.
+
+14
+00:01:03,313 --> 00:01:09,987
+I thought you might just like to see the
+very first draft of two pages of the book.
+
+15
+00:01:12,906 --> 00:01:16,910
+People sometimes ask me, how
+long does the book take to write?
+
+16
+00:01:17,035 --> 00:01:22,791
+So I started when
+18.065 started a year ago.
+
+17
+00:01:22,916 --> 00:01:27,671
+So I'm into the second year,
+and it usually takes two years.
+
+18
+00:01:27,796 --> 00:01:32,342
+And the system is
+I write by hand so.
+
+19
+00:01:32,467 --> 00:01:37,889
+I wrote those opening pages
+that you saw, two pages, by hand.
+
+20
+00:01:38,015 --> 00:01:41,101
+Then I scan them
+to Mumbai, where
+
+21
+00:01:41,226 --> 00:01:46,023
+my best friend in the
+world types them with typos.
+
+22
+00:01:46,148 --> 00:01:52,321
+No problem, because I'm going to make so
+many changes that a few typos are nothing.
+
+23
+00:01:52,446 --> 00:01:57,242
+Anyway, so he scans
+them back to me typed.
+
+24
+00:01:57,367 --> 00:02:00,162
+And then I start
+making changes.
+
+25
+00:02:00,287 --> 00:02:03,332
+If I'm lucky I'd have the
+chance to talk about it in here.
+
+26
+00:02:03,457 --> 00:02:05,917
+Then I realize
+better things to do.
+
+27
+00:02:06,043 --> 00:02:10,213
+Then I scan back to him and back to
+me and back to him and back to me.
+
+28
+00:02:10,339 --> 00:02:15,427
+So that's where the
+two years disappear.
+
+29
+00:02:15,552 --> 00:02:21,183
+Anyway, I'm quite happy with those
+two pages, until I start improving them.
+
+30
+00:02:21,308 --> 00:02:27,022
+And one other topic from
+the past that came out in class.
+
+31
+00:02:27,147 --> 00:02:30,275
+It wasn't in
+the notes yet.
+
+32
+00:02:30,400 --> 00:02:37,115
+Do you remember the day that
+we minimized different norms?
+
+33
+00:02:37,240 --> 00:02:44,247
+L1 or L2 or max, L infinity
+norm with the condition
+
+34
+00:02:45,457 --> 00:02:50,879
+of solving with a constraint
+that this equation was satisfied.
+
+35
+00:02:51,004 --> 00:02:54,132
+I'm in 2D to be able
+to draw a picture.
+
+36
+00:02:54,257 --> 00:02:56,385
+And the constraint
+is one line.
+
+37
+00:02:56,510 --> 00:02:59,471
+And that's about
+what the line looks like.
+
+38
+00:02:59,596 --> 00:03:04,351
+So I'm going to
+draw here again--
+
+39
+00:03:04,476 --> 00:03:11,483
+what I'm doing is putting some numbers in
+to that insight I drew about a week ago.
+
+40
+00:03:16,238 --> 00:03:16,988
+Do you
+remember that?
+
+41
+00:03:17,114 --> 00:03:22,911
+Because I thought that really
+illustrates how L1 and L2 and L
+
+42
+00:03:23,036 --> 00:03:24,162
+infinity are
+different.
+
+43
+00:03:24,287 --> 00:03:27,499
+Let me draw
+the L2 one here.
+
+44
+00:03:27,624 --> 00:03:30,460
+So where's the
+point on this line--
+
+45
+00:03:30,585 --> 00:03:33,922
+so x has to
+lie on this line.
+
+46
+00:03:34,047 --> 00:03:37,634
+And where is the point
+that has the smallest
+
+47
+00:03:37,759 --> 00:03:41,721
+sum of squares norm,
+standard L2 norm?
+
+48
+00:03:41,847 --> 00:03:44,182
+So geometrically
+where is that point?
+
+49
+00:03:44,307 --> 00:03:51,273
+Well, what does the set of
+points with norm 1 look like for L2?
+
+50
+00:03:52,441 --> 00:03:54,151
+It's a
+circle, right.
+
+51
+00:03:54,276 --> 00:04:00,157
+So we just blow that circle up or shrink
+it down until it touches this thing.
+
+52
+00:04:00,282 --> 00:04:07,122
+And where it touches, it'll touch
+where the radius is perpendicular.
+
+53
+00:04:07,247 --> 00:04:14,254
+So there's our best point
+in L2, because if we picked
+
+54
+00:04:16,339 --> 00:04:22,721
+another point, the norm would have
+to be bigger to go through that point.
+
+55
+00:04:22,846 --> 00:04:24,848
+So that's clearly
+the first one.
+
+56
+00:04:24,973 --> 00:04:26,933
+And actually, we
+can probably see
+
+57
+00:04:27,058 --> 00:04:31,813
+what it is, because if we
+know those are perpendicular,
+
+58
+00:04:31,938 --> 00:04:33,857
+I know the slope
+of this line. so I
+
+59
+00:04:33,982 --> 00:04:39,613
+think that the slope of this
+line is something like 3/4,
+
+60
+00:04:39,738 --> 00:04:44,326
+probably coming from
+there, or maybe 4/3.
+
+61
+00:04:47,704 --> 00:04:48,788
+We'll figure
+it out.
+
+62
+00:04:48,914 --> 00:04:49,748
+I think it's 4/3.
+
+63
+00:04:52,125 --> 00:04:53,710
+I'll find
+that point.
+
+64
+00:04:53,835 --> 00:04:57,506
+Then the most interesting
+one was the L1 norm,
+
+65
+00:04:57,631 --> 00:05:02,511
+because what was the
+shape of the unit ball for L1?
+
+66
+00:05:02,636 --> 00:05:03,386
+AUDIENCE:
+A diamond.
+
+67
+00:05:03,512 --> 00:05:04,763
+GILBERT STRANG:
+A diamond, right.
+
+68
+00:05:04,888 --> 00:05:05,472
+A diamond.
+
+69
+00:05:05,597 --> 00:05:10,352
+So the diamond that first
+touches the line is here.
+
+70
+00:05:12,979 --> 00:05:15,232
+That's the
+winning point.
+
+71
+00:05:15,357 --> 00:05:21,863
+And if the line is 3x1 plus 4x2 equal
+1, then I know that that point is--
+
+72
+00:05:21,988 --> 00:05:27,410
+x1 will be 0 and
+x2 will be 1/4.
+
+73
+00:05:27,536 --> 00:05:29,329
+So that's the
+winning point in L1.
+
+74
+00:05:32,457 --> 00:05:39,464
+And I think I calculated this right that
+the winning point in L2 I think will be--
+
+75
+00:05:41,424 --> 00:05:45,095
+let's see, this
+goes up to--
+
+76
+00:05:45,220 --> 00:05:47,055
+I'm moving
+down the line.
+
+77
+00:05:47,180 --> 00:05:53,270
+I think this would
+have 3/25, 4/25.
+
+78
+00:05:53,395 --> 00:05:55,355
+I won't stop
+to derive that.
+
+79
+00:05:55,480 --> 00:05:59,609
+But at least-- yeah, the
+slope is looking like 4/3.
+
+80
+00:05:59,734 --> 00:06:04,447
+It goes up 4
+when it crosses 3.
+
+81
+00:06:04,573 --> 00:06:06,992
+And the 4 and the
+3 came from there.
+
+82
+00:06:07,117 --> 00:06:11,913
+And, of course, you notice
+that I've scaled it to fit the line.
+
+83
+00:06:12,038 --> 00:06:19,045
+3 times 3/25 is 9/25
+plus 16/25, 25/25 is 1.
+
+84
+00:06:20,714 --> 00:06:23,174
+And finally, what
+about L infinity?
+
+85
+00:06:23,300 --> 00:06:24,426
+What was the
+picture there?
+
+86
+00:06:24,551 --> 00:06:30,932
+What's the unit ball look
+like in 2D for the max norm?
+
+87
+00:06:31,057 --> 00:06:31,433
+It's a--
+
+88
+00:06:31,558 --> 00:06:32,309
+AUDIENCE: Square.
+
+89
+00:06:32,434 --> 00:06:34,060
+GILBERT STRANG:
+Square, right.
+
+90
+00:06:34,185 --> 00:06:37,105
+So the square
+will hit there.
+
+91
+00:06:37,230 --> 00:06:40,483
+These two on
+the square are--
+
+92
+00:06:40,609 --> 00:06:45,238
+this is a 45 degree
+line now on that square.
+
+93
+00:06:45,363 --> 00:06:47,490
+It hits it at that
+sharp point.
+
+94
+00:06:47,616 --> 00:06:50,368
+And so the x1
+and x2 are equal.
+
+95
+00:06:50,493 --> 00:06:53,371
+And I think
+they're probably--
+
+96
+00:06:53,496 --> 00:06:59,252
+let's see, if they're equal,
+if we made them 1/7,
+
+97
+00:06:59,377 --> 00:07:02,756
+then I'd have 3/7
+plus 4/7 equals 7/7.
+
+98
+00:07:02,881 --> 00:07:06,259
+Yeah, I think we
+make some 1/7, 1/7.
+
+99
+00:07:09,220 --> 00:07:13,183
+So that would be
+the x infinity point.
+
+100
+00:07:13,308 --> 00:07:15,560
+3/7 plus
+4/7 give 1.
+
+101
+00:07:15,685 --> 00:07:18,855
+So why do I
+mention this?
+
+102
+00:07:18,980 --> 00:07:21,691
+First, because when I did
+it before I just drew pictures
+
+103
+00:07:21,816 --> 00:07:25,820
+without really
+solving the problem.
+
+104
+00:07:25,945 --> 00:07:30,075
+And secondly, because in
+thinking ahead about projects,
+
+105
+00:07:30,200 --> 00:07:35,330
+this is the kind of project that I
+would think is quite interesting.
+
+106
+00:07:35,455 --> 00:07:38,541
+Obviously, as
+this is p equal 1.
+
+107
+00:07:38,667 --> 00:07:40,669
+This is p equal 2.
+
+108
+00:07:40,794 --> 00:07:42,295
+This is p
+equal infinity.
+
+109
+00:07:42,420 --> 00:07:45,924
+And I guess it's pretty
+clear from the pictures
+
+110
+00:07:46,049 --> 00:07:50,637
+that as p increases,
+this point starts up here.
+
+111
+00:07:50,762 --> 00:07:54,557
+And moves down the
+line and ends up here.
+
+112
+00:07:54,683 --> 00:08:01,064
+And I've no idea like what the solution
+is for a different p and how it moves.
+
+113
+00:08:01,189 --> 00:08:08,196
+And to make it more of a
+project, what happens in 3D?
+
+114
+00:08:09,948 --> 00:08:11,116
+What happens in 3D?
+
+115
+00:08:11,241 --> 00:08:16,913
+In 3D, if I have one equation
+in 3D, then I have a plane.
+
+116
+00:08:17,038 --> 00:08:21,501
+And this would become
+a diamond, a 3D diamond.
+
+117
+00:08:21,626 --> 00:08:23,420
+This would be
+a 3D sphere.
+
+118
+00:08:23,545 --> 00:08:25,922
+This would
+be a 3D cube.
+
+119
+00:08:26,047 --> 00:08:29,968
+They would expand
+to hit that plane.
+
+120
+00:08:30,093 --> 00:08:35,056
+And I don't know how many
+zeros you get in that case.
+
+121
+00:08:35,181 --> 00:08:38,184
+So that would be the
+case of one equation.
+
+122
+00:08:38,309 --> 00:08:45,525
+So there would be a plane that
+these diamond, sphere, and cube
+
+123
+00:08:45,650 --> 00:08:47,652
+expand until
+they hit it.
+
+124
+00:08:47,777 --> 00:08:51,448
+Or you could have two
+constraints, two equations.
+
+125
+00:08:51,573 --> 00:08:56,703
+So if we had two equations and three
+unknowns, that would be a line again.
+
+126
+00:08:56,828 --> 00:09:01,124
+But how many zeros would
+we get in these different cases?
+
+127
+00:09:01,249 --> 00:09:05,962
+How sparse is
+L1 going to be?
+
+128
+00:09:06,087 --> 00:09:08,465
+That's like a recapture
+of what we did.
+
+129
+00:09:11,301 --> 00:09:18,266
+It's nice occasionally to have
+pictures showing where the solution is.
+
+130
+00:09:20,393 --> 00:09:28,151
+Now, I'm coming to the topic of
+the day, which is Gram-Schmidt.
+
+131
+00:09:28,276 --> 00:09:34,532
+And so Gram-Schmidt,
+number one, is the
+
+132
+00:09:34,657 --> 00:09:41,456
+standard way that
+would be taught in 18.06.
+
+133
+00:09:41,581 --> 00:09:44,417
+So what's
+Gram-Schmidt about?
+
+134
+00:09:44,542 --> 00:09:49,130
+I'll just put down here
+general facts of Gram-Schmidt.
+
+135
+00:09:49,255 --> 00:09:53,760
+We start with a matrix
+A. It's got n columns.
+
+136
+00:09:58,765 --> 00:10:00,767
+But they're
+not orthogonal.
+
+137
+00:10:00,892 --> 00:10:04,437
+And, in fact, they may
+be badly conditioned.
+
+138
+00:10:04,562 --> 00:10:08,191
+Columns might be nearly
+dependent on the others.
+
+139
+00:10:08,316 --> 00:10:10,902
+I'm going to assume the
+columns are independent,
+
+140
+00:10:11,027 --> 00:10:13,530
+but they might be
+barely independent.
+
+141
+00:10:17,325 --> 00:10:22,330
+So those lines then would be sort
+of like pointing very nearly parallel.
+
+142
+00:10:22,455 --> 00:10:25,250
+But Gram-Schmidt
+opens up the picture
+
+143
+00:10:25,375 --> 00:10:32,382
+to get a matrix Q, an orthogonal
+matrix with columns Q1 to Qn,
+
+144
+00:10:33,842 --> 00:10:35,927
+which our
+ortho-normal.
+
+145
+00:10:36,052 --> 00:10:40,431
+So it gets a
+perfect basis of Qs.
+
+146
+00:10:40,557 --> 00:10:44,519
+And so that's what
+Gram-Schmidt does.
+
+147
+00:10:44,644 --> 00:10:47,981
+And these are
+different ways to do it,
+
+148
+00:10:48,106 --> 00:10:51,776
+different ways to
+organize the computation.
+
+149
+00:10:51,901 --> 00:10:55,029
+I really only put
+the standard way in.
+
+150
+00:10:55,154 --> 00:10:57,156
+What is this
+mysterious R?
+
+151
+00:11:01,452 --> 00:11:07,417
+So the Qs are
+combinations of the As.
+
+152
+00:11:07,542 --> 00:11:11,713
+So there's some matrix to tell
+me what those combinations are.
+
+153
+00:11:11,838 --> 00:11:16,843
+Or if I go back go backwards
+and say, well, the As
+
+154
+00:11:16,968 --> 00:11:20,555
+are combinations of the Qs,
+that's what I'm about to do.
+
+155
+00:11:20,680 --> 00:11:27,770
+If I say each A is a combination
+of Qs, that means that my A matrix
+
+156
+00:11:27,896 --> 00:11:34,986
+is my Q matrix times some R matrix,
+which tells me the combinations.
+
+157
+00:11:35,111 --> 00:11:39,407
+When I multiply by R on the
+right, I'm taking combinations
+
+158
+00:11:39,532 --> 00:11:43,036
+of the columns of Q and
+getting the columns of A.
+
+159
+00:11:43,161 --> 00:11:48,166
+So just like LU, you go
+forward with the algorithm
+
+160
+00:11:48,291 --> 00:11:53,588
+to reach U. Here, we go forward
+where the algorithm to reach Q.
+
+161
+00:11:53,713 --> 00:11:59,886
+But then when we want to
+put it in one simple equation,
+
+162
+00:12:00,011 --> 00:12:03,181
+it turns out to be
+better to go backwards
+
+163
+00:12:03,306 --> 00:12:10,313
+and say how is the original A related
+to the final Q, there has to be some R.
+
+164
+00:12:12,023 --> 00:12:14,943
+OK, I always feel when I
+talk about Gram-Schmidt--
+
+165
+00:12:15,068 --> 00:12:17,946
+I usually end with
+that A equal QR.
+
+166
+00:12:18,071 --> 00:12:21,240
+And, of course, the Matlab
+command is exactly QR.
+
+167
+00:12:21,366 --> 00:12:28,331
+So in Matlab, the command
+would be QR of A, instead of LU of A.
+
+168
+00:12:30,833 --> 00:12:35,630
+So it would give you Q and R.
+That's what Matlab will output.
+
+169
+00:12:35,755 --> 00:12:41,386
+Now, as I say, Q is the
+saying we're constructing.
+
+170
+00:12:41,511 --> 00:12:48,851
+R is the combinations that
+we need to get what we want.
+
+171
+00:12:48,977 --> 00:12:53,606
+And so it comes at the
+end, what the heck was R.
+
+172
+00:12:53,731 --> 00:12:56,943
+But actually, R is
+really a simple idea.
+
+173
+00:12:57,068 --> 00:13:00,446
+So I want to show that at the
+beginning instead of the end.
+
+174
+00:13:00,571 --> 00:13:07,328
+OK, so I'm going to move
+Q over here, as Q inverse.
+
+175
+00:13:07,453 --> 00:13:10,164
+But what is
+Q inverse?
+
+176
+00:13:10,289 --> 00:13:11,457
+AUDIENCE:
+Q transpose.
+
+177
+00:13:11,582 --> 00:13:15,461
+GILBERT STRANG: Q transpose, right,
+because I've created an orthogonal matrix.
+
+178
+00:13:15,586 --> 00:13:21,259
+So this mysterious
+R is Q transpose A.
+
+179
+00:13:21,384 --> 00:13:28,391
+And let me just sort of make
+it grow out into matrices.
+
+180
+00:13:29,434 --> 00:13:34,480
+That has the Qs along the
+rows, Q transpose, of course.
+
+181
+00:13:34,605 --> 00:13:39,152
+Qn transpose,
+Q1 transpose.
+
+182
+00:13:39,277 --> 00:13:41,654
+I'm transposing
+the matrix above it.
+
+183
+00:13:41,779 --> 00:13:43,948
+So these columns
+become rows.
+
+184
+00:13:44,073 --> 00:13:46,534
+Times the
+As, A1 to An.
+
+185
+00:13:51,914 --> 00:13:56,669
+So what is a
+typical entry in R?
+
+186
+00:13:56,794 --> 00:14:00,631
+That's really why I want to say
+nothing mysterious about this.
+
+187
+00:14:00,757 --> 00:14:02,800
+You can see what
+you end up with.
+
+188
+00:14:02,925 --> 00:14:04,510
+It will be right in
+front of us here.
+
+189
+00:14:07,305 --> 00:14:14,145
+What is the entry in
+row i, column j of R?
+
+190
+00:14:14,270 --> 00:14:21,277
+OK, this says that all those entries
+in R are Qi transpose times Aj.
+
+191
+00:14:27,158 --> 00:14:29,619
+That's the old way
+to multiply matrices.
+
+192
+00:14:29,744 --> 00:14:36,000
+And it's the best way for
+this, a row times a column.
+
+193
+00:14:36,125 --> 00:14:40,838
+In other words, the Rs
+are just the inner products,
+
+194
+00:14:40,963 --> 00:14:46,385
+the dot products of the Qs
+with the As, of the Qs with the As.
+
+195
+00:14:46,511 --> 00:14:50,264
+That's sort of like nothing
+mysterious about R.
+
+196
+00:14:50,389 --> 00:14:58,147
+Because Q is an orthogonal matrix,
+we were able to put it over here, get
+
+197
+00:14:58,272 --> 00:15:02,527
+a nice expression for R,
+and see what it really is.
+
+198
+00:15:02,652 --> 00:15:09,158
+So you can do R at
+the end or on the root.
+
+199
+00:15:09,283 --> 00:15:13,621
+But that's just the inner
+product of the Qs with the A's.
+
+200
+00:15:13,746 --> 00:15:16,874
+Now, what's
+Gram-Schmidt?
+
+201
+00:15:16,999 --> 00:15:20,169
+I'm sort of thinking
+you've seen the basic ideas
+
+202
+00:15:20,294 --> 00:15:23,214
+of Gram-Schmidt,
+but let's review.
+
+203
+00:15:23,339 --> 00:15:30,346
+So I start with a.
+
+204
+00:15:32,223 --> 00:15:35,810
+So what does
+Gram-Schmidt begin with?
+
+205
+00:15:35,935 --> 00:15:36,894
+a1.
+
+206
+00:15:37,019 --> 00:15:38,271
+It takes that
+first column.
+
+207
+00:15:38,396 --> 00:15:45,403
+So these a's are not
+orthogonal generally.
+
+208
+00:15:47,155 --> 00:15:49,949
+But the first
+direction is OK.
+
+209
+00:15:50,074 --> 00:15:52,160
+I have no complaints
+about the first direction,
+
+210
+00:15:52,285 --> 00:15:58,040
+except that a1 might
+not be a unit vector.
+
+211
+00:15:58,166 --> 00:16:05,840
+So q1 will just be a1 over
+its norm to have a unit vector.
+
+212
+00:16:05,965 --> 00:16:09,969
+The whole idea of
+Gram-Schmidt is in q2.
+
+213
+00:16:10,094 --> 00:16:12,346
+So what is q2?
+
+214
+00:16:12,471 --> 00:16:14,932
+The whole idea
+is coming here.
+
+215
+00:16:15,057 --> 00:16:16,809
+It's the only thing
+you need to know.
+
+216
+00:16:16,934 --> 00:16:18,644
+And the
+picture shows it.
+
+217
+00:16:18,769 --> 00:16:20,563
+So q2, I
+start with a2.
+
+218
+00:16:24,650 --> 00:16:28,112
+But it's not
+orthogonal to a1.
+
+219
+00:16:28,237 --> 00:16:29,071
+So what do I do?
+
+220
+00:16:31,782 --> 00:16:39,081
+I figure out the component of a2
+in the a1 direction and I remove it.
+
+221
+00:16:39,207 --> 00:16:42,460
+So I take that vector away
+and I'm left with this vector.
+
+222
+00:16:42,585 --> 00:16:43,336
+So there
+is a vector.
+
+223
+00:16:43,461 --> 00:16:44,420
+I'll call that A2.
+
+224
+00:16:47,256 --> 00:16:54,263
+So A2 is the original little a2
+with the a1 direction removed.
+
+225
+00:16:59,894 --> 00:17:03,481
+So what what's the
+formula for what I just did?
+
+226
+00:17:03,606 --> 00:17:08,110
+This is the whole, the key
+step that Gram-Schmidt repeats
+
+227
+00:17:08,236 --> 00:17:09,779
+over and over
+and over again.
+
+228
+00:17:09,904 --> 00:17:12,531
+It's truly boring.
+
+229
+00:17:12,657 --> 00:17:20,414
+So it subtracts-- well, remember
+that this is in the same direction as Q1.
+
+230
+00:17:20,539 --> 00:17:26,837
+And it's better to work with Q1,
+because we've found that guy.
+
+231
+00:17:26,963 --> 00:17:28,005
+We've got it.
+
+232
+00:17:28,130 --> 00:17:30,591
+And we know
+it's a unit vector.
+
+233
+00:17:30,716 --> 00:17:35,054
+So here's my linear
+algebra question.
+
+234
+00:17:35,179 --> 00:17:40,518
+What's the component of
+a2 that I want to subtract off?
+
+235
+00:17:40,643 --> 00:17:43,771
+It's the component
+in the direction of q1.
+
+236
+00:17:43,896 --> 00:17:48,109
+It's this in the
+direction of q1.
+
+237
+00:17:48,234 --> 00:17:54,448
+And let me just remember, so
+obviously, that angle is coming into it.
+
+238
+00:17:54,573 --> 00:18:01,872
+So that will be a2
+transpose q1 times q1.
+
+239
+00:18:01,998 --> 00:18:04,333
+That's it.
+
+240
+00:18:04,458 --> 00:18:06,294
+That's the component
+that we remove.
+
+241
+00:18:12,049 --> 00:18:18,097
+And maybe I'd prefer to
+write it as q1 transpose a2.
+
+242
+00:18:18,222 --> 00:18:19,432
+I don't know.
+
+243
+00:18:19,557 --> 00:18:20,933
+It doesn't
+matter of course.
+
+244
+00:18:21,058 --> 00:18:23,185
+The two dot
+products are the same.
+
+245
+00:18:23,311 --> 00:18:27,315
+Maybe I will just--
+
+246
+00:18:27,440 --> 00:18:30,359
+yeah-- well,
+maybe not.
+
+247
+00:18:30,484 --> 00:18:31,319
+Fine.
+
+248
+00:18:35,781 --> 00:18:39,577
+Now what is that vector
+supposed to achieve?
+
+249
+00:18:39,702 --> 00:18:44,040
+It's supposed
+to be this vector.
+
+250
+00:18:44,165 --> 00:18:45,708
+This vector I'm
+really going to call
+
+251
+00:18:45,833 --> 00:18:52,840
+A2, because it's in the right
+direction for Q2, but it is not yet?
+
+252
+00:18:55,051 --> 00:18:56,218
+AUDIENCE: Normal.
+
+253
+00:18:56,344 --> 00:18:57,595
+GILBERT
+STRANG: Normal.
+
+254
+00:18:57,720 --> 00:19:00,431
+So what is Q2 then?
+
+255
+00:19:00,556 --> 00:19:03,726
+So I'm saying this guy
+got the direction right.
+
+256
+00:19:03,851 --> 00:19:06,145
+They're saying subtract
+it off this vector.
+
+257
+00:19:06,270 --> 00:19:07,480
+Got that
+direction right.
+
+258
+00:19:07,605 --> 00:19:09,065
+Got it as A2.
+
+259
+00:19:09,190 --> 00:19:12,735
+What is Q2 now
+that I want to finish?
+
+260
+00:19:12,860 --> 00:19:13,736
+I've got the
+direction.
+
+261
+00:19:13,861 --> 00:19:17,948
+All I want to do is get
+it to be a unit vector.
+
+262
+00:19:18,074 --> 00:19:21,702
+So I just take
+A2 over its norm.
+
+263
+00:19:26,874 --> 00:19:33,631
+That double step is the whole thing
+in Gram-Schmidt, the whole thing.
+
+264
+00:19:33,756 --> 00:19:40,096
+Subtract off the components
+in the directions already set.
+
+265
+00:19:40,221 --> 00:19:43,224
+Then you get something in
+a totally new direction, called
+
+266
+00:19:43,349 --> 00:19:49,605
+A, capital A. And then you divide
+by its length to make it a unit vector.
+
+267
+00:19:49,730 --> 00:19:53,442
+And that gives
+you the new Q.
+
+268
+00:19:53,567 --> 00:20:00,574
+Just to show that we've got a point,
+what about the next step, aiming for Q3.
+
+269
+00:20:01,867 --> 00:20:04,745
+So tell me what
+A3 should be?
+
+270
+00:20:04,870 --> 00:20:07,456
+A3, I'm going
+to start with this.
+
+271
+00:20:07,581 --> 00:20:11,794
+And I'm going to
+subtract off some stuff.
+
+272
+00:20:11,919 --> 00:20:14,338
+What am I going
+to subtract off?
+
+273
+00:20:14,463 --> 00:20:15,798
+AUDIENCE:
+The transpose.
+
+274
+00:20:15,923 --> 00:20:20,094
+GILBERT STRANG: The
+component, a3 transpose, right.
+
+275
+00:20:20,219 --> 00:20:24,056
+Times q1 q1.
+
+276
+00:20:24,181 --> 00:20:30,062
+And I didn't yet check so that
+this came out orthogonal to q1,
+
+277
+00:20:30,187 --> 00:20:32,148
+but I'll come
+back to that.
+
+278
+00:20:32,273 --> 00:20:37,778
+Now, have I done everything
+I should do here with a3?
+
+279
+00:20:37,903 --> 00:20:40,239
+No, I've got one
+more step to take.
+
+280
+00:20:40,364 --> 00:20:43,242
+And I should take the
+two steps separately.
+
+281
+00:20:43,367 --> 00:20:45,244
+It's called modified
+Gram-Schmidt.
+
+282
+00:20:45,369 --> 00:20:51,375
+And what I want to do is
+subtract off the q2 component.
+
+283
+00:20:51,500 --> 00:20:55,212
+So what multiple
+of q2 do I need?
+
+284
+00:20:55,337 --> 00:21:03,012
+Because q2 has been set by the
+time I get to a3, so what goes here?
+
+285
+00:21:03,137 --> 00:21:07,099
+AUDIENCE: a3 transpose
+GILBERT STRANG: a3 transpose--
+
+286
+00:21:07,224 --> 00:21:08,601
+AUDIENCE: q2
+GILBERT STRANG: q2.
+
+287
+00:21:08,726 --> 00:21:09,185
+Thanks.
+
+288
+00:21:09,310 --> 00:21:10,144
+Thanks.
+
+289
+00:21:12,980 --> 00:21:16,233
+If you look at a code,
+say a Matlab code
+
+290
+00:21:16,358 --> 00:21:22,948
+to do Gram-Schmidt--
+oh, what's the final q3 then?
+
+291
+00:21:23,073 --> 00:21:24,116
+AUDIENCE:
+Normalize it.
+
+292
+00:21:24,241 --> 00:21:25,326
+GILBERT STRANG:
+Normalize it.
+
+293
+00:21:25,451 --> 00:21:29,455
+So you take A3, which
+is in the right direction,
+
+294
+00:21:29,580 --> 00:21:33,042
+and you divide by its
+length to get a unit vector.
+
+295
+00:21:36,754 --> 00:21:41,050
+Let me just come back
+and check that I did it right,
+
+296
+00:21:41,175 --> 00:21:42,676
+that I got the
+right direction.
+
+297
+00:21:42,801 --> 00:21:44,762
+So what do I mean
+by the right direction?
+
+298
+00:21:44,887 --> 00:21:49,225
+What should I check
+about that guy?
+
+299
+00:21:49,350 --> 00:21:54,522
+I should check that it's
+inner product with q1 is?
+
+300
+00:21:59,026 --> 00:22:05,824
+If this is the right direction to
+go, that way, then I should check--
+
+301
+00:22:05,950 --> 00:22:07,409
+I have to check--
+
+302
+00:22:07,535 --> 00:22:10,120
+hopefully, I've got
+the formula right--
+
+303
+00:22:10,246 --> 00:22:14,708
+that it's dot product,
+inner product with q1 is--
+
+304
+00:22:14,833 --> 00:22:15,417
+AUDIENCE: 0.
+
+305
+00:22:15,543 --> 00:22:16,168
+GILBERT STRANG: 0.
+
+306
+00:22:16,293 --> 00:22:18,003
+Thank you.
+
+307
+00:22:18,128 --> 00:22:19,964
+So is it obvious
+that it is?
+
+308
+00:22:20,089 --> 00:22:25,135
+Take the inner product of the dot
+product of that with q1, what do you get?
+
+309
+00:22:28,013 --> 00:22:32,226
+You get the same
+number q1 a2 transpose q1.
+
+310
+00:22:32,351 --> 00:22:33,644
+You get
+that number.
+
+311
+00:22:33,769 --> 00:22:39,567
+And over here, you're
+getting q1 transpose with q1.
+
+312
+00:22:39,692 --> 00:22:42,236
+So do you see
+what I'm doing?
+
+313
+00:22:42,361 --> 00:22:45,614
+Probably it looks like it
+would have been better.
+
+314
+00:22:45,739 --> 00:22:51,954
+I'm checking that
+q1 transpose a2 is 0.
+
+315
+00:22:54,665 --> 00:22:57,543
+Yeah, it is.
+
+316
+00:22:57,668 --> 00:23:04,550
+q1 transpose a2 here, q1 transpose
+a2, or a2 transpose q1, I don't mind.
+
+317
+00:23:04,675 --> 00:23:08,721
+And I have another
+q1 transpose q1 here.
+
+318
+00:23:08,846 --> 00:23:10,431
+And what is that?
+
+319
+00:23:10,556 --> 00:23:12,558
+What is q1
+transpose q1?
+
+320
+00:23:12,683 --> 00:23:13,309
+It is?
+
+321
+00:23:13,434 --> 00:23:13,809
+AUDIENCE: 1.
+
+322
+00:23:13,934 --> 00:23:15,060
+GILBERT STRANG: 1.
+
+323
+00:23:15,185 --> 00:23:16,020
+So check.
+
+324
+00:23:22,151 --> 00:23:29,116
+OK, that's Gram-Schmidt, standard
+Gram-Schmidt, which you have met before.
+
+325
+00:23:32,745 --> 00:23:37,207
+Now, I'm ready for a
+better Gram-Schmidt.
+
+326
+00:23:37,333 --> 00:23:42,129
+You could say a better
+Gram-Schmidt, because here--
+
+327
+00:23:42,254 --> 00:23:45,341
+so what's it going
+to be the difference?
+
+328
+00:23:45,466 --> 00:23:50,012
+Here, I took the a's
+in their original order.
+
+329
+00:23:52,848 --> 00:23:57,269
+Now, suppose I did
+that with elimination.
+
+330
+00:23:57,394 --> 00:24:00,189
+Elimination, usually we
+write as acting on the row.
+
+331
+00:24:00,314 --> 00:24:04,693
+So thinking about elimination,
+I'm thinking I'm the rows.
+
+332
+00:24:04,818 --> 00:24:10,199
+What would be the danger in
+taking the rows in order, doing
+
+333
+00:24:10,324 --> 00:24:16,997
+no row exchanges, just
+figure out the pivot each time,
+
+334
+00:24:17,122 --> 00:24:20,292
+and kill the rest of the
+column and then move on?
+
+335
+00:24:20,417 --> 00:24:26,006
+So taking the rows in the order they came,
+whatever it might be, what's the risk?
+
+336
+00:24:26,131 --> 00:24:30,636
+And why would
+Matlab not do that?
+
+337
+00:24:30,761 --> 00:24:36,975
+Because something can be very small
+and totally blow up your calculations.
+
+338
+00:24:37,101 --> 00:24:39,645
+And that's that
+pivot number.
+
+339
+00:24:39,770 --> 00:24:45,609
+Sort of the question
+is, if a2 is very near a1--
+
+340
+00:24:48,487 --> 00:24:50,406
+so let me draw
+a new picture.
+
+341
+00:24:50,531 --> 00:24:52,032
+So here's the risk.
+
+342
+00:24:52,157 --> 00:24:54,993
+So a1 was
+whatever it was.
+
+343
+00:24:55,119 --> 00:25:00,374
+If a2 is really close
+to the same direction,
+
+344
+00:25:00,499 --> 00:25:03,377
+then I'm subtracting
+off almost all of it,
+
+345
+00:25:03,502 --> 00:25:08,674
+and I've got some tiny
+little bit for the new direction.
+
+346
+00:25:08,799 --> 00:25:11,885
+That's like the
+pivot in elimination.
+
+347
+00:25:12,010 --> 00:25:19,351
+It's the number that sort of
+measures what's new, what the new
+
+348
+00:25:19,476 --> 00:25:26,817
+row in elimination or the new
+column in Gram-Schmidt gives you.
+
+349
+00:25:26,942 --> 00:25:28,736
+And if that's
+too small--
+
+350
+00:25:28,861 --> 00:25:35,075
+I mean, like in elimination, as I say,
+we would never use an elimination code
+
+351
+00:25:35,200 --> 00:25:39,037
+on a general matrix that
+didn't check the size of the pivot
+
+352
+00:25:39,163 --> 00:25:42,249
+and exchange rows
+when necessary.
+
+353
+00:25:42,374 --> 00:25:48,672
+Well, similarly, with Gram-Schmidt,
+it can take the columns in order.
+
+354
+00:25:48,797 --> 00:25:52,634
+That's the standard Gram-Schmidt
+taking the columns in order.
+
+355
+00:25:52,760 --> 00:25:57,973
+But only if it checks each
+time that the little bit--
+
+356
+00:26:02,352 --> 00:26:06,482
+well, that the new part,
+what would be the new part,
+
+357
+00:26:06,607 --> 00:26:13,614
+is big enough to be able to--
+we have to divide by the thing.
+
+358
+00:26:15,908 --> 00:26:19,036
+And if that A2 is
+tiny is a tiny vector.
+
+359
+00:26:19,161 --> 00:26:23,248
+This is dividing
+by A2 and onwards
+
+360
+00:26:23,373 --> 00:26:29,213
+is building in round-off error
+that we can't remove again.
+
+361
+00:26:29,338 --> 00:26:31,006
+We're
+stuck with it.
+
+362
+00:26:31,131 --> 00:26:38,138
+So that's the column exchange,
+column pivoting idea in sort
+
+363
+00:26:40,307 --> 00:26:45,729
+of a more professional
+Gram-Schmidt.
+
+364
+00:26:45,854 --> 00:26:50,234
+And to do it--
+
+365
+00:26:50,359 --> 00:26:57,324
+so I have to be able to compare this
+little bit, if it is little, with what?
+
+366
+00:26:58,659 --> 00:27:02,079
+What am I going
+to compare with?
+
+367
+00:27:02,204 --> 00:27:05,541
+In elimination, I looked down the
+rest of the column for a bigger number.
+
+368
+00:27:08,961 --> 00:27:15,259
+I guess what I have to do is I
+have to find this component,
+
+369
+00:27:15,384 --> 00:27:20,722
+not just from a2, but
+from all the remaining a's.
+
+370
+00:27:20,848 --> 00:27:23,225
+And I'll pick
+the biggest.
+
+371
+00:27:23,350 --> 00:27:29,648
+So there, in that sentence, I said
+the main idea of column exchangers
+
+372
+00:27:29,773 --> 00:27:36,738
+is once you get q1 set, which
+certainly q1 was the easiest
+
+373
+00:27:36,864 --> 00:27:43,871
+one in the world, but maybe even
+for q1 I guess it could even happen.
+
+374
+00:27:44,997 --> 00:27:47,291
+That would be like
+starting with a zero
+
+375
+00:27:47,416 --> 00:27:51,253
+up in the upper left
+corner for elimination,
+
+376
+00:27:51,378 --> 00:27:54,172
+like what a way
+to start the day.
+
+377
+00:27:54,298 --> 00:28:01,138
+Here, if my matrix A had a
+tiny little a1, then I should
+
+378
+00:28:01,263 --> 00:28:07,644
+look for a bigger one to
+get the very first q chosen.
+
+379
+00:28:07,769 --> 00:28:12,524
+Let's suppose-- give ourselves
+a reasonable chance here--
+
+380
+00:28:12,649 --> 00:28:19,656
+let's suppose a1 was a
+decent size, so as I've drawn.
+
+381
+00:28:24,453 --> 00:28:28,248
+The next step might
+not be, if I use a2, as I say,
+
+382
+00:28:28,373 --> 00:28:31,668
+it could be same
+direction as a1 virtually,
+
+383
+00:28:31,793 --> 00:28:35,172
+and then I'm just working
+with that little piece.
+
+384
+00:28:35,297 --> 00:28:39,343
+So what do I have
+to do differently?
+
+385
+00:28:39,468 --> 00:28:44,097
+I have to be able to compare
+this little piece with all
+
+386
+00:28:44,222 --> 00:28:48,894
+the other potential
+possibilities.
+
+387
+00:28:49,019 --> 00:28:55,067
+So let me just write down what
+you have to do in a different order.
+
+388
+00:28:55,192 --> 00:28:59,613
+So this is now with column
+pivoting, column exchange,
+
+389
+00:28:59,738 --> 00:29:06,745
+column pivoting
+allowed, or it's possible.
+
+390
+00:29:06,870 --> 00:29:13,877
+So to make it possible, I
+have to find not only A2,
+
+391
+00:29:17,506 --> 00:29:25,347
+the piece of little a2, I
+have to find a2, the piece.
+
+392
+00:29:25,472 --> 00:29:27,015
+I'm just going
+to copy that.
+
+393
+00:29:27,140 --> 00:29:34,731
+I have to take my second
+column, subtract off the q1 part.
+
+394
+00:29:34,856 --> 00:29:37,192
+And that
+could be small.
+
+395
+00:29:37,317 --> 00:29:39,653
+So I have to
+compare it with--
+
+396
+00:29:39,778 --> 00:29:42,864
+oh, I haven't
+written this page up.
+
+397
+00:29:42,990 --> 00:29:46,952
+So I haven't got a
+notation in mind yet.
+
+398
+00:29:47,077 --> 00:29:48,412
+I won't give
+it a name.
+
+399
+00:29:48,537 --> 00:29:55,502
+I have to also compute at
+this step before deciding q2--
+
+400
+00:29:58,046 --> 00:30:05,053
+now I'm describing how to
+decide q2, the second vector.
+
+401
+00:30:09,933 --> 00:30:13,395
+And I'm saying that
+the way to decide q2
+
+402
+00:30:13,520 --> 00:30:20,235
+is not only to take a piece
+of a2 but also the piece of a3.
+
+403
+00:30:20,360 --> 00:30:22,070
+Look at this piece.
+
+404
+00:30:24,865 --> 00:30:26,241
+And look at all
+the other pieces.
+
+405
+00:30:37,919 --> 00:30:39,421
+And now, what
+will be my policy?
+
+406
+00:30:43,300 --> 00:30:48,930
+Standard Gram-Schmidt accepted
+this one, and didn't look at these.
+
+407
+00:30:49,056 --> 00:30:51,725
+But, now, I'm going
+to look at them all.
+
+408
+00:30:51,850 --> 00:30:54,394
+And I'm going to
+take the largest.
+
+409
+00:30:54,519 --> 00:30:56,480
+I'm going to
+take the largest.
+
+410
+00:30:56,605 --> 00:31:00,025
+And that will be
+the A2 that I want.
+
+411
+00:31:00,150 --> 00:31:03,236
+So it might
+not be this one.
+
+412
+00:31:03,361 --> 00:31:08,200
+If this guy is largest, then
+I'm taking column 3 first.
+
+413
+00:31:08,325 --> 00:31:11,078
+And that will
+be my A2.
+
+414
+00:31:11,203 --> 00:31:12,579
+And then
+I'll say fine.
+
+415
+00:31:12,704 --> 00:31:17,167
+And then q2 will be
+that A2 over its norm.
+
+416
+00:31:19,878 --> 00:31:21,546
+You see the
+difference?
+
+417
+00:31:21,671 --> 00:31:23,715
+It's not exciting.
+
+418
+00:31:23,840 --> 00:31:27,677
+And you might think, wait a minute,
+this is a heck of a lot more work.
+
+419
+00:31:27,803 --> 00:31:30,722
+But it isn't.
+
+420
+00:31:30,847 --> 00:31:34,726
+It isn't actually more work,
+because these are all the things--
+
+421
+00:31:34,851 --> 00:31:37,813
+these ones that look
+like we're paying a price,
+
+422
+00:31:37,938 --> 00:31:41,149
+we're computing all
+these alternatives--
+
+423
+00:31:41,274 --> 00:31:44,402
+but we had to do
+that eventually anyway.
+
+424
+00:31:44,528 --> 00:31:45,529
+Do you see that?
+
+425
+00:31:45,654 --> 00:31:46,738
+Let me just
+say it again.
+
+426
+00:31:49,616 --> 00:31:56,623
+The standard way took all
+the components, like for here.
+
+427
+00:31:59,292 --> 00:32:03,630
+The standard way waited
+until you got to column 3
+
+428
+00:32:03,755 --> 00:32:07,050
+and then subtracted
+off both pieces,
+
+429
+00:32:07,175 --> 00:32:11,471
+waited until you got to column
+4, subtracted off three pieces.
+
+430
+00:32:11,596 --> 00:32:14,766
+This way, you're
+subtracting off the first piece
+
+431
+00:32:14,891 --> 00:32:17,018
+as soon as you know
+what it should be.
+
+432
+00:32:17,144 --> 00:32:24,109
+As soon as you know q1, you
+remove it from all the remaining vectors.
+
+433
+00:32:24,234 --> 00:32:25,944
+And you look to see
+what's the biggest.
+
+434
+00:32:26,069 --> 00:32:27,821
+You pick the
+biggest one.
+
+435
+00:32:27,946 --> 00:32:30,115
+I said maybe
+it's this guy.
+
+436
+00:32:30,240 --> 00:32:31,449
+So you move
+that one.
+
+437
+00:32:31,575 --> 00:32:36,079
+Or some permutation matrix is
+going to move it to the second column.
+
+438
+00:32:36,204 --> 00:32:39,124
+See, it started in the
+third column, but I'm going
+
+439
+00:32:39,249 --> 00:32:42,085
+to move it to the second,
+because it's the biggest.
+
+440
+00:32:42,210 --> 00:32:45,380
+Then I do the
+right thing.
+
+441
+00:32:45,505 --> 00:32:47,424
+I find q2.
+
+442
+00:32:47,549 --> 00:32:54,556
+And now I go
+on toward q3.
+
+443
+00:32:59,227 --> 00:33:00,478
+And how
+will I find q3?
+
+444
+00:33:04,191 --> 00:33:07,068
+I'd want to pick the
+biggest column to work with.
+
+445
+00:33:07,194 --> 00:33:11,114
+So I subtract off
+the q2 components.
+
+446
+00:33:11,239 --> 00:33:15,827
+This is like easy to say, but I had
+never like figured it out before.
+
+447
+00:33:15,952 --> 00:33:17,329
+So let me just
+say it again.
+
+448
+00:33:17,454 --> 00:33:21,124
+And then I'll leave
+that with you.
+
+449
+00:33:21,249 --> 00:33:22,334
+How do I get q3?
+
+450
+00:33:25,378 --> 00:33:28,089
+I've fixed
+two columns.
+
+451
+00:33:28,215 --> 00:33:33,470
+They happened to be,
+maybe not necessarily
+
+452
+00:33:33,595 --> 00:33:39,059
+the first two, but two columns, two q's
+are set, and I'm looking for the next one.
+
+453
+00:33:39,184 --> 00:33:43,063
+I go on and I look at all the
+remaining columns, all of which
+
+454
+00:33:43,188 --> 00:33:49,110
+have had subtracted
+off their q1 and q2 parts.
+
+455
+00:33:49,236 --> 00:33:52,822
+So I've orthogonalized
+with respect to q1 and q2.
+
+456
+00:33:52,948 --> 00:33:59,996
+I look at all the remaining things that I
+have to work with and pick the biggest.
+
+457
+00:34:00,121 --> 00:34:03,333
+Just like picking the biggest
+number to go into the pivot.
+
+458
+00:34:03,458 --> 00:34:10,465
+OK, I don't think I can say it
+anymore without just repeating myself.
+
+459
+00:34:12,467 --> 00:34:16,513
+And I bring it here to
+class, because I had not
+
+460
+00:34:16,638 --> 00:34:22,352
+sort of appreciated the point
+that no extra work was involved.
+
+461
+00:34:22,477 --> 00:34:29,693
+You just did these subtractions
+for all the remaining columns
+
+462
+00:34:29,818 --> 00:34:34,948
+of A before you
+started on the next job.
+
+463
+00:34:35,073 --> 00:34:36,741
+Is that OK?
+
+464
+00:34:36,866 --> 00:34:40,370
+Eventually the notes
+will describe that.
+
+465
+00:34:40,495 --> 00:34:41,663
+Maybe they even do.
+
+466
+00:34:41,788 --> 00:34:43,081
+Yeah, I think
+they even do.
+
+467
+00:34:43,206 --> 00:34:45,792
+I wrote it but I
+didn't understand it.
+
+468
+00:34:45,917 --> 00:34:49,004
+Now, little
+improvement.
+
+469
+00:34:49,129 --> 00:34:50,839
+So yes?
+
+470
+00:34:50,964 --> 00:34:53,591
+AUDIENCE: So are we permuting
+every time to get the biggest pivot?
+
+471
+00:34:53,717 --> 00:34:54,301
+GILBERT
+STRANG: Yeah.
+
+472
+00:34:54,426 --> 00:34:54,884
+Yeah.
+
+473
+00:34:55,010 --> 00:34:56,344
+Only we don't
+call them pivots.
+
+474
+00:34:56,469 --> 00:34:57,470
+Or maybe we should.
+
+475
+00:34:57,595 --> 00:35:02,809
+I don't know what word is used to get
+the biggest column remaining or something.
+
+476
+00:35:02,934 --> 00:35:05,353
+Yeah, yeah,
+each time.
+
+477
+00:35:08,440 --> 00:35:10,942
+You know, if the columns
+were in a stupid order,
+
+478
+00:35:11,067 --> 00:35:13,194
+this puts them
+in the right order.
+
+479
+00:35:13,320 --> 00:35:19,200
+OK, finally, come these
+weird names, Krylov, Russian.
+
+480
+00:35:19,326 --> 00:35:22,245
+Arnoldi, actually, I
+don't know what he is.
+
+481
+00:35:22,370 --> 00:35:23,955
+And I shouldn't
+admit that on tape.
+
+482
+00:35:27,542 --> 00:35:31,796
+So what's the
+idea there?
+
+483
+00:35:31,921 --> 00:35:34,716
+So again, we're
+solving Ax equal b.
+
+484
+00:35:34,841 --> 00:35:37,552
+So this is going
+to be Krylov.
+
+485
+00:35:37,677 --> 00:35:40,263
+What was his idea?
+
+486
+00:35:40,388 --> 00:35:42,307
+Well, I want to
+solve Ax equal b.
+
+487
+00:35:44,934 --> 00:35:49,856
+A is a big
+matrix, pretty big.
+
+488
+00:35:49,981 --> 00:35:51,691
+Of course, I don't
+plan to invert it.
+
+489
+00:35:51,816 --> 00:35:53,109
+That would
+be insane.
+
+490
+00:35:55,653 --> 00:36:00,533
+What I can do with a the
+matrix A, especially if it's sparse--
+
+491
+00:36:00,658 --> 00:36:07,332
+so a large sparse A would
+be a good candidate for Krylov.
+
+492
+00:36:12,754 --> 00:36:17,801
+So what is it that you could
+do cheap and fast with a large,
+
+493
+00:36:17,926 --> 00:36:23,014
+I mean really large, but
+really sparse matrix A?
+
+494
+00:36:23,139 --> 00:36:24,391
+AUDIENCE: Matrix
+times a vector.
+
+495
+00:36:24,516 --> 00:36:27,477
+GILBERT STRANG: You can
+do a matrix times a vector.
+
+496
+00:36:27,602 --> 00:36:28,603
+And here's
+our matrix.
+
+497
+00:36:28,728 --> 00:36:31,606
+And there
+is our vector.
+
+498
+00:36:31,731 --> 00:36:35,527
+So we could start
+with a vector b.
+
+499
+00:36:35,652 --> 00:36:38,738
+We can multiply
+A times b.
+
+500
+00:36:38,863 --> 00:36:42,826
+We can multiply
+A times A times b.
+
+501
+00:36:42,951 --> 00:36:44,285
+And, of course, I
+write it that way.
+
+502
+00:36:44,411 --> 00:36:50,208
+I never-- I mean, like if you
+multiply A times A first, then
+
+503
+00:36:50,333 --> 00:36:57,340
+like you turn in your Matlab account,
+because you just have to do it that way.
+
+504
+00:37:02,512 --> 00:37:05,723
+And then you keep going,
+which of course is A squared b,
+
+505
+00:37:05,849 --> 00:37:07,600
+but you didn't
+form A squared.
+
+506
+00:37:07,725 --> 00:37:09,269
+And then on up to--
+
+507
+00:37:09,394 --> 00:37:15,900
+in the end, you get to
+some A to say k, k minus 1 b.
+
+508
+00:37:16,025 --> 00:37:20,071
+But, of course, that's
+computed as A times
+
+509
+00:37:20,196 --> 00:37:23,241
+the previous one, which
+was A times the previous one.
+
+510
+00:37:23,366 --> 00:37:30,373
+So there is a bunch of vectors,
+which are likely to be independent.
+
+511
+00:37:33,042 --> 00:37:35,211
+So they
+span a space.
+
+512
+00:37:35,336 --> 00:37:38,381
+And it's called
+the Krylov space.
+
+513
+00:37:38,506 --> 00:37:39,591
+So these span.
+
+514
+00:37:39,716 --> 00:37:42,093
+They're
+combinations.
+
+515
+00:37:42,218 --> 00:37:48,183
+Combinations give-- oh,
+I don't like that letter k,
+
+516
+00:37:48,308 --> 00:37:54,189
+because that's also
+Krylov, so what shall I say? j.
+
+517
+00:37:54,314 --> 00:37:56,191
+So I have
+j vectors.
+
+518
+00:37:56,316 --> 00:38:00,653
+The original b, Ab, A
+squared b, up to that.
+
+519
+00:38:00,778 --> 00:38:07,785
+So combinations give
+the Krylov space, say, we'll
+
+520
+00:38:12,874 --> 00:38:17,337
+name it after Krylov
+and we need a subscript j
+
+521
+00:38:17,462 --> 00:38:22,634
+to show how big
+it is, its dimension.
+
+522
+00:38:22,759 --> 00:38:27,514
+So that will
+be the idea.
+
+523
+00:38:27,639 --> 00:38:30,475
+Well, let me
+complete the idea.
+
+524
+00:38:30,600 --> 00:38:32,644
+The idea will be--
+
+525
+00:38:32,769 --> 00:38:33,853
+there are
+combinations.
+
+526
+00:38:33,978 --> 00:38:41,778
+So that's a space, a
+subspace, pretty big if j is big.
+
+527
+00:38:41,903 --> 00:38:47,909
+And I'm going to look for
+the best solution in that space.
+
+528
+00:38:48,034 --> 00:38:53,665
+So I'm not going to solve
+of Ax equals b exactly.
+
+529
+00:38:53,790 --> 00:38:57,001
+I'm going to find the
+best solution, the closest
+
+530
+00:38:57,126 --> 00:39:01,673
+solution, the least squares
+solution in this Krylov space.
+
+531
+00:39:01,798 --> 00:39:04,050
+I'm going to let
+j be pretty big.
+
+532
+00:39:04,175 --> 00:39:08,429
+So this space has got
+plenty of vectors in it.
+
+533
+00:39:08,555 --> 00:39:10,223
+I have a basis
+for this space.
+
+534
+00:39:14,227 --> 00:39:19,774
+And some combination of
+these basis vectors will be my xj.
+
+535
+00:39:19,899 --> 00:39:26,906
+So, again, xj will be the best
+vector, or the closest vector
+
+536
+00:39:34,289 --> 00:39:38,376
+in this Krylov
+space, j, It will be the
+
+537
+00:39:38,501 --> 00:39:42,964
+best vector in that
+space, the closest one.
+
+538
+00:39:43,089 --> 00:39:45,592
+So I know what
+the space is.
+
+539
+00:39:45,717 --> 00:39:48,720
+I've reduced the
+dimension down to j.
+
+540
+00:39:48,845 --> 00:39:51,639
+And I can find
+this best vector.
+
+541
+00:39:54,559 --> 00:39:55,852
+There's just
+one catch.
+
+542
+00:39:55,977 --> 00:40:02,942
+And it's the same catch that Gram-Schmidt
+were aiming to help to remove.
+
+543
+00:40:07,905 --> 00:40:10,450
+That is this
+basis that I'm--
+
+544
+00:40:10,575 --> 00:40:14,996
+right now, I'm working with
+all combinations of these guys.
+
+545
+00:40:15,121 --> 00:40:20,376
+And those could be
+very, very dependent.
+
+546
+00:40:20,501 --> 00:40:22,378
+That might be
+a terrible basis.
+
+547
+00:40:22,503 --> 00:40:28,009
+Anytime you want to do big computations,
+what kind of a basis do you want?
+
+548
+00:40:30,928 --> 00:40:31,804
+Yes?
+
+549
+00:40:31,929 --> 00:40:37,185
+So what sort of a basis
+is good to project onto
+
+550
+00:40:37,310 --> 00:40:41,606
+to find the best solution
+within that subspace?
+
+551
+00:40:41,731 --> 00:40:45,777
+So we're sort of
+finding a projection.
+
+552
+00:40:45,902 --> 00:40:49,906
+And you've got vectors
+that span the space.
+
+553
+00:40:50,031 --> 00:40:55,161
+So you know what
+you're projecting onto.
+
+554
+00:40:55,286 --> 00:41:01,084
+But those vectors, they
+might be nearly dependent.
+
+555
+00:41:01,209 --> 00:41:05,046
+They might all be pointing
+almost the same direction.
+
+556
+00:41:05,171 --> 00:41:08,591
+In which case, your
+calculations are terrible.
+
+557
+00:41:08,716 --> 00:41:10,843
+So what do you do?
+
+558
+00:41:10,968 --> 00:41:15,765
+Orth--
+Orthogonalize.
+
+559
+00:41:15,890 --> 00:41:18,142
+And that's where
+Arnoldi comes in.
+
+560
+00:41:18,267 --> 00:41:21,270
+And there's also a Hungarian
+guy named Lanczos.
+
+561
+00:41:26,192 --> 00:41:33,616
+So that's what they contribute is
+how to orthogonalize that basis.
+
+562
+00:41:33,741 --> 00:41:38,788
+And then, once you've done
+that, you have an orthogonal basis.
+
+563
+00:41:38,913 --> 00:41:44,877
+And, of course, an orthogonal
+basis is perfect to do a projection.
+
+564
+00:41:47,588 --> 00:41:49,424
+Everybody has
+to know that.
+
+565
+00:41:49,549 --> 00:41:51,759
+Why is a orthogonal
+basis so great?
+
+566
+00:41:51,884 --> 00:41:53,386
+Ortho-normal even.
+
+567
+00:41:53,511 --> 00:41:54,929
+Let's just
+remember.
+
+568
+00:41:55,054 --> 00:41:56,723
+Suppose I
+have a vector x.
+
+569
+00:42:00,143 --> 00:42:01,144
+It's unknown here.
+
+570
+00:42:01,269 --> 00:42:03,479
+But suppose
+I have it.
+
+571
+00:42:03,604 --> 00:42:08,735
+And I want to write it as a
+combination of these ortho-normal guys.
+
+572
+00:42:14,115 --> 00:42:14,949
+say, n.
+
+573
+00:42:18,327 --> 00:42:21,831
+What is it about all
+ortho-normal q's that
+
+574
+00:42:21,956 --> 00:42:28,254
+makes this easy to do, which it
+would not be with an arbitrary basis?
+
+575
+00:42:28,379 --> 00:42:32,884
+So this is really
+Q times c, right?
+
+576
+00:42:33,009 --> 00:42:36,471
+Q times this
+vector of C's.
+
+577
+00:42:36,596 --> 00:42:43,895
+The q's are in the columns of Q. The
+c's were multiplying a matrix by a vector.
+
+578
+00:42:44,020 --> 00:42:45,605
+It's a combination
+of the columns.
+
+579
+00:42:45,730 --> 00:42:47,398
+That's what we get.
+
+580
+00:42:47,523 --> 00:42:54,071
+And when the q's are
+orthogonal, what's the answer?
+
+581
+00:42:54,197 --> 00:42:57,867
+We can get the
+answer straight away.
+
+582
+00:42:57,992 --> 00:43:03,748
+So here, we're trying to find
+the coefficients with respect
+
+583
+00:43:03,873 --> 00:43:10,338
+to the basis vectors
+Q of a given vector x.
+
+584
+00:43:10,463 --> 00:43:13,633
+And what's the answer
+to that question?
+
+585
+00:43:13,758 --> 00:43:16,928
+The point is,
+usually, to find the
+
+586
+00:43:17,053 --> 00:43:21,182
+coefficients, c would
+have to be Q inverse x.
+
+587
+00:43:21,307 --> 00:43:24,393
+We'd have to solve
+that system of equations.
+
+588
+00:43:24,519 --> 00:43:27,104
+We do have to solve
+that system of equations.
+
+589
+00:43:27,230 --> 00:43:32,610
+But where's the payoff
+from ortho-normal basis?
+
+590
+00:43:32,735 --> 00:43:33,486
+AUDIENCE:
+Q inverse--
+
+591
+00:43:33,611 --> 00:43:36,781
+GILBERT STRANG: Q
+inverse is Q transpose.
+
+592
+00:43:36,906 --> 00:43:38,449
+That's the payoff.
+
+593
+00:43:38,574 --> 00:43:45,581
+So it's just telling me that
+to find c1-- how do I find c1?
+
+594
+00:43:47,291 --> 00:43:51,879
+This says take the first
+q1, transpose with x.
+
+595
+00:43:52,004 --> 00:43:53,589
+I'll say the
+same thing here.
+
+596
+00:43:53,714 --> 00:43:57,969
+Take the first
+vector with x.
+
+597
+00:43:58,094 --> 00:44:01,639
+That will be about
+cq, q1, transpose q1.
+
+598
+00:44:01,764 --> 00:44:05,852
+I'm just taking the dot product
+of everything there with q1.
+
+599
+00:44:05,977 --> 00:44:11,399
+And then a c2, q1
+transpose, q2 and so on.
+
+600
+00:44:11,524 --> 00:44:12,692
+But what's good?
+
+601
+00:44:12,817 --> 00:44:14,318
+AUDIENCE:
+You have zeros.
+
+602
+00:44:14,443 --> 00:44:15,570
+GILBERT STRANG:
+Tell me again.
+
+603
+00:44:15,695 --> 00:44:17,113
+AUDIENCE: The
+other ones are zeros.
+
+604
+00:44:17,238 --> 00:44:18,698
+GILBERT STRANG:
+These are all zero.
+
+605
+00:44:22,660 --> 00:44:25,413
+And the q1
+transpose q1 is?
+
+606
+00:44:25,538 --> 00:44:25,997
+AUDIENCE: 1.
+
+607
+00:44:26,122 --> 00:44:26,747
+GILBERT STRANG: 1.
+
+608
+00:44:26,873 --> 00:44:28,040
+So it's perfect.
+
+609
+00:44:28,165 --> 00:44:30,334
+c1 is q1
+transpose x.
+
+610
+00:44:30,459 --> 00:44:35,047
+And that's exactly
+what that tells us.
+
+611
+00:44:35,172 --> 00:44:42,179
+The first component is the first row of q
+transpose, which is q1 transpose with x.
+
+612
+00:44:46,767 --> 00:44:48,311
+So that's the idea.
+
+613
+00:44:48,436 --> 00:44:52,148
+So that's the
+idea here.
+
+614
+00:44:52,273 --> 00:44:56,652
+That's the reason for
+Arnoldi and Lanczos
+
+615
+00:44:56,777 --> 00:45:03,784
+being famous is that they figured out
+a good way to orthogonalize that basis.
+
+616
+00:45:10,666 --> 00:45:13,377
+Do we want to
+see what they did?
+
+617
+00:45:13,502 --> 00:45:16,797
+Or those would
+be in the notes.
+
+618
+00:45:16,923 --> 00:45:19,926
+Well, how
+do you do it?
+
+619
+00:45:20,051 --> 00:45:21,302
+So this is
+the basis.
+
+620
+00:45:21,427 --> 00:45:24,513
+This is our not
+good basis.
+
+621
+00:45:24,639 --> 00:45:28,726
+And then our good
+basis is going to be q's.
+
+622
+00:45:31,896 --> 00:45:34,607
+So I'll take b to
+be-- q1 will be what?
+
+623
+00:45:34,732 --> 00:45:36,734
+What would be the
+right choice for q1?
+
+624
+00:45:39,236 --> 00:45:42,531
+Well, I'll take that first
+vector and normalize it.
+
+625
+00:45:46,243 --> 00:45:47,870
+We're just doing
+Gram-Schmidt.
+
+626
+00:45:47,995 --> 00:45:50,831
+What would q2 be?
+
+627
+00:45:50,957 --> 00:45:56,587
+How would I find q2 following
+the Gram-Schmidt idea?
+
+628
+00:45:56,712 --> 00:45:58,839
+I take Ab.
+
+629
+00:45:58,965 --> 00:46:05,930
+I subtract off its component in
+this q1 direction and I normalize.
+
+630
+00:46:07,139 --> 00:46:13,396
+And all the Arnoldi Lanczos
+algorithm is is that same
+
+631
+00:46:13,521 --> 00:46:19,360
+Gram-Schmidt idea applied
+to these Krylov vectors.
+
+632
+00:46:19,485 --> 00:46:24,323
+So Arnoldi-Lanczos-- Arnoldi
+is for any matrix and Lanczos
+
+633
+00:46:24,448 --> 00:46:28,119
+is for a symmetric matrix where
+you get some special benefit.
+
+634
+00:46:30,913 --> 00:46:36,794
+So what they did, you could
+say now, they just wrote down
+
+635
+00:46:36,919 --> 00:46:42,842
+Gram-Schmidt, in fact, probably
+the standard Gram-Schmidt,
+
+636
+00:46:42,967 --> 00:46:47,805
+because this is a case where we
+really don't want to exchange columns.
+
+637
+00:46:47,930 --> 00:46:53,352
+I don't want suddenly to
+be pushed into this one.
+
+638
+00:46:53,477 --> 00:46:56,647
+I'd rather take them in order,
+because it just turns out right.
+
+639
+00:46:56,772 --> 00:46:58,524
+And this is
+in the notes.
+
+640
+00:46:58,649 --> 00:47:01,027
+So let me tell
+you where this is.
+
+641
+00:47:01,152 --> 00:47:02,987
+It will be
+Section II.1.
+
+642
+00:47:05,573 --> 00:47:10,578
+So Part 2 of the book, which is
+where we are, and the first section.
+
+643
+00:47:10,703 --> 00:47:17,334
+So what all together is in this
+first section when you look at it?
+
+644
+00:47:17,460 --> 00:47:21,047
+That section is standard
+numerical linear algebra,
+
+645
+00:47:21,172 --> 00:47:28,137
+what any course
+in MIT offers, 18.3--
+
+646
+00:47:28,262 --> 00:47:35,269
+I'm not sure of the number, 330
+maybe, which is, of all things like this.
+
+647
+00:47:38,606 --> 00:47:41,484
+Krylov would be
+there, Arnoldi, Lanczos.
+
+648
+00:47:41,609 --> 00:47:44,361
+Of course, Gram and
+Schmidt would be there.
+
+649
+00:47:44,487 --> 00:47:48,824
+That's five people who've
+thought of the same thing.
+
+650
+00:47:48,949 --> 00:47:53,079
+And so that Section
+II.1 summarizes
+
+651
+00:47:53,204 --> 00:47:56,248
+what's in really good,
+well, a lot of textbooks.
+
+652
+00:47:56,373 --> 00:48:03,380
+And let me mention a favorite,
+a book by Trefethen and Bau.
+
+653
+00:48:08,803 --> 00:48:10,012
+Or the "Bible."
+
+654
+00:48:10,137 --> 00:48:12,014
+So this is maybe a
+moment to tell you
+
+655
+00:48:12,139 --> 00:48:17,561
+about two books on classical
+numerical linear algebra, what
+
+656
+00:48:17,686 --> 00:48:22,858
+do you do for matrices of order
+1,000, not for matrices of order millions.
+
+657
+00:48:26,028 --> 00:48:28,072
+That you have
+to rethink.
+
+658
+00:48:28,197 --> 00:48:31,700
+So Trefethen-Bau isn't
+called numerical linear algebra.
+
+659
+00:48:31,826 --> 00:48:38,791
+And do you know the authors of
+the Bible of numerical linear algebra?
+
+660
+00:48:42,837 --> 00:48:45,047
+So that's
+a textbook.
+
+661
+00:48:45,172 --> 00:48:48,592
+And what I'm going to
+write down now finally
+
+662
+00:48:48,717 --> 00:48:54,765
+is 750 pages it's grown
+to in its fourth edition.
+
+663
+00:48:54,890 --> 00:48:58,727
+It's the Bible for all numerical
+linear algebra people.
+
+664
+00:48:58,853 --> 00:49:03,440
+And it's written by
+Golub and VanLoan.
+
+665
+00:49:08,779 --> 00:49:13,075
+So Gene Golub was
+a remarkable guy.
+
+666
+00:49:13,200 --> 00:49:17,913
+He probably didn't write more
+than about 11 pages of this.
+
+667
+00:49:18,038 --> 00:49:20,166
+Charlie wrote
+most of it.
+
+668
+00:49:20,291 --> 00:49:27,840
+But Golub was an amazing person
+who traveled the world and connected
+
+669
+00:49:27,965 --> 00:49:35,389
+people and left behind papers to
+be written and books to be written.
+
+670
+00:49:35,514 --> 00:49:40,394
+And so this Golub-VanLoan
+is now in the fourth volume.
+
+671
+00:49:40,519 --> 00:49:45,608
+And it has so much
+good stuff and references
+
+672
+00:49:45,733 --> 00:49:49,570
+that it's like the
+good reference.
+
+673
+00:49:49,695 --> 00:49:51,864
+And this is the
+good textbook if you
+
+674
+00:49:51,989 --> 00:49:56,577
+were going to teach a course
+on numerical linear algebra.
+
+675
+00:49:56,702 --> 00:50:02,208
+So I think that I've come
+to the point to finish.
+
+676
+00:50:02,333 --> 00:50:06,754
+So I really have finished
+along with the extra attraction
+
+677
+00:50:06,879 --> 00:50:12,718
+of this different problem,
+I finished with Ax equal b.
+
+678
+00:50:12,843 --> 00:50:17,932
+And, well, at least, I
+now move onto what
+
+679
+00:50:18,057 --> 00:50:21,143
+to do with really,
+really large matrices.
+

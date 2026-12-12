@@ -1,0 +1,3535 @@
+﻿1
+00:00:01,543 --> 00:00:05,172
+The following content is provided
+under a Creative Commons license.
+
+2
+00:00:05,297 --> 00:00:07,382
+Your support will help
+MIT OpenCourseWare
+
+3
+00:00:07,507 --> 00:00:11,470
+continue to offer high-quality
+educational resources for free.
+
+4
+00:00:11,595 --> 00:00:14,056
+To make a donation or
+to view additional materials
+
+5
+00:00:14,181 --> 00:00:19,019
+from hundreds of MIT courses, visit
+MIT OpenCourseWare at ocw.mit.edu.
+
+6
+00:00:22,314 --> 00:00:24,733
+GILBERT STRANG: So I've
+worked hard over the weekend.
+
+7
+00:00:24,858 --> 00:00:27,027
+I figured out what I
+was doing last time
+
+8
+00:00:27,152 --> 00:00:31,114
+and what I'm doing this
+time and improved the notes.
+
+9
+00:00:31,240 --> 00:00:38,580
+So you'll get a new set of notes
+on the last lecture and on this one.
+
+10
+00:00:38,705 --> 00:00:43,627
+And I kind of got a better
+picture of what we're doing.
+
+11
+00:00:43,752 --> 00:00:47,256
+And that board is
+aiming to describe
+
+12
+00:00:47,381 --> 00:00:51,885
+the large picture of what we're
+doing last time and this time.
+
+13
+00:00:52,010 --> 00:00:59,017
+So last time was about changes
+in A inverse when A changed.
+
+14
+00:01:01,270 --> 00:01:06,566
+This time is about changes
+in eigenvalues and changes
+
+15
+00:01:06,692 --> 00:01:08,777
+in singular values
+when A change.
+
+16
+00:01:08,902 --> 00:01:13,198
+As you can imagine, this is
+a natural important situation.
+
+17
+00:01:13,323 --> 00:01:19,955
+Matrices move, and
+therefore, their inverses change,
+
+18
+00:01:20,080 --> 00:01:25,252
+their eigenvalues change,
+their singular values change.
+
+19
+00:01:25,377 --> 00:01:28,755
+And you hope
+for a formula.
+
+20
+00:01:28,880 --> 00:01:35,887
+Well, so we did have a formula for last
+time for the change in the inverse matrix.
+
+21
+00:01:39,725 --> 00:01:45,188
+And I didn't get every u and
+v transpose in the right place
+
+22
+00:01:45,314 --> 00:01:52,446
+in the video or in the
+first version of the notes,
+
+23
+00:01:52,571 --> 00:01:58,910
+but I hope that that formula,
+that that Woodbury Morrison
+
+24
+00:01:59,036 --> 00:02:02,039
+formula will be
+correct this time.
+
+25
+00:02:06,084 --> 00:02:10,630
+So I won't go
+back over that part.
+
+26
+00:02:10,756 --> 00:02:14,384
+But I realize also there
+is another question
+
+27
+00:02:14,509 --> 00:02:18,930
+that we can answer when
+the change is very small,
+
+28
+00:02:19,056 --> 00:02:26,063
+when the change in A is
+dA or delta A, a small change.
+
+29
+00:02:27,522 --> 00:02:30,484
+And that's, of course,
+what calculus is about.
+
+30
+00:02:30,609 --> 00:02:37,240
+So I have to sort of
+parallel topics here.
+
+31
+00:02:37,366 --> 00:02:44,373
+What is the derivative when
+the change is infinitesimal?
+
+32
+00:02:46,750 --> 00:02:53,757
+And what is the actual change
+when the change is finite size?
+
+33
+00:02:55,592 --> 00:02:59,262
+So now, let me say what we
+can do and what we can't do.
+
+34
+00:03:02,891 --> 00:03:08,855
+Oh, I'll start out by figuring out
+what the derivative is for the inverse.
+
+35
+00:03:08,980 --> 00:03:14,194
+So that's like completing the
+last time for infinitesimal changes.
+
+36
+00:03:14,319 --> 00:03:21,076
+Then I'll move on to changes in
+the eigenvalues and singular values.
+
+37
+00:03:21,201 --> 00:03:26,206
+And there, you cannot
+expect an exact formula.
+
+38
+00:03:26,331 --> 00:03:33,004
+We had a formula that was
+exact, apart from any typos, for this.
+
+39
+00:03:33,130 --> 00:03:35,090
+And we'll find a
+formula for this, and
+
+40
+00:03:35,215 --> 00:03:37,384
+we'll find a formula
+for that and for that.
+
+41
+00:03:37,509 --> 00:03:39,803
+Well, that one will
+come from this one.
+
+42
+00:03:39,928 --> 00:03:43,473
+So this will be a
+highlight today.
+
+43
+00:03:43,598 --> 00:03:46,518
+How do the eigenvalues
+change when the matrix changes?
+
+44
+00:03:49,187 --> 00:03:54,192
+But we won't be able to do
+parallel to this, we won't be able to--
+
+45
+00:03:54,317 --> 00:03:58,655
+oh, we will be able to do
+something for finite changes.
+
+46
+00:03:58,780 --> 00:03:59,364
+That's important.
+
+47
+00:03:59,489 --> 00:04:04,744
+Mathematics would have to keep hitting
+that problem until it got somewhere.
+
+48
+00:04:04,870 --> 00:04:07,664
+So I won't get an exact
+formula for that change.
+
+49
+00:04:07,789 --> 00:04:08,874
+That's too much.
+
+50
+00:04:08,999 --> 00:04:11,918
+But I'll get
+inequalities.
+
+51
+00:04:12,043 --> 00:04:13,587
+How big that
+change could be.
+
+52
+00:04:13,712 --> 00:04:15,464
+What can I
+say about it?
+
+53
+00:04:15,589 --> 00:04:19,634
+So these are
+highly interesting.
+
+54
+00:04:19,759 --> 00:04:23,555
+May I start with
+completing the last lecture?
+
+55
+00:04:23,680 --> 00:04:26,266
+What is the derivative
+of the inverse?
+
+56
+00:04:26,391 --> 00:04:30,312
+So I'm thinking here,
+so what's the setup?
+
+57
+00:04:30,437 --> 00:04:37,402
+The setup is my matrix
+A depends on time, on t.
+
+58
+00:04:41,281 --> 00:04:44,910
+And it has
+an inverse.
+
+59
+00:04:45,035 --> 00:04:49,831
+A inverse
+depends on t.
+
+60
+00:04:49,956 --> 00:04:52,125
+And if I know this
+dependence, in other words,
+
+61
+00:04:52,250 --> 00:04:57,839
+if I know dA dt, how the
+matrix is depending on t,
+
+62
+00:04:57,964 --> 00:05:03,887
+then I hope I could figure out
+what the derivative of A inverse is.
+
+63
+00:05:04,012 --> 00:05:06,223
+We should be
+able to do this.
+
+64
+00:05:06,348 --> 00:05:08,517
+So let me just
+start with--
+
+65
+00:05:08,642 --> 00:05:13,188
+it's not hard and it
+complements this one
+
+66
+00:05:13,313 --> 00:05:18,652
+by doing the calculus case,
+the infinitesimal change.
+
+67
+00:05:18,777 --> 00:05:21,655
+So I want to
+get to that.
+
+68
+00:05:27,160 --> 00:05:29,287
+I can figure out
+the change in A.
+
+69
+00:05:29,412 --> 00:05:36,419
+And my job is to find
+the derivative of A inverse.
+
+70
+00:05:43,009 --> 00:05:50,600
+So here's a
+handy identity.
+
+71
+00:05:50,725 --> 00:05:52,978
+Can I just
+put this here?
+
+72
+00:05:53,103 --> 00:05:55,230
+So here's my
+usual identity.
+
+73
+00:06:00,151 --> 00:06:03,780
+So as last time, I start
+with a finite change
+
+74
+00:06:03,905 --> 00:06:05,824
+because calculus
+always does that, right.
+
+75
+00:06:05,949 --> 00:06:09,869
+It starts with a delta t
+and then it goes to 0.
+
+76
+00:06:09,995 --> 00:06:13,707
+So here I am up at
+a full size change.
+
+77
+00:06:13,832 --> 00:06:20,839
+So I think that this is equal to
+B inverse A minus B A inverse.
+
+78
+00:06:24,551 --> 00:06:30,223
+And if it's true, it's a
+pretty cool formula.
+
+79
+00:06:30,348 --> 00:06:34,060
+And, look, it is true, because
+over on this right-hand side,
+
+80
+00:06:34,185 --> 00:06:36,771
+I have B inverse
+times A A inverse.
+
+81
+00:06:36,896 --> 00:06:37,647
+That's the
+identity.
+
+82
+00:06:37,772 --> 00:06:39,524
+So that's
+my B inverse.
+
+83
+00:06:39,649 --> 00:06:43,069
+And I have the minus, the
+B inverse B is the identity.
+
+84
+00:06:43,194 --> 00:06:44,112
+There's A inverse.
+
+85
+00:06:44,237 --> 00:06:46,573
+It's good, right?
+
+86
+00:06:46,698 --> 00:06:52,037
+So from that, well,
+I could actually
+
+87
+00:06:52,162 --> 00:06:59,169
+learn from that the rank of
+this equals the rank of this.
+
+88
+00:07:08,303 --> 00:07:11,222
+That's a point that I
+made from the big formula.
+
+89
+00:07:11,348 --> 00:07:13,475
+But now, we can see
+it from an easy formula.
+
+90
+00:07:17,312 --> 00:07:21,191
+Everywhere here, I'm assuming
+that A and B are invertible matrices.
+
+91
+00:07:21,316 --> 00:07:26,404
+So when I multiply by an invertible
+matrix, that does not change the rank.
+
+92
+00:07:26,529 --> 00:07:28,657
+So those have
+the same ranks.
+
+93
+00:07:28,782 --> 00:07:31,534
+But I want to get
+further than that.
+
+94
+00:07:31,660 --> 00:07:35,080
+I want to
+find this.
+
+95
+00:07:35,205 --> 00:07:37,248
+So how do I go?
+
+96
+00:07:37,374 --> 00:07:43,213
+How do I go forward with that job
+to find the derivative of the inverse?
+
+97
+00:07:43,338 --> 00:07:50,345
+Well, I'm going to call
+this a change in A inverse.
+
+98
+00:07:51,680 --> 00:07:56,017
+And over here,
+I'll have B will be--
+
+99
+00:07:58,812 --> 00:08:02,816
+yeah, OK, let's
+see, am I right?
+
+100
+00:08:02,941 --> 00:08:03,525
+Yeah.
+
+101
+00:08:03,650 --> 00:08:07,487
+So B inverse
+will be--
+
+102
+00:08:07,612 --> 00:08:14,536
+this is A plus
+delta A inverse.
+
+103
+00:08:14,661 --> 00:08:18,081
+And this is-- well,
+that's A minus B. So
+
+104
+00:08:18,206 --> 00:08:25,213
+that's really minus delta A.
+From A to B is the change.
+
+105
+00:08:29,676 --> 00:08:33,304
+Here, I'm looking at
+the difference A minus B.
+
+106
+00:08:33,430 --> 00:08:34,931
+So it's minus
+a change.
+
+107
+00:08:35,056 --> 00:08:37,851
+And here, I
+have A inverse.
+
+108
+00:08:37,976 --> 00:08:45,525
+I haven't done anything
+except to introduce this delta
+
+109
+00:08:45,650 --> 00:08:49,112
+and get B out of it
+and brought delta in.
+
+110
+00:08:49,237 --> 00:08:51,990
+Now, I'm going
+to do calculus.
+
+111
+00:08:52,115 --> 00:08:59,122
+So I'm thinking of B as
+there's a sort of a delta t.
+
+112
+00:09:00,206 --> 00:09:04,252
+And I'm going to divide
+by both sides by delta t.
+
+113
+00:09:04,377 --> 00:09:05,837
+I have to do
+this if I want--
+
+114
+00:09:09,215 --> 00:09:14,721
+and now, I'll let
+delta t go to 0.
+
+115
+00:09:14,846 --> 00:09:17,015
+So calculus
+appears.
+
+116
+00:09:19,809 --> 00:09:26,775
+Finally, our-- I won't say enemy
+calculus, but there is a sort of like
+
+117
+00:09:29,652 --> 00:09:36,659
+competition between linear algebra
+and calculus for college mathematics.
+
+118
+00:09:39,704 --> 00:09:44,125
+Calculus has had far, far
+too much time and attention.
+
+119
+00:09:44,250 --> 00:09:46,795
+It like it gets three
+or four semesters
+
+120
+00:09:46,920 --> 00:09:50,298
+of calculus for people who
+don't get any linear algebra.
+
+121
+00:09:50,423 --> 00:09:53,259
+I'm glad this won't be on
+the video, but I'm afraid it will.
+
+122
+00:09:55,970 --> 00:09:59,557
+Anyway, of course,
+calculus is fine in its place.
+
+123
+00:09:59,682 --> 00:10:01,309
+So here's
+its place.
+
+124
+00:10:01,434 --> 00:10:04,145
+Now let delta
+t go to 0.
+
+125
+00:10:04,270 --> 00:10:06,022
+So what does this
+equation become?
+
+126
+00:10:11,736 --> 00:10:18,743
+Then everybody knows that as the limit of
+delta t goes to 0, I replace deltas by--
+
+127
+00:10:20,578 --> 00:10:25,124
+so this delta A divided by
+delta t that has a meaning.
+
+128
+00:10:25,250 --> 00:10:28,795
+The top has a meaning
+and the bottom has for me.
+
+129
+00:10:28,920 --> 00:10:33,466
+But then the limit, it's the
+ratio that has a meaning.
+
+130
+00:10:33,591 --> 00:10:37,136
+So dA by itself, I don't
+attach a meaning to that.
+
+131
+00:10:37,262 --> 00:10:38,680
+That's
+infinitesimal.
+
+132
+00:10:38,805 --> 00:10:44,018
+It's the limit, so that's why I wanted a
+delta over a delta so I could do calculus.
+
+133
+00:10:44,143 --> 00:10:46,938
+So what happens
+now is delta t goes to 0.
+
+134
+00:10:47,063 --> 00:10:51,609
+And, of course, as delta t goes
+to 0, that carries delta A to 0.
+
+135
+00:10:51,734 --> 00:10:53,152
+So that becomes
+A inverse.
+
+136
+00:10:55,989 --> 00:11:01,286
+And what does this
+approach as delta t goes to 0?
+
+137
+00:11:01,411 --> 00:11:03,580
+dA dt with
+that minus sign.
+
+138
+00:11:03,705 --> 00:11:06,541
+Oh, I've got to
+remember the minus sign.
+
+139
+00:11:06,666 --> 00:11:09,752
+The minus
+sign is in here.
+
+140
+00:11:09,878 --> 00:11:11,921
+So I'm bringing
+out the minus sign.
+
+141
+00:11:12,046 --> 00:11:15,258
+Then this was A
+inverse, as we had.
+
+142
+00:11:15,383 --> 00:11:16,926
+And that's dA dt.
+
+143
+00:11:20,013 --> 00:11:22,181
+And that's
+A inverse.
+
+144
+00:11:22,307 --> 00:11:29,314
+That's our formula, a nice formula, which
+sort of belongs in people's knowledge.
+
+145
+00:11:32,150 --> 00:11:38,114
+You recognize that if
+A was a 1 by 1 matrix,
+
+146
+00:11:38,239 --> 00:11:44,954
+we could call it x, instead of
+A. If A was a 1 by 1 matrix x,
+
+147
+00:11:45,079 --> 00:11:51,461
+then I'm saying the formula for
+the derivative of 1 over x, right?
+
+148
+00:11:51,586 --> 00:11:55,882
+A inverse just 1 by 1
+case is just 1 over x.
+
+149
+00:11:56,007 --> 00:12:00,011
+So the derivative of 1-- or
+maybe t, I should be saying.
+
+150
+00:12:00,136 --> 00:12:07,101
+If A is just t, then the derivative
+of 1 over t with respect to t is....?
+
+151
+00:12:09,771 --> 00:12:11,689
+Is minus 1
+over t squared.
+
+152
+00:12:15,568 --> 00:12:17,904
+The 1 by 1
+case we know.
+
+153
+00:12:18,029 --> 00:12:19,197
+That's what
+calculus does.
+
+154
+00:12:19,322 --> 00:12:23,534
+And now we're able
+to do the n by n case.
+
+155
+00:12:23,660 --> 00:12:26,412
+So that's just
+like good.
+
+156
+00:12:26,537 --> 00:12:33,211
+And then it's sort of parallel
+to formulas like this, where
+
+157
+00:12:33,336 --> 00:12:36,881
+this delta A has
+not gone to 0.
+
+158
+00:12:37,006 --> 00:12:39,884
+It's full size,
+but low rank.
+
+159
+00:12:40,009 --> 00:12:41,135
+That was the point.
+
+160
+00:12:41,260 --> 00:12:44,764
+Actually, the formula would
+apply if the rank wasn't low.
+
+161
+00:12:44,889 --> 00:12:48,726
+But the interest
+is in low rank here.
+
+162
+00:12:48,851 --> 00:12:50,019
+Are we good
+for this?
+
+163
+00:12:50,144 --> 00:12:57,360
+That's really the completion of
+last time's lecture with derivatives.
+
+164
+00:12:57,485 --> 00:13:02,407
+OK, come back to here, to
+the new thing now, lambdas.
+
+165
+00:13:02,532 --> 00:13:05,159
+Let's focus on
+lambdas, eigenvalues.
+
+166
+00:13:05,284 --> 00:13:09,831
+How does the eigenvalue
+change when the matrix changes?
+
+167
+00:13:09,956 --> 00:13:12,834
+How does the eigenvalue
+change when the matrix changes?
+
+168
+00:13:12,959 --> 00:13:16,045
+So I have two
+possibilities.
+
+169
+00:13:16,170 --> 00:13:18,881
+One is small change
+when I'm doing
+
+170
+00:13:19,007 --> 00:13:22,385
+calculus and I'm
+letting a delta t go to 0.
+
+171
+00:13:22,510 --> 00:13:27,056
+The other is full size, order
+1 change, where I will not
+
+172
+00:13:27,181 --> 00:13:31,894
+be able to give you a formula
+for the new lambdas, but I'll
+
+173
+00:13:32,020 --> 00:13:35,982
+be able to tell you
+important facts about them.
+
+174
+00:13:36,107 --> 00:13:39,110
+So this is today's
+lecture now.
+
+175
+00:13:39,235 --> 00:13:42,405
+You could say that's the
+completion of Friday's lecture.
+
+176
+00:13:42,530 --> 00:13:45,491
+What about
+d lambda dt?
+
+177
+00:13:45,616 --> 00:13:46,576
+It's a nice
+formula.
+
+178
+00:13:49,579 --> 00:13:51,164
+Its proof
+is fun too.
+
+179
+00:13:51,289 --> 00:13:54,792
+I was very happy
+about this proof.
+
+180
+00:13:54,917 --> 00:13:59,630
+OK, so I guess calculus is showing
+up here on this middle board.
+
+181
+00:13:59,756 --> 00:14:03,801
+So how do I start
+with the eigenvalues?
+
+182
+00:14:03,926 --> 00:14:07,138
+Well, start with
+what I know.
+
+183
+00:14:07,263 --> 00:14:14,270
+So these are facts, you could say, that
+I have to get the eigenvalues into it.
+
+184
+00:14:17,023 --> 00:14:20,109
+And, of course, eigenvalues
+have to come with eigenvectors.
+
+185
+00:14:20,234 --> 00:14:24,113
+So I'll again
+use A of t.
+
+186
+00:14:24,238 --> 00:14:26,240
+It will be
+depending on t.
+
+187
+00:14:26,365 --> 00:14:30,411
+And an eigenvector that
+depends on t is an eigenvalue
+
+188
+00:14:30,536 --> 00:14:34,916
+that depends on t times and
+eigenvector that depends on t.
+
+189
+00:14:35,041 --> 00:14:36,876
+Good?
+
+190
+00:14:37,001 --> 00:14:42,465
+That's fact one that we plan to
+take the derivative of somehow.
+
+191
+00:14:42,590 --> 00:14:47,512
+There's also a second fact
+that comes into play here.
+
+192
+00:14:47,637 --> 00:14:52,391
+What's the deal on the
+eigenvalues of A transpose?
+
+193
+00:14:52,517 --> 00:14:54,143
+They are the same.
+
+194
+00:14:54,268 --> 00:14:57,980
+The eigenvalues of A transpose
+are the same as the eigenvalues of A.
+
+195
+00:14:58,106 --> 00:15:00,566
+Are the eigenvectors
+the same?
+
+196
+00:15:00,691 --> 00:15:01,734
+Not usually.
+
+197
+00:15:01,859 --> 00:15:05,363
+Of course, if the
+matrix was symmetric,
+
+198
+00:15:05,488 --> 00:15:09,033
+then A and A transpose
+are just the same thing.
+
+199
+00:15:09,158 --> 00:15:13,496
+So A transpose would
+have that eigenvalue--
+
+200
+00:15:13,621 --> 00:15:14,038
+eigenvector.
+
+201
+00:15:14,163 --> 00:15:17,708
+But, generally, it has
+a different eigenvector.
+
+202
+00:15:17,834 --> 00:15:24,423
+And really to keep a sort of
+separate from this one, let's call it y.
+
+203
+00:15:24,549 --> 00:15:26,843
+It will have the
+same eigenvalue.
+
+204
+00:15:26,968 --> 00:15:28,469
+I'm going
+to call it y.
+
+205
+00:15:28,594 --> 00:15:34,142
+But I'm going to make it a row
+vector, because A transpose is what--
+
+206
+00:15:34,267 --> 00:15:36,227
+instead of writing
+down A transpose,
+
+207
+00:15:36,352 --> 00:15:40,106
+I'm going to stay with A, but
+put the eigenvalue on the left side.
+
+208
+00:15:40,231 --> 00:15:42,859
+So here's is the
+eigenvalue--
+
+209
+00:15:42,984 --> 00:15:48,156
+eigenvector
+for A on the left.
+
+210
+00:15:48,281 --> 00:15:53,536
+And it has the same eigenvalue
+times that eigenvector.
+
+211
+00:15:53,661 --> 00:15:57,957
+But that eigenvector is a
+row eigenvector, of course.
+
+212
+00:15:58,082 --> 00:16:01,085
+This is an equality
+between rows.
+
+213
+00:16:01,210 --> 00:16:05,006
+A row times my
+matrix gives a row.
+
+214
+00:16:05,131 --> 00:16:08,342
+So that's the
+eigenvalues of--
+
+215
+00:16:08,467 --> 00:16:10,094
+and it has the
+same eigenvalues.
+
+216
+00:16:10,219 --> 00:16:14,515
+So this is totally parallel
+to that, totally parallel.
+
+217
+00:16:14,640 --> 00:16:17,643
+And maybe
+sort of less--
+
+218
+00:16:17,768 --> 00:16:24,775
+definitely less seen, but it's just
+the same thing for A transpose.
+
+219
+00:16:27,987 --> 00:16:30,781
+Everybody sees that if I
+transpose this equation,
+
+220
+00:16:30,907 --> 00:16:33,284
+then I've got something
+that looks like that.
+
+221
+00:16:33,409 --> 00:16:35,203
+But I'd rather
+have it this way.
+
+222
+00:16:35,328 --> 00:16:38,831
+Now, one more
+fact I need.
+
+223
+00:16:38,956 --> 00:16:45,963
+There is-- there has to
+be some normalization.
+
+224
+00:16:46,088 --> 00:16:47,673
+What should be
+the length of these?
+
+225
+00:16:47,798 --> 00:16:50,384
+Right now, x could
+have any length.
+
+226
+00:16:50,509 --> 00:16:52,637
+y could have
+any length.
+
+227
+00:16:52,762 --> 00:16:59,769
+And there's a natural normalization,
+which is y transpose times x equal to 1.
+
+228
+00:17:03,522 --> 00:17:05,274
+That normalizes
+the two.
+
+229
+00:17:05,399 --> 00:17:09,028
+It doesn't tell me the
+length of x or the length of y.
+
+230
+00:17:09,153 --> 00:17:12,949
+But it tells me, the key
+thing, the length of both.
+
+231
+00:17:13,074 --> 00:17:19,914
+So what I've got there is
+tracking along one eigenvalue
+
+232
+00:17:20,039 --> 00:17:22,375
+and its pair of
+eigenvectors.
+
+233
+00:17:22,500 --> 00:17:27,255
+And you're always welcome to think of the
+symmetric case when y and x are the same.
+
+234
+00:17:27,380 --> 00:17:29,632
+And then I
+would call them q.
+
+235
+00:17:29,757 --> 00:17:32,343
+Oh, well, I would call them
+q if it was a symmetric matrix.
+
+236
+00:17:36,055 --> 00:17:41,227
+So if it's a symmetric matrix, both
+eigenvectors would be called q.
+
+237
+00:17:41,352 --> 00:17:44,272
+And this would be
+saying that q is a--
+
+238
+00:17:44,397 --> 00:17:45,189
+AUDIENCE:
+Unit vector.
+
+239
+00:17:45,314 --> 00:17:46,941
+GILBERT STRANG:
+Unit vector, right.
+
+240
+00:17:47,066 --> 00:17:49,527
+So this is all
+stuff we know.
+
+241
+00:17:49,652 --> 00:17:56,659
+And actually, maybe I should write it in
+matrix notation, because it's important.
+
+242
+00:18:04,375 --> 00:18:06,210
+That's for one
+eigenvector.
+
+243
+00:18:06,335 --> 00:18:09,505
+This is for all
+of them at once.
+
+244
+00:18:09,630 --> 00:18:11,007
+Everybody's
+with it?
+
+245
+00:18:11,132 --> 00:18:15,011
+The x's are the
+columns of x.
+
+246
+00:18:15,136 --> 00:18:19,515
+And lambda is the
+diagonal matrix of lambdas.
+
+247
+00:18:19,640 --> 00:18:24,061
+And it has to sit on the right so
+that it will multiply those columns.
+
+248
+00:18:24,186 --> 00:18:26,981
+So this is like all
+eigenvectors at once.
+
+249
+00:18:27,106 --> 00:18:29,191
+What would
+this one be?
+
+250
+00:18:29,317 --> 00:18:36,324
+This would be like y
+transpose A equals A--
+
+251
+00:18:39,410 --> 00:18:41,579
+AUDIENCE: y
+transpose inverse?
+
+252
+00:18:41,704 --> 00:18:42,997
+GILBERT STRANG:
+y transpose, yes--
+
+253
+00:18:43,122 --> 00:18:47,084
+equals-- and probably
+these are multiplied--
+
+254
+00:18:50,463 --> 00:18:53,341
+I feel wrong if I write
+y transpose here.
+
+255
+00:18:53,466 --> 00:18:58,137
+Like here, the x was on
+the right and on the left.
+
+256
+00:18:58,262 --> 00:19:05,269
+And I'll-- oh, yeah,
+y transpose, yeah.
+
+257
+00:19:06,312 --> 00:19:09,982
+OK, so what
+do I put?
+
+258
+00:19:10,107 --> 00:19:12,276
+Lambda y transpose.
+
+259
+00:19:12,401 --> 00:19:13,235
+Thanks.
+
+260
+00:19:16,739 --> 00:19:18,824
+And what
+do I put here?
+
+261
+00:19:18,949 --> 00:19:23,079
+What does this translate to if
+this was for one eigenvector?
+
+262
+00:19:23,204 --> 00:19:24,955
+For all of them
+at once, it's just
+
+263
+00:19:25,081 --> 00:19:28,751
+going to translate to y
+transpose x equal the identity.
+
+264
+00:19:32,338 --> 00:19:33,422
+This is pretty
+basic stuff.
+
+265
+00:19:33,547 --> 00:19:37,635
+But stuff somehow we
+don't always necessarily see.
+
+266
+00:19:37,760 --> 00:19:38,844
+Those are
+the key facts.
+
+267
+00:19:41,972 --> 00:19:49,563
+And now, I plan to take the derivative,
+take the derivative of respect to lambda.
+
+268
+00:19:49,688 --> 00:19:53,359
+Oh, I can derive
+one more fact.
+
+269
+00:19:53,484 --> 00:19:56,695
+So this would
+be a formula.
+
+270
+00:19:56,821 --> 00:19:57,863
+This is formula 1.
+
+271
+00:20:01,700 --> 00:20:07,415
+Formula 1 just says, what do I get if
+I hit this on the left by y transpose?
+
+272
+00:20:07,540 --> 00:20:08,416
+Can I do that?
+
+273
+00:20:08,541 --> 00:20:15,548
+y transpose of t A of t x
+of t equals lambda of t.
+
+274
+00:20:18,968 --> 00:20:20,386
+That's a number.
+
+275
+00:20:20,511 --> 00:20:27,518
+So I can always bring that out in front
+of the inner product of vector notation.
+
+276
+00:20:32,690 --> 00:20:37,361
+Are you
+good for that?
+
+277
+00:20:37,486 --> 00:20:43,659
+I'm pleading like everything
+I've done is totally OK.
+
+278
+00:20:43,784 --> 00:20:51,000
+And now, I have a improvement to
+make on this right-hand side, which is...?
+
+279
+00:20:51,125 --> 00:20:53,586
+So what is y
+transpose times x?
+
+280
+00:20:53,711 --> 00:20:54,044
+AUDIENCE: 1.
+
+281
+00:20:54,170 --> 00:20:55,296
+GILBERT
+STRANG: It's 1.
+
+282
+00:20:55,421 --> 00:20:56,755
+So let's
+remember that.
+
+283
+00:20:56,881 --> 00:20:57,715
+It's 1.
+
+284
+00:21:02,052 --> 00:21:07,600
+So in other words, I have
+got a formula for lambda of t.
+
+285
+00:21:07,725 --> 00:21:10,936
+As time changes,
+the matrix changes.
+
+286
+00:21:11,061 --> 00:21:14,440
+Its eigenvalues change
+according to this formula.
+
+287
+00:21:14,565 --> 00:21:17,985
+Its eigenvectors change
+according of this formula.
+
+288
+00:21:18,110 --> 00:21:23,616
+And its left eigenvectors
+change according to that formula.
+
+289
+00:21:23,741 --> 00:21:27,870
+So everything
+here is above board.
+
+290
+00:21:27,995 --> 00:21:32,500
+And now,
+what's the point?
+
+291
+00:21:32,625 --> 00:21:38,339
+The point is I'm going
+to find this, the derivative.
+
+292
+00:21:38,464 --> 00:21:43,219
+So I'm going to take the derivative
+of that equation and see what I get.
+
+293
+00:21:43,344 --> 00:21:47,139
+That'll be the formula for
+the derivative of an eigenvalue.
+
+294
+00:21:47,264 --> 00:21:52,311
+And amazingly, it's
+not that widely known.
+
+295
+00:21:52,436 --> 00:21:58,067
+Of course, it's classical, but
+it's not always part of courses.
+
+296
+00:21:58,192 --> 00:22:02,029
+So this is as time varies,
+the matrix varies, A.
+
+297
+00:22:02,154 --> 00:22:07,243
+And therefore, its eigenvalues
+vary, and its eigenvectors vary.
+
+298
+00:22:07,368 --> 00:22:10,829
+So we're going to
+find d lambda dt.
+
+299
+00:22:10,955 --> 00:22:18,546
+It's one level of difficulty more to find
+dx dt, the derivative of the eigenvector
+
+300
+00:22:18,671 --> 00:22:21,173
+or the second derivative
+of the eigenvalue.
+
+301
+00:22:21,298 --> 00:22:22,424
+Those kind of
+come together.
+
+302
+00:22:22,550 --> 00:22:24,343
+And I'm not
+going to go there.
+
+303
+00:22:24,468 --> 00:22:27,137
+I'm just going to do the
+one great thing here--
+
+304
+00:22:27,263 --> 00:22:29,890
+take the derivative
+of that equation.
+
+305
+00:22:30,015 --> 00:22:31,100
+Shall I do it
+over there?
+
+306
+00:22:33,686 --> 00:22:34,937
+So here we go.
+
+307
+00:22:35,062 --> 00:22:37,481
+So I want to
+compute d lambda dt.
+
+308
+00:22:40,276 --> 00:22:44,363
+And I'm using this
+formula for lambda there.
+
+309
+00:22:50,703 --> 00:22:53,581
+So I've got three
+things that depend on t.
+
+310
+00:22:53,706 --> 00:22:56,166
+And I'm taking the
+derivative of their product.
+
+311
+00:22:56,292 --> 00:23:00,296
+So I'm going to
+use the product rule.
+
+312
+00:23:00,421 --> 00:23:04,300
+I'll apply the product
+rule to that derivative.
+
+313
+00:23:04,425 --> 00:23:11,432
+Take the derivative of the
+first guy times A times x.
+
+314
+00:23:13,225 --> 00:23:20,232
+Take the derivative of the second guy
+times the second guy and the third guy.
+
+315
+00:23:35,998 --> 00:23:43,005
+y transpose of
+t A of t dx dt.
+
+316
+00:23:51,430 --> 00:23:51,805
+OK?
+
+317
+00:23:51,930 --> 00:23:57,019
+We are one minute
+away from a great formula.
+
+318
+00:23:57,144 --> 00:24:00,648
+And I'm really happy if
+you allow me to say it.
+
+319
+00:24:00,773 --> 00:24:05,569
+That that formula comes
+by just taking those facts
+
+320
+00:24:05,694 --> 00:24:09,531
+we know, putting them
+together into this expression
+
+321
+00:24:09,657 --> 00:24:16,330
+that we also know, and this is
+like lambda equals x inverse Ax.
+
+322
+00:24:16,455 --> 00:24:21,627
+That's a diagonalizing thing
+and then taking the derivative.
+
+323
+00:24:21,752 --> 00:24:24,713
+So what do I get if I
+take that derivative?
+
+324
+00:24:24,838 --> 00:24:31,553
+Well, this term
+I'm going to keep.
+
+325
+00:24:31,679 --> 00:24:33,013
+I'm not going
+to play with that.
+
+326
+00:24:40,771 --> 00:24:42,398
+Everybody is clear?
+
+327
+00:24:42,523 --> 00:24:43,565
+That's a number.
+
+328
+00:24:43,691 --> 00:24:44,650
+Here's a matrix.
+
+329
+00:24:44,775 --> 00:24:48,237
+dA dt is a matrix.
+
+330
+00:24:48,362 --> 00:24:52,116
+I take the derivative
+of every entry in A.
+
+331
+00:24:52,241 --> 00:24:57,371
+Here's its column
+vector, its eigenvector.
+
+332
+00:24:57,496 --> 00:24:58,664
+And here's
+a row vector.
+
+333
+00:24:58,789 --> 00:25:03,043
+So row times matrix times
+column is a number, 1 by 1.
+
+334
+00:25:03,168 --> 00:25:06,922
+And actually,
+that's my answer.
+
+335
+00:25:07,047 --> 00:25:07,798
+That's my answer.
+
+336
+00:25:07,923 --> 00:25:14,972
+So I'm saying that these two
+terms cancel each other out
+
+337
+00:25:15,097 --> 00:25:16,890
+as those two terms
+added to zero.
+
+338
+00:25:17,015 --> 00:25:22,938
+This is the right answer
+for the derivative.
+
+339
+00:25:23,063 --> 00:25:25,524
+That's a
+nice formula.
+
+340
+00:25:25,649 --> 00:25:31,113
+So to find the derivative
+of an eigenvalue,
+
+341
+00:25:31,238 --> 00:25:36,368
+the matrix is changing, you
+multiply by the eigenvector
+
+342
+00:25:36,493 --> 00:25:38,120
+and by the left
+eigenvector.
+
+343
+00:25:38,245 --> 00:25:39,830
+It gives you
+a number.
+
+344
+00:25:39,955 --> 00:25:44,084
+And that's the
+d lambda dt.
+
+345
+00:25:44,209 --> 00:25:48,922
+So why do those
+two guys add to 0?
+
+346
+00:25:49,047 --> 00:25:50,174
+That's all that
+remains here.
+
+347
+00:25:50,299 --> 00:25:54,219
+And then this topic is
+ended with this nice formula.
+
+348
+00:25:57,389 --> 00:26:03,020
+So I want to simplify that, simplify that,
+and show that they cancel each other.
+
+349
+00:26:03,145 --> 00:26:05,814
+So what is Ax?
+
+350
+00:26:05,939 --> 00:26:07,399
+It's lambda x.
+
+351
+00:26:07,524 --> 00:26:13,781
+So this guy is
+nothing but it's lambda
+
+352
+00:26:13,906 --> 00:26:20,913
+that depends on time of course
+times dy dt dy transpose dt.
+
+353
+00:26:23,415 --> 00:26:24,541
+I'm just
+copying that.
+
+354
+00:26:24,666 --> 00:26:27,377
+Ax is lambda x.
+
+355
+00:26:27,503 --> 00:26:29,588
+Sorry, I didn't mean
+to make that look hard.
+
+356
+00:26:32,800 --> 00:26:35,177
+You OK with that?
+
+357
+00:26:35,302 --> 00:26:36,970
+Ax is lambda x.
+
+358
+00:26:37,095 --> 00:26:40,891
+And I am perfectly safe,
+because lambda is just a number
+
+359
+00:26:41,016 --> 00:26:42,559
+to bring it
+out to the left.
+
+360
+00:26:42,684 --> 00:26:45,729
+So it doesn't look
+like it's in the way.
+
+361
+00:26:45,854 --> 00:26:47,231
+And what about
+this other term?
+
+362
+00:26:51,318 --> 00:26:54,029
+So I have y
+transpose--
+
+363
+00:26:54,154 --> 00:26:56,073
+oh, y transpose
+A, what's that?
+
+364
+00:26:59,535 --> 00:27:00,869
+What's y
+transpose A?
+
+365
+00:27:00,994 --> 00:27:03,664
+That's the combination
+that I know.
+
+366
+00:27:03,789 --> 00:27:11,004
+y transpose A, y is that left eigenvalue.
+y transpose A brings out a lambda.
+
+367
+00:27:11,129 --> 00:27:18,136
+So this also brings out a lambda
+times y transpose times dx dt.
+
+368
+00:27:27,229 --> 00:27:27,896
+OK?
+
+369
+00:27:28,021 --> 00:27:30,274
+I just use Ax equal
+lambda x there.
+
+370
+00:27:30,399 --> 00:27:32,526
+It was really
+nothing.
+
+371
+00:27:32,651 --> 00:27:33,861
+Now, what do I do?
+
+372
+00:27:33,986 --> 00:27:35,320
+I want this
+to be 0.
+
+373
+00:27:35,445 --> 00:27:37,030
+Can you see
+it happening?
+
+374
+00:27:37,155 --> 00:27:40,492
+It's a great pleasure
+to see it happening.
+
+375
+00:27:40,617 --> 00:27:41,952
+So what do
+I have here?
+
+376
+00:27:42,077 --> 00:27:44,121
+What's my
+first step now?
+
+377
+00:27:44,246 --> 00:27:45,372
+AUDIENCE: Like
+take lambda--
+
+378
+00:27:45,497 --> 00:27:48,041
+GILBERT STRANG:
+Bring lambda outside.
+
+379
+00:27:48,166 --> 00:27:49,001
+That's not 0.
+
+380
+00:27:49,126 --> 00:27:50,669
+We don't know
+what that is.
+
+381
+00:27:50,794 --> 00:27:54,256
+Bring lambda outside
+there times the whole thing.
+
+382
+00:27:57,634 --> 00:28:00,929
+So for some wonderful
+reason I believe
+
+383
+00:28:01,054 --> 00:28:05,100
+that this number, which is
+a row times a column, a row
+
+384
+00:28:05,225 --> 00:28:08,395
+times a column,
+two terms there, I
+
+385
+00:28:08,520 --> 00:28:14,026
+believe they knock each
+other out and that result is 0.
+
+386
+00:28:14,151 --> 00:28:15,903
+And why?
+
+387
+00:28:16,028 --> 00:28:17,946
+Why?
+
+388
+00:28:18,071 --> 00:28:20,866
+Because I
+come back to--
+
+389
+00:28:20,991 --> 00:28:23,577
+this board has
+all that I know.
+
+390
+00:28:23,702 --> 00:28:27,372
+And here's y transpose
+times x equal 1.
+
+391
+00:28:27,497 --> 00:28:30,208
+And how does
+that help me?
+
+392
+00:28:30,334 --> 00:28:34,671
+Because what I'm seeing in
+that square, in those brackets is?
+
+393
+00:28:34,796 --> 00:28:36,381
+AUDIENCE: The
+derivative of y transpose--
+
+394
+00:28:36,506 --> 00:28:39,718
+GILBERT STRANG: The
+derivative of the y transpose x.
+
+395
+00:28:39,843 --> 00:28:41,637
+So it's the
+derivative of?
+
+396
+00:28:41,762 --> 00:28:43,013
+AUDIENCE: 1
+GILBERT STRANG: 1.
+
+397
+00:28:45,641 --> 00:28:47,059
+Therefore, 0.
+
+398
+00:28:47,184 --> 00:28:50,312
+So this is the
+derivative of 1.
+
+399
+00:28:50,437 --> 00:28:51,355
+It equals 0.
+
+400
+00:28:51,480 --> 00:28:54,024
+Those two terms
+knock each other out
+
+401
+00:28:54,149 --> 00:28:57,527
+and leave just the nice
+term that we're seeing.
+
+402
+00:28:57,653 --> 00:28:59,237
+So the derivative
+of the eigenvalue,
+
+403
+00:28:59,363 --> 00:29:04,576
+just to have one more
+look at it before we leave it.
+
+404
+00:29:04,701 --> 00:29:07,996
+The derivative of the
+eigenvalue is this formula.
+
+405
+00:29:08,121 --> 00:29:09,498
+It's the rate at
+which the matrix
+
+406
+00:29:09,623 --> 00:29:15,003
+is changing times the
+eigenvectors on right and left.
+
+407
+00:29:15,128 --> 00:29:17,047
+Sometimes they're called
+the right eigenvector
+
+408
+00:29:17,172 --> 00:29:23,762
+and the left
+eigenvector at the time t.
+
+409
+00:29:23,887 --> 00:29:28,141
+So we're not saying
+in this d lambda dt.
+
+410
+00:29:28,266 --> 00:29:33,814
+In other words, I
+get a nice formula,
+
+411
+00:29:33,939 --> 00:29:37,025
+which doesn't involve the
+derivative of the eigenvector.
+
+412
+00:29:37,150 --> 00:29:38,986
+That's the
+beauty of it.
+
+413
+00:29:39,111 --> 00:29:43,532
+If I want to go up to
+take the next step--
+
+414
+00:29:43,657 --> 00:29:47,452
+I tried this weekend,
+but it's a mess.
+
+415
+00:29:47,577 --> 00:29:49,204
+It would be
+to take the--
+
+416
+00:29:49,329 --> 00:29:53,500
+so this is my formula then,
+d lambda dt equals this.
+
+417
+00:29:53,625 --> 00:29:57,129
+And I can take the
+next derivative of that,
+
+418
+00:29:57,254 --> 00:30:01,216
+and it will involve d
+second dt squared.
+
+419
+00:30:01,341 --> 00:30:05,262
+But it will also involve
+dx dt and dy dt.
+
+420
+00:30:05,387 --> 00:30:10,100
+And in fact, a pseudo
+inverse even shows up.
+
+421
+00:30:10,225 --> 00:30:17,941
+It's another step, and I'm not
+going that far, because we've
+
+422
+00:30:18,066 --> 00:30:20,569
+got the best
+formula there.
+
+423
+00:30:23,905 --> 00:30:29,494
+So now that has
+answered this question.
+
+424
+00:30:29,619 --> 00:30:33,331
+And I could answer that
+question the same way.
+
+425
+00:30:33,457 --> 00:30:37,627
+It would involve A transpose
+A and the singular vectors,
+
+426
+00:30:37,753 --> 00:30:42,049
+instead of involving A
+and the eigenvectors.
+
+427
+00:30:42,174 --> 00:30:44,926
+Maybe that's a
+suitable exercise.
+
+428
+00:30:45,052 --> 00:30:45,469
+I don't know.
+
+429
+00:30:45,594 --> 00:30:47,262
+I haven't
+done it myself.
+
+430
+00:30:47,387 --> 00:30:53,435
+What I want to
+do is this, now say,
+
+431
+00:30:53,560 --> 00:30:58,482
+what can we say about the
+change in the eigenvalue--
+
+432
+00:30:58,607 --> 00:31:02,527
+and I'll just stay first
+of all with eigenvalue--
+
+433
+00:31:02,652 --> 00:31:07,908
+when the change
+is like rank 1?
+
+434
+00:31:08,033 --> 00:31:11,828
+This is a perfect example
+when the change is rank 1.
+
+435
+00:31:18,376 --> 00:31:26,218
+So what can we say
+about the eigenvalues--
+
+436
+00:31:26,343 --> 00:31:31,223
+let's take the top, the largest
+eigenvalue, or all of them,
+
+437
+00:31:31,348 --> 00:31:34,267
+all of them, lambda
+j, all of them--
+
+438
+00:31:34,392 --> 00:31:41,399
+of A plus a rank 1
+matrix uv transpose.
+
+439
+00:31:44,486 --> 00:31:51,493
+Oh, let's do the nice
+case here, the nice case,
+
+440
+00:31:53,120 --> 00:31:56,873
+because if I allow a general
+matrix A, I have to worry about
+
+441
+00:31:56,998 --> 00:31:58,959
+does it have
+enough eigenvectors?
+
+442
+00:31:59,084 --> 00:32:00,043
+Can it diagonalize?
+
+443
+00:32:00,168 --> 00:32:02,087
+All that stuff.
+
+444
+00:32:02,212 --> 00:32:04,798
+Let's make it a
+symmetric matrix.
+
+445
+00:32:07,634 --> 00:32:12,389
+And let's make the rank
+1 change symmetric too.
+
+446
+00:32:12,514 --> 00:32:19,479
+So the question is, what can I say about
+the eigenvalues after a rank 1 change?
+
+447
+00:32:20,689 --> 00:32:26,361
+So again, this isn't calculus
+now, because the change
+
+448
+00:32:26,486 --> 00:32:32,409
+that I'm making is a true
+vector and not a differential.
+
+449
+00:32:32,534 --> 00:32:38,540
+And I'm not going to have an exact formula
+for the new eigenvalues, as I said.
+
+450
+00:32:38,665 --> 00:32:46,256
+But what I am going to do is
+write down the beautiful facts
+
+451
+00:32:46,381 --> 00:32:48,967
+that are known
+about that.
+
+452
+00:32:49,092 --> 00:32:50,635
+And here they are.
+
+453
+00:32:50,760 --> 00:32:58,018
+So, first of all, the eigenvalues
+are in descending order.
+
+454
+00:32:58,143 --> 00:33:00,896
+We use descending
+order for singular values.
+
+455
+00:33:01,021 --> 00:33:03,064
+Let's use them
+also for eigenvalues.
+
+456
+00:33:03,190 --> 00:33:07,277
+So lambda 1 is greater
+or equal to lambda 2,
+
+457
+00:33:07,402 --> 00:33:10,238
+greater or equal to
+lambda 3, and so on.
+
+458
+00:33:16,620 --> 00:33:20,749
+Oh, give me--
+give me an idea.
+
+459
+00:33:20,874 --> 00:33:26,546
+What do you expect
+from that rank 1 change?
+
+460
+00:33:26,671 --> 00:33:29,758
+So that change
+is rank 1.
+
+461
+00:33:29,883 --> 00:33:33,220
+Can you tell me any more
+about that change, u u transpose?
+
+462
+00:33:33,345 --> 00:33:36,348
+What kind of a matrix
+is u u transpose?
+
+463
+00:33:39,309 --> 00:33:43,188
+It's rank 1, but
+we can say more.
+
+464
+00:33:43,313 --> 00:33:44,356
+It is...?
+
+465
+00:33:44,481 --> 00:33:45,982
+AUDIENCE:
+Symmetrical.
+
+466
+00:33:46,107 --> 00:33:48,151
+GILBERT STRANG:
+Symmetric, of course.
+
+467
+00:33:48,276 --> 00:33:49,027
+And it is...?
+
+468
+00:33:49,152 --> 00:33:49,527
+Yeah?
+
+469
+00:33:49,653 --> 00:33:50,862
+AUDIENCE: Positive
+semidefinite.
+
+470
+00:33:50,987 --> 00:33:52,989
+GILBERT STRANG:
+Positive semidefinite.
+
+471
+00:33:53,114 --> 00:33:54,366
+Positive
+semidefinite.
+
+472
+00:33:54,491 --> 00:33:56,326
+This is a
+positive change.
+
+473
+00:33:56,451 --> 00:34:03,124
+u u transpose is the typical
+rank 1 positive semidefinite.
+
+474
+00:34:03,250 --> 00:34:06,836
+It couldn't be positive definite,
+because it's only got rank 1.
+
+475
+00:34:06,962 --> 00:34:10,340
+What's the eigenvector
+of that matrix?
+
+476
+00:34:10,465 --> 00:34:12,884
+Let's just--
+why not here?
+
+477
+00:34:13,009 --> 00:34:16,054
+We can do this
+in two seconds.
+
+478
+00:34:16,179 --> 00:34:20,892
+So u u transpose, that's the
+matrix I'm asking you to think about.
+
+479
+00:34:21,017 --> 00:34:25,105
+And it's a full n by n
+matrix, column times a row.
+
+480
+00:34:25,230 --> 00:34:27,565
+Tell me an eigenvector
+of that matrix.
+
+481
+00:34:27,691 --> 00:34:28,066
+Yes?
+
+482
+00:34:28,191 --> 00:34:28,692
+AUDIENCE: u.
+
+483
+00:34:28,817 --> 00:34:29,442
+GILBERT STRANG: u.
+
+484
+00:34:29,567 --> 00:34:35,073
+If I multiply my matrix
+by u, I get-- what do I get?
+
+485
+00:34:35,198 --> 00:34:37,826
+I get some
+number times u.
+
+486
+00:34:37,951 --> 00:34:39,661
+And what is that
+number lambda?
+
+487
+00:34:39,786 --> 00:34:41,454
+AUDIENCE:
+u transpose u.
+
+488
+00:34:41,579 --> 00:34:44,582
+GILBERT STRANG: That lambda
+happens to be u transpose u.
+
+489
+00:34:47,335 --> 00:34:49,170
+So that's different
+from u u transpose.
+
+490
+00:34:49,296 --> 00:34:50,630
+This is a matrix.
+
+491
+00:34:50,755 --> 00:34:52,924
+This is 18.065 now.
+
+492
+00:34:53,049 --> 00:34:54,509
+That's a number.
+
+493
+00:34:54,634 --> 00:34:58,430
+And what can you tell
+me about that number?
+
+494
+00:34:58,555 --> 00:34:59,180
+It is...?
+
+495
+00:34:59,306 --> 00:35:00,932
+AUDIENCE: Greater
+than or equal to 0.
+
+496
+00:35:01,057 --> 00:35:03,184
+GILBERT STRANG:
+Greater-- well, even more.
+
+497
+00:35:03,310 --> 00:35:04,561
+Greater than 0.
+
+498
+00:35:04,686 --> 00:35:07,981
+Greater, because this
+is a true vector here.
+
+499
+00:35:08,106 --> 00:35:10,108
+So this is
+greater than 0.
+
+500
+00:35:10,233 --> 00:35:12,777
+It's the only eigenvalue--
+all the other eigenvalues
+
+501
+00:35:12,902 --> 00:35:16,323
+of that rank 1
+matrix are zero.
+
+502
+00:35:16,448 --> 00:35:20,618
+But the one non-zero
+eigenvalue is over on the plus side.
+
+503
+00:35:20,744 --> 00:35:22,454
+It's u transpose u.
+
+504
+00:35:22,579 --> 00:35:26,374
+We all recognize that as
+the length of u squared.
+
+505
+00:35:26,499 --> 00:35:29,419
+It's certainly
+positive.
+
+506
+00:35:29,544 --> 00:35:32,547
+So we do have a positive
+semidefinite definite matrix.
+
+507
+00:35:32,672 --> 00:35:39,637
+What would your guess be of
+the effect on the eigenvalues of A?
+
+508
+00:35:39,763 --> 00:35:42,098
+So I'm coming back
+to my real problem--
+
+509
+00:35:42,223 --> 00:35:47,103
+eigenvalues of S, sorry, S. Symmetric
+matrices, I'm saying symmetric.
+
+510
+00:35:47,228 --> 00:35:53,818
+What is your guess if I have a symmetric
+matrix and I add on u u transpose?
+
+511
+00:35:53,943 --> 00:35:57,697
+What do you imagine that
+does to the eigenvalues?
+
+512
+00:35:57,822 --> 00:35:59,199
+You're going
+to get it right.
+
+513
+00:35:59,324 --> 00:36:00,992
+Just say it.
+
+514
+00:36:01,117 --> 00:36:05,205
+What happens to the eigenvalues
+of S if I add on u u transpose?
+
+515
+00:36:05,330 --> 00:36:05,955
+They will...?
+
+516
+00:36:06,081 --> 00:36:07,248
+AUDIENCE:
+More positive.
+
+517
+00:36:07,374 --> 00:36:09,209
+GILBERT STRANG:
+They'll be more positive.
+
+518
+00:36:09,334 --> 00:36:10,168
+They'll go up.
+
+519
+00:36:10,293 --> 00:36:11,836
+This is a
+positive thing.
+
+520
+00:36:11,961 --> 00:36:15,215
+It's like adding
+17 to something.
+
+521
+00:36:15,340 --> 00:36:16,800
+It moves up.
+
+522
+00:36:16,925 --> 00:36:20,011
+So therefore,
+what I believe is--
+
+523
+00:36:26,142 --> 00:36:30,480
+so I've got two sets
+of eigenvalues now.
+
+524
+00:36:30,605 --> 00:36:33,024
+One is the
+eigenvalues of s.
+
+525
+00:36:33,149 --> 00:36:36,528
+The other is the
+different eigenvalues of S.
+
+526
+00:36:36,653 --> 00:36:40,198
+So I can't call them both
+lambdas or I'm in trouble.
+
+527
+00:36:46,287 --> 00:36:52,168
+So do you have a favorite other
+Greek letter for the eigenvalues of S?
+
+528
+00:36:52,293 --> 00:36:53,294
+AUDIENCE: Gamma.
+
+529
+00:36:53,420 --> 00:36:55,880
+GILBERT
+STRANG: Gamma.
+
+530
+00:36:56,005 --> 00:36:57,090
+OK, gamma.
+
+531
+00:36:57,215 --> 00:37:00,510
+As long as you say a Greek letter
+that I have some idea how to write.
+
+532
+00:37:00,635 --> 00:37:05,098
+Zeta, it seems to me, is like the
+world's toughest letter to write.
+
+533
+00:37:05,223 --> 00:37:09,310
+And electrical engineers
+can coolly flush off a zeta.
+
+534
+00:37:12,397 --> 00:37:13,314
+I've never
+succeeded.
+
+535
+00:37:13,440 --> 00:37:16,151
+So I'll write--
+what did you say?
+
+536
+00:37:16,276 --> 00:37:16,943
+AUDIENCE: Gamma.
+
+537
+00:37:17,068 --> 00:37:22,866
+GILBERT STRANG:
+Gamma j of the original.
+
+538
+00:37:22,991 --> 00:37:26,035
+So those are the
+eigenvalues of the original.
+
+539
+00:37:26,161 --> 00:37:29,456
+These are the eigenvalues
+of the modified.
+
+540
+00:37:29,581 --> 00:37:33,126
+And we're expecting the lambdas
+to be bigger than the gammas.
+
+541
+00:37:36,045 --> 00:37:38,089
+So that's just a
+qualitative statement.
+
+542
+00:37:38,214 --> 00:37:39,299
+And it's true.
+
+543
+00:37:39,424 --> 00:37:44,053
+Each lambda is bigger
+than the gamma.
+
+544
+00:37:44,179 --> 00:37:48,475
+Sorry, yeah, yeah, each
+lambda, by adding this stuff,
+
+545
+00:37:48,600 --> 00:37:51,269
+the lambdas are bigger
+than-- so I'll just write that.
+
+546
+00:37:51,394 --> 00:37:53,021
+Lambdas are
+bigger than gammas.
+
+547
+00:38:00,904 --> 00:38:07,702
+And that's a fundamental
+fact, which we could prove.
+
+548
+00:38:07,827 --> 00:38:09,746
+But a little
+more is known.
+
+549
+00:38:09,871 --> 00:38:13,333
+Of course, the question
+is, how much bigger?
+
+550
+00:38:13,458 --> 00:38:17,629
+How much can
+they be way bigger?
+
+551
+00:38:17,754 --> 00:38:23,551
+Well, I don't believe they could be
+bigger by more than that number myself.
+
+552
+00:38:23,676 --> 00:38:28,139
+But there's just
+better news than that.
+
+553
+00:38:28,264 --> 00:38:30,433
+So the lambdas are
+bigger than the gammas.
+
+554
+00:38:30,558 --> 00:38:34,395
+So lambda 1 is
+bigger than gamma 1.
+
+555
+00:38:34,521 --> 00:38:41,694
+So this is the S plus
+u u transpose matrix.
+
+556
+00:38:41,819 --> 00:38:45,031
+And these are the
+eigenvalues of the S matrix.
+
+557
+00:38:45,156 --> 00:38:47,116
+Lambda 1 is bigger
+than gamma 1.
+
+558
+00:38:47,242 --> 00:38:52,330
+But look what's happening
+in this line of text here.
+
+559
+00:38:52,455 --> 00:38:58,044
+I'm saying that gamma 1-- that
+lambda 2 is smaller than gamma 1.
+
+560
+00:38:58,169 --> 00:38:59,295
+Isn't that neat?
+
+561
+00:38:59,420 --> 00:39:01,965
+The eigenvalues
+go up.
+
+562
+00:39:05,218 --> 00:39:07,762
+But they don't just
+like go anywhere.
+
+563
+00:39:13,059 --> 00:39:15,144
+And that's
+called interlacing.
+
+564
+00:39:22,569 --> 00:39:25,113
+So this is one of those
+wonderful theorems that
+
+565
+00:39:25,238 --> 00:39:32,245
+makes your heart happy,
+that if I do I rank one change
+
+566
+00:39:34,122 --> 00:39:38,459
+and it's a positive change,
+then the eigenvalues increase,
+
+567
+00:39:38,585 --> 00:39:41,754
+but they don't
+increase--
+
+568
+00:39:41,879 --> 00:39:45,675
+the new eigenvalue is below
+the new second eigenvalue.
+
+569
+00:39:45,800 --> 00:39:50,138
+It doesn't pass up the
+old, first eigenvalues.
+
+570
+00:39:50,263 --> 00:39:57,270
+And the new third eigenvalue doesn't
+pass up the old second eigenvalue.
+
+571
+00:39:57,395 --> 00:40:00,565
+So that's the
+interlacing theorem
+
+572
+00:40:00,690 --> 00:40:06,362
+that's associated with the
+names of famous math guys.
+
+573
+00:40:06,487 --> 00:40:10,783
+And of course you have
+to say that's beautiful.
+
+574
+00:40:10,908 --> 00:40:16,998
+While we're writing down
+such a theorem, make a guess
+
+575
+00:40:17,123 --> 00:40:23,171
+of what the theorem would
+be if I do a rank 2 change.
+
+576
+00:40:23,296 --> 00:40:31,095
+Suppose I do an S,
+staying symmetric.
+
+577
+00:40:31,220 --> 00:40:34,057
+And I do a
+rank 1 change.
+
+578
+00:40:34,182 --> 00:40:37,769
+But then I also do a rank 2
+change, say w w transpose.
+
+579
+00:40:41,356 --> 00:40:43,691
+So what's
+the deal here?
+
+580
+00:40:43,816 --> 00:40:50,239
+What do I know about the
+change matrix, the delta S here?
+
+581
+00:40:50,365 --> 00:40:53,701
+I know its
+rank is 2.
+
+582
+00:40:53,826 --> 00:40:57,121
+I'm assuming u and w are
+not in the same direction.
+
+583
+00:40:57,246 --> 00:40:59,874
+So that's a
+rank 2 matrix.
+
+584
+00:40:59,999 --> 00:41:03,628
+And what can you tell me about
+the eigenvalues of that rank 2 matrix?
+
+585
+00:41:06,464 --> 00:41:09,509
+So it's got n eigenvalues
+because it's an n by n matrix.
+
+586
+00:41:09,634 --> 00:41:14,055
+But how many non-zero
+eigenvalues has it got?
+
+587
+00:41:14,180 --> 00:41:17,809
+Two, because
+its rank is 2.
+
+588
+00:41:17,934 --> 00:41:23,398
+The rank tells you the number of non-zero
+eigenvalues when matrices are symmetric.
+
+589
+00:41:23,523 --> 00:41:24,857
+It doesn't tell
+you enough.
+
+590
+00:41:24,982 --> 00:41:28,611
+If matrices are unsymmetric,
+eigenvalues can be weird.
+
+591
+00:41:28,736 --> 00:41:32,573
+So stay
+symmetric here.
+
+592
+00:41:32,699 --> 00:41:37,870
+So this has two
+non-zero eigenvalues.
+
+593
+00:41:37,995 --> 00:41:40,998
+And can you
+tell me their sign.
+
+594
+00:41:41,124 --> 00:41:44,001
+Is that matrix
+positive semidefinite?
+
+595
+00:41:44,127 --> 00:41:45,586
+Yes, of
+course, it is.
+
+596
+00:41:45,712 --> 00:41:46,462
+Of course.
+
+597
+00:41:46,587 --> 00:41:48,214
+So this was
+and this was.
+
+598
+00:41:48,339 --> 00:41:50,717
+And together
+it certainly is.
+
+599
+00:41:50,842 --> 00:41:57,849
+So now, I've added a rank 2
+positive semidefinite matrix.
+
+600
+00:41:59,142 --> 00:42:02,520
+And now, I'm not
+going to rewrite this
+
+601
+00:42:02,645 --> 00:42:06,399
+line, but what would
+you expect to be true?
+
+602
+00:42:06,524 --> 00:42:09,152
+You would expect that
+the eigenvalues increase.
+
+603
+00:42:11,738 --> 00:42:16,492
+But how big
+could gamma--
+
+604
+00:42:16,617 --> 00:42:20,371
+yeah, so gamma 2,
+let's follow gamma 2.
+
+605
+00:42:22,957 --> 00:42:25,334
+Well, maybe I
+should use another--
+
+606
+00:42:25,460 --> 00:42:28,963
+do the Greeks have any other
+letters than lambda and gamma.
+
+607
+00:42:29,088 --> 00:42:30,131
+They must had--
+
+608
+00:42:30,256 --> 00:42:30,840
+AUDIENCE: Zeta.
+
+609
+00:42:30,965 --> 00:42:31,674
+GILBERT
+STRANG: Who?
+
+610
+00:42:31,799 --> 00:42:33,301
+C?
+
+611
+00:42:33,426 --> 00:42:34,635
+Hell with that.
+
+612
+00:42:34,761 --> 00:42:37,013
+Who knows
+one I can write?
+
+613
+00:42:37,138 --> 00:42:37,805
+AUDIENCE: Alpha.
+
+614
+00:42:37,930 --> 00:42:38,723
+GILBERT
+STRANG: Alpha.
+
+615
+00:42:38,848 --> 00:42:39,474
+Good, alpha.
+
+616
+00:42:39,599 --> 00:42:40,475
+Yes, alpha.
+
+617
+00:42:40,600 --> 00:42:41,100
+Right.
+
+618
+00:42:41,225 --> 00:42:48,232
+So alpha is the eigenvalues
+of this rank 2 change.
+
+619
+00:42:53,946 --> 00:42:55,281
+OK.
+
+620
+00:42:55,406 --> 00:42:58,868
+Now, what am I going
+to be able to say?
+
+621
+00:42:58,993 --> 00:43:01,287
+Can I say anything
+about the--
+
+622
+00:43:01,412 --> 00:43:08,419
+well, of course, alpha 1 is bigger
+than lambda 1, which was bigger than--
+
+623
+00:43:10,880 --> 00:43:13,007
+eigenvalues are
+going up, right?
+
+624
+00:43:13,132 --> 00:43:16,135
+I'm adding positive definite
+or positive semidefinite stuff.
+
+625
+00:43:16,260 --> 00:43:19,388
+There's no way eigenvalues
+can start going down on me.
+
+626
+00:43:19,514 --> 00:43:23,893
+So alpha 1 is a greater
+or equal to the lambda
+
+627
+00:43:24,018 --> 00:43:29,273
+1, which had just a rank 1 change,
+which is greater or equal to the--
+
+628
+00:43:32,026 --> 00:43:33,110
+mu, was it mu?
+
+629
+00:43:33,236 --> 00:43:34,237
+AUDIENCE: Gamma.
+
+630
+00:43:34,362 --> 00:43:35,154
+GILBERT
+STRANG: Gamma.
+
+631
+00:43:35,279 --> 00:43:41,994
+Gamma 1, and so on.
+
+632
+00:43:42,119 --> 00:43:49,126
+OK, now, let's see, is
+gamma 1 bigger than alpha--
+
+633
+00:43:50,378 --> 00:43:53,923
+what am I struggling
+to write down here?
+
+634
+00:43:54,048 --> 00:43:57,051
+What could I say?
+
+635
+00:43:57,176 --> 00:44:04,851
+Well, what can I say
+that reflects the fact that
+
+636
+00:44:04,976 --> 00:44:12,066
+this lambda 2-- or sorry,
+so gamma 1 went up.
+
+637
+00:44:12,191 --> 00:44:14,026
+Gamma 1 was
+bigger than lambda 2.
+
+638
+00:44:14,151 --> 00:44:15,778
+That was the
+point here.
+
+639
+00:44:15,903 --> 00:44:16,904
+Gamma 1 is bigger.
+
+640
+00:44:17,029 --> 00:44:20,408
+So this was a sort of easy,
+because I'm adding stuff.
+
+641
+00:44:20,533 --> 00:44:22,702
+I expected the
+lambda to go up.
+
+642
+00:44:22,827 --> 00:44:28,708
+This is where the theorem is that
+it didn't go up so far as to pass--
+
+643
+00:44:28,833 --> 00:44:35,047
+or sorry, the lambda 2, which
+went up, didn't pass up gamma 1.
+
+644
+00:44:35,172 --> 00:44:37,466
+Lambda 2 didn't
+pass up gamma 1.
+
+645
+00:44:37,592 --> 00:44:40,720
+And now let me write
+those words down.
+
+646
+00:44:40,845 --> 00:44:47,852
+Now the alpha 2-- well, could
+alpha 2 pass up lambda 1?
+
+647
+00:44:51,689 --> 00:44:52,982
+And what
+about alpha 3?
+
+648
+00:44:57,820 --> 00:45:00,573
+Let me say
+what I believe.
+
+649
+00:45:00,698 --> 00:45:07,914
+I think alpha 2, which is like 1
+behind, but I'm adding rank 2,
+
+650
+00:45:08,039 --> 00:45:12,126
+I think alpha 2 could
+pass up lambda 1.
+
+651
+00:45:12,251 --> 00:45:13,336
+It could pass
+lambda 1.
+
+652
+00:45:13,461 --> 00:45:15,129
+But alpha 3 can't.
+
+653
+00:45:15,254 --> 00:45:21,135
+I believe that alpha 3 is
+smaller than lambda 1--
+
+654
+00:45:21,260 --> 00:45:26,182
+smaller than gamma
+1, the original.
+
+655
+00:45:26,307 --> 00:45:26,849
+Got it.
+
+656
+00:45:26,974 --> 00:45:28,893
+Yeah, yeah, yeah.
+
+657
+00:45:35,024 --> 00:45:38,569
+Anyway, I'll get it
+right in the notes.
+
+658
+00:45:38,694 --> 00:45:41,155
+You know what
+question I'm asking.
+
+659
+00:45:41,280 --> 00:45:44,742
+And for me, that's
+the important thing.
+
+660
+00:45:44,867 --> 00:45:50,414
+Now, there is a little
+matter of why is this true?
+
+661
+00:45:50,539 --> 00:45:52,333
+This is the
+good case.
+
+662
+00:45:52,458 --> 00:45:54,585
+Let me give you another
+example of interlacing.
+
+663
+00:45:54,710 --> 00:45:55,670
+Can I do that?
+
+664
+00:45:55,795 --> 00:45:59,715
+It really comes
+from this, but let
+
+665
+00:45:59,840 --> 00:46:02,218
+me give you another
+example that's just striking.
+
+666
+00:46:05,554 --> 00:46:10,267
+So I have a symmetric
+matrix, n by n.
+
+667
+00:46:10,393 --> 00:46:18,150
+Call it S. And then I throw
+away the last row and column.
+
+668
+00:46:18,275 --> 00:46:20,736
+So in here is
+S n minus 1.
+
+669
+00:46:20,861 --> 00:46:24,115
+The big
+matrix was Sn.
+
+670
+00:46:24,240 --> 00:46:26,534
+This one is of
+size n minus 1.
+
+671
+00:46:29,245 --> 00:46:31,789
+So it's got sort of less
+degrees of freedom,
+
+672
+00:46:31,914 --> 00:46:36,252
+because the last degree
+of freedom got removed.
+
+673
+00:46:36,377 --> 00:46:40,673
+And what do you think
+about the eigenvalues of the n
+
+674
+00:46:40,798 --> 00:46:45,553
+minus 1 eigenvalues of this
+and the n eigenvalues of that?
+
+675
+00:46:45,678 --> 00:46:46,721
+They interlace.
+
+676
+00:46:49,849 --> 00:46:53,227
+So this has
+eigenvalue lambda 1.
+
+677
+00:46:53,352 --> 00:46:57,857
+This would have an
+eigenvalue smaller than that.
+
+678
+00:46:57,982 --> 00:47:01,569
+This would have an
+eigenvalue lambda 2.
+
+679
+00:47:01,694 --> 00:47:06,782
+This would have an eigenvalue
+smaller than that and so on.
+
+680
+00:47:06,907 --> 00:47:11,871
+Just the same interlacing and basically
+for the same reason, that when you--
+
+681
+00:47:15,124 --> 00:47:20,212
+this reduction to size n
+minus 1 is like I'm saying xn
+
+682
+00:47:20,337 --> 00:47:25,259
+has to be 0 in the energy
+or any of those expression.
+
+683
+00:47:25,384 --> 00:47:32,224
+And the fact of making xn be
+0 is like one constraint, taking
+
+684
+00:47:32,349 --> 00:47:34,268
+one degree of
+freedom away.
+
+685
+00:47:34,393 --> 00:47:38,105
+It reduces the
+eigenvalues, but not by two.
+
+686
+00:47:38,230 --> 00:47:44,070
+OK, now I have
+one final mystery.
+
+687
+00:47:44,195 --> 00:47:47,531
+And let me try
+to tell you what.
+
+688
+00:47:47,656 --> 00:47:48,741
+It worried me.
+
+689
+00:47:51,410 --> 00:47:54,955
+Now what is it
+that worried me?
+
+690
+00:47:55,081 --> 00:48:02,088
+Yes, suppose this change, this
+u, this change that I'm making,
+
+691
+00:48:06,342 --> 00:48:11,806
+suppose it's actually the
+second eigenvector of S.
+
+692
+00:48:11,931 --> 00:48:14,308
+So can I write
+this down?
+
+693
+00:48:17,978 --> 00:48:24,985
+Suppose u is actually the
+second eigenvector of S.
+
+694
+00:48:26,195 --> 00:48:29,240
+What do I
+mean by that?
+
+695
+00:48:29,365 --> 00:48:33,369
+So I mean that S times
+u is lambda 2 times u.
+
+696
+00:48:37,665 --> 00:48:40,417
+Now, I'm going
+to change it.
+
+697
+00:48:40,543 --> 00:48:45,714
+S plus u u transpose, that's
+what I've been looking at.
+
+698
+00:48:45,840 --> 00:48:48,467
+And that moves
+the eigenvalues up.
+
+699
+00:48:48,592 --> 00:48:56,058
+But what worries me is like if
+I multiply this by 20, some big
+
+700
+00:48:56,183 --> 00:49:03,232
+number, I'm going to move
+that eigenvalue way up, way past.
+
+701
+00:49:03,357 --> 00:49:08,779
+I got worried
+about this inequality.
+
+702
+00:49:08,904 --> 00:49:15,911
+When I add this, that same
+u is lambda 2 plus 20 u.
+
+703
+00:49:19,707 --> 00:49:22,001
+Su is lambda 2u.
+
+704
+00:49:22,126 --> 00:49:26,213
+And this 20 is 20.
+
+705
+00:49:26,338 --> 00:49:28,382
+u is a unit vector.
+
+706
+00:49:28,507 --> 00:49:30,259
+So you see
+my worry?
+
+707
+00:49:30,384 --> 00:49:33,345
+Here, I'm doing
+a rank 1 change.
+
+708
+00:49:33,470 --> 00:49:38,934
+But it's moved an
+eigenvalue way, way up.
+
+709
+00:49:39,059 --> 00:49:45,524
+So how could this
+statement be true?
+
+710
+00:49:45,649 --> 00:49:50,196
+So I've just figured
+out here what gamma--
+
+711
+00:49:50,321 --> 00:49:54,033
+well, do you
+see my question?
+
+712
+00:49:54,158 --> 00:49:57,536
+I could leave it as a
+question to answer next time.
+
+713
+00:49:57,661 --> 00:50:00,039
+Let me do that.
+
+714
+00:50:00,164 --> 00:50:04,501
+And I'll put it online
+so you'll see it clearly.
+
+715
+00:50:04,627 --> 00:50:09,590
+It looks like and it
+happens this eigenvector
+
+716
+00:50:09,715 --> 00:50:13,594
+now has eigenvalue
+lambda 2 plus 20.
+
+717
+00:50:13,719 --> 00:50:19,058
+Why doesn't that blow
+away this statement?
+
+718
+00:50:19,183 --> 00:50:24,230
+I'll put that, because it's sort of
+coming with minus 10 seconds
+
+719
+00:50:24,355 --> 00:50:31,987
+to go in the class, so let's leave that
+and a discussion of this for next time.
+
+720
+00:50:32,112 --> 00:50:35,199
+But I'm happy with
+this lecture if you are.
+
+721
+00:50:35,324 --> 00:50:38,535
+Last lecture I got
+u's and v's mixed up.
+
+722
+00:50:38,661 --> 00:50:40,371
+And it's
+not reliable.
+
+723
+00:50:40,496 --> 00:50:47,670
+Here, I like the proof of the lambda
+dt and we're started on this topic 2.
+
+724
+00:50:47,795 --> 00:50:48,170
+Good.
+
+725
+00:50:48,295 --> 00:50:50,130
+Thank you.
+

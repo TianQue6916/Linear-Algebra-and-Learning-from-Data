@@ -1,1818 +1,3462 @@
-1
-00:00:01,640 --> 00:00:06,160
-The following content is provided under a
-Creative Commons license. Your support will
+﻿1
+00:00:01,543 --> 00:00:05,172
+The following content is provided
+under a Creative Commons license.
 
 2
-00:00:06,160 --> 00:00:10,680
-help MIT OpenCourseWare continue to offer
-high quality educational resources for
+00:00:05,297 --> 00:00:07,382
+Your support will help
+MIT OpenCourseWare
 
 3
-00:00:10,680 --> 00:00:15,180
-free. To make a donation or to view
-additional materials from hundreds of MIT
+00:00:07,507 --> 00:00:11,470
+continue to offer high quality
+educational resources for free.
 
 4
-00:00:15,180 --> 00:00:24,280
-courses, visit MIT OpenCourseWare at ocw
-.mit .edu. So this is a pretty key lecture.
+00:00:11,595 --> 00:00:14,056
+To make a donation, or
+to view additional materials
 
 5
-00:00:25,140 --> 00:00:32,400
-This lecture is about principal component
-analysis, PCA, which is a major tool in
+00:00:14,181 --> 00:00:19,019
+from hundreds of MIT courses, visit
+MIT OpenCourseWare at ocw.mit.edu.
 
 6
-00:00:32,920 --> 00:00:38,260
-understanding a matrix of data. So
-what is PCA about? Well, first of all,
+00:00:22,689 --> 00:00:24,983
+GILBERT STRANG: So
+this is a pretty key lecture.
 
 7
-00:00:40,600 --> 00:00:46,540
-let me remember what was the whole point
-of yesterday's lecture, the singular value
+00:00:25,108 --> 00:00:29,529
+This lecture is about principal
+component analysis, PCA--
 
 8
-00:00:46,540 --> 00:00:55,820
-decomposition that any matrix A could be
-broken into R rank one pieces, R being the
+00:00:29,655 --> 00:00:35,285
+which is a major tool in
+understanding a matrix of data.
 
 9
-00:00:55,820 --> 00:01:04,860
-rank of the matrix. And each piece has a u
-times a v transpose. And the good special
+00:00:35,410 --> 00:00:37,287
+So what is
+PCA about?
 
 10
-00:01:04,860 --> 00:01:12,480
-thing is the u's are orthonormal, and also
-the v's are orthonormal. OK, so that's the
+00:00:37,412 --> 00:00:43,502
+Well first of all, let me remember
+what was the whole point of last--
 
 11
-00:01:12,480 --> 00:01:17,320
-whole matrix. But we have a big matrix, and
-we want to get the important information
+00:00:43,627 --> 00:00:47,381
+yesterday's lecture-- the
+singular value decomposition,
 
 12
-00:01:17,420 --> 00:01:26,280
-out of it, not all the information. People
-say if in machine learning, if you've
+00:00:47,506 --> 00:00:54,721
+that any matrix A could be
+broken into r rank 1 pieces--
 
 13
-00:01:26,280 --> 00:01:31,240
-learned all the training data, you haven't
-learned anything, really. You've just
+00:00:54,846 --> 00:00:57,432
+r being the rank
+of the matrix.
 
 14
-00:01:31,240 --> 00:01:41,540
-copied it all in. The whole point of neural
-nets and the process of machine learning
+00:00:57,557 --> 00:01:03,105
+And each piece has a
+U times a V transpose.
 
 15
-00:01:41,540 --> 00:01:48,260
-is to learn important facts about the
-data. And now here, we're at the most basic
+00:01:03,230 --> 00:01:08,485
+And the good-- special thing
+is, the U's are orthonormal,
 
 16
-00:01:48,640 --> 00:01:55,740
-stage of that. And I claim that the
-important facts about the matrix are the
+00:01:08,610 --> 00:01:10,821
+and also, the V's
+are orthonormal.
 
 17
-00:01:56,200 --> 00:02:05,040
-largest k singular values, the largest k
-pieces. We can take k equal 1 would tell us
-
-18
-00:02:05,060 --> 00:02:10,960
-the largest single piece. But maybe we have
-space and computing power to handle 100
-
-19
-00:02:10,960 --> 00:02:17,520
-pieces. So I would take k equal 100.
-The matrix might have rank thousands. So I
-
-20
-00:02:17,520 --> 00:02:23,140
-claim that Ak is the best. Now,
-here's the one theorem for today.
-
-21
-00:02:26,160 --> 00:02:37,740
-Ak using the first k pieces of the SVD is
-the best approximation to A of rank k. So
-
-22
-00:02:37,740 --> 00:02:44,800
-I'll write that down. So that really
-says why the SVD is perfect. OK, so that
-
-23
-00:02:44,960 --> 00:02:47,300
-statement says that
-
-24
-00:02:50,380 --> 00:02:53,840
-if B, another
-matrix, has rank k,
-
-25
-00:02:58,400 --> 00:02:58,820
-then
-
-26
-00:03:01,480 --> 00:03:08,220
-the distance from A to B, the error you're
-making in just using B, that error is
-
-27
-00:03:08,220 --> 00:03:12,720
-greater than or equal to the
-error you make for the best guy.
-
-28
-00:03:16,780 --> 00:03:25,120
-So that's a pretty straightforward,
-beautiful fact. And it goes back to people
-
-29
-00:03:25,120 --> 00:03:32,900
-who discovered the SVD in the first place.
-But then a couple of psychologists gave a
-
-30
-00:03:32,940 --> 00:03:40,120
-proof in a later paper. And it's often
-called the Eckart -Young theorem. There is
-
-31
-00:03:40,120 --> 00:03:46,540
-the theorem. Isn't that straightforward?
-And the hypothesis is straightforward.
-
-32
-00:03:48,580 --> 00:03:56,900
-That's pretty nice. But of course, we have
-to think, why is it true? Why is it true?
-
-33
-00:03:57,620 --> 00:04:05,240
-And to give meaning to the theorem, we have
-to say what these double bars are. Do you
-
-34
-00:04:05,240 --> 00:04:13,840
-know the right name for this? So that
-double bar around a matrix is called the
-
-35
-00:04:13,920 --> 00:04:20,300
-norm of the matrix, the norm. So I have to
-say something about matrix norms. How big
-
-36
-00:04:20,300 --> 00:04:28,080
-is it? That's a measure of how big it is.
-And what I have to say is there are many
-
-37
-00:04:28,080 --> 00:04:34,160
-different measures of a matrix, how large
-that matrix is. Let me tell you, for today,
-
-38
-00:04:34,500 --> 00:04:37,160
-three possible
-measures of a matrix.
-
-39
-00:04:40,120 --> 00:04:46,520
-So different ways to measure a ma - I'll
-call the matrix just A, maybe. But then I'm
-
-40
-00:04:46,520 --> 00:04:53,800
-going to apply the measure to A minus
-B and to A minus AK and show that that is
-
-41
-00:04:54,160 --> 00:05:02,600
-smaller. So I want to tell you about the
-norm of A, about some possible norms of A.
-
-42
-00:05:03,480 --> 00:05:08,960
-And actually, the norms I'm going to take
-today will have the special feature that
-
-43
-00:05:09,020 --> 00:05:19,200
-they can be computed by the singular
-values. So let me mention the L2 norm. That
-
-44
-00:05:19,200 --> 00:05:26,420
-is the largest singular value. So that's an
-important measure of the size of a matrix.
-
-45
-00:05:26,660 --> 00:05:36,300
-I'm talking here about a general m by n
-matrix A. Sigma 1 is an important norm,
-
-46
-00:05:37,480 --> 00:05:42,920
-often called the L2 norm. And that's where
-that index 2 goes. Oh, I should really
-
-47
-00:05:42,920 --> 00:05:48,720
-start with vectors, norms of vectors, and
-then build to norms of matrices. Let me do
-
-48
-00:05:48,720 --> 00:05:57,140
-norms of vectors over on this side. The L2
-norm of a vector, do we know what that is?
-
-49
-00:05:58,460 --> 00:06:07,980
-That's the regular length of the vector
-that we all expect, the square root of v1
-
-50
-00:06:07,980 --> 00:06:18,640
-squared up to vn squared. The hypotenuse,
-the length of the hypotenuse in n
-
-51
-00:06:18,640 --> 00:06:28,620
--dimensional space, that's the norm because
-of that 2. The L1 norm of a vector is just
-
-52
-00:06:29,180 --> 00:06:37,320
-add up those pieces. Without squaring and
-square rooting them, just add them. That's
-
-53
-00:06:37,400 --> 00:06:44,280
-the L1 norm. And you might say, why do
-we want two norms? Or there are more norms.
-
-54
-00:06:45,060 --> 00:06:52,400
-Let me just tell you one more. The infinity
-norm, and there's a reason for the 1 and
-
-55
-00:06:52,400 --> 00:06:56,110
-the 2 and the infinity,
-is the largest of the v's.
-
-56
-00:06:59,040 --> 00:07:06,120
-OK. Have you met norms before? I don't
-know. These are vector norms that maybe you
-
-57
-00:07:06,120 --> 00:07:10,620
-have met. Then we're going to have
-matrix norms that maybe will be new.
-
-58
-00:07:13,760 --> 00:07:20,520
-So this is the norm that we usually think
-of. But this one has become really, really
-
-59
-00:07:20,520 --> 00:07:26,760
-important and let me tell you just why. And
-then we'll, later section of the notes and
-
-60
-00:07:26,760 --> 00:07:34,380
-a later lecture in this course, we'll
-develop that. This is the L1 norm. So this
-
-61
-00:07:34,380 --> 00:07:43,140
-is L2, L1, and L infinity. That was off
-from the QC. So what's special about this
-
-62
-00:07:43,140 --> 00:07:50,860
-one? Well, it just turned out, and it was
-only discovered in our lifetimes, that when
-
-63
-00:07:50,860 --> 00:08:05,440
-you minimize some function using the
-L1 norm, you minimize some, say, signal to
-
-64
-00:08:05,440 --> 00:08:14,000
-noise or whatever you minimize,
-some function. If you use L1, the winning
-
-65
-00:08:14,000 --> 00:08:22,120
-vector, the minimizing vector, turns out
-to be sparse. And what does sparse mean?
-
-66
-00:08:24,340 --> 00:08:30,500
-Sparse means mostly zero components.
-Somehow, when I minimize in L2, which
-
-67
-00:08:30,500 --> 00:08:37,780
-historically goes back to Gauss, the
-greatest mathematician of all time, when
-
-68
-00:08:37,780 --> 00:08:45,100
-you minimize something in L2, you do least
-squares. And you find that the guy that
-
-69
-00:08:45,140 --> 00:08:49,470
-gives you the minimum has a lot of
-little numbers. A lot of little components,
-
-70
-00:08:49,740 --> 00:08:53,440
-because when you square those
-little ones, they don't hurt much.
-
-71
-00:08:56,280 --> 00:09:02,760
-But Gauss, so Gauss didn't do least L1
-norm. That has different names, basis,
-
-72
-00:09:02,980 --> 00:09:12,400
-pursuit. And it comes into
-signal processing and sensing.
-
-73
-00:09:15,200 --> 00:09:23,760
-And then it was discovered that if you
-minimize, as we'll see, in that norm, you
-
-74
-00:09:23,760 --> 00:09:33,420
-amazingly get the winning vector is mostly
-zeros. And the advantage of that is that
-
-75
-00:09:33,420 --> 00:09:40,300
-you can understand what its components are.
-The one with many small components, you
-
-76
-00:09:40,300 --> 00:09:46,020
-have no interpretation for that answer.
-But for an answer that just has a few non
-
-77
-00:09:46,020 --> 00:09:50,340
--zero components, you really see what is
-happening. And then this is an important
-
-78
-00:09:50,340 --> 00:09:51,200
-one, too.
-
-79
-00:09:53,420 --> 00:10:00,580
-Now I'm going to turn just to, so what's
-the property of a norm? Well, you can see
-
-80
-00:10:00,580 --> 00:10:09,240
-that the norm of C times a vector is,
-just multiplying by 6 or 11 or minus pi or
-
-81
-00:10:09,240 --> 00:10:11,760
-whatever, is the size of C.
-
-82
-00:10:14,440 --> 00:10:21,800
-Norms have that nice property. They're
-homogeneous or whatever word. If you double
-
-83
-00:10:21,800 --> 00:10:26,460
-the vector, you should double the norm.
-Double the length, that makes sense. And
-
-84
-00:10:26,460 --> 00:10:34,640
-then the important property is
-the famous triangle inequality that
-
-85
-00:10:36,790 --> 00:10:43,440
-if V and W are two sides of a triangle, and
-you take the norm of V and add to the norm
-
-86
-00:10:43,540 --> 00:10:50,780
-of W, the two sides, you get more than the
-straight norm along the hypotenuse. Yeah,
-
-87
-00:10:50,880 --> 00:10:57,420
-so those are properties that we require.
-And the fact that the norm is positive,
-
-88
-00:10:57,620 --> 00:11:04,120
-which is, I won't write down, but it's
-important, too. OK, so those are norms. And
-
-89
-00:11:04,120 --> 00:11:10,280
-those will apply also to matrix norms.
-So if I double the matrix, I want to double
-
-90
-00:11:10,280 --> 00:11:15,300
-its norm. And of course,
-that works for the two norm.
-
-91
-00:11:18,300 --> 00:11:26,300
-So the triangle inequality for this norm is
-saying that the largest singular value of
-
-92
-00:11:26,300 --> 00:11:33,440
-A plus B, two matrices, is less or equal
-to the largest singular value of A plus the
-
-93
-00:11:33,440 --> 00:11:41,140
-largest singular value of B. And we
-won't take class time to check minor,
-
-94
-00:11:43,160 --> 00:11:47,860
-straightforward things like that. So now
-I'm going to continue with, there's three
-
-95
-00:11:47,860 --> 00:11:49,770
-norms that I want
-to tell you about.
-
-96
-00:11:52,920 --> 00:12:01,500
-That's a very important one. Then there is
-another norm that's named as an F. And it's
-
-97
-00:12:01,500 --> 00:12:05,060
-named after Frobenius.
-Sorry about that.
-
-98
-00:12:08,660 --> 00:12:15,980
-And what is that norm? That norm looks at
-all the entries in the matrix, just like it
-
-99
-00:12:16,040 --> 00:12:22,260
-was a long vector. And squares them all and
-adds them up. So in a way, it's like the
-
-100
-00:12:22,260 --> 00:12:28,620
-two norm for a vector. So the squared,
-or shall I put square root? Maybe I should.
-
-101
-00:12:29,300 --> 00:12:40,000
-It's the square root of all the little
-people in the matrix. So A1n squared plus
-
-102
-00:12:40,460 --> 00:12:49,400
-the next A21 squared and so on. You finally
-get to Amn squared. You just treat the
-
-103
-00:12:49,400 --> 00:12:58,200
-matrix like a long vector. And take
-the square root just like. So that's the
-
-104
-00:12:58,400 --> 00:13:02,520
-Frobenius norm. And then
-finally, not so well known,
-
-105
-00:13:05,200 --> 00:13:12,940
-is something that's more like
-L1. It's called the nuclear norm.
-
-106
-00:13:15,390 --> 00:13:22,280
-And not all the faculty would know about
-this nuclear norm. So it is the sum of the
-
-107
-00:13:22,280 --> 00:13:24,560
-sigma of the singular values.
-
-108
-00:13:26,900 --> 00:13:30,440
-I guess there are them. So
-that's where we would stop.
-
-109
-00:13:32,660 --> 00:13:42,700
-Oh, OK. So those are three norms. Now, why
-do I pick on those three norms? And here's
-
-110
-00:13:42,720 --> 00:13:50,440
-the point. For those three norms, this
-statement is true. I could cook up other
-
-111
-00:13:50,440 --> 00:13:55,940
-matrix norms for which this wouldn't work.
-But for these three highly important norms,
-
-112
-00:13:57,460 --> 00:14:04,820
-this Eckert -Young statement that the
-closest rank k approximation is found from
-
-113
-00:14:05,020 --> 00:14:11,700
-the first k pieces. You see, that's a good
-thing. Because this is what we compute from
-
-114
-00:14:11,700 --> 00:14:19,080
-the SVD. So now we've solved an
-approximation problem. We found the best b
-
-115
-00:14:19,080 --> 00:14:28,780
-is ak. And the point is, it could use any
-of those norms. So there would be a, well,
-
-116
-00:14:29,440 --> 00:14:36,460
-somebody finally came up with a proof that
-does all three norms at once. In the notes,
-
-117
-00:14:37,400 --> 00:14:42,200
-I do that one separately
-from Frobenius.
-
-118
-00:14:44,480 --> 00:14:52,380
-And actually, I found in an MIT thesis, I
-was just reading a course six PhD thesis.
-
-119
-00:14:53,200 --> 00:15:01,480
-And the author, who's speaking
-tomorrow or Friday in IDSS,
-
-120
-00:15:03,640 --> 00:15:11,520
-Dr. Srebro. I found a nice new proof of
-Frobenius. And it's in the notes, as well
-
-121
-00:15:11,520 --> 00:15:22,620
-as an older proof. OK. You know, as I
-talk here, I'm not too sure whether it is
-
-122
-00:15:22,840 --> 00:15:32,220
-essential for me to go through the proof
-either in the L2 norm, which takes half a
-
-123
-00:15:32,280 --> 00:15:39,320
-page in the notes, or in the Frobenius
-norm, which takes more. I'd rather you see
-
-124
-00:15:39,320 --> 00:15:45,980
-the point. The point is that in these
-norms, and now, what is special about these
-
-125
-00:15:45,980 --> 00:15:53,700
-norms of a matrix? These depend only
-on the sigmas. Only on the sigmas. Oh, I'll
-
-126
-00:15:53,760 --> 00:15:59,760
-finish that sentence, because it was true.
-These norms depend only on the singular
-
-127
-00:15:59,760 --> 00:16:05,440
-values. Right? That one, at least, depends
-only on the singular value. It's the
-
-128
-00:16:05,440 --> 00:16:11,040
-largest one. This one is the sum of
-them all. This one comes into the Netflix
-
-129
-00:16:11,040 --> 00:16:17,160
-competition, by the way. This was the right
-norm to win zillion dollars in the Netflix
-
-130
-00:16:17,160 --> 00:16:27,260
-competition. So what did Netflix put?
-It did a math competition. It had movie
-
-131
-00:16:27,260 --> 00:16:36,680
-preferences from many, many Netflix
-subscribers. They gave their ranking to a
-
-132
-00:16:36,700 --> 00:16:41,480
-bunch of movies. But of course, they hadn't
-seen, no, none of them had seen all the
-
-133
-00:16:41,480 --> 00:16:47,160
-movies. So the matrix of rankings,
-where you had the ranker and the matrix,
-
-134
-00:16:49,330 --> 00:16:55,780
-is a very big matrix. But it's got missing
-entries. If the ranker didn't see the
-
-135
-00:16:55,780 --> 00:17:03,380
-movie, he or she isn't ranking it. So
-what's the idea about Netflix? They offered
-
-136
-00:17:03,380 --> 00:17:09,140
-a million dollar prize. And a lot of math
-and computer science people fought for that
-
-137
-00:17:09,140 --> 00:17:19,599
-prize. And over the years, they got higher,
-92%, 93%, 94 % right. But it turned out
-
-138
-00:17:19,720 --> 00:17:27,020
-that this was, well, in the end, you had
-to use a little psychology of how people
-
-139
-00:17:27,020 --> 00:17:32,020
-voted. So it was partly about human
-psychology. But it was also a very large
-
-140
-00:17:32,020 --> 00:17:38,100
-matrix. Problem with an incomplete matrix.
-An incomplete matrix. And so it had to be
-
-141
-00:17:38,100 --> 00:17:45,120
-completed. You had to figure out what would
-the ranker have said about the post if he
-
-142
-00:17:45,120 --> 00:17:54,280
-hadn't seen it, but had ranked several
-other movies, like All the President's Men
-
-143
-00:17:54,280 --> 00:18:00,960
-or whatever, given a ranking to those.
-And that's a recommender system, of course.
-
-144
-00:18:25,920 --> 00:18:26,620
-Prijat pomolri,
-
-145
-00:18:31,060 --> 00:18:36,160
-flakes competition. But this turned out to
-be the right norm to do a minimum problem,
-
-146
-00:18:36,300 --> 00:18:41,940
-a best, not least squares. These squares
-would look at some other norm, but a best
-
-147
-00:18:41,940 --> 00:18:56,180
-nuclear norm completion of the matrix. And
-so now it's being put to much more serious
-
-148
-00:18:56,180 --> 00:18:58,800
-uses for MRI,
-
-149
-00:19:00,840 --> 00:19:10,620
-magnetic resonance stuff, when you go in
-and get, it's a noisy system, but it gives
-
-150
-00:19:10,620 --> 00:19:24,200
-an excellent picture of what's going on.
-So I'll just write Netflix here. So it gets
-
-151
-00:19:24,200 --> 00:19:26,580
-in there. And then MRIs.
-
-152
-00:19:30,920 --> 00:19:32,640
-So what's the point about MRIs?
-
-153
-00:19:35,560 --> 00:19:43,080
-So if you stay in long enough, you get all
-the numbers. There isn't missing data. But
-
-154
-00:19:43,080 --> 00:19:48,380
-if you, as with a child, you might want to
-just have the child in for a few minutes,
-
-155
-00:19:49,520 --> 00:19:55,460
-then that's not enough to get a complete
-picture. And you have, again, missing data
-
-156
-00:19:55,640 --> 00:19:57,720
-in your matrix of,
-
-157
-00:20:02,720 --> 00:20:09,060
-in the image from the MRI. So then, of
-course, you've got to complete that matrix.
-
-158
-00:20:09,080 --> 00:20:16,780
-You have to fill in what would the MRI have
-seen in those positions where it didn't
-
-159
-00:20:17,020 --> 00:20:17,620
-look long enough.
-
-160
-00:20:21,450 --> 00:20:28,680
-And so that's the, the nuclear norm is the
-good one for that. OK. So there's, there
-
-161
-00:20:28,680 --> 00:20:40,300
-will be a whole section on norms. Maybe
-just about in Stellar by now. OK. So I'm
-
-162
-00:20:40,300 --> 00:20:46,640
-not going to, let me just say like,
-what does this, what does this say?
-
-163
-00:20:49,520 --> 00:20:50,160
-I'll just give an example.
-
-164
-00:20:52,560 --> 00:20:58,440
-Maybe I'll take, start, start with the
-example that's in the notes. Suppose K is
-
-165
-00:20:58,440 --> 00:21:07,620
-2. So I'm looking of, among all rank 2
-matrices. And suppose my matrix is 4, 3, 2,
-
-166
-00:21:07,700 --> 00:21:09,720
-1, and all the rest 0's.
-
-167
-00:21:12,860 --> 00:21:13,180
-Diagon.
-
-168
-00:21:43,360 --> 00:21:45,380
-Completed. What would A2 do?
-
-169
-00:21:47,500 --> 00:21:53,880
-Yeah. It would be 4 and 3. It would pick
-the two largest. So I'm looking at AK. This
-
-170
-00:21:54,100 --> 00:22:00,860
-is K equal to 2. So it has to have rank 2.
-This has got rank 4. The biggest pieces are
-
-171
-00:22:00,860 --> 00:22:01,100
-those.
-
-172
-00:22:04,600 --> 00:22:04,760
+00:01:10,946 --> 00:01:11,613
 OK.
 
+18
+00:01:11,738 --> 00:01:13,782
+So that's the
+whole matrix.
+
+19
+00:01:13,907 --> 00:01:17,661
+But we have a big matrix, and we want to
+get the important information out of it--
+
+20
+00:01:17,786 --> 00:01:19,871
+not all the
+information.
+
+21
+00:01:19,997 --> 00:01:25,585
+And people say,
+in machine learning,
+
+22
+00:01:25,711 --> 00:01:30,173
+if you've learned all the training data,
+you haven't learned anything, really.
+
+23
+00:01:30,299 --> 00:01:33,385
+You've just
+copied it all in.
+
+24
+00:01:33,510 --> 00:01:40,309
+The whole point of
+neural nets and the process
+
+25
+00:01:40,434 --> 00:01:45,147
+of machine learning is to learn
+important facts about the data.
+
+26
+00:01:45,272 --> 00:01:49,901
+And now, here we're at
+the most basic stage of that.
+
+27
+00:01:50,027 --> 00:01:54,823
+And I claim that the
+important facts about the matrix
+
+28
+00:01:54,948 --> 00:02:00,203
+are in its largest
+k singular values--
+
+29
+00:02:00,329 --> 00:02:02,331
+the largest
+k pieces.
+
+30
+00:02:02,456 --> 00:02:06,835
+We can take-- k equal 1 would
+tell us the largest single piece.
+
+31
+00:02:06,960 --> 00:02:11,882
+But maybe we have space and computing
+power to handle a hundred pieces.
+
+32
+00:02:12,007 --> 00:02:13,759
+So I would take
+k equal 100.
+
+33
+00:02:13,884 --> 00:02:16,428
+The matrix might
+have ranked thousands.
+
+34
+00:02:16,553 --> 00:02:20,515
+So I claim that
+Ak is the best.
+
+35
+00:02:20,640 --> 00:02:27,773
+Now here's the one
+theorem for today, that Ak--
+
+36
+00:02:27,898 --> 00:02:32,986
+using the first k
+pieces of the SVD--
+
+37
+00:02:33,111 --> 00:02:37,324
+is the best approximation
+to A of rank k.
+
+38
+00:02:37,449 --> 00:02:38,658
+So I'll write
+that down.
+
+39
+00:02:38,784 --> 00:02:43,080
+So that really says
+why the SVD is perfect.
+
+40
+00:02:43,205 --> 00:02:43,663
+OK.
+
+41
+00:02:43,789 --> 00:02:51,505
+So that statement
+says, that if B--
+
+42
+00:02:51,630 --> 00:02:58,637
+another matrix-- has rank k,
+then the distance from A to B--
+
+43
+00:03:03,725 --> 00:03:06,895
+the error you're
+making in just using B--
+
+44
+00:03:07,020 --> 00:03:12,567
+that error is greater than or equal to
+the error you make for the best guy.
+
+45
+00:03:16,321 --> 00:03:21,284
+Now that's a pretty
+straightforward, beautiful fact.
+
+46
+00:03:21,410 --> 00:03:28,125
+And it goes back to people who
+discovered the SVD in the first place.
+
+47
+00:03:28,250 --> 00:03:35,257
+But then a couple of psychologists
+gave a proof in a later paper--
+
+48
+00:03:36,675 --> 00:03:39,511
+and it's often called the
+Eckart-Young Theorem.
+
+49
+00:03:39,636 --> 00:03:40,387
+There is the
+theorem.
+
+50
+00:03:40,512 --> 00:03:43,723
+Isn't that
+straightforward?
+
+51
+00:03:43,849 --> 00:03:48,687
+And the hypothesis
+is straightforward.
+
+52
+00:03:48,812 --> 00:03:51,148
+That's pretty nice.
+
+53
+00:03:51,273 --> 00:03:55,610
+But of course, we have
+to think, why is it true?
+
+54
+00:03:55,735 --> 00:03:57,362
+Why is it true?
+
+55
+00:03:57,487 --> 00:04:04,244
+And to give meaning to the theorem,
+we have to say what these double bars are.
+
+56
+00:04:04,369 --> 00:04:07,456
+Do you know the
+right name for this?
+
+57
+00:04:07,581 --> 00:04:13,503
+So that double bar around
+a matrix is called the--
+
+58
+00:04:13,628 --> 00:04:16,173
+the norm of the
+matrix, the norm.
+
+59
+00:04:16,298 --> 00:04:19,551
+So I have to say something
+about matrix norms.
+
+60
+00:04:19,676 --> 00:04:23,972
+How big is-- that's a
+measure of how big it is.
+
+61
+00:04:24,097 --> 00:04:29,811
+And what I have to say is, there are
+many different measures of a matrix--
+
+62
+00:04:29,936 --> 00:04:31,688
+how large
+that matrix is.
+
+63
+00:04:31,813 --> 00:04:37,027
+Let me tell you, for today, three
+possible measures of a matrix.
+
+64
+00:04:39,946 --> 00:04:41,823
+So different
+ways to measure--
+
+65
+00:04:41,948 --> 00:04:45,535
+I'll call the matrix
+just A, maybe.
+
+66
+00:04:45,660 --> 00:04:49,998
+But then I'm going to apply
+the measure to A minus B,
+
+67
+00:04:50,123 --> 00:04:55,128
+and to A minus AK, and
+show that that is smaller.
+
+68
+00:04:55,253 --> 00:04:55,629
+OK.
+
+69
+00:04:55,754 --> 00:05:00,091
+So I want to tell you
+about the norm of A--
+
+70
+00:05:00,217 --> 00:05:04,596
+about some possible norms
+of A. And actually, the norms I'm
+
+71
+00:05:04,721 --> 00:05:07,182
+going to take
+today will be--
+
+72
+00:05:07,307 --> 00:05:10,810
+will have the special feature
+that they can be found--
+
+73
+00:05:10,936 --> 00:05:13,688
+computed by their
+singular values.
+
+74
+00:05:13,813 --> 00:05:18,735
+So let me mention
+the L2 norm.
+
+75
+00:05:18,860 --> 00:05:22,239
+That is the largest
+singular value.
+
+76
+00:05:22,364 --> 00:05:24,449
+So that's an important
+measure of the--
+
+77
+00:05:24,574 --> 00:05:26,451
+sort of the
+size of a matrix.
+
+78
+00:05:26,576 --> 00:05:33,583
+I'm talking here about a general m by n
+matrix A. Sigma 1 is an important norm--
+
+79
+00:05:37,337 --> 00:05:39,130
+often called
+the L2 norm.
+
+80
+00:05:39,256 --> 00:05:41,383
+And that's where
+that index 2 goes.
+
+81
+00:05:41,508 --> 00:05:41,883
+Oh.
+
+82
+00:05:42,008 --> 00:05:43,969
+I should really
+start with vectors--
+
+83
+00:05:44,094 --> 00:05:47,931
+norms of vectors-- and then
+build to the norms of matrices.
+
+84
+00:05:48,056 --> 00:05:50,934
+Let me do norms of
+vectors over on this side.
+
+85
+00:05:51,059 --> 00:05:53,019
+The L2 norm
+of a vector--
+
+86
+00:05:55,814 --> 00:05:58,233
+do we know
+what that is?
+
+87
+00:05:58,358 --> 00:06:04,114
+That's the regular length of
+the vector that we all expect--
+
+88
+00:06:04,239 --> 00:06:11,204
+the square root of v1
+squared up to vn squared.
+
+89
+00:06:12,831 --> 00:06:19,671
+The hypotenuse-- the length of the
+hypotenuse in n dimensional space.
+
+90
+00:06:19,796 --> 00:06:23,133
+That's the L2 norm,
+because of that 2.
+
+91
+00:06:23,258 --> 00:06:30,932
+The L1 norm of a vector
+is just add up those pieces
+
+92
+00:06:31,057 --> 00:06:34,269
+without squaring and
+square rooting them.
+
+93
+00:06:34,394 --> 00:06:36,771
+Just add them.
+
+94
+00:06:36,896 --> 00:06:39,608
+That's the L1 norm.
+
+95
+00:06:39,733 --> 00:06:43,194
+And you might say, why
+do we want two norms?
+
+96
+00:06:43,320 --> 00:06:44,946
+Or there are
+more norms.
+
+97
+00:06:45,071 --> 00:06:46,823
+Let me just tell
+you one more.
+
+98
+00:06:46,948 --> 00:06:53,872
+The infinity norm-- and there is a reason
+for the 1 and the 2 and the infinity--
+
+99
+00:06:53,997 --> 00:06:55,540
+is the largest
+of the v's.
+
+100
+00:06:58,752 --> 00:07:01,296
+OK.
+
+101
+00:07:01,421 --> 00:07:02,922
+Have you met
+norms before?
+
+102
+00:07:03,048 --> 00:07:03,882
+I don't know.
+
+103
+00:07:04,007 --> 00:07:06,885
+These are vector norms,
+but maybe you have met.
+
+104
+00:07:07,010 --> 00:07:10,555
+Then we're going to have matrix
+norms, that maybe will be new.
+
+105
+00:07:13,600 --> 00:07:17,395
+So this is the norm
+that we usually think of.
+
+106
+00:07:17,520 --> 00:07:22,942
+But this one has become really, really
+important, and let me tell you just why.
+
+107
+00:07:23,068 --> 00:07:27,072
+And then we'll-- later
+section of the notes and a later
+
+108
+00:07:27,197 --> 00:07:30,700
+lecture in this course
+will develop that--
+
+109
+00:07:30,825 --> 00:07:31,951
+develop this.
+
+110
+00:07:32,077 --> 00:07:33,953
+This is the
+L1 norm.
+
+111
+00:07:34,079 --> 00:07:38,875
+So this is L2, L1,
+and L infinity--
+
+112
+00:07:39,000 --> 00:07:41,086
+[INAUDIBLE]
+
+113
+00:07:41,211 --> 00:07:43,880
+So what's special
+about this one?
+
+114
+00:07:44,005 --> 00:07:49,552
+Well, it just turned out-- and it
+was only discovered in our lifetimes--
+
+115
+00:07:49,678 --> 00:07:56,643
+that when you minimize some
+function using the L1 norm,
+
+116
+00:07:59,354 --> 00:08:06,361
+you minimize some, let's say, signal
+the noise, or whatever you minimize--
+
+117
+00:08:09,114 --> 00:08:10,782
+some function.
+
+118
+00:08:10,907 --> 00:08:16,246
+If you use L1, the
+winning vector--
+
+119
+00:08:16,371 --> 00:08:20,834
+the minimizing vector--
+turns out to be sparse.
+
+120
+00:08:20,959 --> 00:08:23,753
+And what does
+sparse mean?
+
+121
+00:08:23,878 --> 00:08:27,048
+Sparse means mostly
+zero components.
+
+122
+00:08:27,173 --> 00:08:32,345
+Somehow, when I minimize
+in L2-- which historically goes
+
+123
+00:08:32,470 --> 00:08:37,392
+back to Gauss, the greatest
+mathematician of all time.
+
+124
+00:08:37,517 --> 00:08:41,855
+When you minimize something
+in L2, you do the least squares.
+
+125
+00:08:41,980 --> 00:08:48,069
+And you find that the guy that gives you
+the minimum has a lot of little numbers--
+
+126
+00:08:48,194 --> 00:08:49,487
+lot of little
+components.
+
+127
+00:08:49,612 --> 00:08:55,660
+Because when you're square those
+little ones, they don't hurt much.
+
+128
+00:08:55,785 --> 00:09:00,498
+But Gauss-- so Gauss
+didn't do least L1 norm.
+
+129
+00:09:00,623 --> 00:09:04,085
+That has different
+names-- basis pursuit.
+
+130
+00:09:04,210 --> 00:09:11,176
+And it comes into signal
+processing and sensing.
+
+131
+00:09:13,386 --> 00:09:14,929
+Right.
+
+132
+00:09:15,054 --> 00:09:18,767
+And then it was discovered
+that if you minimize--
+
+133
+00:09:21,436 --> 00:09:23,354
+as we'll see
+in that norm--
+
+134
+00:09:23,480 --> 00:09:29,527
+you amazingly get--
+the winning vector has--
+
+135
+00:09:29,652 --> 00:09:31,196
+is mostly zeros.
+
+136
+00:09:31,321 --> 00:09:36,367
+And the advantage of that is that you
+can understand what its components are.
+
+137
+00:09:36,493 --> 00:09:43,041
+The one with many small components, you
+have no interpretation for that answer.
+
+138
+00:09:43,166 --> 00:09:46,503
+But for an answer that just
+has a few non-zero components,
+
+139
+00:09:46,628 --> 00:09:48,505
+you really see
+what's happening.
+
+140
+00:09:48,630 --> 00:09:50,965
+And then this is a
+important one, too.
+
+141
+00:09:51,090 --> 00:09:53,384
+OK.
+
+142
+00:09:53,510 --> 00:09:59,015
+Now I'm going to turn just to--
+so what's the property of a norm?
+
+143
+00:09:59,140 --> 00:10:05,271
+Well, you can see that the
+norm of C times a vector is--
+
+144
+00:10:05,396 --> 00:10:11,945
+just multiplying by 6, or
+11, or minus pi, or whatever--
+
+145
+00:10:12,070 --> 00:10:17,575
+is the size of C. Norms
+have that nice property.
+
+146
+00:10:17,700 --> 00:10:20,745
+They're homogeneous,
+or whatever word.
+
+147
+00:10:20,870 --> 00:10:23,998
+If you double the vector,
+you should double the norm--
+
+148
+00:10:24,123 --> 00:10:24,833
+double the length.
+
+149
+00:10:24,958 --> 00:10:26,209
+That makes sense.
+
+150
+00:10:26,334 --> 00:10:29,879
+And then the important
+property is that--
+
+151
+00:10:30,004 --> 00:10:33,967
+is the famous
+triangle in equality--
+
+152
+00:10:34,092 --> 00:10:40,849
+that if v and w are
+two sides of a triangle,
+
+153
+00:10:40,974 --> 00:10:43,768
+and you take the norm of v
+and add to the norm of w--
+
+154
+00:10:43,893 --> 00:10:45,019
+the two sides--
+
+155
+00:10:45,144 --> 00:10:50,066
+you get more than the straight
+norm along the hypotenuse.
+
+156
+00:10:50,191 --> 00:10:50,567
+Yeah.
+
+157
+00:10:50,692 --> 00:10:53,111
+So those are properties
+that we require,
+
+158
+00:10:53,236 --> 00:10:59,242
+and the fact that the
+norm is positive, which is--
+
+159
+00:10:59,367 --> 00:11:00,118
+I won't write down.
+
+160
+00:11:00,243 --> 00:11:01,870
+But it's
+important too.
+
+161
+00:11:01,995 --> 00:11:02,537
+OK.
+
+162
+00:11:02,662 --> 00:11:07,667
+So those are norms, and those
+will apply also to matrix norms.
+
+163
+00:11:07,792 --> 00:11:12,213
+So if I double the matrix,
+I want to double its norm.
+
+164
+00:11:12,338 --> 00:11:15,967
+And of course, that
+works for that 2 norm.
+
+165
+00:11:16,092 --> 00:11:22,015
+And actually, probably-- so
+the triangle in equality for this
+
+166
+00:11:22,140 --> 00:11:27,061
+norm is saying that the largest
+singular value of A plus B--
+
+167
+00:11:27,186 --> 00:11:31,065
+two matrices-- is less
+or equal to the larger
+
+168
+00:11:31,190 --> 00:11:35,069
+the singular value of A plus
+the largest singular value of B.
+
+169
+00:11:35,194 --> 00:11:42,660
+And that's-- we won't take
+class time to check minor,
+
+170
+00:11:42,785 --> 00:11:44,621
+straightforward
+things like that.
+
+171
+00:11:44,746 --> 00:11:49,459
+So now I'm going to continue with the
+three norms that I want to tell you about.
+
+172
+00:11:52,795 --> 00:11:54,797
+That's a very
+important one.
+
 173
-00:22:06,980 --> 00:22:13,260
-So this thing says that if I had any other
-matrix B, it would be further away from A2.
+00:11:54,923 --> 00:11:58,843
+Then there is another
+norm that's named--
 
 174
-00:22:13,280 --> 00:22:21,120
-May than this guy. Says that this is the
-closest. And I just, like, could, could you
+00:11:58,968 --> 00:12:04,057
+has an F. And it's
+named after Frobenius.
 
 175
-00:22:21,120 --> 00:22:27,160
-think of a matrix that could possibly be
-closer and be rank 2? That, rank 2 is the
+00:12:04,182 --> 00:12:05,058
+Sorry about that.
 
 176
-00:22:27,200 --> 00:22:34,380
-tricky thing. The, the matrices of rank 2
-form a kind of crazy set. If I add a rank 2
+00:12:08,519 --> 00:12:11,397
+And what is
+that norm?
 
 177
-00:22:34,380 --> 00:22:40,580
-matrix to a rank 2 matrix, probably the
-rank is up to 4. So, so the rank 2 matrices
+00:12:11,522 --> 00:12:14,984
+That norm looks at all
+the entries in the matrix--
 
 178
-00:22:40,600 --> 00:22:47,460
-are all kind of floating around in little,
-in their own little corners. This looks
+00:12:15,109 --> 00:12:17,820
+just like it was
+a long vector--
 
 179
-00:22:47,460 --> 00:22:54,600
-like the best one. But in the notes, I
-suggest, well, you could get a rank 2, a
+00:12:17,946 --> 00:12:20,365
+and squares them
+all, and adds them up.
 
 180
-00:22:54,600 --> 00:23:03,880
-rank, I could, what about B? What about
-this B? For this guy, I could get closer,
+00:12:20,490 --> 00:12:23,701
+So in a way, it's like
+the 2 norm for a vector.
 
 181
-00:23:05,360 --> 00:23:10,890
-maybe not exact, but closer,
-maybe by taking 3 .5, 3 .5.
+00:12:23,826 --> 00:12:26,329
+It's-- so the
+squared--
 
 182
-00:23:43,520 --> 00:23:46,090
-Maybe 1 .5 down here.
+00:12:26,454 --> 00:12:27,705
+or shall I put
+square root?
 
 183
-00:23:50,500 --> 00:23:57,560
-OK. So that's a rank 2 matrix. Two little
-rank 1s. And on the diagonal, it's better.
+00:12:27,830 --> 00:12:28,831
+Maybe I should.
 
 184
-00:23:58,460 --> 00:24:04,700
-3 .5s, I'm only missing by a half. 1 .5s,
-I'm missing by a half. So I'm only missing
+00:12:28,957 --> 00:12:35,546
+It's the square root of all
+the little people in the matrix.
 
 185
-00:24:04,700 --> 00:24:11,260
-by a half on the diagonal, where this
-guy was missing by 2. So maybe I've found
+00:12:35,672 --> 00:12:43,471
+So a1, n squared, plus the
+next a2, 1 squared, and so on.
 
 186
-00:24:11,260 --> 00:24:12,000
-something better.
+00:12:43,596 --> 00:12:46,891
+You finally get
+to a-m-n squared.
 
 187
-00:24:14,440 --> 00:24:20,640
-But I had to pay a price of these things
-off the diagonal to keep the rank low. And
+00:12:47,016 --> 00:12:52,021
+You just treat the
+matrix like a long vector.
 
 188
-00:24:20,700 --> 00:24:29,820
-they kill me. So that B will be further
-away from A. The error, if I computed A
+00:12:52,146 --> 00:12:57,402
+And take this square
+root just like so.
 
 189
-00:24:29,820 --> 00:24:37,840
-minus B and computed its norm, I would see
-bigger than, bigger than A minus A2. Yeah.
+00:12:57,527 --> 00:12:59,570
+That's the
+Frobenius norm.
 
 190
-00:24:38,320 --> 00:24:42,980
-Yeah. So you see the point of the theorem?
-That's, that's really what I'm trying to
+00:12:59,696 --> 00:13:06,661
+And then finally, not so well known,
+is something that's more like L1.
 
 191
-00:24:42,980 --> 00:24:47,680
-say. That it's not obvious. You may, you
-may feel, well, it's totally obvious. Pick
+00:13:09,956 --> 00:13:12,834
+It's called the
+nuclear norm.
 
 192
-00:24:47,740 --> 00:24:54,920
-4 and 3. What else could do it? But it
-depends on the norm and so on. So it's not,
+00:13:15,837 --> 00:13:19,465
+And not all the faculty would
+know about this nuclear norm.
 
 193
-00:24:55,520 --> 00:25:02,480
-not, Eckart Young had to think of a proof
-and other people too. OK. So that's, now,
+00:13:19,590 --> 00:13:24,554
+So it is the sum of the
+sigma of the singular values.
 
 194
-00:25:03,340 --> 00:25:09,280
-but you could say, also say, object,
-that I started with a diagonal matrix here.
+00:13:27,140 --> 00:13:28,349
+I guess there
+are r of them.
 
 195
-00:25:09,320 --> 00:25:15,060
-That's so special. But what I want to say
-is the diagonal matrix is not that special.
+00:13:28,474 --> 00:13:32,311
+So that's where
+we would stop.
 
 196
-00:25:15,940 --> 00:25:24,660
-Because I could take A, so let me now just
-call this diagonal matrix D. Or let me call
+00:13:32,437 --> 00:13:34,105
+Oh, OK.
 
 197
-00:25:24,660 --> 00:25:28,060
-it sigma to give it another
-sort of appropriate name.
+00:13:34,230 --> 00:13:37,108
+So those are
+three norms.
 
 198
-00:25:32,100 --> 00:25:41,260
-So if I thought of matrices, what I want
-to say is, this could be the sigma matrix.
+00:13:37,233 --> 00:13:41,362
+Now why do I pick
+on those three norms?
 
 199
-00:25:42,300 --> 00:25:48,680
-And there could be a U on the left of
-it and a sigma on the right of it. So, so
+00:13:41,487 --> 00:13:43,823
+And here's
+the point--
 
 200
-00:25:48,680 --> 00:25:58,460
-about A is U sigma V transpose. So this is
-my sigma. And this is like any orthogonal
+00:13:43,948 --> 00:13:49,120
+that for those three
+norms, this statement is true.
 
 201
-00:25:58,460 --> 00:26:03,420
-matrix U. And this is
-like any V transpose.
+00:13:49,245 --> 00:13:53,458
+I could cook up other matrix
+norms for which this wouldn't work.
 
 202
-00:26:08,880 --> 00:26:14,720
-Right? I'm just saying, here's a whole lot
-more matrices. There's just one matrix. But
+00:13:53,583 --> 00:13:56,335
+But for these three
+highly important norms,
 
 203
-00:26:14,720 --> 00:26:20,840
-now I have all these matrices with U's
-multiplying on the left and V transpose on
+00:13:56,461 --> 00:14:01,591
+this Eckart-Young statement,
+that the closest rank k
 
 204
-00:26:20,840 --> 00:26:26,720
-the right. And I ask you this question.
-What are the singular values of that
+00:14:01,716 --> 00:14:06,763
+approximation is found
+from the first k pieces.
 
 205
-00:26:26,720 --> 00:26:33,000
-matrix, A? Here, the singular values
-were clear, 4, 3, 2, and 1. What are the
+00:14:06,888 --> 00:14:13,394
+You see, that's a good thing, because
+this is what we compute from the SVD.
 
 206
-00:26:33,020 --> 00:26:38,500
-singular values of this matrix A when I've
-multiplied by an orthogonal guy on both
+00:14:13,519 --> 00:14:15,980
+So now we've solved an
+approximation problem.
 
 207
-00:26:38,500 --> 00:26:48,260
-sides? That's a key question. What are the
-singular values of that one? 4, 3, 2, 1.
+00:14:16,105 --> 00:14:21,611
+We found the
+best B is Ak.
 
 208
-00:26:48,680 --> 00:26:50,120
-Didn't change. Why is that?
+00:14:21,736 --> 00:14:26,532
+And the point is, it could use
+all the-- any of those norms.
 
 209
-00:26:52,220 --> 00:26:58,600
-Because the singular values are the,
-because this has a SVD form, orthogonal
+00:14:26,657 --> 00:14:28,284
+So there
+would be a--
 
 210
-00:26:58,600 --> 00:27:03,800
-times diagonal times orthogonal. And
-that diagonal contains the singular values.
+00:14:28,409 --> 00:14:35,583
+well, somebody finally came up with a
+proof that does all three norms at once.
 
 211
-00:27:05,480 --> 00:27:13,720
-Because that might, and our trivial little
-example here, actually was all 4 by 4's
+00:14:35,708 --> 00:14:42,715
+In the notes, I do that one
+separately from Frobenius.
 
 212
-00:27:14,180 --> 00:27:21,740
-that have these singular values. I could,
-my whole problem is orthogonally invariant,
+00:14:44,383 --> 00:14:46,260
+And actually,
+I found--
 
 213
-00:27:22,120 --> 00:27:28,040
-a math guy would say. When I multiply
-by U or a V transpose or both, the problem
+00:14:46,385 --> 00:14:48,096
+in an MIT thesis--
 
 214
-00:27:28,040 --> 00:27:32,940
-doesn't change. Norms don't change. Yeah,
-that's a point. Yeah, I realize it now.
+00:14:48,221 --> 00:14:52,934
+I was just reading a
+course 6 PhD thesis--
 
 215
-00:27:33,580 --> 00:27:43,320
-This is the point. If I multiply the matrix
-A by an orthogonal matrix U, it has all
+00:14:53,059 --> 00:15:00,066
+and the author-- who is speaking
+tomorrow, or Friday in IDSS--
 
 216
-00:27:43,400 --> 00:27:48,980
-the same norms. Doesn't change the
-norm. Actually, that was true way back for
+00:15:04,028 --> 00:15:08,991
+Dr. [? Cerebro ?] found a
+nice new proof of Frobenius.
 
 217
-00:27:48,980 --> 00:27:48,980
-vectors.
+00:15:09,117 --> 00:15:14,247
+And it's in the notes,
+as well as an older proof.
 
 218
-00:27:51,080 --> 00:27:59,340
-With this length, with this length, what's
-the deal about vectors? Suppose I have a
+00:15:14,372 --> 00:15:15,706
+OK.
 
 219
-00:27:59,340 --> 00:28:05,860
-vector V and I've computed its hypotenuse
-and the norm. I've got a vector V times V
+00:15:15,832 --> 00:15:20,211
+You know, as I talk
+here, I'm not too sure
 
 220
-00:28:05,860 --> 00:28:09,100
-in that same 2 norm.
+00:15:20,336 --> 00:15:27,343
+whether it is essential for me to go
+through the proof, either in the L2 norm--
 
 221
-00:28:12,980 --> 00:28:19,610
-What's special about that? So I took
-any vector V and I know what its length is,
+00:15:30,471 --> 00:15:33,599
+which takes half a
+page in then notes--
 
 222
-00:28:19,840 --> 00:28:27,280
-hypotenuse. Now I multiply by Q. What
-happens to the length? Doesn't change.
+00:15:33,724 --> 00:15:37,728
+or in the Frobenius
+norm, which takes more.
 
 223
-00:28:28,920 --> 00:28:29,280
-Doesn't change.
+00:15:37,854 --> 00:15:40,815
+I'd rather you
+see the point.
 
 224
-00:28:31,460 --> 00:28:35,520
-Orthogonal matrix, you could think of it
-as just like rotating the triangle. If you
+00:15:40,940 --> 00:15:44,026
+The point is that, in
+these norms-- and now,
 
 225
-00:28:35,520 --> 00:28:39,400
-rotate the triangle in space, the
-hypotenuse doesn't change. And we've
+00:15:44,152 --> 00:15:48,739
+what is special about
+these norms of a matrix?
 
 226
-00:28:39,400 --> 00:28:46,000
-checked that because we could, you know,
-the check is to square it and then you're
+00:15:48,865 --> 00:15:51,409
+These depend only
+on the sigmas--
 
 227
-00:28:46,000 --> 00:28:54,940
-doing QV transpose QV. And you simplify
-it the usual way. And then you have Q
+00:15:51,534 --> 00:15:52,785
+only on the-- oh.
 
 228
-00:28:55,040 --> 00:29:02,120
-transpose Q equal the identity and you're
-golden. Yeah, so the result is you get the
+00:15:52,910 --> 00:15:53,327
+Oh.
 
 229
-00:29:02,140 --> 00:29:03,880
-same answer as V.
+00:15:53,452 --> 00:15:55,913
+I'll finish that sentence,
+because it was true.
 
 230
-00:29:35,220 --> 00:29:43,500
-This is my A. If I multiply by a Q, then I
-have QU sigma V transpose. And what is
+00:15:56,038 --> 00:16:01,502
+These norms depend
+only on the singular values.
 
 231
-00:29:43,500 --> 00:29:51,800
-really the underlying point? That QU is an
-orthogonal matrix just as good as U. So let
+00:16:01,627 --> 00:16:02,295
+Right?
 
 232
-00:29:51,820 --> 00:30:03,480
-me put this down. QA would be QU sigma
-V transpose. And now I'm asking you, what's
+00:16:02,420 --> 00:16:04,881
+That one, at least, depends
+only on the singular value.
 
 233
-00:30:03,580 --> 00:30:07,220
-the singular value
-decomposition for QA?
+00:16:05,006 --> 00:16:06,424
+It's the
+largest one.
 
 234
-00:30:09,240 --> 00:30:15,500
-And I hope I'm actually seeing it. What's
-the singular value decomposition of QA?
+00:16:06,549 --> 00:16:08,759
+This one is the
+sum of them all.
 
 235
-00:30:15,880 --> 00:30:20,940
-What are the singular values? What's the
-diagonal matrix? Just look there for it.
+00:16:08,885 --> 00:16:12,638
+This one comes into the
+Netflix competition, by the way.
 
 236
-00:30:22,080 --> 00:30:27,680
-The diagonal matrix is sigma. What goes on
-the right of it? The V transpose. And what
+00:16:12,763 --> 00:16:18,394
+This was the right norm to win a zillion
+dollars in the Netflix competition.
 
 237
-00:30:27,680 --> 00:30:33,360
-goes on the left of it is QU. Because
-that's orthogonal times orthogonal.
+00:16:18,519 --> 00:16:22,523
+So what did Netflix put--
+it did a math competition.
 
 238
-00:30:35,920 --> 00:30:40,440
-So I know that if I multiply two orthogonal
-matrices, the result is again orthogonal.
+00:16:22,648 --> 00:16:29,655
+It had movie preferences from
+many, many Netflix subscribers.
 
 239
-00:30:41,180 --> 00:30:48,720
-So I can multiply by Q and it only affects
-the U part, not the sigma part. And so it
+00:16:32,950 --> 00:16:38,164
+They gave their ranking
+to a bunch of movies.
 
 240
-00:30:48,720 --> 00:30:57,480
-doesn't change any of those norms. OK.
-So that's fine. That's what I wanted to say
+00:16:38,289 --> 00:16:39,749
+But of course,
+they hadn't seen--
 
 241
-00:30:57,540 --> 00:31:04,540
-about the Eckart -Young theorem. Not
-proving it, but hopefully giving you an
+00:16:39,874 --> 00:16:41,709
+none of them had
+seen all the movies.
 
 242
-00:31:04,540 --> 00:31:05,140
-example
+00:16:41,834 --> 00:16:44,253
+So the matrix
+of rankings--
 
 243
-00:31:07,170 --> 00:31:15,600
-there of what it means that this is the
-best rank to approximate that one. OK.
+00:16:44,378 --> 00:16:47,173
+where you had the
+ranker and the matrix--
 
 244
-00:31:17,660 --> 00:31:28,180
-So that's the key math behind PCA. So now
-I have to want to, not just have to, but
+00:16:49,800 --> 00:16:51,052
+is a very
+big matrix.
 
 245
-00:31:28,220 --> 00:31:38,300
-want to, tell you about PCA. So what's that
-about? So we have a bunch of data. And we
+00:16:51,177 --> 00:16:53,387
+But it's got
+missing entries.
 
 246
-00:31:38,660 --> 00:31:44,080
-want to see. So let me take a
-bunch of data. Bunch of data points.
+00:16:53,512 --> 00:16:57,892
+If the ranker didn't
+see the movie, he isn't--
 
 247
-00:31:46,740 --> 00:31:53,800
-Say points in the plane. So I have a bunch
-of data points in the plane. So here's my
+00:16:58,017 --> 00:16:59,769
+he or she
+isn't ranking it.
 
 248
-00:31:53,800 --> 00:31:59,980
-data vector. First vector x1.
-Well, x, is that a good, maybe v1?
+00:16:59,894 --> 00:17:02,563
+So what's the
+idea about Netflix?
 
 249
-00:32:02,240 --> 00:32:08,800
-These are just two component guys. v2.
-They're just columns with two components.
+00:17:02,688 --> 00:17:05,358
+So they offered like
+a million dollar prize.
 
 250
-00:32:09,180 --> 00:32:16,740
-So I'm just measuring height and age.
-And I want to find the relationship between
+00:17:05,483 --> 00:17:10,279
+And a lot of math and computer
+science people fought for that prize.
 
 251
-00:32:16,940 --> 00:32:25,180
-height and age. So the first row is the
-heights of my data. And the second row is
+00:17:10,404 --> 00:17:18,246
+And over the years, they got
+like higher 92, 93, 94% right.
 
 252
-00:32:25,180 --> 00:32:29,120
-the ages. So I've got,
-say, a lot of people.
+00:17:18,371 --> 00:17:20,831
+But it turned out
+that this was--
 
 253
-00:32:31,640 --> 00:32:35,960
-And these are the heights.
-And these are the ages.
+00:17:20,957 --> 00:17:22,583
+well, you had to--
 
 254
-00:32:38,420 --> 00:32:42,680
-And I've got n points in 2 -D.
+00:17:22,708 --> 00:17:27,588
+in the end, you had to use a little
+psychology of how people voted.
 
 255
-00:32:49,180 --> 00:32:54,440
-And I want to make sense out of that. I
-want to look for the relationship between
+00:17:27,713 --> 00:17:29,715
+So it was partly about
+human psychology.
 
 256
-00:32:54,440 --> 00:32:55,380
-height and age.
+00:17:29,840 --> 00:17:35,638
+But it was also a very large matrix
+problem with an incomplete matrix--
 
 257
-00:32:57,400 --> 00:33:01,740
-I'm actually going to look for a linear
-relation between height and age. OK.
+00:17:35,763 --> 00:17:37,014
+an incomplete
+matrix.
 
 258
-00:33:03,840 --> 00:33:12,700
-So first of all, these are all over
-the place. So the first step that a
+00:17:37,139 --> 00:17:38,432
+And so it had
+to be completed.
 
 259
-00:33:12,700 --> 00:33:22,460
-statistician does is to get mean 0. Get the
-average to be 0. So all these points are
+00:17:38,557 --> 00:17:42,436
+You had to figure out
+what would the ranker have
 
 260
-00:33:22,460 --> 00:33:29,080
-all over the place. From row 1, the
-heights, I subtract the average height. So
+00:17:42,561 --> 00:17:46,565
+said about the post
+if he hadn't seen it,
 
 261
-00:33:29,080 --> 00:33:36,420
-this is A, the matrix I'm really going to
-work on, is my matrix A minus the average
+00:17:46,691 --> 00:17:53,698
+but had ranked several other movies, like
+All the President's Men, or whatever--
 
 262
-00:33:36,420 --> 00:33:41,820
-height. Well, in all
-components. So this
+00:17:56,367 --> 00:17:57,868
+given a ranking
+to those?
 
 263
-00:33:43,960 --> 00:33:51,220
-is A, A, A, A. I'm subtracting
-the mean. So average height.
+00:17:57,994 --> 00:18:00,788
+You have to-- and that's a
+recommender system, of course.
 
 264
-00:33:53,720 --> 00:34:02,300
-And average age. Oh, that was a brilliant
-notation. A sub A. Can't beat A sub A.
+00:18:00,913 --> 00:18:04,959
+That's how you get
+recommendations from Amazon.
 
 265
-00:34:04,680 --> 00:34:12,840
-You see what the matrix has done. This
-matrix of two means has just made each row
+00:18:05,084 --> 00:18:09,297
+They've got a big
+matrix calculation here.
 
 266
-00:34:12,840 --> 00:34:22,060
-of A now adds to
-row, now adds to what?
+00:18:09,422 --> 00:18:12,800
+And if you've bought
+a couple of math books,
 
 267
-00:34:25,060 --> 00:34:30,580
-If I have a bunch of things, and I've
-subtracted off their mean, so the mean or
+00:18:12,925 --> 00:18:15,636
+they're going to tell you
+about more math books--
 
 268
-00:34:30,659 --> 00:34:39,580
-the average is now 0, then those things
-add up to 0. Right. I've just brought these
+00:18:15,761 --> 00:18:16,929
+more than you
+want to know.
 
 269
-00:34:39,719 --> 00:34:48,940
-points into something like here.
-This is age. And this is height.
+00:18:17,054 --> 00:18:18,014
+Right.
 
 270
-00:34:51,679 --> 00:35:00,160
-And let's see. And by subtracting, it no
-longer is unreasonable to have negative age
+00:18:18,139 --> 00:18:18,806
+OK.
 
 271
-00:35:00,240 --> 00:35:01,630
-and negative height.
+00:18:18,931 --> 00:18:25,938
+So anyway, it just turned out that
+this norm was the right one to minimize.
 
 272
-00:35:04,060 --> 00:35:04,680
-So right.
+00:18:28,649 --> 00:18:32,111
+I can't give you all the details
+of the Netflix competition,
 
 273
-00:35:06,920 --> 00:35:14,000
-The little kids, when I subtracted off the
-average age, they ended up with a negative
+00:18:32,236 --> 00:18:34,113
+but this turned out
+to be the right norm
 
 274
-00:35:14,000 --> 00:35:20,060
-age. The older ones ended up still
-positive. And somehow, I've got a whole lot
+00:18:34,238 --> 00:18:38,743
+to do a minimum problem,
+a best not least squares.
 
 275
-00:35:20,060 --> 00:35:33,200
-of points. But hopefully, their mean is now
-0. Do you see that? I've centered the data
+00:18:38,868 --> 00:18:40,911
+These squares would
+look at some other norm,
 
 276
-00:35:33,200 --> 00:35:39,960
-at 0, 0. And I'm looking for what? What
-am I looking for here? I'm looking for the
+00:18:41,037 --> 00:18:46,917
+but a best nuclear norm
+completion of the matrix.
 
 277
-00:35:39,960 --> 00:35:40,820
-best line.
+00:18:47,043 --> 00:18:52,173
+And that--
+and now it's--
 
 278
-00:35:44,400 --> 00:35:45,380
-That's what I want to find.
+00:18:52,298 --> 00:18:59,305
+so now it's being put to much
+more serious uses for MRI--
 
 279
-00:36:15,880 --> 00:36:21,880
-PCA is a linear business. And
-I'm looking for the best line.
+00:19:00,306 --> 00:19:05,353
+magnetic resonance stuff,
+when you go in and get--
 
 280
-00:36:25,520 --> 00:36:33,220
-And you will say, wait a minute. I know
-how to find the best line. Just use the
+00:19:05,478 --> 00:19:09,982
+it's a noisy system,
+but you get--
 
 281
-00:36:33,220 --> 00:36:36,420
-squares. Gauss did
-it. Can't be all bad.
+00:19:10,107 --> 00:19:17,114
+it gives a excellent
+picture of what's going on.
 
 282
-00:36:38,680 --> 00:36:44,600
-But PCA, and I was giving a talk in New
-York when I was just learning about this.
+00:19:19,200 --> 00:19:23,371
+So I'll just write
+Netflix here.
 
 283
-00:36:46,110 --> 00:36:51,120
-And somebody said, what you're doing with
-PCA has to be the same as least squares.
+00:19:23,496 --> 00:19:24,997
+So it gets in the--
 
 284
-00:36:51,200 --> 00:36:57,720
-It's finding the best line. And I knew it
-wasn't. But I didn't know how to answer the
+00:19:25,122 --> 00:19:26,082
+and then MRIs.
 
 285
-00:36:57,820 --> 00:37:06,150
-question best. And now, at least I know
-better. So the best line in least squares,
+00:19:30,795 --> 00:19:32,254
+So what's the
+point about MRIs?
 
 286
-00:37:06,780 --> 00:37:11,140
-can I remind you about least squares?
-Because this is not least squares. The best
+00:19:35,424 --> 00:19:36,175
+So if you don't--
 
 287
-00:37:11,180 --> 00:37:17,680
-line of least squares, so I have some data
-points. And I have a best line that goes
+00:19:36,300 --> 00:19:40,805
+if you stay in long enough,
+you get all the numbers.
 
 288
-00:37:17,860 --> 00:37:24,520
-through them. And least squares, I don't
-always center the data to mean 0. But I
+00:19:40,930 --> 00:19:42,640
+There isn't
+missing data.
 
 289
-00:37:24,520 --> 00:37:30,800
-could. But what do you minimize
-in least squares? So least squares.
+00:19:42,765 --> 00:19:45,226
+But if you-- as
+with a child--
 
 290
-00:37:34,130 --> 00:37:40,660
-If you remember the picture in linear
-algebra books of least squares, you measure
+00:19:45,351 --> 00:19:48,521
+you might want to just
+have the child in for a few
 
 291
-00:37:40,660 --> 00:37:42,980
-the errors, like
-the three errors.
+00:19:48,646 --> 00:19:52,274
+minutes, then that's not
+enough to get a complete picture.
 
 292
-00:37:45,400 --> 00:37:49,060
-How much you're wrong
-at those three points.
+00:19:52,400 --> 00:19:59,407
+And you have, again, missing data in
+your matrix in the image from the MRI.
 
 293
-00:37:53,140 --> 00:38:03,620
-Those are the three errors. The difference
-between Ax and B. The B minus Ax that you
+00:20:05,746 --> 00:20:08,916
+So then, of course, you've
+got to complete that matrix.
 
 294
-00:38:03,620 --> 00:38:07,320
-square. And you add
-up those three errors.
+00:20:09,041 --> 00:20:13,212
+You have to fill in,
+what would the MRI have
 
 295
-00:38:09,540 --> 00:38:15,380
-And what's different over here? I mean,
-there's more points. But that's not the
+00:20:13,337 --> 00:20:18,092
+seen in those positions where
+it didn't look long enough?
 
 296
-00:38:15,380 --> 00:38:22,300
-point. That's not the difference. The
-difference is, in PCA, you're measuring
+00:20:18,217 --> 00:20:25,307
+And again, a nuclear
+norm is a good one for that.
 
 297
-00:38:22,300 --> 00:38:30,840
-perpendicular to the line. You're adding
-up all these little guys, squaring them. So
+00:20:25,433 --> 00:20:27,351
+OK.
 
 298
-00:38:30,840 --> 00:38:36,320
-you're adding up their squares and
-minimizing. So the points, you see it's a
+00:20:27,476 --> 00:20:34,275
+So there will be a whole section
+on norms, maybe just about--
 
 299
-00:38:36,320 --> 00:38:39,840
-different problem. And
-therefore, it has a different answer.
+00:20:34,400 --> 00:20:38,154
+in stellar by now.
 
 300
-00:38:42,380 --> 00:38:44,760
-And this answer
-turns out to involve
+00:20:38,279 --> 00:20:39,738
+OK.
 
 301
-00:38:48,080 --> 00:38:51,720
-the SVD, the sigmas.
+00:20:39,864 --> 00:20:43,075
+So I'm not
+going to--
 
 302
-00:38:53,920 --> 00:38:59,080
-Where this answer, you remember
-from ordinary linear algebra, just when you
+00:20:43,200 --> 00:20:46,912
+let me just say,
+what does this say?
 
 303
-00:38:59,080 --> 00:39:07,780
-minimize that, you got to an equation that
-leads to what equation for the best x? So
+00:20:47,037 --> 00:20:49,081
+What does
+this tell us?
 
 304
-00:39:07,780 --> 00:39:16,960
-do you remember? Yeah, what is it? No?
-Everybody should know. And we will actually
+00:20:49,206 --> 00:20:52,251
+I'll just give
+an example.
 
 305
-00:39:17,240 --> 00:39:23,300
-see it in this course, because we're
-doing the heart of linear algebra here. We
+00:20:52,376 --> 00:20:56,714
+Maybe I'll take-- start with
+the example that's in the notes.
 
 306
-00:39:23,320 --> 00:39:30,100
-haven't done it yet, though. And tell
-me again, what equation do I solve for that
+00:20:56,839 --> 00:20:59,300
+Suppose k is 2.
 
 307
-00:39:30,100 --> 00:39:37,180
-problem? A transpose A.
-x hat equal A transpose B.
+00:20:59,425 --> 00:21:03,429
+So I'm looking among
+all rank 2 matrices.
 
 308
-00:39:40,780 --> 00:39:41,680
-Called the normal equations.
+00:21:03,554 --> 00:21:09,477
+And suppose my matrix is
+4, 3, 2, 1, and all the rest 0's.
 
 309
-00:39:49,980 --> 00:39:51,780
-It's a regression
+00:21:12,605 --> 00:21:13,439
+Diagonal.
 
 310
-00:39:54,100 --> 00:40:01,440
-in statistics language. That's a regression
-problem. This is a different problem. Just
+00:21:16,400 --> 00:21:19,487
+And it's rank
+4 matrix.
 
 311
-00:40:01,440 --> 00:40:07,060
-so now you see the answer. So
-that involves, well, they both involve A
+00:21:19,612 --> 00:21:21,155
+I can see its
+singular values.
 
 312
-00:40:07,060 --> 00:40:12,680
-transpose A. That's sort of interesting.
-Because you have a rectangular matrix A.
+00:21:21,280 --> 00:21:22,865
+They're
+sitting there.
 
 313
-00:40:12,920 --> 00:40:19,820
-And then sooner or later, A transpose A is
-coming. But this involves solving a linear
+00:21:22,990 --> 00:21:25,326
+Those would be the
+singular values, and
 
 314
-00:40:20,100 --> 00:40:28,180
-system of equations. So it's fast. And we
-will do it. And it's very important. It's
+00:21:25,451 --> 00:21:27,995
+the eigenvalues, and
+everything, of course.
 
 315
-00:40:28,180 --> 00:40:30,360
-probably the most
-important application in 1806.
+00:21:28,120 --> 00:21:31,207
+Now, what
+would be A2?
 
 316
-00:40:33,820 --> 00:40:40,380
-But it's not the same as this one. So this
-is now in 1806, maybe the last day of the
+00:21:31,332 --> 00:21:33,792
+What would be the
+best approximation
 
 317
-00:40:40,380 --> 00:40:54,140
-90s, is PCA. So I didn't put those
-letters. Principal Component Analysis, PCA.
+00:21:33,918 --> 00:21:40,925
+of rank 2 to that matrix, in
+this sense to be completed?
 
 318
-00:40:56,760 --> 00:41:01,180
-Which statisticians have been doing for a
-long time. We're not doing something brand
+00:21:44,220 --> 00:21:47,097
+What would A2 do?
 
 319
-00:41:01,180 --> 00:41:11,660
-new here. But the result is that we, so
-how does the statistic think about this
+00:21:47,223 --> 00:21:47,723
+Yeah.
 
 320
-00:41:11,660 --> 00:41:14,900
-problem? Or that data matrix?
+00:21:47,848 --> 00:21:49,099
+It would
+be 4 and 3.
 
 321
-00:41:17,780 --> 00:41:25,020
-If you have a matrix of data, two by two
-rows and many columns, so many, many
+00:21:49,225 --> 00:21:51,393
+It would pick
+the two largest.
 
 322
-00:41:25,020 --> 00:41:25,780
-samples,
+00:21:51,519 --> 00:21:53,437
+So I'm
+looking at Ak.
 
 323
-00:41:28,340 --> 00:41:34,700
-what, and we've made the mean 0. So that's
-the first step a statistician takes, to
+00:21:53,562 --> 00:21:57,024
+This is k to the 2, so
+it has to have rank 2.
 
 324
-00:41:34,980 --> 00:41:42,720
-check on the mean. What's the next step?
-What else does a statistician do with data
+00:21:57,149 --> 00:21:58,734
+This has
+got rank 4.
 
 325
-00:41:43,320 --> 00:41:48,160
-to measure how it's sized? There's another
-number. There's a number that goes with the
+00:21:58,859 --> 00:22:01,028
+The biggest
+pieces are those.
 
 326
-00:41:48,160 --> 00:41:55,380
-mean. And it's the variance. The mean and
-the variance. So somehow, we're going to do
+00:22:04,281 --> 00:22:06,700
+OK.
 
 327
-00:41:55,380 --> 00:42:02,020
-variances. And it will really be involved.
-Because we have two sets of data, heights
+00:22:06,825 --> 00:22:11,372
+So this thing says that if
+I had any other matrix B,
 
 328
-00:42:02,120 --> 00:42:05,100
-and ages, we're really
-going to have the covariance.
+00:22:11,497 --> 00:22:14,625
+it would be further away
+from A than this guy.
 
 329
-00:42:11,930 --> 00:42:15,420
-And we're going to have the variance, the
-variance matrix. And it will be two by two.
+00:22:14,750 --> 00:22:17,253
+It says that this
+is the closest.
 
 330
-00:42:19,120 --> 00:42:23,760
-Because it will tell us not only the
-variance in the heights. That's the first
+00:22:17,378 --> 00:22:23,050
+And I just-- could you think
+of a matrix that could possibly
 
 331
-00:42:23,760 --> 00:42:29,480
-thing a statistician would think about.
-Some small people, some big people. And
+00:22:23,175 --> 00:22:25,928
+be closer,
+and be rank 2?
 
 332
-00:42:29,780 --> 00:42:35,820
-variation in ages, but also the link
-between them. How are the height -age
+00:22:26,053 --> 00:22:28,556
+Rank two 2
+the tricky thing.
 
 333
-00:42:35,820 --> 00:42:36,460
-pairs?
+00:22:28,681 --> 00:22:32,935
+The matrices of rank 2
+form a kind of crazy set.
 
 334
-00:42:39,260 --> 00:42:43,100
-Height, does more age go with more height?
-And of course, it does. That's the whole
+00:22:33,060 --> 00:22:38,482
+If I add a rank 2 matrix to a rank 2
+matrix, probably the rank is up to 4.
 
 335
-00:42:43,100 --> 00:42:49,520
-point here. So it's this covariance matrix.
-And that covariance matrix, or the sample
+00:22:38,607 --> 00:22:42,361
+So the rank 2
+matrices are all kind of
 
 336
-00:42:49,520 --> 00:42:53,040
-covariance matrix,
-to give it its full name.
+00:22:42,486 --> 00:22:46,740
+floating around in
+their own little corners.
 
 337
-00:42:55,960 --> 00:43:04,760
-So just touching on statistics for a moment
-here. When we see that word sample in the
+00:22:46,865 --> 00:22:48,617
+This looks like
+the best one.
 
 338
-00:43:04,760 --> 00:43:07,220
-name, what is that telling us?
+00:22:48,742 --> 00:22:55,749
+But in the notes I suggest, well, you
+could get a rank 2-- well, what about B?
 
 339
-00:43:09,260 --> 00:43:16,300
-Telling us that this matrix is computed
-from the samples, not from a theoretical
+00:22:57,501 --> 00:22:59,795
+What about this B?
 
 340
-00:43:16,300 --> 00:43:22,740
-probability distribution. We might have
-a proposed distribution that the height
+00:22:59,920 --> 00:23:05,092
+For this guy, I
+could get closer--
 
 341
-00:43:23,240 --> 00:43:32,460
-follows the age by some formula. And
-that would give us theoretical variances.
+00:23:05,217 --> 00:23:12,224
+maybe not exact-- but
+closer, maybe by taking 3.5, 3.5.
 
 342
-00:43:34,540 --> 00:43:41,200
-We're doing sample variances, also called
-empirical. Covariance matrix. Empirical
+00:23:15,227 --> 00:23:16,645
+But I only want
+to use rank--
 
 343
-00:43:41,200 --> 00:43:46,480
-says, empirical, that word means from the
-information, from the data. So that's what
+00:23:16,770 --> 00:23:19,273
+I've only got two
+rank 2 to play with.
 
 344
-00:43:46,480 --> 00:43:51,780
-we do. And it is exactly,
-it's A A transpose.
+00:23:19,398 --> 00:23:21,567
+So I better make
+this into a rank--
 
 345
-00:43:56,660 --> 00:44:08,100
-You have to normalize it by the number
-of data points. And then for some reason,
+00:23:21,692 --> 00:23:27,740
+I have to make this into a rank
+1 piece, and then the 2 and the 1.
 
 346
-00:44:09,520 --> 00:44:10,500
-that's known to statisticians,
+00:23:27,865 --> 00:23:29,491
+So you see what I--
 
 347
-00:44:12,620 --> 00:44:13,640
-it's n minus 1.
+00:23:29,617 --> 00:23:30,784
+what I thought of?
 
 348
-00:44:18,060 --> 00:44:22,360
-And of course, they've got to be right.
-They've been around a long time. And it
+00:23:30,909 --> 00:23:32,953
+I thought, man,
+maybe that's better--
 
 349
-00:44:22,600 --> 00:44:29,740
-should be n minus 1. Because somehow, one
-degree of freedom was accounted for when we
+00:23:33,078 --> 00:23:37,207
+like on the diagonal,
+I'm coming closer.
 
 350
-00:44:29,740 --> 00:44:38,680
-took away, when we made the mean 0.
-So anyway, no problem. But the n minus 1 is
+00:23:37,333 --> 00:23:39,627
+Well, I'm not getting
+it exactly here.
 
 351
-00:44:38,820 --> 00:44:44,740
-not going to fit. It's going to affect our
-computation here. This is the matrix that
+00:23:39,752 --> 00:23:42,129
+But then I've got
+one left to play with.
 
 352
-00:44:44,800 --> 00:44:48,810
-tells us, that's what
-we've got to work with.
+00:23:42,254 --> 00:23:45,466
+And I'll put, maybe,
+1.5 down here.
 
 353
-00:44:50,980 --> 00:44:56,300
-That's what we've got to work with,
-the matrix A A transpose. And then,
+00:23:50,262 --> 00:23:50,638
+OK.
 
 354
-00:44:58,430 --> 00:45:03,740
-so we have this problem. So we have a,
-yeah, I guess we really have a minimum
+00:23:50,763 --> 00:23:53,182
+So that's a
+rank 2 matrix--
 
 355
-00:45:03,740 --> 00:45:13,120
-problem. We want to find, yeah, what
-problem are we solving? And it's, yeah. So
+00:23:53,307 --> 00:23:55,476
+two little rank 1s.
 
 356
-00:45:13,120 --> 00:45:22,960
-our problem was not least squares. Not the
-same as least squares. Similar, but not the
+00:23:55,601 --> 00:23:58,187
+And on the
+diagonal, it's better.
 
 357
-00:45:22,960 --> 00:45:27,760
-same. We want to minimize. So
-we're looking for that best line.
+00:23:58,312 --> 00:24:01,482
+3.5s-- I'm only
+missing by a half.
 
 358
-00:45:31,220 --> 00:45:40,320
-A g equals some number c times the height.
-Times the, yeah. Or height. Maybe it would
+00:24:01,607 --> 00:24:03,692
+1.5s-- I'm
+missing by half.
 
 359
-00:45:40,320 --> 00:45:46,760
-have been better to put age here and
-height here. We've got two unknowns. So I'm
+00:24:03,817 --> 00:24:09,865
+So I'm only missing by a half on the
+diagonal where this guy was missing by 2.
 
 360
-00:45:46,760 --> 00:45:54,380
-looking for c. I'm looking for the number
-c. Looking for the number c. And with just
+00:24:09,990 --> 00:24:14,161
+So maybe I've found
+something better.
 
 361
-00:45:54,400 --> 00:46:01,840
-two minutes in class left, what is that
-number c going to be when I finally get the
+00:24:14,286 --> 00:24:19,875
+But I had to pay a price of these things
+off the diagonal to keep the rank low.
 
 362
-00:46:01,860 --> 00:46:09,600
-problem stated properly and then solve it?
-I'm going to learn that the best ratio of
+00:24:20,000 --> 00:24:22,503
+And they kill me.
 
 363
-00:46:09,680 --> 00:46:19,860
-age to height is sigma 1. Sigma 1. That's
-the one that tells us how those two are
+00:24:22,628 --> 00:24:26,840
+So that B will be
+further away from A.
 
 364
-00:46:19,860 --> 00:46:24,800
-connected. And the orthogonal,
-and what will be the best,
+00:24:26,965 --> 00:24:32,054
+The error, if I computed A
+minus B, and computed its norm,
 
 365
-00:46:26,920 --> 00:46:34,420
-yeah. No, maybe I didn't answer that right.
-Maybe I didn't get that right. Because I'm
+00:24:32,179 --> 00:24:37,309
+I would see bigger
+than A minus A2.
 
 366
-00:46:34,420 --> 00:46:41,740
-looking for, I'm looking for the vector
-that points in the right way. Yeah. I'm
+00:24:37,434 --> 00:24:38,769
+Yeah.
 
 367
-00:46:41,740 --> 00:46:41,920
-sorry.
+00:24:38,894 --> 00:24:40,896
+So, you see the
+point of the theorem?
 
 368
-00:46:44,880 --> 00:46:50,140
-I think the answer is, it's got to be there
-in the SVD. I think it's the vector u1.
+00:24:41,021 --> 00:24:44,566
+That's really what I'm trying
+to say, that it's not obvious.
 
 369
-00:46:51,240 --> 00:46:59,220
-It's the principal component, u1. Let's
-do that properly on Friday. I hope you see,
+00:24:44,692 --> 00:24:47,236
+You may feel, well,
+it's totally obvious.
 
 370
-00:46:59,300 --> 00:47:07,600
-because this was like the first step away
-from the highlights of linear algebra and
+00:24:47,361 --> 00:24:49,405
+Pick 4 and 3.
 
 371
-00:47:07,600 --> 00:47:13,080
-problems solved by linear algebra and
-practical problems. And my point is that
+00:24:49,530 --> 00:24:50,656
+What else
+could do it?
 
 372
-00:47:13,140 --> 00:47:14,840
-the SVD solves these. OK.
+00:24:50,781 --> 00:24:54,159
+But it depends on
+the norm and so on.
+
+373
+00:24:54,284 --> 00:24:55,828
+So it's not--
+
+374
+00:24:55,953 --> 00:25:00,457
+Eckart-Young had to think of
+a proof, and other people, too.
+
+375
+00:25:00,582 --> 00:25:00,958
+OK.
+
+376
+00:25:01,083 --> 00:25:05,421
+So that's-- now, but
+you could say-- also say--
+
+377
+00:25:05,546 --> 00:25:09,091
+object that I started with
+a diagonal matrix here.
+
+378
+00:25:09,216 --> 00:25:10,759
+That's so special.
+
+379
+00:25:10,884 --> 00:25:13,137
+But what I want to say
+is the diagonal matrix
+
+380
+00:25:13,262 --> 00:25:20,227
+is not that special,
+because I could take A--
+
+381
+00:25:20,352 --> 00:25:23,689
+so let me now just call
+this diagonal matrix D--
+
+382
+00:25:23,814 --> 00:25:28,360
+or let me call it sigma to give it
+another sort of appropriate name.
+
+383
+00:25:31,947 --> 00:25:36,994
+So if I thought of
+matrices, what I want to say
+
+384
+00:25:37,119 --> 00:25:42,082
+is, this could be
+the sigma matrix.
+
+385
+00:25:42,207 --> 00:25:47,546
+And there could be a U on the left
+of it, and a sigma on the right of it.
+
+386
+00:25:47,671 --> 00:25:51,675
+So A is U sigma
+V transpose.
+
+387
+00:25:51,800 --> 00:25:55,345
+So this is
+my sigma.
+
+388
+00:25:55,471 --> 00:25:59,808
+And this is like any
+orthogonal matrix U.
+
+389
+00:25:59,933 --> 00:26:03,145
+And this is like
+any V transpose.
+
+390
+00:26:08,901 --> 00:26:09,526
+Right?
+
+391
+00:26:09,651 --> 00:26:12,654
+I'm just saying, here's a
+whole lot more matrices.
+
+392
+00:26:12,780 --> 00:26:14,323
+There is just
+one matrix.
+
+393
+00:26:14,448 --> 00:26:17,117
+But now, I have
+all these matrices
+
+394
+00:26:17,242 --> 00:26:21,872
+with Us multiplying on the left,
+and V transpose ones on the right.
+
+395
+00:26:21,997 --> 00:26:28,504
+And I ask you this question, what
+are the singular values of that matrix, A?
+
+396
+00:26:28,629 --> 00:26:30,506
+Here the singular
+values were clear--
+
+397
+00:26:30,631 --> 00:26:32,174
+4, 3, 2, and 1.
+
+398
+00:26:32,299 --> 00:26:35,010
+What are the singular
+values of this matrix A,
+
+399
+00:26:35,135 --> 00:26:40,599
+when I've multiplied by a
+orthogonal guy on both sides?
+
+400
+00:26:40,724 --> 00:26:42,810
+That's a key
+question.
+
+401
+00:26:42,935 --> 00:26:46,146
+What are the singular
+values of that one?
+
+402
+00:26:46,271 --> 00:26:47,022
+AUDIENCE:
+4, 3, 2, 1.
+
+403
+00:26:47,147 --> 00:26:48,398
+GILBERT
+STRANG: 4, 3, 2, 1.
+
+404
+00:26:48,524 --> 00:26:49,399
+Didn't change.
+
+405
+00:26:49,525 --> 00:26:51,568
+Why is that?
+
+406
+00:26:51,693 --> 00:26:54,655
+Because the singular
+values are the--
+
+407
+00:26:54,780 --> 00:26:57,866
+because this
+has a SVD form--
+
+408
+00:26:57,991 --> 00:27:01,245
+orthogonal times
+diagonal times orthogonal.
+
+409
+00:27:01,370 --> 00:27:04,164
+And that diagonal
+contains the singular values.
+
+410
+00:27:04,289 --> 00:27:06,667
+What I'm saying
+is, that my--
+
+411
+00:27:06,792 --> 00:27:11,255
+and our-- trivial little
+example here, actually
+
+412
+00:27:11,380 --> 00:27:15,509
+was all 4 by 4's that
+have these singular values.
+
+413
+00:27:15,634 --> 00:27:22,641
+I could-- my whole problem is orthogonally
+invariant, a math guy would say.
+
+414
+00:27:23,767 --> 00:27:27,396
+When I multiply by U or
+a V transpose, or both--
+
+415
+00:27:27,521 --> 00:27:28,689
+the problem
+doesn't change.
+
+416
+00:27:28,814 --> 00:27:29,898
+Norms don't change.
+
+417
+00:27:30,023 --> 00:27:31,275
+Yeah, that's
+a point.
+
+418
+00:27:31,400 --> 00:27:31,775
+Yeah.
+
+419
+00:27:31,900 --> 00:27:33,360
+I realize it now.
+
+420
+00:27:33,485 --> 00:27:34,987
+This is the point.
+
+421
+00:27:35,112 --> 00:27:39,950
+If I multiply the matrix
+A by an orthogonal
+
+422
+00:27:40,075 --> 00:27:44,162
+matrix U, it has all
+the same norms--
+
+423
+00:27:44,288 --> 00:27:45,747
+doesn't change
+the norm.
+
+424
+00:27:45,873 --> 00:27:53,672
+Actually, that was true way
+back for vectors with this length--
+
+425
+00:27:53,797 --> 00:27:55,424
+with this length.
+
+426
+00:27:55,549 --> 00:27:57,175
+What's the deal
+about vectors?
+
+427
+00:27:57,301 --> 00:28:03,473
+Suppose I have a vector V, and I've
+computed its hypotenuse and the norm.
+
+428
+00:28:03,599 --> 00:28:09,229
+And now I look at Q times
+V in that same 2 norm.
+
+429
+00:28:12,900 --> 00:28:15,736
+What's special
+about that?
+
+430
+00:28:15,861 --> 00:28:19,364
+So I took any vector V and
+I know what its length is--
+
+431
+00:28:19,489 --> 00:28:21,283
+hypotenuse.
+
+432
+00:28:21,408 --> 00:28:23,619
+Now I
+multiply by Q.
+
+433
+00:28:23,744 --> 00:28:26,413
+What happens
+to the length?
+
+434
+00:28:26,538 --> 00:28:28,457
+Doesn't change.
+
+435
+00:28:28,582 --> 00:28:31,168
+Doesn't change.
+
+436
+00:28:31,293 --> 00:28:32,878
+Orthogonal matrix--
+you could think
+
+437
+00:28:33,003 --> 00:28:36,214
+of it as just like rotating
+the triangle in space.
+
+438
+00:28:36,340 --> 00:28:38,675
+The hypotenuse
+doesn't change.
+
+439
+00:28:38,800 --> 00:28:42,471
+And we've checked
+that, because we could--
+
+440
+00:28:42,596 --> 00:28:44,598
+the check is
+to square it.
+
+441
+00:28:44,723 --> 00:28:50,562
+And then you're doing
+QV, transpose QV.
+
+442
+00:28:50,687 --> 00:28:53,732
+And you simplify
+it the usual way.
+
+443
+00:28:53,857 --> 00:28:57,110
+And then you have Q
+transpose Q equal the identity.
+
+444
+00:28:57,235 --> 00:28:59,404
+And you're golden.
+
+445
+00:28:59,529 --> 00:28:59,905
+Yeah.
+
+446
+00:29:00,030 --> 00:29:07,037
+So the result is you get
+the same answer as V.
+
+447
+00:29:10,207 --> 00:29:16,296
+So let me put it in a
+sentence now, pause.
+
+448
+00:29:16,421 --> 00:29:23,428
+Multiplying that norm is not
+changed by orthogonal matrix.
+
+449
+00:29:24,930 --> 00:29:28,308
+And these norms are not
+changed by orthogonal matrices,
+
+450
+00:29:28,433 --> 00:29:34,773
+because if I multiply the A here
+by an orthogonal matrix, I have--
+
+451
+00:29:34,898 --> 00:29:42,656
+this is my A. If i multiply by a Q,
+then I have QU sigma V transpose.
+
+452
+00:29:42,781 --> 00:29:46,410
+And what is really
+the underlying point?
+
+453
+00:29:46,535 --> 00:29:53,375
+That QU is an orthogonal
+matrix just as good as U. So if I--
+
+454
+00:29:53,500 --> 00:29:55,252
+let me put
+this down.
+
+455
+00:29:55,377 --> 00:30:01,383
+QA would be QU
+sigma V transpose.
+
+456
+00:30:01,508 --> 00:30:08,306
+And now I'm asking you, what's the
+singular value decomposition for QA?
+
+457
+00:30:08,432 --> 00:30:12,060
+And I hope I may
+actually-- seeing it.
+
+458
+00:30:12,185 --> 00:30:15,605
+What's the singular value
+decomposition of QA?
+
+459
+00:30:15,731 --> 00:30:16,940
+What are the
+singular values?
+
+460
+00:30:17,065 --> 00:30:19,609
+What's the
+diagonal matrix?
+
+461
+00:30:19,735 --> 00:30:21,778
+Just look
+there for it.
+
+462
+00:30:21,903 --> 00:30:24,197
+The diagram
+matrix is sigma.
+
+463
+00:30:24,322 --> 00:30:25,741
+What goes on
+the right of it?
+
+464
+00:30:25,866 --> 00:30:27,159
+The V transpose.
+
+465
+00:30:27,284 --> 00:30:30,912
+And what goes on
+the left of it is QU.
+
+466
+00:30:31,038 --> 00:30:33,331
+Plus, that's orthogonal
+times orthogonal.
+
+467
+00:30:33,457 --> 00:30:37,252
+Everybody in this room has
+to know that if I multiply two
+
+468
+00:30:37,377 --> 00:30:40,881
+orthogonal matrices, the
+result is, again, orthogonal.
+
+469
+00:30:41,006 --> 00:30:48,055
+So I can multiply by Q, and it only
+affects the U part, not the sigma part.
+
+470
+00:30:48,180 --> 00:30:51,475
+And so it doesn't change
+any of those norms.
+
+471
+00:30:51,600 --> 00:30:52,893
+OK.
+
+472
+00:30:53,018 --> 00:30:55,645
+So that's fine.
+
+473
+00:30:55,771 --> 00:31:00,150
+That's what I wanted to say
+about the Eckart-Young Theorem--
+
+474
+00:31:00,275 --> 00:31:07,282
+not proving it, but hopefully giving
+you an example there of what it means--
+
+475
+00:31:09,076 --> 00:31:14,414
+that this is the best rank
+to approximate that one.
+
+476
+00:31:14,539 --> 00:31:17,334
+OK.
+
+477
+00:31:17,459 --> 00:31:24,091
+So that's the key
+math behind PCA.
+
+478
+00:31:24,216 --> 00:31:25,801
+So now I have to--
+
+479
+00:31:25,926 --> 00:31:31,098
+want to, not just have to--
+but want to tell you about PCA.
+
+480
+00:31:31,223 --> 00:31:33,642
+So what's
+that about?
+
+481
+00:31:33,767 --> 00:31:40,524
+So we have a bunch of
+data, and we want to see--
+
+482
+00:31:40,649 --> 00:31:42,818
+so let me take a
+bunch of data--
+
+483
+00:31:42,943 --> 00:31:46,238
+bunch of
+data points--
+
+484
+00:31:46,363 --> 00:31:48,949
+say, points
+in the plane.
+
+485
+00:31:49,074 --> 00:31:53,078
+So I have a bunch of
+data points in the plane.
+
+486
+00:31:53,203 --> 00:31:54,246
+So here's my
+data vector.
+
+487
+00:31:54,371 --> 00:31:57,707
+First, vector
+x1-- well, x.
+
+488
+00:31:57,833 --> 00:31:58,834
+Is at a good--
+
+489
+00:31:58,959 --> 00:31:59,793
+maybe v1.
+
+490
+00:32:02,129 --> 00:32:04,339
+These are just two
+component guys.
+
+491
+00:32:04,464 --> 00:32:06,591
+v2.
+
+492
+00:32:06,716 --> 00:32:08,718
+They're just columns
+with two components.
+
+493
+00:32:08,844 --> 00:32:14,307
+So I'm just measuring
+height and age,
+
+494
+00:32:14,432 --> 00:32:17,894
+and I want to find the relationship
+between height and age.
+
+495
+00:32:18,019 --> 00:32:23,692
+So the first row is meant--
+is the height of my data.
+
+496
+00:32:23,817 --> 00:32:25,735
+And the second
+row is the ages.
+
+497
+00:32:25,861 --> 00:32:31,074
+So these are-- so I've
+got say a lot of people,
+
+498
+00:32:31,199 --> 00:32:38,039
+and these are the heights
+and these are the ages.
+
+499
+00:32:38,165 --> 00:32:42,377
+And I've got
+n points in 2D.
+
+500
+00:32:49,050 --> 00:32:51,553
+And I want to make
+sense out of that.
+
+501
+00:32:51,678 --> 00:32:57,017
+I want to look for the relationship
+between height and age.
+
+502
+00:32:57,142 --> 00:33:03,023
+I'm actually going to look for a linear
+row relation between height and age.
+
+503
+00:33:03,148 --> 00:33:09,112
+So first of all, these
+are all over the place.
+
+504
+00:33:09,237 --> 00:33:17,037
+So the first step that a
+statistician does, is to get mean 0.
+
+505
+00:33:17,162 --> 00:33:19,706
+Get the
+average to be 0.
+
+506
+00:33:19,831 --> 00:33:24,211
+So what is-- so all these
+points are all over the place.
+
+507
+00:33:24,336 --> 00:33:28,632
+From row 1, the height, I
+subtract the average height.
+
+508
+00:33:28,757 --> 00:33:32,719
+So this is A-- the matrix
+I'm really going to work on is
+
+509
+00:33:32,844 --> 00:33:37,641
+my matrix A-- minus
+the average height--
+
+510
+00:33:37,766 --> 00:33:40,685
+well, in all
+components.
+
+511
+00:33:40,810 --> 00:33:46,316
+So this is
+a, a, a, a--
+
+512
+00:33:46,441 --> 00:33:53,448
+I'm subtracting the mean, so
+average height and average age.
+
+513
+00:33:55,492 --> 00:34:02,499
+Oh, that was a brilliant
+notation, a sub a can't be a sub a.
+
+514
+00:34:04,584 --> 00:34:07,671
+You see what the
+matrix has done--
+
+515
+00:34:07,796 --> 00:34:10,131
+this matrix
+2 means?
+
+516
+00:34:10,257 --> 00:34:17,264
+It's just made each row
+of A. Now adds to row.
+
+517
+00:34:19,140 --> 00:34:22,060
+Now add to what?
+
+518
+00:34:24,980 --> 00:34:29,317
+If I have a bunch of things, and
+I've subtracted off their mean--
+
+519
+00:34:29,442 --> 00:34:35,031
+so the mean, or the average is
+now 0-- then those things add up to--
+
+520
+00:34:35,156 --> 00:34:35,657
+AUDIENCE: Zero.
+
+521
+00:34:35,782 --> 00:34:36,616
+GILBERT
+STRANG: Zero.
+
+522
+00:34:36,741 --> 00:34:37,617
+Right.
+
+523
+00:34:37,742 --> 00:34:43,248
+I've just brought these
+points into something like here.
+
+524
+00:34:43,373 --> 00:34:50,338
+This is age, and
+this is height.
+
+525
+00:34:50,463 --> 00:34:53,508
+And let's see.
+
+526
+00:34:53,633 --> 00:34:57,220
+And by subtracting,
+it no longer is
+
+527
+00:34:57,345 --> 00:35:03,685
+unreasonable to have negative
+age and negative height, because--
+
+528
+00:35:03,810 --> 00:35:06,354
+so, right.
+
+529
+00:35:06,479 --> 00:35:12,027
+The little kids, when I
+subtract it off the average age,
+
+530
+00:35:12,152 --> 00:35:14,154
+they ended up
+with a negative age.
+
+531
+00:35:14,279 --> 00:35:17,824
+The older ones
+ended up still positive.
+
+532
+00:35:17,949 --> 00:35:20,493
+And somehow, I've
+got a whole lot of points,
+
+533
+00:35:20,618 --> 00:35:27,584
+but hopefully, their
+mean is now zero.
+
+534
+00:35:30,628 --> 00:35:35,091
+Do you see that I've
+centered the data at 0, 0?
+
+535
+00:35:35,216 --> 00:35:38,887
+And I'm looking for--
+what am I looking for here?
+
+536
+00:35:39,012 --> 00:35:40,513
+I'm looking for
+the best line.
+
+537
+00:35:43,808 --> 00:35:48,480
+That's what I
+want to find.
+
+538
+00:35:48,605 --> 00:35:50,815
+And that would be
+a problem in PCA.
+
+539
+00:35:50,940 --> 00:35:53,735
+What's the best
+linear relation?
+
+540
+00:35:53,860 --> 00:35:55,528
+Because PCA
+is limited.
+
+541
+00:35:55,653 --> 00:35:59,074
+PCA isn't all of deep
+learning by any means.
+
+542
+00:35:59,199 --> 00:36:01,201
+The whole success
+of deep learning
+
+543
+00:36:01,326 --> 00:36:04,913
+was the final realization,
+after a bunch of years,
+
+544
+00:36:05,038 --> 00:36:12,045
+that they had to have a nonlinear function
+in there to get to model serious data.
+
+545
+00:36:14,339 --> 00:36:18,927
+But here's PCA as
+a linear business.
+
+546
+00:36:19,052 --> 00:36:21,721
+And I'm looking
+for the best line.
+
+547
+00:36:25,392 --> 00:36:28,186
+And you will say,
+wait a minute.
+
+548
+00:36:28,311 --> 00:36:34,484
+I know how to find the best
+line, just use least squares.
+
+549
+00:36:34,609 --> 00:36:35,235
+Gauss did it.
+
+550
+00:36:35,360 --> 00:36:38,363
+Can't be all bad.
+
+551
+00:36:38,488 --> 00:36:46,329
+But PCA-- and I was giving a talk in New
+York when I was just learning about it.
+
+552
+00:36:46,454 --> 00:36:48,665
+And somebody said,
+what you're doing
+
+553
+00:36:48,790 --> 00:36:51,042
+with PCA has to be the
+same as least squares--
+
+554
+00:36:51,167 --> 00:36:53,420
+it's finding
+the best line.
+
+555
+00:36:53,545 --> 00:36:59,843
+And I knew it wasn't, but I didn't
+know how to answer that question best.
+
+556
+00:36:59,968 --> 00:37:03,471
+And now, at least,
+I know better.
+
+557
+00:37:03,596 --> 00:37:06,516
+So the best line
+in least squares--
+
+558
+00:37:06,641 --> 00:37:08,184
+can I remind you
+about least squares?
+
+559
+00:37:08,309 --> 00:37:10,478
+Because this is
+not least squares.
+
+560
+00:37:10,603 --> 00:37:13,314
+The best line of
+least squares--
+
+561
+00:37:13,440 --> 00:37:15,483
+so I have some
+data points.
+
+562
+00:37:15,608 --> 00:37:18,486
+And I have a best line
+that goes through them.
+
+563
+00:37:18,611 --> 00:37:25,285
+And least squares, I don't always
+center the data to mean zero, but I could.
+
+564
+00:37:25,410 --> 00:37:29,873
+But what do you
+minimize in least squares--
+
+565
+00:37:29,998 --> 00:37:30,832
+least squares?
+
+566
+00:37:34,669 --> 00:37:36,921
+If you remember the
+picture in linear algebra
+
+567
+00:37:37,046 --> 00:37:41,801
+books of least squares,
+you measure the errors--
+
+568
+00:37:41,926 --> 00:37:43,428
+the three errors.
+
+569
+00:37:43,553 --> 00:37:49,017
+And it's how much you're
+wrong at those three points.
+
+570
+00:37:53,021 --> 00:37:54,772
+Those are the
+three errors.
+
+571
+00:37:54,898 --> 00:37:59,027
+A-- difference
+between Ax and B--
+
+572
+00:37:59,152 --> 00:38:05,033
+the B minus Ax
+that you square.
+
+573
+00:38:05,158 --> 00:38:09,329
+And you add up
+those three errors.
+
+574
+00:38:09,454 --> 00:38:11,873
+And what's
+different over here?
+
+575
+00:38:11,998 --> 00:38:15,627
+I mean, there's more points,
+but that's not the point.
+
+576
+00:38:15,752 --> 00:38:17,378
+That's not
+the difference.
+
+577
+00:38:17,504 --> 00:38:24,511
+The difference is, in PCA, you're
+measuring perpendicular to the line.
+
+578
+00:38:25,637 --> 00:38:30,433
+You're adding up all these
+little guys, squaring them.
+
+579
+00:38:30,558 --> 00:38:34,270
+So you're adding up their
+squares and minimizing.
+
+580
+00:38:34,395 --> 00:38:37,899
+So the points-- you see
+it's a different problem?
+
+581
+00:38:38,024 --> 00:38:40,902
+And therefore it has
+a different answer.
+
+582
+00:38:41,027 --> 00:38:48,034
+And this answer turns out to
+involve the SVD, the sigmas.
+
+583
+00:38:53,790 --> 00:38:57,502
+Where this answer, you remember
+from ordinary linear algebra,
+
+584
+00:38:57,627 --> 00:39:01,297
+just when you
+minimize that, you got
+
+585
+00:39:01,422 --> 00:39:07,387
+to an equation that leads to
+what equation for the best x?
+
+586
+00:39:07,512 --> 00:39:09,013
+So do you remember?
+
+587
+00:39:09,138 --> 00:39:10,223
+AUDIENCE:
+[INAUDIBLE]
+
+588
+00:39:10,348 --> 00:39:11,099
+GILBERT
+STRANG: Yeah.
+
+589
+00:39:11,224 --> 00:39:12,475
+What is it now?
+
+590
+00:39:12,600 --> 00:39:15,812
+Everybody
+should know.
+
+591
+00:39:15,937 --> 00:39:19,148
+And we will actually
+see it in this course,
+
+592
+00:39:19,274 --> 00:39:23,069
+because we're doing the
+heart of linear algebra here.
+
+593
+00:39:23,194 --> 00:39:24,737
+We haven't done
+it yet, though.
+
+594
+00:39:24,862 --> 00:39:30,326
+And tell me again, what equation
+do I solve for that problem?
+
+595
+00:39:30,451 --> 00:39:31,327
+AUDIENCE:
+A transpose A.
+
+596
+00:39:31,452 --> 00:39:37,083
+GILBERT STRANG: A transpose
+A x hat equal A transpose b.
+
+597
+00:39:40,670 --> 00:39:42,130
+Called the
+normal equations.
+
+598
+00:39:47,468 --> 00:39:49,220
+It's sort part of--
+
+599
+00:39:49,345 --> 00:39:56,603
+it's this regression
+in statistics language.
+
+600
+00:39:56,728 --> 00:39:58,062
+That's a
+regression problem.
+
+601
+00:39:58,187 --> 00:40:00,356
+This is a
+different problem.
+
+602
+00:40:00,481 --> 00:40:01,316
+OK.
+
+603
+00:40:01,441 --> 00:40:04,569
+Just so now you
+see the answer.
+
+604
+00:40:04,694 --> 00:40:06,195
+So that involves--
+well, they both
+
+605
+00:40:06,321 --> 00:40:10,158
+involve A transpose A.
+That's sort of interesting,
+
+606
+00:40:10,283 --> 00:40:12,118
+because you have a
+rectangular matrix A,
+
+607
+00:40:12,243 --> 00:40:16,164
+and then sooner or later,
+A transpose A is coming.
+
+608
+00:40:16,289 --> 00:40:20,960
+But this involves solving a
+linear system of equations.
+
+609
+00:40:21,085 --> 00:40:22,879
+So it's fast.
+
+610
+00:40:23,004 --> 00:40:25,298
+And we will do it.
+
+611
+00:40:25,423 --> 00:40:27,800
+And it's very
+important.
+
+612
+00:40:27,925 --> 00:40:33,514
+It's probably the most
+important application in 18.06.
+
+613
+00:40:33,640 --> 00:40:36,643
+But it's not the
+same as this one.
+
+614
+00:40:36,768 --> 00:40:42,815
+So this is now in 18.06,
+maybe the last day is PCA.
+
+615
+00:40:42,940 --> 00:40:44,400
+So I didn't put
+those letters--
+
+616
+00:40:44,525 --> 00:40:51,491
+Principal Component
+Analysis-- PCA.
+
+617
+00:40:56,621 --> 00:40:59,415
+Which statisticians have
+been doing for a long time.
+
+618
+00:40:59,540 --> 00:41:03,503
+We're not doing
+something brand new here.
+
+619
+00:41:03,628 --> 00:41:08,466
+But the result
+is that we--
+
+620
+00:41:08,591 --> 00:41:16,265
+so how does a statistician think
+about this problem, or that data matrix?
+
+621
+00:41:16,391 --> 00:41:19,936
+What-- if you have
+a matrix of data--
+
+622
+00:41:20,061 --> 00:41:27,068
+2 by 2 rows and many columns--
+so many, many samples--
+
+623
+00:41:28,194 --> 00:41:31,864
+what-- and we've
+made the mean zero.
+
+624
+00:41:31,989 --> 00:41:36,452
+So that's a first step a statistician
+takes to check on the mean.
+
+625
+00:41:36,577 --> 00:41:38,996
+What's the
+next step?
+
+626
+00:41:39,122 --> 00:41:45,294
+What else does a statistician do
+with data to measure how-- its size?
+
+627
+00:41:45,420 --> 00:41:46,337
+There's another
+number.
+
+628
+00:41:46,462 --> 00:41:51,759
+There's a number that goes with
+the mean, and it's the variance--
+
+629
+00:41:51,884 --> 00:41:52,969
+the mean and
+the variance.
+
+630
+00:41:53,094 --> 00:41:56,222
+So somehow we're
+going to do variances.
+
+631
+00:41:56,347 --> 00:41:59,350
+And it will really be
+involved, because we
+
+632
+00:41:59,475 --> 00:42:03,104
+have two sets of
+data-- heights and ages.
+
+633
+00:42:03,229 --> 00:42:05,982
+We're really going
+to have a covariance--
+
+634
+00:42:06,107 --> 00:42:13,072
+covariance matrix--
+and it will be 2 by 2.
+
+635
+00:42:18,953 --> 00:42:22,206
+Because it will tell us not only
+the variance in the heights--
+
+636
+00:42:22,331 --> 00:42:25,877
+that's the first thing a
+statistician would think about--
+
+637
+00:42:26,002 --> 00:42:28,796
+some small people,
+some big people--
+
+638
+00:42:28,921 --> 00:42:30,923
+and variation
+in ages--
+
+639
+00:42:31,048 --> 00:42:33,301
+but also the link
+between them.
+
+640
+00:42:33,426 --> 00:42:37,054
+How are the
+height, age pairs--
+
+641
+00:42:37,180 --> 00:42:41,309
+does more height-- does
+more age go with more height?
+
+642
+00:42:41,434 --> 00:42:42,268
+And of
+course, it does.
+
+643
+00:42:42,393 --> 00:42:44,228
+That's the
+whole point here.
+
+644
+00:42:44,353 --> 00:42:46,439
+So it's this
+covariance matrix.
+
+645
+00:42:46,564 --> 00:42:48,399
+And that
+covariance matrix--
+
+646
+00:42:48,524 --> 00:42:52,945
+or the sample covariance
+matrix, to give it its full name--
+
+647
+00:42:55,865 --> 00:43:00,286
+what's the-- so just touching
+on statistics for a moment here.
+
+648
+00:43:00,411 --> 00:43:07,418
+What's the-- when we see that word sample
+in the name, what is that telling us?
+
+649
+00:43:09,003 --> 00:43:13,841
+It's telling us that this matrix
+is computed from the samples,
+
+650
+00:43:13,966 --> 00:43:18,513
+not from a theoretical
+probability distribution.
+
+651
+00:43:18,638 --> 00:43:25,561
+We might have a proposed distribution
+that the height follows the age--
+
+652
+00:43:25,686 --> 00:43:28,105
+height follows the
+age by some formula.
+
+653
+00:43:28,231 --> 00:43:34,195
+And that would give
+us theoretical variances.
+
+654
+00:43:34,320 --> 00:43:40,284
+We're doing sample variances,
+also called empirical covariance made.
+
+655
+00:43:40,409 --> 00:43:42,912
+Empirical says--
+empirical-- that word
+
+656
+00:43:43,037 --> 00:43:45,790
+means, from the
+information, from the data.
+
+657
+00:43:45,915 --> 00:43:46,749
+So that's
+what we do.
+
+658
+00:43:46,874 --> 00:43:50,545
+And it is exactly--
+
+659
+00:43:50,670 --> 00:43:52,004
+it's AA transpose.
+
+660
+00:43:57,593 --> 00:44:04,600
+You have to normalize it by
+the number of data points, N.
+
+661
+00:44:06,686 --> 00:44:09,146
+And then, for
+some reason--
+
+662
+00:44:09,272 --> 00:44:12,400
+best known to
+statisticians--
+
+663
+00:44:12,525 --> 00:44:13,568
+it's N minus 1.
+
+664
+00:44:17,947 --> 00:44:19,574
+And of course,
+they've got to be right.
+
+665
+00:44:19,699 --> 00:44:23,327
+They've been around a long
+time and it should be N minus 1,
+
+666
+00:44:23,452 --> 00:44:30,793
+because somehow 1 degree of freedom
+was accounted for when we took away--
+
+667
+00:44:30,918 --> 00:44:33,588
+when we made
+the mean 0.
+
+668
+00:44:33,713 --> 00:44:36,674
+So we-- anyway,
+no problem.
+
+669
+00:44:36,799 --> 00:44:43,055
+But the N minus 1 is not going
+to affect our computation here.
+
+670
+00:44:43,180 --> 00:44:50,688
+This is the matrix that tells us
+that's what we've got to work with.
+
+671
+00:44:50,813 --> 00:44:55,484
+That's what we've got to work
+with-- the matrix AA transpose.
+
+672
+00:44:55,610 --> 00:45:00,114
+And then the-- so
+we have this problem.
+
+673
+00:45:00,239 --> 00:45:00,907
+So we have a--
+
+674
+00:45:01,032 --> 00:45:02,074
+yeah.
+
+675
+00:45:02,199 --> 00:45:05,036
+I guess we really have
+a minimum problem.
+
+676
+00:45:05,161 --> 00:45:07,038
+We want to find--
+
+677
+00:45:07,163 --> 00:45:07,538
+yeah.
+
+678
+00:45:07,663 --> 00:45:11,083
+What problem
+are we solving?
+
+679
+00:45:11,208 --> 00:45:12,710
+And it's-- yeah.
+
+680
+00:45:12,835 --> 00:45:17,089
+So our problem was
+not least squares--
+
+681
+00:45:17,214 --> 00:45:21,510
+not the same
+as least squares.
+
+682
+00:45:21,636 --> 00:45:23,804
+Similar, but
+not the same.
+
+683
+00:45:23,930 --> 00:45:24,764
+We want
+to minimize.
+
+684
+00:45:24,889 --> 00:45:29,393
+So we're looking
+for that best line
+
+685
+00:45:29,518 --> 00:45:36,525
+where age equals some number,
+c, times the height, times the--
+
+686
+00:45:38,402 --> 00:45:39,528
+yeah-- or height.
+
+687
+00:45:39,654 --> 00:45:42,073
+Maybe it would have been
+better to age here and height here.
+
+688
+00:45:42,198 --> 00:45:42,573
+No.
+
+689
+00:45:42,698 --> 00:45:46,369
+No, because there
+are two unknowns.
+
+690
+00:45:46,494 --> 00:45:47,411
+So I'm
+looking for c.
+
+691
+00:45:47,536 --> 00:45:50,581
+I'm looking for
+the number c--
+
+692
+00:45:50,706 --> 00:45:52,249
+looking for
+the number c.
+
+693
+00:45:52,375 --> 00:45:58,756
+And with just two minutes in
+class left, what is that number
+
+694
+00:45:58,881 --> 00:46:02,426
+c going to be,
+when I finally get the
+
+695
+00:46:02,551 --> 00:46:06,597
+problem stated properly,
+and then solve it?
+
+696
+00:46:06,722 --> 00:46:13,854
+I'm going to learn that the best
+ratio of age to height is sigma 1.
+
+697
+00:46:13,980 --> 00:46:15,481
+Sigma 1.
+
+698
+00:46:15,606 --> 00:46:21,153
+That's the one that tells us
+how those two are connected,
+
+699
+00:46:21,278 --> 00:46:26,701
+and the orthogonal--
+and what will be the best--
+
+700
+00:46:26,826 --> 00:46:27,743
+yeah.
+
+701
+00:46:27,868 --> 00:46:28,244
+No.
+
+702
+00:46:28,369 --> 00:46:31,122
+Maybe I didn't
+answer that the right--
+
+703
+00:46:31,247 --> 00:46:33,624
+maybe I didn't
+get that right.
+
+704
+00:46:33,749 --> 00:46:36,335
+Because I'm
+looking for--
+
+705
+00:46:36,460 --> 00:46:40,381
+I'm looking for the vector
+that points in the right way.
+
+706
+00:46:40,506 --> 00:46:41,340
+Yeah.
+
+707
+00:46:41,465 --> 00:46:42,299
+I'm sorry.
+
+708
+00:46:44,885 --> 00:46:48,347
+I think the answer is, it's
+got to be there in the SVD.
+
+709
+00:46:48,472 --> 00:46:50,641
+I think it's the
+vector you want.
+
+710
+00:46:50,766 --> 00:46:54,145
+It's the principal
+component you want.
+
+711
+00:46:54,270 --> 00:46:57,773
+Let's do that
+properly on Friday.
+
+712
+00:46:57,898 --> 00:46:59,108
+I hope you see--
+
+713
+00:46:59,233 --> 00:47:06,240
+because this was a first step away from the
+highlights of linear algebra to problem solve
+
+714
+00:47:07,491 --> 00:47:14,498
+by linear algebra, and practical problems,
+and my point is that the SVD solves these.
 

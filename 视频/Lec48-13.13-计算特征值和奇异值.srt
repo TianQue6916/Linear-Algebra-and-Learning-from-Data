@@ -1,0 +1,3275 @@
+﻿1
+00:00:01,543 --> 00:00:05,172
+The following content is provided
+under a Creative Commons license.
+
+2
+00:00:05,297 --> 00:00:07,382
+Your support will help
+MIT OpenCourseWare
+
+3
+00:00:07,507 --> 00:00:11,470
+continue to offer high quality
+educational resources for free.
+
+4
+00:00:11,595 --> 00:00:14,056
+To make a donation or
+to view additional materials
+
+5
+00:00:14,181 --> 00:00:19,019
+from hundreds of MIT courses, visit
+MIT OpenCourseWare at ocw.mit.edu.
+
+6
+00:00:22,773 --> 00:00:23,440
+GILBERT STRANG: OK.
+
+7
+00:00:23,565 --> 00:00:25,651
+Why don't I start?
+
+8
+00:00:25,776 --> 00:00:31,990
+So I was hoping that we would
+have the next online assignment
+
+9
+00:00:32,115 --> 00:00:36,995
+ready, but Julia 0.6, the new
+version, is slowing us down,
+
+10
+00:00:37,120 --> 00:00:42,000
+and it'll probably
+be next time.
+
+11
+00:00:42,125 --> 00:00:47,005
+But my lectures,
+of course, are--
+
+12
+00:00:47,130 --> 00:00:51,677
+well, what I want to say,
+perhaps, is this isn't intended
+
+13
+00:00:51,802 --> 00:00:55,639
+to be a course in numerical
+linear algebra, but I
+
+14
+00:00:55,764 --> 00:01:00,435
+thought I couldn't let the whole
+semester go by without saying
+
+15
+00:01:00,560 --> 00:01:07,276
+something about how to compute
+eigenvalues and singular values.
+
+16
+00:01:07,401 --> 00:01:14,408
+Of course, you're going to call eig or
+SVD or the equivalent in Python or Julia.
+
+17
+00:01:17,577 --> 00:01:22,874
+But actually, the
+QR factorization
+
+18
+00:01:23,000 --> 00:01:29,339
+that we spoke about, that we spoke
+entirely about last time, is the key--
+
+19
+00:01:29,464 --> 00:01:31,758
+unexpectedly,
+unexpectedly.
+
+20
+00:01:31,883 --> 00:01:38,307
+You have a matrix A
+whose eigenvalues you want.
+
+21
+00:01:38,432 --> 00:01:41,476
+So let's start
+with eigenvalues.
+
+22
+00:01:41,601 --> 00:01:44,438
+And it might be a
+symmetric matrix.
+
+23
+00:01:44,563 --> 00:01:50,902
+I'll stay with A rather than S because it
+doesn't have to be, but you get special--
+
+24
+00:01:51,028 --> 00:01:55,615
+always you get something
+special if the matrix is symmetric.
+
+25
+00:01:58,243 --> 00:02:02,998
+So this method of computing
+eigenvalues, to me at least
+
+26
+00:02:03,123 --> 00:02:05,834
+and I think to many
+people, came out
+
+27
+00:02:05,959 --> 00:02:12,507
+of the blue a while ago,
+but not that long ago.
+
+28
+00:02:12,632 --> 00:02:14,718
+And it worked
+very well.
+
+29
+00:02:14,843 --> 00:02:16,303
+So here's the idea.
+
+30
+00:02:16,428 --> 00:02:23,393
+It's called the QR method because you
+start by factoring your matrix into QR.
+
+31
+00:02:23,518 --> 00:02:28,857
+So here's A.
+Can we call it A0?
+
+32
+00:02:28,982 --> 00:02:33,278
+That's the matrix we start with
+whose eigenvalues we want.
+
+33
+00:02:33,403 --> 00:02:37,240
+And I'll call
+these Q0 and R0.
+
+34
+00:02:37,366 --> 00:02:40,827
+And you remember
+what that means,
+
+35
+00:02:40,952 --> 00:02:44,498
+what's hiding behind those
+letters that I've written?
+
+36
+00:02:44,623 --> 00:02:49,795
+You have the columns of A,
+possibly symmetric as I said,
+
+37
+00:02:49,920 --> 00:02:53,965
+but not
+orthogonal usually.
+
+38
+00:02:54,091 --> 00:02:59,262
+So you find an
+orthogonal basis.
+
+39
+00:02:59,388 --> 00:03:03,558
+You orthogonalize-- you line
+them up perpendicular to each other.
+
+40
+00:03:03,683 --> 00:03:10,816
+And then there is a matrix R, which
+happens to be upper triangular,
+
+41
+00:03:10,941 --> 00:03:17,948
+that connects the not-orthogonal
+basis with the orthogonality base.
+
+42
+00:03:18,073 --> 00:03:18,698
+Right.
+
+43
+00:03:18,824 --> 00:03:26,164
+We constructed
+R step-by-step.
+
+44
+00:03:26,289 --> 00:03:33,296
+And then, the idea is write
+these in the reverse order,
+
+45
+00:03:34,381 --> 00:03:41,388
+and that will be A1, the next A. And
+then do it again and again and again.
+
+46
+00:03:44,683 --> 00:03:51,606
+And so we're hoping, of course,
+that the eigenvalues didn't change.
+
+47
+00:03:51,731 --> 00:03:56,069
+We're hoping that we can
+forget A0, start again with A1,
+
+48
+00:03:56,194 --> 00:03:59,614
+and produce
+A2 and continue.
+
+49
+00:03:59,739 --> 00:04:00,824
+So we're hoping
+two things.
+
+50
+00:04:00,949 --> 00:04:01,950
+One will not
+be a hope.
+
+51
+00:04:02,075 --> 00:04:08,457
+We can see that the eigenvalues
+of A1 and A0 are the same.
+
+52
+00:04:08,582 --> 00:04:11,084
+So we have not
+changed the eigenvalues.
+
+53
+00:04:11,209 --> 00:04:12,711
+How do we see that?
+
+54
+00:04:12,836 --> 00:04:15,755
+If you had to show
+that two matrices had
+
+55
+00:04:15,881 --> 00:04:21,678
+the same eigenvalues, would you compute
+all the eigenvalues and compare them?
+
+56
+00:04:21,803 --> 00:04:23,054
+Certainly not.
+
+57
+00:04:23,180 --> 00:04:23,805
+What would you do?
+
+58
+00:04:23,930 --> 00:04:31,730
+What's the best test, the usual test, the
+usual thing you would want to show to--
+
+59
+00:04:31,855 --> 00:04:32,981
+AUDIENCE:
+They're similar.
+
+60
+00:04:33,106 --> 00:04:34,900
+GILBERT STRANG:
+They're similar, that's right.
+
+61
+00:04:35,025 --> 00:04:38,945
+So the claim would be that
+these two matrices are similar.
+
+62
+00:04:39,070 --> 00:04:40,447
+Right.
+
+63
+00:04:40,572 --> 00:04:42,157
+So maybe we
+should show that.
+
+64
+00:04:42,282 --> 00:04:45,202
+So we want to write
+A1 in a different way.
+
+65
+00:04:45,327 --> 00:04:51,708
+So the claim is
+A1 is similar to A.
+
+66
+00:04:51,833 --> 00:04:55,045
+So we just have
+to figure out--
+
+67
+00:04:55,170 --> 00:04:58,590
+we have to get A1
+and turn it to A0.
+
+68
+00:04:58,715 --> 00:04:59,633
+So here is A1.
+
+69
+00:05:03,261 --> 00:05:05,180
+So A1.
+
+70
+00:05:05,305 --> 00:05:07,182
+I want to show
+that that's right.
+
+71
+00:05:07,307 --> 00:05:11,686
+So that's R0, Q0.
+
+72
+00:05:11,811 --> 00:05:14,439
+But what is Q0?
+
+73
+00:05:14,564 --> 00:05:17,108
+From here, Q0
+is what we--
+
+74
+00:05:19,986 --> 00:05:22,322
+Q0 is-- what
+do I want?
+
+75
+00:05:22,447 --> 00:05:24,824
+I want to put R0
+inverse over there.
+
+76
+00:05:24,950 --> 00:05:27,661
+So R0.
+
+77
+00:05:27,786 --> 00:05:31,831
+Now for Q0, I'm
+going to substitute.
+
+78
+00:05:31,957 --> 00:05:34,918
+So what is Q0?
+
+79
+00:05:35,043 --> 00:05:39,256
+I multiply both sides of
+that equation by R0 inverse.
+
+80
+00:05:39,381 --> 00:05:46,388
+So Q0 is A0 is-- sorry, I said
+A and wrote Q. A0, R0 inverse.
+
+81
+00:05:55,313 --> 00:05:59,442
+For Q0, I've put
+in what it equals.
+
+82
+00:05:59,568 --> 00:06:02,153
+And that's done it.
+
+83
+00:06:02,279 --> 00:06:09,536
+That's exactly telling me that
+A1 which is this, equals this,
+
+84
+00:06:09,661 --> 00:06:12,289
+and that's a similarity
+transformation.
+
+85
+00:06:12,414 --> 00:06:14,749
+I have not changed
+the eigenvalues.
+
+86
+00:06:14,874 --> 00:06:16,876
+So that's OK.
+
+87
+00:06:17,002 --> 00:06:20,338
+The other thing, which
+is the, you could say,
+
+88
+00:06:20,463 --> 00:06:24,217
+the miracle in this
+thing, is that when
+
+89
+00:06:24,342 --> 00:06:29,222
+I continue to do that
+for almost every matrix,
+
+90
+00:06:29,347 --> 00:06:35,520
+the matrices begin to
+lose stuff off the diagonal,
+
+91
+00:06:35,645 --> 00:06:41,067
+especially below the diagonal
+by the ordering that QR has done.
+
+92
+00:06:41,192 --> 00:06:43,320
+So it would
+tend to--
+
+93
+00:06:43,445 --> 00:06:45,030
+you start with
+a matrix A0.
+
+94
+00:06:49,242 --> 00:06:54,998
+You got a matrix A1,
+which is a little smaller here.
+
+95
+00:06:59,085 --> 00:07:02,631
+This part being
+especially smaller.
+
+96
+00:07:02,756 --> 00:07:03,548
+You do it again.
+
+97
+00:07:03,673 --> 00:07:05,884
+This is even
+smaller.
+
+98
+00:07:06,009 --> 00:07:07,135
+Even smaller.
+
+99
+00:07:07,260 --> 00:07:08,345
+A2.
+
+100
+00:07:08,470 --> 00:07:09,971
+Even smaller.
+
+101
+00:07:10,096 --> 00:07:11,681
+And you keep going.
+
+102
+00:07:11,806 --> 00:07:18,605
+And for most matrices,
+the result is that--
+
+103
+00:07:18,730 --> 00:07:22,275
+I don't know how many steps
+we want to think of taking,
+
+104
+00:07:22,400 --> 00:07:28,365
+but we get quite small
+numbers here, especially--
+
+105
+00:07:28,490 --> 00:07:28,865
+yeah.
+
+106
+00:07:28,990 --> 00:07:32,827
+So once we get small
+numbers here, little epsilons--
+
+107
+00:07:32,952 --> 00:07:37,499
+that's everybody's
+shorthand for small numbers--
+
+108
+00:07:37,624 --> 00:07:41,211
+what would you expect
+to see on the diagonal?
+
+109
+00:07:41,336 --> 00:07:42,337
+AUDIENCE:
+The eigenvalues.
+
+110
+00:07:42,462 --> 00:07:46,216
+GILBERT STRANG: The eigenvalues,
+because this has the same
+
+111
+00:07:46,341 --> 00:07:50,387
+eigenvalues as this, as this,
+as this, and these little epsilons
+
+112
+00:07:50,512 --> 00:07:53,473
+are not going to change
+the eigenvalues too much.
+
+113
+00:07:53,598 --> 00:08:00,605
+So these will be, on the diagonal,
+will be close to the eigenvalues.
+
+114
+00:08:02,023 --> 00:08:07,153
+And actually, what happens
+is this one comes first.
+
+115
+00:08:07,278 --> 00:08:10,490
+That one is quite
+accurate first.
+
+116
+00:08:10,615 --> 00:08:17,580
+I guess we should probably do a
+simple example to see this happen.
+
+117
+00:08:19,874 --> 00:08:22,836
+Actually, I do an
+example in the notes.
+
+118
+00:08:22,961 --> 00:08:25,463
+And let me say
+what happens.
+
+119
+00:08:25,588 --> 00:08:32,554
+So I do a 2 by 2 example which has
+something like cos theta, sine theta.
+
+120
+00:08:37,726 --> 00:08:38,393
+I don't know what--
+
+121
+00:08:38,518 --> 00:08:42,313
+I've forgotten what I took, and I
+don't have that page of notes here.
+
+122
+00:08:42,439 --> 00:08:49,446
+Something here, something
+here, something here as A0.
+
+123
+00:08:51,364 --> 00:08:58,371
+And, then A1, after just one step, has
+sine cubed theta there and numbers there
+
+124
+00:09:04,419 --> 00:09:08,047
+that are getting much
+closer to the eigenvalues.
+
+125
+00:09:08,173 --> 00:09:15,388
+Sorry that this isn't a full-scale
+example, but the point of
+
+126
+00:09:15,513 --> 00:09:22,771
+the example is here, that this
+off-diagonal entry gets cubed.
+
+127
+00:09:22,896 --> 00:09:29,194
+And the next step will be its 9th
+power, and then the 27th power.
+
+128
+00:09:29,319 --> 00:09:32,405
+So it's really
+quickly going to 0.
+
+129
+00:09:32,530 --> 00:09:39,662
+And this happens-- so
+cubic convergence is--
+
+130
+00:09:39,788 --> 00:09:45,293
+that's a price in
+numerical linear algebra.
+
+131
+00:09:45,418 --> 00:09:48,755
+So that happens.
+
+132
+00:09:48,880 --> 00:09:53,426
+So this arrived on
+the scene and quickly
+
+133
+00:09:53,551 --> 00:10:00,433
+blew away all other methods that
+were being used to compute eigenvalues.
+
+134
+00:10:00,558 --> 00:10:05,897
+But numerical people, being what
+they are, they wanted to improve it--
+
+135
+00:10:06,022 --> 00:10:08,650
+like, is there a way
+to make it faster?
+
+136
+00:10:08,775 --> 00:10:11,945
+And it turned
+out there is.
+
+137
+00:10:12,070 --> 00:10:14,572
+It turned out that
+the better way--
+
+138
+00:10:17,116 --> 00:10:24,123
+basically, the same idea, but just
+you're always looking for a simple change.
+
+139
+00:10:31,047 --> 00:10:34,551
+And the idea of
+introducing a shift
+
+140
+00:10:34,676 --> 00:10:42,016
+was tried and turned
+out to work extremely well.
+
+141
+00:10:42,141 --> 00:10:44,853
+So that's the
+improvement.
+
+142
+00:10:44,978 --> 00:10:47,605
+So we take A1-- no.
+
+143
+00:10:47,730 --> 00:10:49,357
+So how does it--
+
+144
+00:10:49,482 --> 00:10:51,776
+how does
+the shift work?
+
+145
+00:10:51,901 --> 00:10:57,365
+So instead of A1-- have I
+got space here to do this?
+
+146
+00:10:57,490 --> 00:11:02,287
+Instead of A0, I
+take A1 minus a shift.
+
+147
+00:11:02,412 --> 00:11:06,249
+So a shift is some
+multiple of the identity.
+
+148
+00:11:06,374 --> 00:11:09,919
+If I just move a matrix by
+a multiple of the identity,
+
+149
+00:11:10,044 --> 00:11:11,921
+what happens to
+its eigenvectors?
+
+150
+00:11:12,046 --> 00:11:14,591
+What happens
+to its eigenvalues?
+
+151
+00:11:14,716 --> 00:11:19,470
+Something pretty simple, right,
+because I'm just shifting by sI.
+
+152
+00:11:19,596 --> 00:11:21,139
+What happens to
+its eigenvectors?
+
+153
+00:11:21,264 --> 00:11:22,348
+AUDIENCE: They
+stay the same.
+
+154
+00:11:22,473 --> 00:11:24,684
+GILBERT STRANG:
+They're the same.
+
+155
+00:11:24,809 --> 00:11:26,477
+And what happens
+to the eigenvalues?
+
+156
+00:11:26,603 --> 00:11:27,604
+AUDIENCE:
+They change by s.
+
+157
+00:11:27,729 --> 00:11:30,315
+GILBERT STRANG:
+They change by s.
+
+158
+00:11:30,440 --> 00:11:34,277
+If A0 V equaled
+lambda v, then when I
+
+159
+00:11:34,402 --> 00:11:38,865
+multiply this by V,
+there will be an extra--
+
+160
+00:11:38,990 --> 00:11:44,787
+it'll be lambda minus s
+because the identity times the V
+
+161
+00:11:44,913 --> 00:11:50,168
+is just V. So it just shifts
+all the eigenvalues by s.
+
+162
+00:11:50,293 --> 00:11:51,878
+And you
+try to shift--
+
+163
+00:11:52,003 --> 00:11:54,464
+you look
+for a shift.
+
+164
+00:11:54,589 --> 00:11:55,506
+This would
+be great.
+
+165
+00:11:55,632 --> 00:11:59,344
+If you knew lambda
+N, a shift there,
+
+166
+00:11:59,469 --> 00:12:05,141
+you would be looking for 0 then if
+you shifted them all by that lambda.
+
+167
+00:12:05,266 --> 00:12:07,518
+And it turns out that
+would speed things up.
+
+168
+00:12:07,644 --> 00:12:12,649
+So it will work instead
+with this matrix as now,
+
+169
+00:12:12,774 --> 00:12:17,070
+again, I'm factoring
+it in a Q0 R0.
+
+170
+00:12:17,195 --> 00:12:24,911
+So that's the work of the method is
+in doing Gram-Schmidt at every step.
+
+171
+00:12:25,036 --> 00:12:28,748
+And then there's a little
+work in reversing the order.
+
+172
+00:12:33,169 --> 00:12:39,342
+And then I want to undo the
+shift, so I do that factorization.
+
+173
+00:12:39,467 --> 00:12:40,301
+Now, let's see.
+
+174
+00:12:40,426 --> 00:12:45,098
+You may have to help me to
+remember what I should do here.
+
+175
+00:12:45,223 --> 00:12:47,767
+So I factor those.
+
+176
+00:12:47,892 --> 00:12:50,144
+I reverse those.
+
+177
+00:12:50,269 --> 00:12:57,235
+And then I think I add back
+the shift, and that's my A1.
+
+178
+00:13:00,697 --> 00:13:01,656
+So I took A0.
+
+179
+00:13:01,781 --> 00:13:03,324
+I shifted it.
+
+180
+00:13:03,449 --> 00:13:04,450
+I worked with it.
+
+181
+00:13:04,575 --> 00:13:05,493
+QR.
+
+182
+00:13:05,618 --> 00:13:06,619
+Reversed the order.
+
+183
+00:13:06,744 --> 00:13:07,662
+RQ.
+
+184
+00:13:07,787 --> 00:13:11,040
+Added back the
+shift to get a matrix.
+
+185
+00:13:11,165 --> 00:13:16,838
+And what am I, of course, hoping
+about the matrix A1 and A0?
+
+186
+00:13:16,963 --> 00:13:19,841
+I'm hoping
+they're still similar.
+
+187
+00:13:19,966 --> 00:13:22,885
+So I did a shift
+and I undid a shift.
+
+188
+00:13:23,011 --> 00:13:30,018
+But of course, after doing our QR, I have
+to check, are these really still similar?
+
+189
+00:13:31,060 --> 00:13:34,772
+So let me just try to
+check that one again.
+
+190
+00:13:34,897 --> 00:13:42,405
+Maybe I'll just-- it's sitting
+right there, so let me do it again.
+
+191
+00:13:42,530 --> 00:13:49,287
+I'm hoping something--
+where did we--
+
+192
+00:13:49,412 --> 00:13:50,455
+oh yeah, here.
+
+193
+00:13:50,580 --> 00:13:54,625
+We show that A1
+was similar to A0,
+
+194
+00:13:54,751 --> 00:13:58,755
+and I'm hoping that's
+probably still true even--
+
+195
+00:13:58,880 --> 00:14:02,258
+the shift didn't
+mess that up.
+
+196
+00:14:02,383 --> 00:14:03,509
+Let's just try.
+
+197
+00:14:03,634 --> 00:14:08,806
+So A0-- that's
+R0, Q0 plus sI.
+
+198
+00:14:12,101 --> 00:14:15,104
+And now what
+am I going to do?
+
+199
+00:14:15,229 --> 00:14:19,025
+I'm going to-- what
+did I do before?
+
+200
+00:14:19,150 --> 00:14:24,072
+I figured out what
+Q0 was from this.
+
+201
+00:14:26,783 --> 00:14:27,450
+You remember?
+
+202
+00:14:27,575 --> 00:14:28,868
+So this R0.
+
+203
+00:14:31,662 --> 00:14:33,206
+Now I have
+to put in Q0.
+
+204
+00:14:33,331 --> 00:14:36,751
+But Q0 is this thing
+inverse times this.
+
+205
+00:14:36,876 --> 00:14:38,628
+Is this going
+to work?
+
+206
+00:14:38,753 --> 00:14:42,924
+I'm hoping, but I don't
+think I wanted to get that.
+
+207
+00:14:47,178 --> 00:14:50,473
+No, it's not
+Q0 there.
+
+208
+00:14:50,598 --> 00:14:52,475
+What do I
+put it here?
+
+209
+00:14:55,061 --> 00:15:01,526
+And if it doesn't work,
+we'll leave it as an exercise.
+
+210
+00:15:01,651 --> 00:15:03,236
+AUDIENCE:
+[INAUDIBLE]
+
+211
+00:15:03,361 --> 00:15:08,116
+GILBERT STRANG: Yeah, because
+I didn't start right somehow.
+
+212
+00:15:11,327 --> 00:15:14,413
+But let me just push
+along to see what happens.
+
+213
+00:15:14,539 --> 00:15:17,500
+So I'm plugging
+in for Q0 here.
+
+214
+00:15:17,625 --> 00:15:21,087
+I'm plugging in
+this matrix, so it's
+
+215
+00:15:21,212 --> 00:15:25,466
+shouldn't have inverted
+it, times R0 inverse.
+
+216
+00:15:25,591 --> 00:15:26,050
+Who knows?
+
+217
+00:15:26,175 --> 00:15:28,261
+It might work.
+
+218
+00:15:28,386 --> 00:15:29,720
+Who knows?
+
+219
+00:15:29,846 --> 00:15:31,848
+So that's
+the R0, Q0.
+
+220
+00:15:31,973 --> 00:15:33,015
+Right?
+
+221
+00:15:33,141 --> 00:15:33,975
+Is everybody
+with me?
+
+222
+00:15:34,100 --> 00:15:36,978
+Sorry about the--
+
+223
+00:15:37,103 --> 00:15:39,689
+R0 inverse.
+
+224
+00:15:39,814 --> 00:15:41,274
+And then I
+have to add sI.
+
+225
+00:15:45,862 --> 00:15:47,071
+So what
+have I done?
+
+226
+00:15:47,196 --> 00:15:51,701
+I've just pushed on,
+believing that this
+
+227
+00:15:51,826 --> 00:15:59,208
+would work because it's the
+method that is constantly used.
+
+228
+00:15:59,333 --> 00:16:01,419
+Now, do I have--
+
+229
+00:16:01,544 --> 00:16:02,420
+what do I
+have there?
+
+230
+00:16:05,006 --> 00:16:07,633
+Is it working?
+
+231
+00:16:07,758 --> 00:16:11,596
+This is R0 A. That
+was, of course, A0.
+
+232
+00:16:11,721 --> 00:16:14,265
+R0, A0, R0 inverse.
+
+233
+00:16:14,390 --> 00:16:18,895
+R0, A0, R0 inverse.
+
+234
+00:16:19,020 --> 00:16:21,606
+Good.
+
+235
+00:16:21,731 --> 00:16:23,149
+Minus s.
+
+236
+00:16:23,274 --> 00:16:29,822
+What have I got there
+from the R0 minus sI R0?
+
+237
+00:16:29,947 --> 00:16:31,199
+What is that?
+
+238
+00:16:31,324 --> 00:16:32,200
+AUDIENCE: Minus sI.
+
+239
+00:16:32,325 --> 00:16:33,534
+GILBERT STRANG:
+That's minus sI.
+
+240
+00:16:33,659 --> 00:16:35,328
+Ha, look.
+
+241
+00:16:35,453 --> 00:16:36,412
+Success.
+
+242
+00:16:36,537 --> 00:16:38,706
+The R0 cancels
+the R0 inverse.
+
+243
+00:16:38,831 --> 00:16:45,630
+So that term from that, that,
+that is minus sI cancels plus sI.
+
+244
+00:16:45,755 --> 00:16:46,839
+I'm finished.
+
+245
+00:16:46,964 --> 00:16:51,802
+And lo and behold, we
+have the same similarity.
+
+246
+00:16:51,928 --> 00:16:58,309
+So we messed around by a
+multiple of the identity, and it didn't--
+
+247
+00:16:58,434 --> 00:17:05,441
+it actually makes the thing converge
+faster if we choose the shifts well.
+
+248
+00:17:08,945 --> 00:17:12,531
+But basically, the same
+idea is still working.
+
+249
+00:17:12,657 --> 00:17:16,118
+So that's the
+QR method.
+
+250
+00:17:16,244 --> 00:17:17,703
+Well, that's
+the method.
+
+251
+00:17:17,828 --> 00:17:22,124
+We haven't shown
+and won't show that--
+
+252
+00:17:22,250 --> 00:17:28,839
+except for this
+half-completed example,
+
+253
+00:17:28,965 --> 00:17:36,180
+I don't plan to prove that
+the lower triangular part begins
+
+254
+00:17:36,305 --> 00:17:40,017
+to disappear, gets smaller
+and smaller and smaller,
+
+255
+00:17:40,142 --> 00:17:43,854
+and then the eigenvalues
+pop up on the diagonal.
+
+256
+00:17:43,980 --> 00:17:44,814
+It's amazing.
+
+257
+00:17:47,692 --> 00:17:50,361
+Amazing.
+
+258
+00:17:50,486 --> 00:17:55,324
+Now, is there any other
+improvement we can make?
+
+259
+00:17:55,449 --> 00:17:57,702
+So that's
+the method.
+
+260
+00:17:57,827 --> 00:18:00,621
+And where is the work
+in using that method?
+
+261
+00:18:00,746 --> 00:18:03,040
+Because that's what
+we always focus on.
+
+262
+00:18:03,165 --> 00:18:06,294
+Where are we spending
+computer time?
+
+263
+00:18:06,419 --> 00:18:13,759
+Well, we're spending computer
+time in doing the factorization.
+
+264
+00:18:13,884 --> 00:18:17,263
+So it didn't cost anything
+to shift by the identity,
+
+265
+00:18:17,388 --> 00:18:21,142
+but then we had to
+factor that into Q0, R0.
+
+266
+00:18:21,267 --> 00:18:25,438
+Then it didn't cost much to
+multiply them in the opposite order.
+
+267
+00:18:25,563 --> 00:18:28,941
+So the work
+was in QR.
+
+268
+00:18:29,066 --> 00:18:36,532
+So could we think of anything
+to improve that aspect?
+
+269
+00:18:36,657 --> 00:18:38,617
+Can we think of
+anything there?
+
+270
+00:18:38,743 --> 00:18:43,789
+And then we've got a
+really first class method.
+
+271
+00:18:43,914 --> 00:18:48,669
+Well, the
+matrix A--
+
+272
+00:18:48,794 --> 00:18:52,590
+A0, the matrix
+we started with--
+
+273
+00:18:52,715 --> 00:18:59,722
+had some zeros that allowed us to
+skip steps in doing the QR factorization.
+
+274
+00:19:05,353 --> 00:19:07,480
+So what am I
+going to say?
+
+275
+00:19:07,605 --> 00:19:14,612
+I'm going to say if A or A0, our
+original matrix, has a bunch of zeros--
+
+276
+00:19:16,113 --> 00:19:18,282
+let's say it's got a
+whole lot of zeros there.
+
+277
+00:19:18,407 --> 00:19:19,241
+Maybe it's--
+
+278
+00:19:25,539 --> 00:19:26,832
+Well, OK.
+
+279
+00:19:26,957 --> 00:19:29,335
+I overdid it here.
+
+280
+00:19:29,460 --> 00:19:33,339
+I know the
+eigenvalues right off.
+
+281
+00:19:33,464 --> 00:19:37,009
+But so the
+truth is I can't--
+
+282
+00:19:37,134 --> 00:19:40,930
+saying that if that is
+not going to happen.
+
+283
+00:19:41,055 --> 00:19:48,354
+But we can get zeros
+with one extra diagonal.
+
+284
+00:19:48,479 --> 00:19:50,940
+That turns out-- so
+here is the main diagonal.
+
+285
+00:19:51,065 --> 00:19:55,111
+Everybody's got his eye
+on the main diagonal.
+
+286
+00:19:55,236 --> 00:20:01,033
+And one diagonal--
+
+287
+00:20:01,158 --> 00:20:06,705
+I can get a lot of zeros, but I
+can't by simple computations.
+
+288
+00:20:06,831 --> 00:20:10,626
+And I'll show you
+how to get one.
+
+289
+00:20:10,751 --> 00:20:12,545
+But I can't get
+all those to be 0,
+
+290
+00:20:12,670 --> 00:20:18,175
+because then I would have
+the eigenvalues right there.
+
+291
+00:20:18,300 --> 00:20:20,594
+Well, how do I
+know that I can't?
+
+292
+00:20:20,719 --> 00:20:24,473
+In elimination, ordinary
+solving AX equal B,
+
+293
+00:20:24,598 --> 00:20:29,395
+you really do get to an
+upper triangular form.
+
+294
+00:20:29,520 --> 00:20:35,526
+Some operator, some
+elimination steps you plug away,
+
+295
+00:20:35,651 --> 00:20:41,907
+and your matrix becomes upper
+triangular U and you're golden.
+
+296
+00:20:42,032 --> 00:20:47,872
+But that's too
+much to expect here.
+
+297
+00:20:47,997 --> 00:20:52,334
+In fact, we know we
+can't do it by simple steps
+
+298
+00:20:52,460 --> 00:20:55,379
+because if we could do
+it, if we could get to a U
+
+299
+00:20:55,504 --> 00:21:02,094
+with a whole lower triangular part 0,
+we would have found the eigenvalues.
+
+300
+00:21:02,219 --> 00:21:05,931
+And we know that the
+eigenvalues solve a system--
+
+301
+00:21:06,056 --> 00:21:09,310
+solve an equation
+of nth degree.
+
+302
+00:21:09,435 --> 00:21:16,317
+And we know-- somebody
+proved a century or more ago--
+
+303
+00:21:16,442 --> 00:21:21,989
+that you can't solve an nth degree
+equation by simple little steps.
+
+304
+00:21:22,114 --> 00:21:24,366
+Do you know who
+that was and that you
+
+305
+00:21:24,492 --> 00:21:30,331
+know that fact and what
+degree does it apply to?
+
+306
+00:21:30,456 --> 00:21:36,420
+So that's an important fact
+that you pick up in math.
+
+307
+00:21:36,545 --> 00:21:36,921
+Yeah?
+
+308
+00:21:37,046 --> 00:21:38,172
+AUDIENCE: The
+5th [INAUDIBLE].
+
+309
+00:21:38,297 --> 00:21:39,548
+GILBERT STRANG:
+5th degree, yeah.
+
+310
+00:21:39,673 --> 00:21:44,136
+So 5 by 5 and
+up would be--
+
+311
+00:21:44,261 --> 00:21:45,763
+this is impossible.
+
+312
+00:21:45,888 --> 00:21:48,724
+Impossible.
+
+313
+00:21:48,849 --> 00:21:55,814
+There is no formula to find a
+simple formula for the lambdas.
+
+314
+00:22:02,696 --> 00:22:06,075
+And similarly for the
+sigmas for singular values.
+
+315
+00:22:06,200 --> 00:22:10,538
+So the eigenvalues
+is definitely a level
+
+316
+00:22:10,663 --> 00:22:17,086
+of difficulty beyond AX equal B, the
+inverse matrix, or something, that pivots.
+
+317
+00:22:17,211 --> 00:22:20,798
+All that you can do exactly if
+you're doing exact arithmetic.
+
+318
+00:22:20,923 --> 00:22:27,846
+We cannot find
+the lambdas exactly,
+
+319
+00:22:27,972 --> 00:22:34,979
+but we can get as close as we like
+by continuing with the QR method.
+
+320
+00:22:36,355 --> 00:22:37,439
+So yeah.
+
+321
+00:22:37,565 --> 00:22:38,899
+In other words,
+we can't--
+
+322
+00:22:39,024 --> 00:22:41,235
+we have to
+settle for--
+
+323
+00:22:41,360 --> 00:22:44,488
+if we want to, like
+at the beginning,
+
+324
+00:22:44,613 --> 00:22:49,868
+improve our matrix before
+we start doing that stuff,
+
+325
+00:22:49,994 --> 00:22:52,746
+we can get it with
+one extra diagonal.
+
+326
+00:22:52,871 --> 00:22:56,208
+And do you know what kind
+of a matrix, whose name--
+
+327
+00:22:56,333 --> 00:22:57,543
+I don't know why.
+
+328
+00:22:57,668 --> 00:22:58,752
+AUDIENCE:
+Upper Hessenberg.
+
+329
+00:22:58,877 --> 00:22:59,044
+GILBERT
+STRANG: Yeah.
+
+330
+00:22:59,169 --> 00:22:59,628
+Say it again.
+
+331
+00:22:59,753 --> 00:23:00,754
+AUDIENCE:
+Upper Hessenberg.
+
+332
+00:23:00,879 --> 00:23:02,131
+GILBERT STRANG:
+Upper Hessenberg.
+
+333
+00:23:02,256 --> 00:23:04,133
+So upper is just
+like upper triangular.
+
+334
+00:23:04,258 --> 00:23:05,384
+It's up there.
+
+335
+00:23:05,509 --> 00:23:10,848
+But key person's
+name is Hessenberg.
+
+336
+00:23:10,973 --> 00:23:16,979
+As I say, that's a
+Hessenberg matrix.
+
+337
+00:23:17,104 --> 00:23:21,692
+So Hessenberg matrix is a
+matrix with one triangular
+
+338
+00:23:21,817 --> 00:23:26,572
+plus one more diagonal,
+but lots of zeros.
+
+339
+00:23:26,697 --> 00:23:28,324
+Order of N squared.
+
+340
+00:23:28,449 --> 00:23:31,076
+Something like almost
+like half N squared--
+
+341
+00:23:31,201 --> 00:23:34,496
+not quite,
+but close--
+
+342
+00:23:34,622 --> 00:23:35,789
+zeros.
+
+343
+00:23:35,914 --> 00:23:42,171
+And you could show
+those zeros stay zeros in QR.
+
+344
+00:23:42,296 --> 00:23:44,673
+So that really
+pays off.
+
+345
+00:23:44,798 --> 00:23:49,219
+It cuts the work
+down significantly.
+
+346
+00:23:49,345 --> 00:23:55,643
+So that's the-- full
+QR method is Step 1--
+
+347
+00:23:55,768 --> 00:24:02,733
+reduce A to Hessenberg
+form with these zeros.
+
+348
+00:24:08,113 --> 00:24:11,283
+And when I say reduce,
+I mean find a similarity
+
+349
+00:24:11,408 --> 00:24:13,410
+transformation, of
+course, because I
+
+350
+00:24:13,535 --> 00:24:18,916
+want the eigenvalues of this to
+end up the same as the Hessen.
+
+351
+00:24:19,041 --> 00:24:21,710
+I want to keep the
+same eigenvalues as I go.
+
+352
+00:24:21,835 --> 00:24:28,509
+And then, Step 2 is QR on this
+Hessenberg matrix with shifts.
+
+353
+00:24:33,263 --> 00:24:37,976
+So that's the code that would
+be programmed in eig(A).
+
+354
+00:24:41,063 --> 00:24:42,856
+That's what
+Matlab and--
+
+355
+00:24:42,981 --> 00:24:45,984
+well really, Matlab
+is appealing--
+
+356
+00:24:46,110 --> 00:24:49,655
+like other
+matrix systems--
+
+357
+00:24:49,780 --> 00:24:54,243
+is appealing to
+LAPACK and LINPACK.
+
+358
+00:24:54,368 --> 00:25:01,375
+A team of professional numerical analysts
+really spent a lot of effort and time.
+
+359
+00:25:04,211 --> 00:25:11,218
+The book LAPACK
+has 10 authors, and you
+
+360
+00:25:14,221 --> 00:25:18,726
+can download any of these
+codes, like the eigenvalue code.
+
+361
+00:25:18,851 --> 00:25:23,647
+So that's where
+Matlab, naturally--
+
+362
+00:25:23,772 --> 00:25:29,570
+that's the Bible for
+code in linear algebra.
+
+363
+00:25:32,656 --> 00:25:35,659
+I think it's
+interesting to know.
+
+364
+00:25:35,784 --> 00:25:41,915
+And there's one more good
+thing to tell you about this method.
+
+365
+00:25:42,040 --> 00:25:45,794
+And it applies if the
+matrix is symmetric.
+
+366
+00:25:45,919 --> 00:25:49,256
+If the matrix is symmetric,
+then if we check all this,
+
+367
+00:25:49,381 --> 00:25:55,345
+we could find that the
+matrices stayed symmetric.
+
+368
+00:25:55,471 --> 00:25:58,098
+If A0 is symmetric,
+I can check--
+
+369
+00:25:58,223 --> 00:26:00,309
+you could easily
+check through this
+
+370
+00:26:00,434 --> 00:26:03,145
+and you would discover
+that A1 is also symmetric.
+
+371
+00:26:08,650 --> 00:26:15,616
+It turns out you could rewrite this with
+a Q0 in a Q0 inverse on the other side,
+
+372
+00:26:17,868 --> 00:26:21,246
+but that Q0 inverse is
+the same as Q0 transposed
+
+373
+00:26:21,371 --> 00:26:25,876
+because it's an orthogonal
+matrix, and symmetry would fall out.
+
+374
+00:26:26,001 --> 00:26:31,507
+So if it's symmetric, and
+it's in his Hessenberg form
+
+375
+00:26:31,632 --> 00:26:34,843
+and it stays symmetric
+at every step,
+
+376
+00:26:34,968 --> 00:26:39,723
+what can you tell me about a
+symmetric Heisenberg matrix?
+
+377
+00:26:39,848 --> 00:26:40,933
+AUDIENCE:
+[INAUDIBLE]
+
+378
+00:26:41,058 --> 00:26:42,226
+GILBERT STRANG:
+It's only got--
+
+379
+00:26:42,351 --> 00:26:42,851
+yeah.
+
+380
+00:26:42,976 --> 00:26:44,895
+You just
+erase all these.
+
+381
+00:26:45,020 --> 00:26:48,816
+If they are zeros there and
+if the matrix is symmetric,
+
+382
+00:26:48,941 --> 00:26:53,987
+then we can safely predict
+that it will only have one
+
+383
+00:26:54,112 --> 00:26:59,993
+diagonal above, one non-zero
+diagonal above the main diagonal.
+
+384
+00:27:00,118 --> 00:27:04,081
+In fact, it will
+say symmetric.
+
+385
+00:27:04,206 --> 00:27:08,919
+So now I should write
+"symmetric Hessenberg
+
+386
+00:27:09,044 --> 00:27:13,423
+matrix," and equals
+tridiagonal matrix.
+
+387
+00:27:19,888 --> 00:27:23,267
+Three diagonals.
+
+388
+00:27:23,392 --> 00:27:25,435
+So now you really
+have reduced the time
+
+389
+00:27:25,561 --> 00:27:31,859
+to do QR because you've
+got a tridiagonal matrix.
+
+390
+00:27:31,984 --> 00:27:35,237
+It'll stay tridiagonal
+in all these steps.
+
+391
+00:27:35,362 --> 00:27:38,407
+So you're working with
+just three N numbers.
+
+392
+00:27:38,532 --> 00:27:42,744
+Well actually, two N because the
+diagonal above and the diagonal
+
+393
+00:27:42,870 --> 00:27:44,621
+below are the same.
+
+394
+00:27:44,746 --> 00:27:47,416
+You're working with just two
+N numbers instead of order N
+
+395
+00:27:47,541 --> 00:27:50,460
+squared, and it just
+goes like a bomb.
+
+396
+00:27:50,586 --> 00:27:55,340
+So that's eig for
+symmetric matrices.
+
+397
+00:27:55,465 --> 00:27:57,759
+And you see that
+it was all based--
+
+398
+00:27:57,885 --> 00:28:04,892
+that really the heart of
+the algorithm was QR.
+
+399
+00:28:08,478 --> 00:28:12,107
+So that's my-- that
+took half the class
+
+400
+00:28:12,232 --> 00:28:19,239
+to report on the favorite way,
+the eig way, to find eigenvalues.
+
+401
+00:28:23,660 --> 00:28:29,333
+Oh, I should say something
+about singular values.
+
+402
+00:28:29,458 --> 00:28:31,627
+So singular values.
+
+403
+00:28:31,752 --> 00:28:35,797
+Of course, the singular
+values of the matrix
+
+404
+00:28:35,923 --> 00:28:39,760
+are the eigenvalues
+of A transpose A--
+
+405
+00:28:39,885 --> 00:28:43,013
+square root of
+those eigenvalues.
+
+406
+00:28:43,138 --> 00:28:44,431
+But you wouldn't
+do it that way.
+
+407
+00:28:44,556 --> 00:28:46,350
+You would never
+form A transpose A.
+
+408
+00:28:46,475 --> 00:28:49,686
+Oh, I didn't mention the
+other thing you would never,
+
+409
+00:28:49,811 --> 00:28:56,860
+ever, ever do, so let me just
+put it here like in disgrace.
+
+410
+00:28:56,985 --> 00:29:03,992
+To solve that equation is like, OK,
+back to first grade, because that's not--
+
+411
+00:29:06,870 --> 00:29:08,997
+that's very bad.
+
+412
+00:29:09,122 --> 00:29:14,962
+A determinant-- first of all, it's
+extremely slow-- extremely slow.
+
+413
+00:29:15,087 --> 00:29:21,760
+And the determinant is
+packing all this N squared pieces
+
+414
+00:29:21,885 --> 00:29:27,975
+of information into N coefficient,
+and it's hopelessly ill conditioned.
+
+415
+00:29:28,100 --> 00:29:28,475
+Yeah.
+
+416
+00:29:28,600 --> 00:29:31,186
+You lose information
+all the time.
+
+417
+00:29:31,311 --> 00:29:35,983
+So really, if this is
+going on camera,
+
+418
+00:29:36,108 --> 00:29:40,237
+it better go on camera with
+an x, because you don't do it.
+
+419
+00:29:42,823 --> 00:29:44,282
+Yeah.
+
+420
+00:29:44,408 --> 00:29:47,703
+So where was I?
+
+421
+00:29:47,828 --> 00:29:49,830
+Singular values.
+
+422
+00:29:49,955 --> 00:29:56,920
+So A transpose A. So again, let's think
+about what you could do at the beginning
+
+423
+00:29:59,923 --> 00:30:06,471
+before starting on QR
+for A transpose A or for the
+
+424
+00:30:06,596 --> 00:30:13,395
+matrix A. What could you
+do with orthogonal matrices?
+
+425
+00:30:13,520 --> 00:30:17,482
+So I guess-- what did we
+say about symmetric matrices?
+
+426
+00:30:17,607 --> 00:30:20,110
+So here's what I said
+about symmetric matrices.
+
+427
+00:30:20,235 --> 00:30:22,404
+If you'll give me a
+symmetric matrix,
+
+428
+00:30:22,529 --> 00:30:28,326
+I can in just a simple number of
+simple steps make it tridiagonal.
+
+429
+00:30:31,246 --> 00:30:32,956
+I can't make it diagonal
+because then I'd
+
+430
+00:30:33,081 --> 00:30:39,171
+be finding the eigenvalues and
+Abel, who was the first person
+
+431
+00:30:39,296 --> 00:30:42,340
+to see that that was
+impossible, forbids it.
+
+432
+00:30:45,302 --> 00:30:48,305
+So let me let me write
+down what I'm saying here.
+
+433
+00:30:48,430 --> 00:30:55,437
+If I have a symmetric matrix S, I can
+find a bunch of Qs and Q transposes,
+
+434
+00:30:56,730 --> 00:31:02,360
+and I can put them all together
+into one big Q, and it's transposed.
+
+435
+00:31:02,486 --> 00:31:05,197
+And what do I know about
+the eigenvalues of that matrix?
+
+436
+00:31:09,785 --> 00:31:11,870
+Q is orthogonal
+always.
+
+437
+00:31:11,995 --> 00:31:13,747
+So what can you
+tell me about the--
+
+438
+00:31:13,872 --> 00:31:20,879
+this is the same as QSQ inverse, and
+therefore the eigenvalues are the same.
+
+439
+00:31:23,507 --> 00:31:30,514
+It's similar to S. And it
+becomes tridiagonal After?
+
+440
+00:31:35,644 --> 00:31:42,651
+I find a good Q.
+Therefore, same lambdas.
+
+441
+00:31:46,988 --> 00:31:50,117
+It's tridiagonal with
+the same lambdas.
+
+442
+00:31:50,242 --> 00:31:52,702
+Now, what am I
+thinking about here?
+
+443
+00:31:52,828 --> 00:31:57,874
+I'm thinking about--
+tell me the corresponding
+
+444
+00:31:57,999 --> 00:32:01,628
+possibility about
+singular values.
+
+445
+00:32:01,753 --> 00:32:04,339
+I wanted to do
+something to my matrix.
+
+446
+00:32:04,464 --> 00:32:11,012
+Now, I'm always taking
+a general matrix A.
+
+447
+00:32:11,138 --> 00:32:13,932
+And I'm looking for
+its singular values.
+
+448
+00:32:14,057 --> 00:32:17,477
+And I'm looking
+to simplify it.
+
+449
+00:32:17,602 --> 00:32:21,106
+And what am I
+allowed to do?
+
+450
+00:32:21,231 --> 00:32:23,942
+Yeah, I guess
+my question is--
+
+451
+00:32:24,067 --> 00:32:28,071
+similarity transformations
+left the eigenvalues alone.
+
+452
+00:32:28,196 --> 00:32:32,159
+What can I do that leaves
+the singular values alone?
+
+453
+00:32:32,284 --> 00:32:37,122
+That's a fundamental question because
+it was so fundamental for eigenvalues.
+
+454
+00:32:37,247 --> 00:32:41,001
+By doing this, a
+matrix and its inverse,
+
+455
+00:32:41,126 --> 00:32:44,296
+I got something similar,
+and I checked even
+
+456
+00:32:44,421 --> 00:32:49,259
+in this class that the
+eigenvalues, same lambdas.
+
+457
+00:32:49,384 --> 00:32:56,057
+Now I want a whole line that
+ends up with the same sigmas.
+
+458
+00:32:56,183 --> 00:33:01,813
+And I want you to tell me what
+I'm allowed to do to the matrix
+
+459
+00:33:01,938 --> 00:33:03,773
+without changing
+the sigmas.
+
+460
+00:33:03,899 --> 00:33:05,358
+So this is a--
+
+461
+00:33:05,483 --> 00:33:07,819
+maybe don't shout
+it out immediately.
+
+462
+00:33:07,944 --> 00:33:09,905
+Let everybody
+think.
+
+463
+00:33:10,030 --> 00:33:13,200
+What am I allowed
+to do to a matrix?
+
+464
+00:33:13,325 --> 00:33:16,661
+Every matrix has got
+these singular values,
+
+465
+00:33:16,786 --> 00:33:23,793
+and now I want to make it a better
+matrix with more zeros or something.
+
+466
+00:33:25,003 --> 00:33:32,385
+If I do that to it, does
+that change the sigmas?
+
+467
+00:33:32,510 --> 00:33:34,971
+Can I do more
+than that to it?
+
+468
+00:33:35,096 --> 00:33:36,514
+What can I do?
+
+469
+00:33:36,640 --> 00:33:43,647
+What group of matrices will have the
+same sigmas as my starting matrix A?
+
+470
+00:33:45,690 --> 00:33:52,155
+So that's a basic, basic question
+about singular values and the SVD.
+
+471
+00:33:52,280 --> 00:33:57,285
+So let's think of
+the answer together.
+
+472
+00:33:57,410 --> 00:34:02,374
+So it's connected to the SVD,
+so let me remember the SVD.
+
+473
+00:34:02,499 --> 00:34:06,127
+The SVD-- I have
+some orthogonal matrix.
+
+474
+00:34:06,253 --> 00:34:08,171
+Then the singular
+value of the matrix--
+
+475
+00:34:08,296 --> 00:34:10,507
+SV for
+singular values.
+
+476
+00:34:10,632 --> 00:34:12,926
+And then another
+orthogonal matrix.
+
+477
+00:34:16,680 --> 00:34:20,558
+What could I do to that equation
+that would not touch this guy?
+
+478
+00:34:25,313 --> 00:34:28,733
+So I'm asking,
+what invariants?
+
+479
+00:34:28,858 --> 00:34:32,779
+Because not touching it
+means leaving it not varying.
+
+480
+00:34:32,904 --> 00:34:39,911
+So I'm looking for under what operations
+are the singular values invariant?
+
+481
+00:34:41,037 --> 00:34:44,916
+When I was looking at
+eigenvalues, this was the operation.
+
+482
+00:34:45,041 --> 00:34:47,794
+Well, it didn't have
+to be orthogonal--
+
+483
+00:34:47,919 --> 00:34:50,046
+something,
+then its inverse.
+
+484
+00:34:50,171 --> 00:34:52,299
+But now, what
+is it up there?
+
+485
+00:34:52,424 --> 00:34:54,759
+What could I do
+to that matrix A?
+
+486
+00:34:57,846 --> 00:34:59,764
+Could I
+multiply it by Q?
+
+487
+00:34:59,889 --> 00:35:04,561
+Could I throw in a Q maybe
+not even on the other end?
+
+488
+00:35:04,686 --> 00:35:10,650
+If I throw in an orthogonal Q,
+do I change the singular values
+
+489
+00:35:10,775 --> 00:35:12,360
+or do I not
+change them?
+
+490
+00:35:12,485 --> 00:35:15,030
+Fundamental
+question.
+
+491
+00:35:15,155 --> 00:35:18,658
+The answer is no, I
+don't change them.
+
+492
+00:35:18,783 --> 00:35:19,534
+I'm allowed to do.
+
+493
+00:35:19,659 --> 00:35:23,413
+That because here's
+an orthogonal matrix,
+
+494
+00:35:23,538 --> 00:35:28,918
+a Q times U. If both of those are
+orthogonal, then the product is.
+
+495
+00:35:29,044 --> 00:35:34,883
+Everybody knows that a product of
+two orthogonal matrix is still orthogonal.
+
+496
+00:35:35,008 --> 00:35:36,509
+Better know that.
+
+497
+00:35:36,634 --> 00:35:37,469
+Better know that.
+
+498
+00:35:39,971 --> 00:35:46,019
+So if I have an orthogonal
+matrix Q and an orthogonal
+
+499
+00:35:46,144 --> 00:35:51,524
+matrix U, I claim that
+this is still orthogonal.
+
+500
+00:35:51,649 --> 00:35:53,193
+And how
+do I check it?
+
+501
+00:35:53,318 --> 00:35:56,321
+Well, I use some
+test for orthogonality.
+
+502
+00:35:56,446 --> 00:35:57,655
+What would be the--
+
+503
+00:35:57,781 --> 00:36:01,076
+what test do
+you like to use?
+
+504
+00:36:01,201 --> 00:36:05,663
+The inverse is the same as that
+transpose, do you like that test?
+
+505
+00:36:05,789 --> 00:36:07,874
+So I'll invert it.
+
+506
+00:36:07,999 --> 00:36:10,543
+QU inverse.
+
+507
+00:36:10,668 --> 00:36:13,713
+Of course, for any matrix
+that's U inverse, Q inverse.
+
+508
+00:36:16,216 --> 00:36:20,970
+But these were separately orthogonal,
+so that's U transpose Q transpose.
+
+509
+00:36:23,640 --> 00:36:28,561
+And that is the same
+as QU transpose.
+
+510
+00:36:31,940 --> 00:36:36,778
+So I used the orthogonality
+of U and the orthogonality of Q
+
+511
+00:36:36,903 --> 00:36:40,657
+to conclude that the
+inverse is the transpose.
+
+512
+00:36:40,782 --> 00:36:43,952
+So the answer is
+yes, I could do that.
+
+513
+00:36:44,077 --> 00:36:45,495
+Now, with
+singular value--
+
+514
+00:36:45,620 --> 00:36:52,627
+with eigenvalues, I had to multiply on the
+other side by Q inverse or Q transpose.
+
+515
+00:36:53,962 --> 00:36:55,046
+Do I have to
+do that now?
+
+516
+00:36:55,171 --> 00:36:56,840
+No.
+
+517
+00:36:56,965 --> 00:36:58,675
+What can I do on
+the right-hand side?
+
+518
+00:37:01,594 --> 00:37:03,096
+I can multiply by--
+
+519
+00:37:03,221 --> 00:37:05,932
+I can leave
+it alone.
+
+520
+00:37:06,057 --> 00:37:11,438
+Then it has the same singular values
+because it's the same sigma in there.
+
+521
+00:37:11,563 --> 00:37:14,774
+If I have a orthogonal
+matrix times a diagonal
+
+522
+00:37:14,899 --> 00:37:17,944
+times an orthogonal,
+that diagonal is--
+
+523
+00:37:18,069 --> 00:37:22,157
+positive diagonal
+is going to be sigma.
+
+524
+00:37:22,282 --> 00:37:26,494
+So what can I
+do on this side?
+
+525
+00:37:26,619 --> 00:37:32,250
+I can multiply by any
+orthogonal matrix on that side too.
+
+526
+00:37:32,375 --> 00:37:37,213
+So let's call this guy
+Q1 and this guy Q2.
+
+527
+00:37:37,338 --> 00:37:39,966
+I still have an
+orthogonal matrix there,
+
+528
+00:37:40,091 --> 00:37:44,929
+orthogonal matrix there, and the
+same sigma popped in the middle.
+
+529
+00:37:45,054 --> 00:37:48,475
+So that's what
+you're allowed to do.
+
+530
+00:37:48,600 --> 00:37:51,144
+That gives us
+more freedom.
+
+531
+00:37:51,269 --> 00:37:55,523
+Before we got-- when we had
+to do similarity transformations
+
+532
+00:37:55,648 --> 00:38:00,528
+with the same guy, we
+got it to be tridiagonal.
+
+533
+00:38:00,653 --> 00:38:04,824
+But now, we're allowed
+to do more stuff.
+
+534
+00:38:04,949 --> 00:38:11,164
+We're allowed to use different
+orthogonal matrices on the left and right.
+
+535
+00:38:11,289 --> 00:38:17,003
+And we can reduce it even further
+from tridiagonal to bidiagonal.
+
+536
+00:38:17,128 --> 00:38:21,132
+So the first step
+is getting zero.
+
+537
+00:38:21,257 --> 00:38:28,264
+The step of getting zeros reduces it
+all the way to that, with all zeros there.
+
+538
+00:38:31,309 --> 00:38:37,565
+So it's easier.
+
+539
+00:38:37,690 --> 00:38:40,443
+Then I work
+on this.
+
+540
+00:38:40,568 --> 00:38:46,699
+This is the matrix I work on using a
+QR type idea, some method like that.
+
+541
+00:38:46,824 --> 00:38:53,248
+So everybody's seeing that
+our algorithm has got two stages.
+
+542
+00:38:53,373 --> 00:38:56,834
+One is get a lot of
+zeros and get them
+
+543
+00:38:56,960 --> 00:39:03,716
+in places that will stay zero as
+Part 2 of the algorithm gets going.
+
+544
+00:39:03,841 --> 00:39:06,511
+And then, run Part
+2 of the algorithm.
+
+545
+00:39:06,636 --> 00:39:10,765
+You staying with--
+each step is very fast now
+
+546
+00:39:10,890 --> 00:39:17,438
+because doing a QR
+factorization is fast.
+
+547
+00:39:17,564 --> 00:39:18,606
+Was there
+a question?
+
+548
+00:39:18,731 --> 00:39:20,275
+Yeah.
+
+549
+00:39:20,400 --> 00:39:23,695
+So I would call this
+bidiagonal, of course.
+
+550
+00:39:26,739 --> 00:39:31,119
+And everybody recognizes that
+if I have a bidiagonal matrix--
+
+551
+00:39:31,244 --> 00:39:35,415
+call it A or A0
+or whatever--
+
+552
+00:39:35,540 --> 00:39:39,711
+then what do you think
+about A transpose A?
+
+553
+00:39:39,836 --> 00:39:43,840
+What would A transpose
+A-- if that was A,
+
+554
+00:39:43,965 --> 00:39:46,467
+what could you tell me
+about A transpose A?
+
+555
+00:39:50,722 --> 00:39:57,437
+Could you multiply matrices
+knowing where the non-zeros are
+
+556
+00:39:57,562 --> 00:40:00,064
+in your head and
+get an idea of where--
+
+557
+00:40:00,189 --> 00:40:05,862
+and so if I have a bidiagonal
+matrix A, then implicitly
+
+558
+00:40:05,987 --> 00:40:10,450
+in the SVD, I'm looking
+at A transpose A.
+
+559
+00:40:10,575 --> 00:40:15,830
+And what would be
+true about A transpose A?
+
+560
+00:40:15,955 --> 00:40:18,625
+It would be
+tridiagonal.
+
+561
+00:40:18,750 --> 00:40:25,298
+So what I've done here and
+what I've done there just match up.
+
+562
+00:40:25,423 --> 00:40:29,594
+You can operate-- if you don't
+want to change singular values,
+
+563
+00:40:29,719 --> 00:40:32,096
+you can get all
+the way to here.
+
+564
+00:40:32,221 --> 00:40:34,974
+But then, to find those
+singular values, that
+
+565
+00:40:35,099 --> 00:40:37,477
+would involve A
+transpose A. It would
+
+566
+00:40:37,602 --> 00:40:43,900
+be symmetric and tridiagonal,
+and then you'd be in that game.
+
+567
+00:40:44,025 --> 00:40:50,823
+So those are the basic
+facts of eig and SVD
+
+568
+00:40:50,948 --> 00:40:56,579
+for matrices of
+order up to 1,000, say.
+
+569
+00:40:56,704 --> 00:40:59,248
+I'm not enough of an
+expert to know where--
+
+570
+00:41:03,127 --> 00:41:09,676
+Maybe higher, because in
+perfect math, it's going to take
+
+571
+00:41:09,801 --> 00:41:15,932
+infinitely many steps or
+Abel would be very surprised.
+
+572
+00:41:16,057 --> 00:41:19,560
+He would see you solving
+for eigenvalues an nth degree
+
+573
+00:41:19,686 --> 00:41:23,189
+equation by a whole lot of little
+steps and getting them exactly right.
+
+574
+00:41:23,314 --> 00:41:24,357
+That won't happen.
+
+575
+00:41:24,482 --> 00:41:32,031
+But you get them within epsilon in a
+number of steps that's like N cubed.
+
+576
+00:41:32,156 --> 00:41:34,909
+So that's pretty
+impressive.
+
+577
+00:41:35,034 --> 00:41:42,041
+The eigenvalue problem is being "solved,"
+in quotes, by a fast method that gets
+
+578
+00:41:47,004 --> 00:41:52,343
+you a good answer within
+a tolerance in N cube steps.
+
+579
+00:41:55,304 --> 00:41:58,683
+So that's great as
+long as N isn't too big.
+
+580
+00:41:58,808 --> 00:42:03,271
+And then, when N is too big--
+which, of course, happens--
+
+581
+00:42:03,396 --> 00:42:04,772
+you have to
+think again.
+
+582
+00:42:04,897 --> 00:42:11,904
+So this method is a giant
+success up to large matrices,
+
+583
+00:42:12,947 --> 00:42:15,658
+but then you
+have to think again.
+
+584
+00:42:15,783 --> 00:42:19,162
+And what is involved
+in thinking again?
+
+585
+00:42:19,287 --> 00:42:23,916
+Well, I guess
+more thinking.
+
+586
+00:42:24,041 --> 00:42:26,502
+So what do you do if
+the matrix is bigger?
+
+587
+00:42:29,714 --> 00:42:35,845
+I guess that Krylov
+would say, use my method.
+
+588
+00:42:35,970 --> 00:42:39,432
+So Krylov would say-- especially
+if your matrix was sparse.
+
+589
+00:42:39,557 --> 00:42:43,060
+Can we just remember
+what Krylov was?
+
+590
+00:42:43,186 --> 00:42:47,023
+Krylov started with a
+vector b, multiplied it
+
+591
+00:42:47,148 --> 00:42:54,155
+by A, multiplied that by A, and
+got up to, let's say, A to the 999b.
+
+592
+00:42:59,869 --> 00:43:01,329
+So now he's got--
+
+593
+00:43:01,454 --> 00:43:05,166
+Krylov has got
+1,000-dimensional space.
+
+594
+00:43:05,291 --> 00:43:06,834
+He's got a
+basis for it--
+
+595
+00:43:06,959 --> 00:43:13,216
+1,000 vectors that span
+1,000-dimensional space.
+
+596
+00:43:13,341 --> 00:43:17,470
+And he'll look at the
+matrix A only on that space.
+
+597
+00:43:17,595 --> 00:43:20,014
+In other words--
+
+598
+00:43:20,139 --> 00:43:22,725
+I won't go into
+detail about that.
+
+599
+00:43:22,850 --> 00:43:28,022
+He restricts the matrix to
+this 1,000-dimensional space,
+
+600
+00:43:28,147 --> 00:43:29,857
+and he hopes
+that it's captured.
+
+601
+00:43:29,982 --> 00:43:33,402
+We hope that the
+eigenvector is almost--
+
+602
+00:43:33,528 --> 00:43:35,613
+is virtually
+in that space.
+
+603
+00:43:35,738 --> 00:43:38,324
+And actually, I
+wouldn't go to--
+
+604
+00:43:38,449 --> 00:43:39,909
+let me take a
+9 out of that.
+
+605
+00:43:42,495 --> 00:43:46,040
+100-dimensional would
+probably catch the eigenvector.
+
+606
+00:43:46,165 --> 00:43:50,169
+So if the eigenvector
+is virtually in this space,
+
+607
+00:43:50,294 --> 00:43:53,464
+then we can look at
+a matrix of order 100.
+
+608
+00:43:53,589 --> 00:43:59,595
+We can bring A down to just
+see its action on that space.
+
+609
+00:43:59,720 --> 00:44:02,223
+And any piece of--
+
+610
+00:44:02,348 --> 00:44:06,060
+so here is a-- so
+I look at vectors
+
+611
+00:44:06,185 --> 00:44:13,192
+v, which are some combination--
+c1 b plus c2 Ab plus c3 A
+
+612
+00:44:14,986 --> 00:44:20,700
+squared b, and
+c100 A to the 99th b.
+
+613
+00:44:25,538 --> 00:44:26,414
+Plus an error.
+
+614
+00:44:29,709 --> 00:44:36,716
+And I'm going to ignore that error
+because I've gone up to dimension 100.
+
+615
+00:44:38,634 --> 00:44:41,888
+I'd probably say it's pretty
+safe to ignore that error.
+
+616
+00:44:42,013 --> 00:44:46,934
+And then, in this space,
+just looking at the matrix
+
+617
+00:44:47,059 --> 00:44:51,355
+A-- so wherever A to the
+100th comes in, forget it.
+
+618
+00:44:51,480 --> 00:44:55,484
+Just think about the
+matrix A as multiplying
+
+619
+00:44:55,610 --> 00:44:58,696
+vectors of this
+kind in this space.
+
+620
+00:44:58,821 --> 00:45:03,826
+Then I have 100 by
+100 eigenvalue problem.
+
+621
+00:45:03,951 --> 00:45:10,958
+And so the big matrix A is
+reduced to a matrix of size 100 by--
+
+622
+00:45:13,044 --> 00:45:15,004
+do you see what
+I'm saying even?
+
+623
+00:45:15,129 --> 00:45:17,256
+So I'm not
+giving the details.
+
+624
+00:45:20,009 --> 00:45:25,056
+Think of a matrix
+A of size a million.
+
+625
+00:45:27,808 --> 00:45:30,645
+And you apply it
+to Krylov vectors--
+
+626
+00:45:30,770 --> 00:45:33,731
+so I call them little k
+for a Krylov vector--
+
+627
+00:45:36,525 --> 00:45:38,194
+in this
+100-dimensional space.
+
+628
+00:45:41,322 --> 00:45:48,329
+So they have a million minus 100
+0-components, you could say, this k.
+
+629
+00:45:49,330 --> 00:45:51,207
+This is in the
+Krylov space.
+
+630
+00:45:51,332 --> 00:45:53,626
+This is A,
+a million--
+
+631
+00:45:53,751 --> 00:45:58,589
+k, 100.
+
+632
+00:45:58,714 --> 00:46:01,884
+It's a full-- so it's got
+a million components,
+
+633
+00:46:02,009 --> 00:46:04,512
+but it's out of just
+100-dimensional space.
+
+634
+00:46:04,637 --> 00:46:10,768
+So when I multiply
+by A, it'll be mostly in--
+
+635
+00:46:10,893 --> 00:46:13,771
+partly in the
+Krylov space--
+
+636
+00:46:13,896 --> 00:46:21,737
+k100-- and a
+piece out of k100.
+
+637
+00:46:21,862 --> 00:46:25,616
+And I just ignore
+that part of the matrix.
+
+638
+00:46:25,741 --> 00:46:29,453
+So I have 100 by 100 problem,
+and I solve to find the eigenvalues.
+
+639
+00:46:29,578 --> 00:46:34,125
+And they're a pretty good
+approximation to the eigenvalues,
+
+640
+00:46:34,250 --> 00:46:38,087
+to the, hopefully, like the
+lowest 100 eigenvalues.
+
+641
+00:46:38,212 --> 00:46:43,801
+I'd like to know that, but I might not
+be sure that this idea would give me
+
+642
+00:46:43,926 --> 00:46:48,931
+the lowest 100-- the first
+100 eigenvalues of the million,
+
+643
+00:46:49,056 --> 00:46:51,017
+of the matrix
+of size a million.
+
+644
+00:46:51,142 --> 00:46:58,149
+I'm just taking a few minutes here to wave
+hands about what Krylov idea would do.
+
+645
+00:47:03,738 --> 00:47:07,408
+And I probably won't mention
+Krylov again in this semester.
+
+646
+00:47:07,533 --> 00:47:14,498
+So what it can do is look at
+this particular type of space
+
+647
+00:47:14,623 --> 00:47:17,543
+because we can get
+a basis for it quickly.
+
+648
+00:47:17,668 --> 00:47:24,592
+Just multiply again and again by A.
+Then we can orthogonalize that basis.
+
+649
+00:47:24,717 --> 00:47:27,053
+That's Gram-Schmidt
+in some form.
+
+650
+00:47:27,178 --> 00:47:29,513
+We're always going
+back to Gram-Schmidt.
+
+651
+00:47:29,638 --> 00:47:34,769
+Then I have 100 by 100-- I
+have a subspace of size 100.
+
+652
+00:47:34,894 --> 00:47:41,692
+I look at what the matrix does in
+that space, and that I could look for--
+
+653
+00:47:41,817 --> 00:47:45,071
+I could find eigenvalues
+restricted to that space.
+
+654
+00:47:45,196 --> 00:47:50,701
+They wouldn't be the perfect
+eigenvalues, but they would be accurate.
+
+655
+00:47:50,826 --> 00:47:54,497
+So I didn't know it would
+take one class time to talk
+
+656
+00:47:54,622 --> 00:48:00,211
+about finding eigenvalues and singular
+values, but we did some important things.
+
+657
+00:48:00,336 --> 00:48:05,132
+We remembered that
+similarity is the thing to check,
+
+658
+00:48:05,257 --> 00:48:09,220
+thing to preserve, because it
+doesn't change the eigenvalues.
+
+659
+00:48:09,345 --> 00:48:14,642
+And then we-- for singular
+values, what was the thing?
+
+660
+00:48:14,767 --> 00:48:19,980
+You could multiply left and right
+by different orthogonal matrices.
+
+661
+00:48:20,106 --> 00:48:24,026
+And somehow, maybe that
+doesn't have an established name,
+
+662
+00:48:24,151 --> 00:48:30,950
+multiplying left and right
+by a Q1 and a Q2 transpose.
+
+663
+00:48:31,075 --> 00:48:37,540
+But the idea is clear, and that
+doesn't change the singular values.
+
+664
+00:48:37,665 --> 00:48:42,503
+We're ready to
+move now into--
+
+665
+00:48:42,628 --> 00:48:49,760
+maybe our next step, which we don't spend
+a long time on, will be random sampling.
+
+666
+00:48:49,885 --> 00:48:53,556
+What if your matrix
+is just way too big?
+
+667
+00:48:53,681 --> 00:48:59,895
+So that's a very new
+idea, very different idea
+
+668
+00:49:00,020 --> 00:49:05,025
+in numerical linear algebra,
+is just to sample the matrix.
+
+669
+00:49:05,151 --> 00:49:06,652
+Could you believe
+that the answer
+
+670
+00:49:06,777 --> 00:49:10,156
+is going to come out right
+just for a random sample?
+
+671
+00:49:10,281 --> 00:49:12,992
+Well, the odds
+are in your favor.
+
+672
+00:49:13,117 --> 00:49:15,703
+So that will be
+Wednesday, and then we
+
+673
+00:49:15,828 --> 00:49:23,085
+have lots of new-- we'll
+move onward after that.
+
+674
+00:49:23,210 --> 00:49:24,253
+See you Wednesday.
+
+675
+00:49:24,378 --> 00:49:25,921
+Thanks.
+

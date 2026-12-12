@@ -1,1970 +1,3377 @@
-1
-00:00:01,640 --> 00:00:06,140
-The following content is provided under a
-Creative Commons license. Your support will
+﻿1
+00:00:01,543 --> 00:00:05,172
+The following content is provided
+under a Creative Commons license.
+
+2
+00:00:05,297 --> 00:00:07,382
+Your support will help
+MIT OpenCourseware
+
+3
+00:00:07,507 --> 00:00:11,470
+continue to offer high quality
+educational resources for free.
+
+4
+00:00:11,595 --> 00:00:14,056
+To make a donation or
+to view additional materials
+
+5
+00:00:14,181 --> 00:00:19,019
+from hundreds of MIT courses, visit
+MIT OpenCourseWare at ocw.mit.edu.
+
+6
+00:00:23,190 --> 00:00:28,195
+GILBERT STRANG: OK, so
+basically probability ideas today,
+
+7
+00:00:28,320 --> 00:00:35,285
+because that's a part of the subject,
+part of deep learning as we get there.
+
+8
+00:00:37,287 --> 00:00:40,123
+And it's probably a
+good topic for the day
+
+9
+00:00:40,249 --> 00:00:45,462
+before spring break, because
+lots of you will have seen--
+
+10
+00:00:45,587 --> 00:00:51,635
+of course, you will have seen the
+sample mean, the average of the data.
+
+11
+00:00:55,973 --> 00:00:58,267
+And you'll know about
+the expected mean.
+
+12
+00:00:58,392 --> 00:01:01,561
+Let me
+complete that.
+
+13
+00:01:04,231 --> 00:01:07,526
+What's the
+expected mean?
 
 14
-00:00:06,140 --> 00:00:10,700
-help MIT OpenCourseWare continue to offer
-high -quality educational resources for
+00:01:07,651 --> 00:01:14,032
+So this is the expectation
+of the value x where we get
+
+15
+00:01:14,157 --> 00:01:20,539
+x1 with probability P1 along
+to xn with probability Pn.
+
+16
+00:01:20,664 --> 00:01:26,128
+So we just want to say,
+what's our average output--
+
+17
+00:01:26,253 --> 00:01:28,380
+average outcome?
+
+18
+00:01:28,505 --> 00:01:31,008
+And we weight it
+by their probabilities.
+
+19
+00:01:31,133 --> 00:01:38,140
+So it's P1 x1 plus
+so on plus Pn xn.
+
+20
+00:01:39,224 --> 00:01:41,393
+So that's the
+expected value of x.
+
+21
+00:01:45,939 --> 00:01:48,191
+Are you comfortable
+with that symbol E?
+
+22
+00:01:48,317 --> 00:01:49,985
+Because that's
+like everywhere.
+
+23
+00:01:50,110 --> 00:01:52,404
+It gives a handy
+shorthand.
+
+24
+00:01:52,529 --> 00:01:57,242
+For example, the variance is
+the expected value of what?
 
 25
-00:00:10,700 --> 00:00:15,180
-free. To make a donation or to view
-additional materials from hundreds of MIT
+00:02:01,830 --> 00:02:04,458
+The variance is
+an expected value
 
-39
-00:00:15,180 --> 00:00:27,680
-courses, visit MIT OpenCourseWare at ocw
-.mit .edu. OK. So basic probability ideas
+26
+00:02:04,583 --> 00:02:09,713
+based on these probabilities
+of the square of the distance.
 
-52
-00:00:27,680 --> 00:00:36,440
-today, because that's a part of the
-subject, part of deep learning as we get
+27
+00:02:09,838 --> 00:02:13,592
+So everybody remembers
+it involves square.
 
-67
-00:00:36,440 --> 00:00:42,980
-there. And it's probably a good topic for
-the day before spring break, because lots
+28
+00:02:13,717 --> 00:02:15,844
+And it's the distance
+from the mean.
 
-82
-00:00:43,100 --> 00:00:50,140
-of you will have seen, of course, you will
-have seen the sample mean, the average of
+29
+00:02:19,473 --> 00:02:25,520
+Let me call this, say, m, maybe,
+just to have a smaller letter.
 
-99
-00:00:50,140 --> 00:00:52,720
-the data. So we have,
+30
+00:02:25,645 --> 00:02:29,566
+So it's the distance
+from the mean minus m.
 
-104
-00:00:56,300 --> 00:01:01,620
-and you'll know about the
-expected mean. Let me complete that.
+31
+00:02:29,691 --> 00:02:36,907
+It's the expected value, the
+average value of x minus m squared.
 
-115
-00:01:04,239 --> 00:01:14,420
-What's the expected mean? So this is the
-expectation of the value x, where we get x1
+32
+00:02:37,032 --> 00:02:40,577
+And in general, of
+course, the expected--
 
-132
-00:01:14,420 --> 00:01:22,480
-with probability p1, along to xn with
-probability pn. So we just want to say,
+33
+00:02:40,702 --> 00:02:45,957
+this covariance matrix I could
+express with that E notation.
 
-147
-00:01:22,620 --> 00:01:31,360
-what's our average output, average outcome?
-And we weight it by the probabilities. So
+34
+00:02:46,083 --> 00:02:49,127
+But let me just
+stretch it as far as
 
-161
-00:01:31,360 --> 00:01:41,220
-it's p1 x1 plus so on plus pn xn.
-So that's the expected value of x.
-
-177
-00:02:11,780 --> 00:02:16,020
-It involves square. And it's
-the distance from the mean.
-
-187
-00:02:18,180 --> 00:02:25,500
-So let me call this, say, m, maybe, just to
-have a smaller letter. But I could put it.
-
-206
-00:02:25,820 --> 00:02:33,220
-So it's the distance from the mean minus m.
-It's the expected value, the average value
-
-222
-00:02:33,220 --> 00:02:41,980
-of x minus m squared. And in general,
-of course, the expected, this covariance
-
-236
-00:02:42,060 --> 00:02:48,060
-matrix I could express with that e
-notation. But let me just stretch it as far
-
-252
-00:02:48,060 --> 00:02:53,760
-as, what would be the expected
+35
+00:02:49,252 --> 00:02:53,757
+what would be the expected
 value of any function of x?
 
-264
-00:02:55,940 --> 00:03:07,320
-Well, we've got n possible outputs, x1
-to xn. We look at f of x1 up to f of xn. We
+36
+00:02:56,593 --> 00:03:02,057
+Well, we've got n
+possible outputs, x1 to xn.
 
-285
-00:03:07,320 --> 00:03:13,160
-weight those by the probabilities that they
-happen. So this would be, let me make just
+37
+00:03:02,182 --> 00:03:06,561
+We look at f of
+x1 up to f of xn.
 
-301
-00:03:13,240 --> 00:03:21,840
-a little corner for this, e letter. So this
-would be the probability that that is f of
+38
+00:03:06,686 --> 00:03:10,399
+We weight those by the
+probabilities that they happen.
 
-319
-00:03:21,840 --> 00:03:33,900
-x1 times the value of f at x1. So this is
-the contribution from the x1 possibility.
+39
+00:03:10,524 --> 00:03:12,234
+So this would be--
 
-336
-00:03:34,480 --> 00:03:44,980
-And now we include them all. So it will be
-f output f of xn with probability pn. And
+40
+00:03:12,359 --> 00:03:16,321
+let me make just a little
+corner for this E letter--
 
-355
-00:03:44,980 --> 00:03:53,340
-if that f of x is x minus m squared, then
-we get what we expect. And let me remember
+41
+00:03:16,446 --> 00:03:23,453
+so this would be the probability that that
+is f of x1 times the value of f of x1.
 
-375
-00:03:53,340 --> 00:03:57,800
-that. So I just want to
-keep going with variance.
+42
+00:03:29,167 --> 00:03:34,214
+So this is the contribution
+from the x1 possibility.
 
-385
-00:04:01,820 --> 00:04:08,660
-So it's the sum. It's the first probability
-times the first output. Minus the mean
+43
+00:03:34,339 --> 00:03:36,716
+And now, we
+include them all.
 
-400
-00:04:08,660 --> 00:04:08,760
-squared.
+44
+00:03:36,842 --> 00:03:44,599
+So it will be output f
+of xn with probability Pn.
 
-401
-00:04:12,140 --> 00:04:20,339
-The last probability times that last
-output, xn minus m squared. And everybody
+45
+00:03:44,724 --> 00:03:51,481
+And if that f of x is x minus m
+squared, then we get what we expect.
 
-414
-00:04:20,339 --> 00:04:29,240
-should know a second expression, a second
-way to do that sum. If I just write out
+46
+00:03:51,606 --> 00:03:54,693
+And let me
+remember that.
 
-431
-00:04:29,340 --> 00:04:34,880
-those squares and combine them a little
-differently, I get a second expression,
+47
+00:03:54,818 --> 00:03:57,696
+So I just want to keep
+going with variance.
 
-444
-00:04:35,240 --> 00:04:42,140
-which is really useful, often a little
-faster to compute. So can I just do that?
+48
+00:04:01,658 --> 00:04:03,076
+So it's the sum.
 
-460
-00:04:43,220 --> 00:04:54,640
-So that's x1 squared minus 2 x1 m1 plus m1
-squared, right? And then same thing here,
+49
+00:04:03,201 --> 00:04:09,166
+It's the first probability times
+the first output minus the mean
 
-477
-00:04:54,760 --> 00:05:01,580
-pn times xn squared minus
-2 xn m plus m squared.
+50
+00:04:09,291 --> 00:04:16,298
+squared the last probability times
+that last output xn minus m squared.
 
-488
-00:05:03,740 --> 00:05:04,260
+51
+00:04:19,801 --> 00:04:23,054
+And everybody
+should know a second
+
+52
+00:04:23,180 --> 00:04:27,476
+expression, a second
+way, to do that the sum.
+
+53
+00:04:27,601 --> 00:04:33,273
+If I just write out those squares
+and combine them a little differently,
+
+54
+00:04:33,398 --> 00:04:40,489
+I get a second expression which is really
+useful, often a little faster to compute.
+
+55
+00:04:40,614 --> 00:04:42,782
+So can I
+just do that?
+
+56
+00:04:42,908 --> 00:04:49,915
+So that's x1 squared minus
+2 x1 m1 plus m1 squared.
+
+57
+00:04:52,501 --> 00:04:59,466
+And then same thing here, Pn times
+xn squared minus 2xn m plus m squared.
+
+58
+00:05:03,595 --> 00:05:05,555
 Good with that?
 
-491
-00:05:11,740 --> 00:05:15,820
-Plus n. Oh, sorry.
-No, I mean, am I?
+59
+00:05:05,680 --> 00:05:07,516
+AUDIENCE:
+On that m--
 
-500
-00:05:20,400 --> 00:05:29,380
-Oh, it's just an m. Correct. Thank you.
-Thank you. Just an m. Good. OK. Can we take
+60
+00:05:07,641 --> 00:05:08,517
+GILBERT
+STRANG: Sorry?
 
-518
-00:05:29,380 --> 00:05:38,920
-that sum? So I get p1 x1 squared
-if I take these, the first guys.
+61
+00:05:08,642 --> 00:05:10,977
+AUDIENCE:
+On that m--
 
-533
-00:05:43,420 --> 00:05:59,940
-So I've accounted for this and this. Now
-I'll take minus 2 p1 x1 m. So p1 x1 m plus
+62
+00:05:11,102 --> 00:05:13,605
+GILBERT STRANG:
+Plus n, oh, sorry.
 
-553
-00:06:01,360 --> 00:06:02,800
-pn
+63
+00:05:13,730 --> 00:05:15,857
+No, I mean-- am I--
 
-554
-00:06:05,080 --> 00:06:06,640
-xn m.
+64
+00:05:15,982 --> 00:05:20,403
+AUDIENCE: So for P1
+it's x1 squared minus--
 
-556
-00:06:10,460 --> 00:06:16,060
-I'm just writing it all out, and I'm going
-to recombine it. So now I have p1 m squared
+65
+00:05:20,529 --> 00:05:21,905
+GILBERT STRANG:
+Oh, it's just an m.
 
-575
-00:06:16,460 --> 00:06:26,800
-plus p2 m squared plus pn m squared. So
-what do I have from the p1 m squared all
+66
+00:05:22,030 --> 00:05:22,531
+Correct.
 
-594
-00:06:26,800 --> 00:06:37,780
-the way up to pn m squared? Are you with
-me? So m squared is in every term. So I'm
+67
+00:05:22,656 --> 00:05:23,657
+Thank you.
 
-614
-00:06:37,780 --> 00:06:48,000
-going to have an m squared. And what's it
-multiplied by? p1 here, p2 here, pn here. I
+68
+00:05:23,782 --> 00:05:24,157
+Thank you.
 
-632
-00:06:48,000 --> 00:06:55,720
-add those up, and I get? 1. So that's it.
-OK. And now I'll just simplify this thing.
+69
+00:05:24,282 --> 00:05:25,200
+Just an m.
 
-650
-00:06:55,820 --> 00:07:03,740
-So this is really the expected value of
-what? What am I seeing in this term?
+70
+00:05:25,325 --> 00:05:26,535
+Good.
 
-666
-00:07:06,360 --> 00:07:09,100
-The expected value
-of x squared, right.
+71
+00:05:26,660 --> 00:05:27,035
+OK.
 
-673
-00:07:12,060 --> 00:07:18,160
-Different from the expected value of x
-minus m squared, of course. This is just
+72
+00:05:27,160 --> 00:05:31,164
+Can we take
+that sum?
 
-688
-00:07:18,340 --> 00:07:23,360
-the first term from here. But now what do
-I get for this second term? Well, the point
+73
+00:05:31,289 --> 00:05:38,255
+So I get P1 x1 squared if
+I take these, the first guys.
 
-706
-00:07:23,360 --> 00:07:32,480
-is that m comes out. So this is minus an
-m and a 2. And what do I have left? So I've
+74
+00:05:43,260 --> 00:05:47,847
+So I've accounted
+for this and this.
 
-728
-00:07:32,480 --> 00:07:39,400
-used up the m. I've used up the
-2. p1 x1 plus pn xn. What's that?
+75
+00:05:47,973 --> 00:05:54,563
+Now, I'll take
+minus 2 P1 x1 m.
 
-744
-00:07:41,920 --> 00:07:46,800
-Everybody should just pay attention
-to this. Trivial. I mean, we're just doing
+76
+00:05:54,688 --> 00:06:01,695
+So P1 x1 m
+plus Pn xn m.
 
-757
-00:07:46,880 --> 00:07:55,840
-high school algebra. We're here. But p1
-x1 up to pn xn is m. So I have another m, m
+77
+00:06:10,328 --> 00:06:12,956
+I'm just writing it all out,
+and I'm going to recombine it.
 
-777
-00:07:55,940 --> 00:08:04,760
-squared there. And I have a plus m squared
-from the end. So you see that it is another
+78
+00:06:13,081 --> 00:06:19,963
+So now, I have P1 m squared plus
+P2 m squared plus Pn m squared.
 
-796
-00:08:04,760 --> 00:08:14,660
-expression, the expected value of x squared
-minus m squared. Just algebra. But that is
+79
+00:06:20,088 --> 00:06:27,095
+So what do I have from the P1 m
+squared all the way up to Pn m squared?
 
-811
-00:08:14,660 --> 00:08:16,960
+80
+00:06:31,683 --> 00:06:32,976
+Are you with me?
+
+81
+00:06:33,101 --> 00:06:37,063
+So m squared
+is in every term.
+
+82
+00:06:37,188 --> 00:06:40,233
+So I'm going to
+have an m squared.
+
+83
+00:06:40,358 --> 00:06:42,902
+And what's it
+multiplied by?
+
+84
+00:06:43,028 --> 00:06:47,657
+P1 here, P2
+here, Pn here.
+
+85
+00:06:47,782 --> 00:06:49,451
+I add those
+up and I get?
+
+86
+00:06:49,576 --> 00:06:49,951
+AUDIENCE: 1.
+
+87
+00:06:50,076 --> 00:06:50,702
+GILBERT STRANG: 1.
+
+88
+00:06:50,827 --> 00:06:51,911
+So that's it.
+
+89
+00:06:52,037 --> 00:06:55,540
+OK, now, I'll just
+simplify this thing.
+
+90
+00:06:55,665 --> 00:07:00,795
+So this is really the
+expected value of what?
+
+91
+00:07:00,920 --> 00:07:04,341
+What am I seeing
+in this term?
+
+92
+00:07:04,466 --> 00:07:05,175
+AUDIENCE:
+x squared.
+
+93
+00:07:05,300 --> 00:07:09,054
+GILBERT STRANG: The
+expected value of x squared, right.
+
+94
+00:07:11,890 --> 00:07:17,479
+Different from the expected value
+of x minus m squared, of course.
+
+95
+00:07:17,604 --> 00:07:19,898
+This is just a first
+term from here.
+
+96
+00:07:20,023 --> 00:07:22,484
+But, now, what do I
+get for this second term?
+
+97
+00:07:22,609 --> 00:07:25,153
+Well, the point is
+that m comes out.
+
+98
+00:07:25,278 --> 00:07:29,366
+So this is minus
+an m and a 2.
+
+99
+00:07:29,491 --> 00:07:31,868
+And what do
+I have left?
+
+100
+00:07:31,993 --> 00:07:33,828
+So I've used
+up the m.
+
+101
+00:07:33,953 --> 00:07:35,747
+I've used up the 2.
+
+102
+00:07:35,872 --> 00:07:39,250
+P1 x1 dot dot dot
+Pn xn, what's that?
+
+103
+00:07:41,795 --> 00:07:44,756
+Everybody should just
+pay attention to this.
+
+104
+00:07:44,881 --> 00:07:49,177
+Trivial, I mean, we're just
+doing high school algebra here.
+
+105
+00:07:49,302 --> 00:07:52,889
+But P1 x1 up
+to Pn xn is m.
+
+106
+00:07:53,014 --> 00:07:56,851
+So I have another
+m, m squared there.
+
+107
+00:07:56,976 --> 00:08:01,564
+And I have a plus m
+squared from the n.
+
+108
+00:08:01,690 --> 00:08:06,778
+So you see that it is another
+expression, the expected value
+
+109
+00:08:06,903 --> 00:08:11,241
+of x squared
+minus m squared.
+
+110
+00:08:11,366 --> 00:08:13,910
+It's just algebra.
+
+111
+00:08:14,035 --> 00:08:19,416
+That is the
+same as this.
+
+112
+00:08:19,541 --> 00:08:21,751
+So that if you happen
+to have a handy way
+
+113
+00:08:21,876 --> 00:08:23,878
+to compute the
+expected value of x
+
+114
+00:08:24,003 --> 00:08:26,464
+squared, you would
+just subtract m squared.
+
+115
+00:08:26,589 --> 00:08:29,592
+And you'd have
 the same as this.
 
-815
-00:08:19,700 --> 00:08:24,500
-So that if you happen to have a handy way
-to compute the expected value of x squared,
+116
+00:08:29,718 --> 00:08:32,470
+Yeah, it's
+just algebra.
 
-833
-00:08:25,000 --> 00:08:30,820
-you would just subtract m squared,
-and you'd have the same as this. Yeah, it's
+117
+00:08:32,595 --> 00:08:39,769
+OK, let's go a little deeper
+with something here--
 
-848
-00:08:30,860 --> 00:08:40,679
-just algebra. OK. Can I? Let's go a little
-deeper with something here, if I can find
+118
+00:08:39,894 --> 00:08:42,021
+if I can find it.
 
-865
-00:08:40,679 --> 00:08:48,500
-it. There are two great inequalities
-in statistics. And the first one is due to
+119
+00:08:42,147 --> 00:08:46,526
+There are two great
+inequalities in statistics.
 
-880
-00:08:48,500 --> 00:08:53,180
-Markov. And I don't know if
-you know Markov's inequality.
+120
+00:08:46,651 --> 00:08:49,446
+And the first one
+is due to Markov.
 
-890
-00:08:55,680 --> 00:09:07,340
-It comes out easily. In fact, too easily.
-I'm kind of happy with the discussion. Now
+121
+00:08:49,571 --> 00:08:53,366
+And I don't know if you
+know Markov's inequality.
 
-906
-00:09:07,340 --> 00:09:17,000
-I've jumped to section 5 of the book.
-So I'll need to post section 5, which is
+122
+00:08:55,952 --> 00:09:02,041
+It comes out easily,
+in fact, too easily.
 
-923
-00:09:17,000 --> 00:09:23,660
-probability and statistics. And you'll see
-this Markov inequality. So it just involves
+123
+00:09:02,167 --> 00:09:06,004
+I'm kind of happy
+to discuss him.
 
-936
-00:09:23,660 --> 00:09:30,020
-this stuff. So that's why I'll go
-do it now. Markov's inequality.
+124
+00:09:06,129 --> 00:09:11,426
+And now I've jumped
+to Section 5 of the book.
 
-948
-00:09:35,680 --> 00:09:44,340
-He was a great Russian mathematician,
-well, probably about 1900. And we will see
+125
+00:09:11,551 --> 00:09:18,641
+So I'll need to post Section 5,
+which is probability and statistics.
 
-962
-00:09:44,440 --> 00:09:50,400
-Markov chains and Markov processes. That's
-beautiful linear algebra. But this little
+126
+00:09:18,767 --> 00:09:22,437
+And you'll see this
+Markov inequality.
 
-974
-00:09:50,400 --> 00:10:03,280
-inequality is not matrices. It's just
-playing with these. And it applies to non
+127
+00:09:22,562 --> 00:09:24,230
+So it just
+involves this stuff.
 
-988
-00:10:03,280 --> 00:10:14,880
--negative events. So I'm going to, when,
-shall I say applies when? When all the x,
+128
+00:09:24,355 --> 00:09:28,777
+So that's why
+I'll go do it now.
 
-1004
-00:10:15,260 --> 00:10:17,620
-all the outputs are
-greater or equal to 0.
+129
+00:09:28,902 --> 00:09:30,820
+Markov's
+inequality.
 
-1013
-00:10:20,200 --> 00:10:25,520
-So it's going to be a, it's going to, I'm
-going to use that fact. So it doesn't apply
+130
+00:09:35,533 --> 00:09:41,831
+He was a great Russian
+mathematician, oh, probably about 1900.
 
-1032
-00:10:25,520 --> 00:10:34,900
-to something like Gaussian. Because they're
-Gaussian. The outputs go all the way from
+131
+00:09:41,956 --> 00:09:46,628
+And we will see Markov
+chains and Markov processes,
 
-1046
-00:10:34,900 --> 00:10:40,480
-minus infinity to infinity. It does
-apply to a lot of important ones.
+132
+00:09:46,753 --> 00:09:49,214
+that's beautiful
+linear algebra.
 
-1059
-00:10:42,580 --> 00:10:48,240
-A simple one. So I'm just saying,
-let's suppose, I'll give the proof for this
+133
+00:09:49,339 --> 00:09:52,342
+But this little inequality
+is not matrices.
 
-1074
-00:10:48,980 --> 00:10:54,910
-finite probability. And there would
-be a similar proof, similar discussion
+134
+00:09:52,467 --> 00:09:55,595
+It's just playing
+with these.
 
-1085
-00:10:55,000 --> 00:11:01,760
-everywhere here for continuous probability.
-So what does Markov say? Let me be sure I
+135
+00:09:55,720 --> 00:10:02,727
+And it applies to
+non-negative events.
 
-1100
-00:11:01,760 --> 00:11:08,800
-get it right, because I'm not a pro at
-this. It's natural to want to estimate the
+136
+00:10:08,191 --> 00:10:16,032
+So shall I say applies when
+all the x, all the outputs,
 
-1117
-00:11:08,800 --> 00:11:09,480
-probability
+137
+00:10:16,157 --> 00:10:17,575
+are greater than
+or equal to zero.
 
-1118
-00:11:15,340 --> 00:11:22,860
-that x is greater or equal some number a.
-Get some idea. What's the probability of x
+138
+00:10:21,663 --> 00:10:24,457
+So I'm going
+to use that fact.
 
-1135
-00:11:23,040 --> 00:11:28,240
-being greater or equal a? So what do we
-know? This is certainly a number between 0
+139
+00:10:24,582 --> 00:10:31,881
+So it doesn't apply to
+something like a Gaussian,
 
-1152
-00:11:28,240 --> 00:11:28,900
-and 1.
+140
+00:10:32,006 --> 00:10:33,842
+because there, the
+Gaussian, the outputs
 
-1154
-00:11:31,520 --> 00:11:35,900
-That number is going to get smaller as a
-increases, because we're going to be asking
+141
+00:10:33,967 --> 00:10:36,928
+go all the way from
+minus infinity to infinity.
 
-1170
-00:11:35,900 --> 00:11:48,540
-for more. If I take a to be, say, twice the
-mean. Yeah, suppose I take a to be twice
+142
+00:10:37,053 --> 00:10:44,060
+It does apply to a lot of
+important ones and simple ones.
 
-1190
-00:11:49,040 --> 00:11:54,240
-the mean. Can I estimate what that
-probability could be? And that's what
+143
+00:10:45,186 --> 00:10:51,317
+I'll give you the proof
+for this finite probability.
 
-1203
-00:11:54,240 --> 00:12:01,220
-Markov has done. He says
-the probability of that is at least.
+144
+00:10:51,442 --> 00:10:54,779
+And there will be a similar
+proof, similar discussion
 
-1215
-00:12:05,240 --> 00:12:16,460
-At most. Sorry. Let's see. I used to have
-an eraser. At least. Sorry. At most. Yes.
+145
+00:10:54,904 --> 00:10:58,074
+everywhere here for
+continuous probability.
 
-1232
-00:12:17,420 --> 00:12:27,700
-Got it? Got it? Is less or equal to the
-mean. x bar is another way to write the
+146
+00:10:58,199 --> 00:11:00,368
+So what does
+Markov say?
 
-1251
-00:12:27,700 --> 00:12:39,700
-mean. Divided by a. And this is the mean
-over a. Or it's the expected value of x
+147
+00:11:00,493 --> 00:11:06,499
+Let me be sure I get it right,
+because I'm not a pro at this.
 
-1269
-00:12:39,740 --> 00:12:43,200
-over a. We could see
-any of those notations.
+148
+00:11:06,624 --> 00:11:13,631
+It's natural to want to
+estimate the probability that x
 
-1278
-00:12:50,300 --> 00:12:53,130
-And as we expect,
-as a increases,
+149
+00:11:15,884 --> 00:11:19,178
+is greater or equal
+to some number a.
 
-1285
-00:12:55,180 --> 00:13:02,420
-the probability, this number goes down. The
-probability goes down of exceeding a. So
+150
+00:11:19,304 --> 00:11:24,642
+Get some idea of what's the probability
+of x being greater or equal to a.
 
-1299
-00:13:02,420 --> 00:13:09,920
-that's a pretty simple estimate to get this
-probability just in terms of the number a,
+151
+00:11:24,767 --> 00:11:26,144
+So what do we know?
 
-1315
-00:13:09,920 --> 00:13:16,680
-which has to come in, because it's part
-of the question, and the mean, x. So let me
+152
+00:11:26,269 --> 00:11:28,855
+This is certainly a
+number between 0 and 1.
 
-1333
-00:13:16,680 --> 00:13:20,200
-take an example as a equals 3.
+153
+00:11:31,399 --> 00:11:34,068
+That number is going to
+get smaller as a increases,
 
-1340
-00:13:24,280 --> 00:13:30,260
-So I'm going to try. I'm going to just, for
-example, suppose a was 3. I want to show
+154
+00:11:34,193 --> 00:11:38,823
+because we're going
+to be asking for more.
 
-1359
-00:13:30,260 --> 00:13:41,400
-that the probability of x, x being greater
-than or equal to 3. Yeah. OK. So let's. We
+155
+00:11:38,948 --> 00:11:45,955
+If I take a to b,
+say, twice the mean,
 
-1377
-00:13:41,400 --> 00:13:46,480
-don't know. We don't have many facts to
-work with. So if we write those down, we
+156
+00:11:50,627 --> 00:11:53,463
+can I estimate what
+that probability could be.
 
-1394
-00:13:46,480 --> 00:13:56,180
-should see the reason. OK. So I know
-that the mean is e of x. So let's see. Am I
+157
+00:11:53,588 --> 00:11:56,758
+And that's what
+Markov has done.
 
-1414
-00:13:56,180 --> 00:14:07,720
-going to take? Yeah. I'm going to. For
-example. Let's take the mean to be 1. So
+158
+00:11:56,883 --> 00:12:01,137
+He says the probability
+of that is at least--
 
-1431
-00:14:07,720 --> 00:14:15,360
-I'm going to imagine that the mean is 1.
-And that I'm asking for what's the chance
+159
+00:12:05,141 --> 00:12:08,394
+at most-- sorry.
 
-1448
-00:14:15,560 --> 00:14:26,160
-that x will be bigger than 3. And I'll get
-an estimate of 1 third. So I'm trying to
+160
+00:12:08,519 --> 00:12:11,105
+Let's see I used
+to have an eraser--
 
-1467
-00:14:26,160 --> 00:14:40,660
-show that the probability of x greater or
-equal 3 is less or equal to the mean. I'm
+161
+00:12:11,230 --> 00:12:15,902
+at least--
+sorry, at most--
 
-1485
-00:14:40,660 --> 00:14:48,800
-saying is 1. a is 3. So it's less or equal
-1 third. Now, why is that true? That's what
+162
+00:12:16,027 --> 00:12:19,322
+yes, got
+it, got it--
 
-1505
-00:14:48,800 --> 00:14:55,180
-I have to show. OK. I think that if I
-write down what I know, I'll see it.
+163
+00:12:19,447 --> 00:12:25,203
+is less or equal
+to the mean--
 
-1523
-00:14:58,000 --> 00:15:05,860
-All right. So let me just raise that a
-little so that I have room to write. So
+164
+00:12:25,328 --> 00:12:28,581
+x bar is another way
+to write the mean--
 
-1541
-00:15:05,860 --> 00:15:06,500
-what do I know?
+165
+00:12:28,706 --> 00:12:30,416
+divided by a.
 
-1545
-00:15:08,820 --> 00:15:22,080
-I know the definition of the mean. So I
-know that x1 times p1 plus x2 p2 plus x3
+166
+00:12:30,541 --> 00:12:37,548
+And this is the mean over a or
+it's the expected value of x over a.
 
-1564
-00:15:22,080 --> 00:15:33,640
-p3. Allow me to get carried
-away here. x5 p5, say, is what?
+167
+00:12:41,052 --> 00:12:44,305
+We could see any
+of those notations.
 
-1577
-00:15:36,320 --> 00:15:38,480
+168
+00:12:44,430 --> 00:12:45,264
+OK.
+
+169
+00:12:50,186 --> 00:12:56,067
+And as we expect, as a
+increases, the probability,
+
+170
+00:12:56,192 --> 00:13:02,031
+this number, goes down, the
+probability goes down of exceeding a.
+
+171
+00:13:02,156 --> 00:13:05,618
+So that's a pretty
+simple estimate
+
+172
+00:13:05,743 --> 00:13:09,455
+to get this probability
+just in terms of the number
+
+173
+00:13:09,580 --> 00:13:15,044
+a, which has to come in, because it's
+part of the question, and the mean, x.
+
+174
+00:13:15,169 --> 00:13:20,299
+So let me take an
+example as a equals 3.
+
+175
+00:13:26,681 --> 00:13:29,350
+For example,
+suppose a with 3.
+
+176
+00:13:29,475 --> 00:13:36,482
+I want to show that the probability
+of x being greater than or equal to 3.
+
+177
+00:13:38,026 --> 00:13:38,901
+Yeah, OK.
+
+178
+00:13:42,530 --> 00:13:44,282
+We don't have many
+facts to work with.
+
+179
+00:13:44,407 --> 00:13:49,912
+So if we write those down,
+we should see the reason.
+
+180
+00:13:50,038 --> 00:13:54,292
+So I know that
+the mean is E of x.
+
+181
+00:13:54,417 --> 00:13:57,295
+So let's see, am
+I going to take--
+
+182
+00:13:57,420 --> 00:14:03,885
+yeah, for example, let's
+take the mean to be 1.
+
+183
+00:14:07,430 --> 00:14:11,476
+So I'm going to imagine
+that the mean is 1
+
+184
+00:14:11,601 --> 00:14:18,608
+and that I'm asking for what's the
+chance that x will be bigger than 3.
+
+185
+00:14:20,860 --> 00:14:24,113
+And I'll get an
+estimate of 1/3.
+
+186
+00:14:24,238 --> 00:14:31,245
+So I'm trying to show
+that the probability of x
+
+187
+00:14:34,290 --> 00:14:39,462
+greater or equal 3
+is less or equal to--
+
+188
+00:14:39,587 --> 00:14:41,589
+the mean,
+I'm saying is 1.
+
+189
+00:14:41,714 --> 00:14:42,965
+a is 3.
+
+190
+00:14:43,091 --> 00:14:45,676
+So it is less than
+or equal 1/3.
+
+191
+00:14:45,802 --> 00:14:48,179
+Now, why
+is that true?
+
+192
+00:14:48,304 --> 00:14:51,182
+That's what I
+have to show.
+
+193
+00:14:51,307 --> 00:14:54,727
+I think that if I write
+down what I know, I'll see it.
+
+194
+00:14:58,523 --> 00:15:05,488
+So let me just raise that a little
+so that I have room to write.
+
+195
+00:15:05,613 --> 00:15:08,699
+So what do I know?
+
+196
+00:15:08,825 --> 00:15:10,493
+I know the definition
+of the mean.
+
+197
+00:15:10,618 --> 00:15:17,583
+So I know that x1 times
+P1 plus x2 P2 plus x3 P3--
+
+198
+00:15:24,674 --> 00:15:28,427
+allow me to get
+carried away here--
+
+199
+00:15:28,553 --> 00:15:33,558
+x5 P5, say,
+is what?
+
+200
+00:15:36,269 --> 00:15:39,105
 So what I've written
 down there is the mean.
 
-1586
-00:15:40,790 --> 00:15:44,360
-1. So this is the
-fact that I know is 1.
+201
+00:15:39,230 --> 00:15:41,107
+And I'm assuming
+that to be 1.
 
-1597
-00:15:46,800 --> 00:15:53,280
-And what is it that I want to prove? I want
-to know the probability of being greater
+202
+00:15:41,232 --> 00:15:44,235
+So this is the fact
+that I know is 1.
 
-1615
-00:15:53,280 --> 00:16:00,440
-or equal 3. So what's the probability
-that the result will be greater or equal 3?
+203
+00:15:47,029 --> 00:15:49,907
+And what is it that
+I want to prove?
 
-1631
-00:16:03,820 --> 00:16:13,700
-It's p3. So this is saying that p3 plus p4.
-So these are the probabilities. These are
+204
+00:15:50,032 --> 00:15:54,954
+I want to know the probability
+of being greater or equal 3.
 
-1648
-00:16:13,700 --> 00:16:18,840
-the different ways that I might be greater
-or equal 3. And I'm claiming that that's
+205
+00:15:55,079 --> 00:16:00,418
+So what's the probability that
+the result will be greater or equal 3?
 
-1664
-00:16:18,840 --> 00:16:19,960
-less or equal 1 third.
+206
+00:16:03,671 --> 00:16:05,506
+It's P3.
 
-1669
-00:16:25,400 --> 00:16:35,460
-What I liked about this elementary approach
-is that I've stated these facts, these
+207
+00:16:05,631 --> 00:16:12,555
+So this is saying that P3 plus
+P4-- these are the probabilities.
 
-1683
-00:16:35,680 --> 00:16:42,060
-probability assumptions and conclusions.
-So I'm not going to go into the details of
+208
+00:16:12,680 --> 00:16:17,101
+These are the different ways
+that I might be greater or equal 3.
 
-1697
-00:16:42,060 --> 00:16:45,480
-the probability assumptions directly in
-terms of numbers. So I just want to show
+209
+00:16:17,226 --> 00:16:19,604
+And I'm claiming that
+that's less than or equal 1/3.
 
-1711
-00:16:45,940 --> 00:16:54,740
-that if this is true, then that's true.
-Let's see. I guess I'm thinking that the,
+210
+00:16:25,276 --> 00:16:29,280
+What I liked about this
+elementary approach
 
-1727
-00:16:55,280 --> 00:17:02,280
-I'm sorry, I even took a more special
-case. I'm taking the case where x1 is 1.
+211
+00:16:29,405 --> 00:16:37,079
+is that I've stated these
+facts, these probability
 
-1744
-00:17:10,700 --> 00:17:24,640
-x4 is 4. And x5 is 5. So that satisfies my
-condition that the outputs 1, 2, 3, 4, or 5
+212
+00:16:37,205 --> 00:16:43,794
+assumptions and conclusions
+directly in terms of numbers.
 
-1765
-00:17:24,700 --> 00:17:35,460
-are all Markov only applies when they're
-all greater or equal 0. So I had to take a,
+213
+00:16:43,920 --> 00:16:50,885
+So I just want to show that
+if this is true, then that's true.
 
-1783
-00:17:35,840 --> 00:17:41,300
-so I'm just imagining the special case
-where the possible outputs are 1, 2, 3, 4,
+214
+00:16:51,010 --> 00:16:55,264
+Let's see, I guess I'm
+thinking that the--
 
-1799
-00:17:41,300 --> 00:17:51,400
-5. Their probabilities are p1, p2, p3, p4,
-p5. The mean is 1. And what I want to show
+215
+00:16:55,389 --> 00:16:58,517
+I'm sorry, I even took
+a more special case.
 
-1818
-00:17:51,400 --> 00:18:00,120
-is that the probability of being greater
-than 3 is less or equal 1 third. And can
+216
+00:16:58,643 --> 00:17:05,650
+I'm taking the case where x1 is 1,
+x2 is 2, x3 is 3, x4 is 4, and x5 is 5.
 
-1835
-00:18:00,120 --> 00:18:07,640
-you put together these two? Can you
-conclude, given this, we want to conclude
+217
+00:17:14,200 --> 00:17:20,915
+So that satisfies my
+condition that the outputs--
 
-1849
-00:18:07,640 --> 00:18:13,620
-that. Let me just step back a
-minute. So what do we know here?
+218
+00:17:21,040 --> 00:17:26,504
+1, 2, 3, 4, or 5-- are
+all-- Markov only
 
-1863
-00:18:16,760 --> 00:18:22,840
-We know this, the first line. And we want
-to prove the second line. We know one more
+219
+00:17:26,629 --> 00:17:32,718
+applies when they're
+all greater or equal 0.
 
-1881
-00:18:22,840 --> 00:18:23,160
-thing.
+220
+00:17:35,680 --> 00:17:38,432
+So I'm just imagining
+the special case
 
-1882
-00:18:25,860 --> 00:18:29,940
-All the probability, well, we know the
-probabilities add to 1. And we know they're
+221
+00:17:38,557 --> 00:17:42,478
+where that possible
+outputs are 1, 2, 3, 4, 5.
 
-1897
-00:18:29,940 --> 00:18:40,280
-all greater or equal 0. So let me put those
-facts in here too. We know that p1 plus p2
+222
+00:17:42,603 --> 00:17:47,400
+Their probabilities
+are P1, P2, P3, P4, P5.
 
-1917
-00:18:40,760 --> 00:18:53,800
-plus p3 plus p4 plus p5 is 1. That we
-know. And we also know that all the p's are
+223
+00:17:47,525 --> 00:17:49,944
+The mean is 1.
 
-1937
-00:18:53,840 --> 00:18:59,980
-greater than or equal 0. OK. OK.
+224
+00:17:50,069 --> 00:17:52,697
+And what I want to show
+is that the probability
 
-1944
-00:19:03,620 --> 00:19:14,620
-So here we go. I think my idea is this is
-looking at 3 times p3 plus p4 plus p5. So
+225
+00:17:52,822 --> 00:17:59,245
+of being greater than 3
+is less than or equal 1/3.
 
-1965
-00:19:14,620 --> 00:19:19,420
-I'm going to take 3p3
-plus 3p4 away from this.
+226
+00:17:59,370 --> 00:18:01,664
+And can you put
+together these two?
 
-1975
-00:19:22,220 --> 00:19:40,800
-So this will say p1 plus 2p2 plus 3 of
-p3. 3 plus p4 plus p5. I'm just picking out
+227
+00:18:05,626 --> 00:18:08,879
+Given this, we want
+to conclude that.
 
-1995
-00:19:40,940 --> 00:19:51,140
-three of those guys. Plus I have one more
-p4 to account for. And two more p5 gives 1.
+228
+00:18:09,005 --> 00:18:11,507
+Let me just step
+back a minute.
 
-2014
-00:19:55,880 --> 00:19:59,120
+229
+00:18:11,632 --> 00:18:13,718
+So what do
+we know here?
+
+230
+00:18:16,971 --> 00:18:18,973
+We know this,
+the first line.
+
+231
+00:18:19,098 --> 00:18:21,809
+And we want to
+prove the second.
+
+232
+00:18:21,934 --> 00:18:23,102
+We know one
+more thing.
+
+233
+00:18:25,688 --> 00:18:28,941
+All the probability-- well, we
+know the probabilities add to 1.
+
+234
+00:18:29,066 --> 00:18:31,319
+And we know they're
+all greater equal 0.
+
+235
+00:18:31,444 --> 00:18:34,822
+So let me put those
+facts in here too.
+
+236
+00:18:34,947 --> 00:18:41,954
+We know that P1 plus P2
+plus P3 plus P4 plus P5 is 1.
+
+237
+00:18:46,334 --> 00:18:47,293
+That we know.
+
+238
+00:18:47,418 --> 00:18:54,425
+And we also know that all the
+P's are greater than or equal to 0.
+
+239
+00:18:56,552 --> 00:18:57,386
+OK.
+
+240
+00:19:03,434 --> 00:19:06,062
+So here we go.
+
+241
+00:19:06,187 --> 00:19:13,194
+My idea is this is looking
+at 3 times P3 plus P4 plus P5.
+
+242
+00:19:14,362 --> 00:19:19,575
+So I'm going to take 3 P3
+plus 3 P4 away from this.
+
+243
+00:19:22,078 --> 00:19:29,085
+So this we'll say P1 plus 2
+P2 plus 3 of P3 plus P4 plus P5.
+
+244
+00:19:39,303 --> 00:19:42,306
+I'm just picking out
+three of those guys.
+
+245
+00:19:42,431 --> 00:19:49,438
+Plus I have one more P4 to
+account for and two more P5s gives 1.
+
+246
+00:19:57,613 --> 00:19:58,447
 Good?
 
-2015
-00:20:01,440 --> 00:20:05,040
-Now this is what
+247
+00:20:00,950 --> 00:20:06,997
+Now, this is what
 I'm trying to prove.
 
-2023
-00:20:07,080 --> 00:20:13,060
-So that is here. I'm trying to prove that
-this thing is, what am I trying to prove
+248
+00:20:07,123 --> 00:20:07,832
+So that is here.
 
-2041
-00:20:13,060 --> 00:20:19,160
-about that number? Sorry, I'm talking a
-lot. But now I've really come to the point.
+249
+00:20:07,957 --> 00:20:11,877
+I'm trying to prove
+that this thing is--
 
-2057
-00:20:19,740 --> 00:20:27,380
-What is Markov telling me about that
-number that is less or equal to? 1. OK. I'm
+250
+00:20:12,002 --> 00:20:14,922
+what am I trying to
+prove about that number?
 
-2074
-00:20:27,500 --> 00:20:33,730
-trying to prove that this is less or
-equal 1. That's what Markov tells me.
+251
+00:20:15,047 --> 00:20:17,174
+Sorry, I'm
+talking a lot.
 
-2089
-00:20:36,800 --> 00:20:41,940
-But suppose it was greater than 1. Do you
-see the problem? Do you see why it can't be
+252
+00:20:17,299 --> 00:20:19,468
+But now, I've really
+come to the point.
 
-2108
-00:20:41,940 --> 00:20:43,280
-greater than 1? Because why?
+253
+00:20:19,593 --> 00:20:22,263
+What is Markov telling
+me about that number?
 
-2113
-00:20:47,760 --> 00:20:55,200
-All the other terms are greater or equal
-0. Probabilities are greater or equal 0.
+254
+00:20:22,388 --> 00:20:22,763
+That's--
 
-2128
-00:20:55,260 --> 00:21:01,540
-These are all greater or equal 0. And the
-total thing adds to 1. So that this piece
+255
+00:20:22,888 --> 00:20:23,806
+AUDIENCE: Less
+than or equal to 1.
 
-2146
-00:21:01,700 --> 00:21:11,380
-has to be less or equal 1. That's it. So
-a lot of talking there. Simple idea. And
+256
+00:20:23,931 --> 00:20:25,349
+GILBERT STRANG: That
+is less than or equal to?
 
-2164
-00:21:11,380 --> 00:21:20,800
-you'll see exactly this example written
-down in the notes. OK. And then you'll see
+257
+00:20:25,474 --> 00:20:25,975
+AUDIENCE: 1.
 
-2179
-00:21:20,800 --> 00:21:24,240
-a more conventional
-proof of Markov's inequality
+258
+00:20:26,100 --> 00:20:26,934
+GILBERT
+STRANG: Thanks.
 
-2186
-00:21:27,180 --> 00:21:33,220
-and simple inequality steps. But they're
-somehow more mysterious. For me, this was
+259
+00:20:27,059 --> 00:20:31,814
+OK, I'm trying to prove that
+this is less than or equal 1.
 
-2199
-00:21:33,220 --> 00:21:42,760
-explicit. So that's Markov. Chebyshev is
-the other great Russian probabilist of the
+260
+00:20:31,939 --> 00:20:33,149
+That's what
+Markov tells me.
 
-2212
-00:21:42,760 --> 00:21:47,060
-time. And he
-gets his inequality.
+261
+00:20:36,652 --> 00:20:38,737
+But suppose it
+was greater than 1?
 
-2218
-00:21:57,620 --> 00:22:04,020
-So there are the two. There's Markov's
-inequality. Let me write it down again what
+262
+00:20:38,863 --> 00:20:40,114
+Do you see
+the problem?
 
-2233
-00:22:04,020 --> 00:22:06,660
-it was. Here was
-Markov's inequality.
+263
+00:20:40,239 --> 00:20:42,450
+Do you see why it
+can't be greater than 1?
 
-2239
-00:22:10,000 --> 00:22:19,380
-And Markov's assumption. Chebyshev doesn't
-make that assumption. So now no assumption
+264
+00:20:42,575 --> 00:20:43,617
+Because why?
 
-2251
-00:22:19,420 --> 00:22:31,560
-that the outputs are greater or equal 0. It
-doesn't come in. OK. Now what is Chebyshev
+265
+00:20:48,456 --> 00:20:50,291
+AUDIENCE: All are
+the other terms--
 
-2268
-00:22:32,900 --> 00:22:38,240
-trying to estimate? OK. Let's move
-to Chebyshev. And that's the last guy.
+266
+00:20:50,416 --> 00:20:53,169
+GILBERT STRANG: All the
+other terms are greater equal 0.
 
-2281
-00:22:45,420 --> 00:22:49,740
-So Chebyshev is
-interested in the probability
+267
+00:20:53,294 --> 00:20:55,087
+Probabilities or
+greater equal 0.
 
-2288
-00:22:53,250 --> 00:23:00,040
-that x minus the mean,
-m, can I use that for mean,
+268
+00:20:55,212 --> 00:20:57,548
+These are all
+greater equal 0.
 
-2300
-00:23:03,300 --> 00:23:06,200
-is probably greater or equal
+269
+00:20:57,673 --> 00:21:00,134
+And the total
+things adds to 1.
 
-2305
-00:23:09,320 --> 00:23:19,940
-to a, the probability of being sort of a
-distance a away from the mean. So again, as
+270
+00:21:00,259 --> 00:21:04,054
+So that this piece has
+to be less or equal to 1.
 
-2323
-00:23:19,940 --> 00:23:26,360
-a increases, I'm asking more. I'm asking it
-to be further away from the mean. And the
+271
+00:21:04,180 --> 00:21:04,722
+That's right.
 
-2340
-00:23:26,440 --> 00:23:32,960
-probability will drop. And then the
-question is, can we estimate this? So this
+272
+00:21:04,847 --> 00:21:06,474
+That's it.
 
-2354
-00:23:32,960 --> 00:23:40,700
-is a different estimate, but it's a similar
-question. And what's Chebyshev's answer
+273
+00:21:06,599 --> 00:21:08,976
+So a lot of
+talking there.
 
-2367
-00:23:40,700 --> 00:23:49,120
-for this? So this is the probability of
-this. I have to put a big. That's all one
+274
+00:21:09,101 --> 00:21:10,686
+Simple idea.
 
-2385
-00:23:49,120 --> 00:23:51,520
-mouthful. The
-probability of being.
+275
+00:21:10,811 --> 00:21:17,818
+And you'll see exactly this
+example written down in the notes.
 
-2390
-00:23:53,940 --> 00:24:02,640
-That this x minus m is greater or equal to
-a. And again, we're going to have is less
+276
+00:21:19,653 --> 00:21:22,448
+And then you'll see a
+more conventional proof
 
-2409
-00:24:02,640 --> 00:24:04,170
-or equal to
+277
+00:21:22,573 --> 00:21:29,872
+of Markov's inequality by
+taking simple inequality steps.
 
-2412
-00:24:06,280 --> 00:24:09,380
-sigma squared now
-comes in over a squared.
+278
+00:21:29,997 --> 00:21:31,832
+But they're somehow
+more mysterious.
 
-2420
-00:24:11,920 --> 00:24:25,880
-So that's Chebyshev. And I just take time
-today to do these two, because they involve
+279
+00:21:31,957 --> 00:21:34,418
+For me, this
+was explicit.
 
-2436
-00:24:25,880 --> 00:24:33,360
-analysis. They're basic tools. It's sort
-of the first thing you think of if you're
+280
+00:21:34,543 --> 00:21:37,630
+OK, so that's
+Markov.
 
-2451
-00:24:33,400 --> 00:24:41,400
-trying to estimate a probability. Does it
-fit Markov? And Markov only applies. So
+281
+00:21:37,755 --> 00:21:43,010
+Chebyshev is the other great
+Russian probabilist of the time.
 
-2465
-00:24:41,400 --> 00:24:49,300
-I'll put only applies when the x's are all
-greater or equal to 0. Here, does it fit
+282
+00:21:43,135 --> 00:21:48,641
+And he gets
+his inequality.
 
-2483
-00:24:49,300 --> 00:24:55,020
-Chebyshev? And now we're taking absolute
-values. So we're not concerned about the
+283
+00:21:57,441 --> 00:21:58,901
+So there
+are the two.
 
-2496
-00:24:55,020 --> 00:25:01,500
-size of x. And we're taking the distance
-from m. So we're obviously in the world of
+284
+00:21:59,026 --> 00:22:01,195
+There's Markov's
+equality.
 
-2513
-00:25:01,500 --> 00:25:09,860
-variances. We're distances from m. OK. And
-the proof of Chebyshev comes directly from
+285
+00:22:01,320 --> 00:22:04,823
+Let me write it down
+again what it was.
 
-2527
-00:25:09,860 --> 00:25:18,600
-Markov. So I'm going to apply Markov.
-So good thing that Markov came first.
+286
+00:22:04,949 --> 00:22:12,540
+Here was Markov's inequality
+and Markov's assumption.
 
-2541
-00:25:22,880 --> 00:25:27,360
-To, now let me
-just say this right,
+287
+00:22:12,665 --> 00:22:14,750
+Chebyshev doesn't
+make that assumption.
 
-2549
-00:25:31,500 --> 00:25:42,530
-to a new, let me call it y.
-This will be a new output.
+288
+00:22:14,875 --> 00:22:21,882
+So now, no assumption of that
+the outputs are greater equal 0.
 
-2563
-00:25:45,400 --> 00:25:46,020
-And it will
+289
+00:22:28,055 --> 00:22:30,182
+Doesn't come in.
 
-2566
-00:25:49,620 --> 00:25:52,190
-be x minus m squared.
+290
+00:22:30,307 --> 00:22:34,061
+Now what is Chebyshev
+trying to estimate?
 
-2571
-00:25:55,290 --> 00:26:05,800
-So that's, of course, with the same
-probability. So yi is xi minus m, the mean,
+291
+00:22:34,186 --> 00:22:36,313
+OK, let's move
+to Chebyshev.
 
-2587
-00:26:05,940 --> 00:26:14,060
-squared. And the same
-probability, same probabilities, pi.
+292
+00:22:36,438 --> 00:22:37,731
+And that's
+the last guy.
 
-2595
-00:26:18,840 --> 00:26:26,380
-So I guess if I'm going to apply, I'm
-just going to take that, take the y's here
+293
+00:22:45,281 --> 00:22:52,288
+So Chebyshev was interested
+in the probability that x minus
 
-2613
-00:26:26,380 --> 00:26:28,380
-instead of the x's here.
+294
+00:22:56,208 --> 00:22:59,920
+the mean, m-- can I
+use that for mean--
 
-2618
-00:26:30,960 --> 00:26:38,360
-And then apply Markov. So what is x bar?
-So if I want to apply Markov, I have to
+295
+00:23:03,173 --> 00:23:10,723
+is probably
+greater equal to a--
 
-2637
-00:26:38,500 --> 00:26:45,280
-figure out the mean of x. Over here, I
-have to figure out the mean of y. What is
+296
+00:23:10,848 --> 00:23:18,522
+the probability of being sort
+of a distance a away from mean.
 
-2656
-00:26:47,580 --> 00:26:57,270
-the mean of y? The mean value,
-the sum of probabilities times y's.
+297
+00:23:18,647 --> 00:23:22,735
+So again, as a increases,
+I'm asking more,
 
-2669
-00:27:02,200 --> 00:27:08,020
-You're supposed to recognize
-it. This is the sum of probabilities.
+298
+00:23:22,860 --> 00:23:28,365
+I'm asking it to be further away from
+the mean, and the probability will drop.
 
-2680
-00:27:10,330 --> 00:27:16,920
+299
+00:23:28,490 --> 00:23:31,910
+And then the question
+is can we estimate this?
+
+300
+00:23:32,036 --> 00:23:34,455
+So this is a
+different estimate.
+
+301
+00:23:34,580 --> 00:23:38,167
+But it's similar
+question.
+
+302
+00:23:38,292 --> 00:23:41,545
+And what Chebyshev's
+answer for this?
+
+303
+00:23:41,670 --> 00:23:44,131
+So this is the
+probability of this.
+
+304
+00:23:44,256 --> 00:23:47,426
+I have to
+put off big--
+
+305
+00:23:47,551 --> 00:23:50,095
+that's all one
+mouthful--
+
+306
+00:23:50,220 --> 00:23:57,227
+the probability that this x
+minus m is greater equal to a.
+
+307
+00:24:00,189 --> 00:24:02,524
+And again, we're going
+to have is less than
+
+308
+00:24:02,650 --> 00:24:09,281
+or equal to sigma squared
+now comes in over a squared.
+
+309
+00:24:14,578 --> 00:24:16,246
+So that's
+Chebyshev.
+
+310
+00:24:16,372 --> 00:24:23,379
+And I just take time today to do
+these two because they involve analysis.
+
+311
+00:24:27,716 --> 00:24:30,761
+They're
+basic tools.
+
+312
+00:24:30,886 --> 00:24:32,262
+They're sort of
+the first thing you
+
+313
+00:24:32,388 --> 00:24:35,432
+think of if you're trying
+to estimate a probability.
+
+314
+00:24:35,557 --> 00:24:38,686
+Does it fit Markov?
+
+315
+00:24:38,811 --> 00:24:40,938
+And Markov
+only applies--
+
+316
+00:24:41,063 --> 00:24:42,481
+so I'll put
+only applies--
+
+317
+00:24:45,150 --> 00:24:47,611
+when the x's are all
+greater or equal 0.
+
+318
+00:24:47,736 --> 00:24:50,364
+Here, does it
+fit Chebyshev?
+
+319
+00:24:50,489 --> 00:24:52,658
+And now we're
+taking absolute values.
+
+320
+00:24:52,783 --> 00:24:56,120
+So we're not concerned
+about the size of x.
+
+321
+00:24:56,245 --> 00:24:58,122
+And we're taking
+a distance from m.
+
+322
+00:24:58,247 --> 00:25:02,084
+So we're obviously in
+the world of variances.
+
+323
+00:25:02,209 --> 00:25:05,087
+We're distances
+from m.
+
+324
+00:25:05,212 --> 00:25:10,759
+And the proof of Chebyshev
+comes directly from Markov.
+
+325
+00:25:10,884 --> 00:25:16,390
+So I'm going to
+apply Markov--
+
+326
+00:25:16,515 --> 00:25:18,434
+so good thing that
+Markov came first--
+
+327
+00:25:22,688 --> 00:25:27,276
+to-- now let me
+just say this right--
+
+328
+00:25:31,280 --> 00:25:38,954
+to a new, let
+me call it, y--
+
+329
+00:25:39,079 --> 00:25:45,169
+this will be a
+new output.
+
+330
+00:25:45,294 --> 00:25:52,301
+And it will be x
+minus m squared.
+
+331
+00:25:58,182 --> 00:25:59,933
+Of course, with the
+same probability.
+
+332
+00:26:00,058 --> 00:26:06,899
+So yi is xi minus m,
+the mean, squared.
+
+333
+00:26:07,024 --> 00:26:13,989
+And the same probability,
+same probabilities Pi.
+
+334
+00:26:18,702 --> 00:26:22,080
+So I guess if I'm
+going to apply--
+
+335
+00:26:22,206 --> 00:26:28,378
+I'm just going to take
+the y's here instead
+
+336
+00:26:28,504 --> 00:26:33,842
+of the x's here and
+then apply Markov.
+
+337
+00:26:33,967 --> 00:26:36,011
+So what is x bar?
+
+338
+00:26:36,136 --> 00:26:40,516
+So if I want to apply Markov, I
+have to figure out the mean of x.
+
+339
+00:26:40,641 --> 00:26:43,018
+Over here, I have to
+figure out the mean of y.
+
+340
+00:26:43,143 --> 00:26:49,900
+What is the
+mean of y?
+
+341
+00:26:50,025 --> 00:26:55,447
+The mean value, the sum
+of probabilities times y's.
+
+342
+00:27:03,038 --> 00:27:06,124
+You're supposed
+to recognize it.
+
+343
+00:27:06,250 --> 00:27:08,377
+This is the sum
+of probabilities.
+
+344
+00:27:11,588 --> 00:27:16,802
 And my y's are the xi
 minus the mean squared.
 
-2690
-00:27:20,380 --> 00:27:29,120
-So this is the mean for this y thing that
-I've brought in. Has that formula. And we
+345
+00:27:20,222 --> 00:27:27,229
+So this is the mean for this y thing
+that I've brought in has that formula.
 
-2708
-00:27:29,120 --> 00:27:36,000
-recognize what that quantity is. That is,
-that's sigma squared. Sigma squared for the
+346
+00:27:28,605 --> 00:27:31,316
+And we recognize
+what that quantity is.
 
-2722
-00:27:36,000 --> 00:27:44,240
-original x's. So that's just, that's great.
-So the mean is sigma, is the old sigma
+347
+00:27:31,441 --> 00:27:33,277
+That is?
 
-2738
-00:27:44,240 --> 00:27:52,900
-squared. Those are exclamation marks. OK,
-so then I, do you see that now Markov is
+348
+00:27:33,402 --> 00:27:37,364
+That's sigma squared, sigma
+squared for the original x's.
 
-2754
-00:27:52,960 --> 00:28:00,740
-looking like, or Chebyshev is looking like
-Markov? Because here, over here will be
+349
+00:27:37,489 --> 00:27:39,616
+So that's great.
 
-2768
-00:28:00,740 --> 00:28:13,240
-the, now I want the expected value of y
-over the, let's see. Yeah. So the expected
+350
+00:27:39,741 --> 00:27:45,873
+So the mean is sigma--
+is the old sigma squared.
 
-2785
-00:28:13,240 --> 00:28:19,420
-y is going to be that. And now what
-do I have to divide by? I want to know
+351
+00:27:45,998 --> 00:27:47,457
+Those are
+exclamation marks.
 
-2804
-00:28:19,440 --> 00:28:26,260
-probabilities of something being bigger,
-of this thing being bigger than a. But now
+352
+00:27:50,586 --> 00:27:56,133
+Do see that now Chebyshev
+is looking like Markov?
 
-2818
-00:28:26,260 --> 00:28:34,560
-I'm looking at the y's. So the probability
-of, if x minus m is greater than or equal
+353
+00:27:59,595 --> 00:28:02,264
+Over here
+will be the x--
 
-2836
-00:28:34,640 --> 00:28:47,100
-to a, then x minus xi minus m squared is
-greater or equal a squared. So my a over
+354
+00:28:02,389 --> 00:28:09,062
+now I want the expected
+value of y over the--
 
-2855
-00:28:47,100 --> 00:28:55,100
-here for x is now turning in this problem,
-where I'm looking at probability greater or
+355
+00:28:09,187 --> 00:28:15,944
+let's see, yeah, so the
+expected y is going to be that.
 
-2871
-00:28:55,100 --> 00:28:57,900
-equal a, but squaring it, this
+356
+00:28:16,069 --> 00:28:18,322
+And now what do
+I have to divide by?
 
-2877
-00:28:59,980 --> 00:29:00,800
-is the a squared.
+357
+00:28:18,447 --> 00:28:25,454
+I want to know probability of
+this thing being bigger than a.
 
-2881
-00:29:02,940 --> 00:29:10,620
-So that's Markov applied to y. Here is
-Markov applied to x. And x had to be
+358
+00:28:25,579 --> 00:28:28,624
+But now I'm
+looking at the y's.
 
-2898
-00:29:10,620 --> 00:29:16,220
-greater or equal 0. So over here, Chebyshev
-took a y, which was greater or equal 0,
+359
+00:28:28,749 --> 00:28:33,378
+So the probability
+of if x minus m
 
-2915
-00:29:16,980 --> 00:29:24,560
-then just applied Markov, and recognized
-that what, that the mean was of his
+360
+00:28:33,503 --> 00:28:39,551
+is greater than or equal to a,
+then x minus xi minus m squared
 
-2929
-00:29:24,560 --> 00:29:34,860
-variable, x minus m squared, was exactly
-sigma squared. And it fell out. So again,
+361
+00:28:39,676 --> 00:28:42,930
+is greater
+equal a squared.
 
-2944
-00:29:36,970 --> 00:29:47,020
-here is a very simple proof for Markov.
-And then everybody agrees that Chebyshev
+362
+00:28:43,055 --> 00:28:50,062
+So my a over here for x is now
+turning, in this problem where I'm looking
 
-2958
-00:29:47,020 --> 00:29:54,740
-follows right away from Markov. OK, so
-those are two basic inequalities. Now, the
+363
+00:28:53,190 --> 00:29:00,155
+at probability greater equal a
+but squaring it, this is the a squared.
 
-2972
-00:29:54,740 --> 00:30:02,900
-other topic that I wanted to deal with was
-covariance, covariance matrix. You have to
+364
+00:29:02,783 --> 00:29:07,037
+So that's Markov
+applied to y.
 
-2987
-00:30:02,940 --> 00:30:07,180
-get comfortable. What is
-that? What's the covariance?
+365
+00:29:07,162 --> 00:29:09,081
+Here is Markov
+applied to x.
 
-2995
-00:30:10,020 --> 00:30:17,560
-OK. So covariance.
+366
+00:29:09,206 --> 00:29:11,667
+And x had to be
+greater equal 0.
 
-2998
-00:30:21,540 --> 00:30:22,340
-Covariance matrix.
+367
+00:29:11,792 --> 00:29:16,672
+So over here, Chebyshev took
+a y, which was greater equal to 0
 
-3000
-00:30:25,580 --> 00:30:34,820
-And it will be m by m when I
-have m, m, sorry, experiments, m
+368
+00:29:16,797 --> 00:29:22,260
+than just applied
+Markov and recognize
 
-3015
-00:30:37,320 --> 00:30:48,880
-at once. Now, let me take m equal to 2.
-You'll see everything for m equal to 2. So
+369
+00:29:22,386 --> 00:29:29,393
+that mean of his variable, x minus
+m squared was exactly sigma squared.
 
-3034
-00:30:48,880 --> 00:30:51,880
-it's a, we're expecting
+370
+00:29:30,560 --> 00:29:33,689
+And it fell out.
+
+371
+00:29:33,814 --> 00:29:40,821
+So again, here is a very
+simple proof for Markov.
+
+372
+00:29:43,907 --> 00:29:49,538
+And then everybody agrees that
+Chebyshev follows right away from Markov.
+
+373
+00:29:49,663 --> 00:29:53,959
+So those are two
+basic inequalities.
+
+374
+00:29:54,084 --> 00:30:01,091
+Now, the other topic that I wanted to deal
+with was covariance, covariance matrix.
+
+375
+00:30:02,467 --> 00:30:07,639
+You have to get comfortable
+with what's the covariance.
+
+376
+00:30:16,565 --> 00:30:23,530
+So covariance,
+covariance matrix,
+
+377
+00:30:25,449 --> 00:30:32,456
+and it will be m by m when I
+have m experiments at once.
+
+378
+00:30:40,630 --> 00:30:44,384
+And let me take
+m equal to 2.
+
+379
+00:30:44,509 --> 00:30:48,472
+You'll see everything
+for m equal to 2.
+
+380
+00:30:48,597 --> 00:30:53,477
+So we're expecting
 to get a 2 by 2 matrix.
 
-3045
-00:30:54,080 --> 00:30:59,900
-What are we starting with? We're doing
-two experiments at once. So we have two
+381
+00:30:53,602 --> 00:30:55,854
+And what are
+we starting with?
 
-3060
-00:30:59,900 --> 00:31:02,080
-outputs, two outputs,
+382
+00:30:55,979 --> 00:30:59,066
+We start we're doing
+two experiments at once.
 
-3063
-00:31:05,300 --> 00:31:07,580
-an x and a y.
+383
+00:30:59,191 --> 00:31:06,198
+So we have two
+outputs, an x and a y.
 
-3068
-00:31:10,380 --> 00:31:17,220
-So the x's are the outputs from the x
-experiment. The y's are the output from a
+384
+00:31:10,243 --> 00:31:13,246
+So the x's are the outputs
+from the x experiment.
 
-3085
-00:31:17,300 --> 00:31:23,920
-second experiment. We're flipping
-two coins. So let's take that example, two
+385
+00:31:13,371 --> 00:31:18,794
+The y's are the output
+from a second experiment.
 
-3097
-00:31:23,920 --> 00:31:24,570
-coins.
+386
+00:31:18,919 --> 00:31:21,129
+We're flipping
+two coins.
 
-3098
-00:31:26,600 --> 00:31:27,120
-Coin 1
+387
+00:31:21,254 --> 00:31:26,051
+So let's take that
+example, two coins.
 
-3100
-00:31:29,500 --> 00:31:37,980
-gets 0 or 1 with p equal
-to probability 1 half. Coin 2,
+388
+00:31:26,176 --> 00:31:33,183
+Coin 1 gets 0 or 1 with P
+equal to the probability 1/2.
 
-3113
-00:31:41,300 --> 00:31:47,820
-0 or 1 with probability 1
-half. So they're fair coins.
+389
+00:31:37,062 --> 00:31:44,069
+Coin 2, 0 or 1 with
+probability 1/2.
 
-3124
-00:31:50,740 --> 00:31:52,660
-But what I haven't said is,
+390
+00:31:46,780 --> 00:31:47,739
+So they're
+fair coins.
 
-3130
-00:31:54,700 --> 00:32:04,620
-is there a connection between the output?
-This is the x. This is the y. If I glue the
+391
+00:31:50,617 --> 00:31:58,208
+But what I haven't said is, is there
+a connection between the output--
 
-3149
-00:32:04,620 --> 00:32:11,080
-coins together, then the two outputs are
-the same. I think for me, this is a model
+392
+00:31:58,333 --> 00:32:00,460
+this is the x.
 
-3166
-00:32:12,200 --> 00:32:14,900
+393
+00:32:00,585 --> 00:32:03,630
+This is the y--
+
+394
+00:32:03,755 --> 00:32:07,134
+if I glue the coins together,
+then the two outputs are the same.
+
+395
+00:32:07,259 --> 00:32:13,265
+I think for me this is a model
 question that brings out
-the main point of covariance.
 
-3175
-00:32:18,060 --> 00:32:18,420
-Separately,
+396
+00:32:13,390 --> 00:32:16,017
+the main point
+of covariance.
 
-3176
-00:32:20,440 --> 00:32:29,900
-quite independently, then there is no,
-I can't, I don't know more about y from
+397
+00:32:16,143 --> 00:32:20,147
+If I flipped two
+coins separately,
 
-3191
-00:32:29,900 --> 00:32:34,760
-knowing x. If I know the answer to one
-flip, it doesn't tell me anything about the
+398
+00:32:20,272 --> 00:32:27,279
+quite independently, then I don't
+know more about y from knowing x.
 
-3208
-00:32:35,020 --> 00:32:35,740
-second if they're independent.
+399
+00:32:31,074 --> 00:32:35,787
+If I know the answer to one
+flip, it doesn't tell me anything
 
-3212
-00:32:38,640 --> 00:32:47,040
-Uncorrelated. But if the two coins are
-glued together, then heads will come up for
+400
+00:32:35,912 --> 00:32:39,958
+about the second if they're
+independent, uncorrelated.
 
-3227
-00:32:47,040 --> 00:32:52,240
-both coins. It'll be, I'll only have two
-possibilities. That'll be heads, heads or
+401
+00:32:40,083 --> 00:32:47,090
+But if the two coins are glued together,
+then heads will come up for both coins.
 
-3241
-00:32:52,240 --> 00:32:59,860
-tails, tails. Let me write down those
-two different scenarios. So unglued,
+402
+00:32:48,508 --> 00:32:50,302
+I'll only have
+two possibilities.
 
-3253
-00:33:03,160 --> 00:33:07,860
-I never expected to write that
-word in the math class. Unglued.
+403
+00:32:50,427 --> 00:32:52,971
+It'll be heads
+heads or tails tails.
 
-3265
-00:33:10,380 --> 00:33:14,500
-And what am I going to write
-down? I'm going to write down
+404
+00:32:53,096 --> 00:32:58,435
+Let me let me write down
+those two different scenarios.
 
-3278
-00:33:17,060 --> 00:33:28,780
-a matrix. With heads, tails for coin 1.
-And heads and tails for coin 2. So the
+405
+00:32:58,560 --> 00:33:05,567
+So unglued-- I never expected
+to write that word in a math class--
 
-3295
-00:33:28,800 --> 00:33:34,280
-possibilities are coin 1 gets heads and
-coin 2 gets heads. What's the probability
-
-3309
-00:33:34,280 --> 00:33:41,020
-of that? This is the unglued case. So I'm
-going to create a little probability matrix
-
-3325
-00:33:41,020 --> 00:33:50,140
-of joint probabilities. That's really the
-key word that I'm discussing here. Joint
-
-3338
-00:33:50,140 --> 00:33:50,480
-probabilities.
-
-3339
-00:33:54,280 --> 00:33:55,500
-So let's complete that matrix.
-
-3344
-00:33:57,700 --> 00:34:03,480
-So I have unglued coins, independent coins.
-I flip them both. What are the chances of
-
-3360
-00:34:03,500 --> 00:34:06,580
-getting heads on both? 1 fourth.
-
-3366
-00:34:08,699 --> 00:34:14,620
-What are the chances of, what do I put
-in here? This means heads on the first coin
-
-3384
-00:34:14,620 --> 00:34:21,960
-and tails on the second coin. And the
-probability of that is? 1 fourth. And 1
-
-3400
-00:34:22,000 --> 00:34:28,980
-fourth here and 1 fourth here. So I have
-the four possibilities, which I put into a
-
-3417
-00:34:28,980 --> 00:34:35,380
-2 by 2 matrix instead of a long vector. My
-four possibilities are heads, heads, heads,
-
-3433
-00:34:35,400 --> 00:34:41,159
-tails, tails, heads, and tails, tails. And
-they have equal probability 1 fourth. But
-
-3447
-00:34:41,159 --> 00:34:43,020
-now if they're glued,
-
-3451
-00:34:45,900 --> 00:34:53,860
-heads and tails on the first coin, heads
-and tails on the second, on the first coin,
-
-3468
-00:34:54,580 --> 00:35:02,320
-heads and tails on the second coin. OK. Now
-what do I put in there? So the two coins
-
-3487
-00:35:02,320 --> 00:35:05,920
-are glued together. What is the
-chance that they both come up heads?
-
-3500
-00:35:10,240 --> 00:35:16,660
-1 half. Right. 1 half. Because if one comes
-up heads, the other one is glued to it. It
-
-3519
-00:35:16,800 --> 00:35:23,460
-will also. What's the probability of heads,
-tails? Heads on one, tails on the other
-
-3534
-00:35:23,460 --> 00:35:31,160
-is, of course, 0. Thanks. And here, 0.
-And here, 1 half. So what I've created are
-
-3551
-00:35:31,160 --> 00:35:42,400
-those two different setups, two different
-scenarios of unglued and glued. And in this
-
-3565
-00:35:42,400 --> 00:35:51,280
-one, we have, but each experimental setup
-has its matrix of joint probabilities.
-
-3578
-00:35:53,260 --> 00:35:59,460
-That's the thing, that there are four
-numbers here, four numbers. We have all
-
-3592
-00:35:59,460 --> 00:36:08,760
-possibilities. We have any possible x
-and, at the same time, any possible y. So
-
-3607
-00:36:08,760 --> 00:36:15,410
-suppose we were running
-three experiments, and we had,
-
-3616
-00:36:18,520 --> 00:36:27,180
-well, so what would be the situation if I
-was running three experiments with three
-
-3631
-00:36:27,180 --> 00:36:35,040
-independent fair coins? So I'd be in this
-unglued picture, but I would have three
-
-3646
-00:36:36,420 --> 00:36:44,900
-different experiments that I'm running.
-Then what would I be looking at then? Just
-
-3660
-00:36:45,540 --> 00:36:56,060
-the whole idea is to see what is this joint
-probability. So suppose I have three coins
-
-3677
-00:36:56,060 --> 00:36:56,960
+406
+00:33:06,818 --> 00:33:07,652
 unglued.
 
-3678
-00:37:01,280 --> 00:37:07,720
-Then I want to know the probability of
-getting heads on the first, heads on the
+407
+00:33:10,322 --> 00:33:13,033
+And what am I
+going to write down?
 
-3694
-00:37:07,720 --> 00:37:12,300
-second, heads on the third will
-be what? Just give me that number.
+408
+00:33:13,158 --> 00:33:20,165
+I'm going to write down a
+matrix with heads, tails for coin 1,
 
-3707
-00:37:14,540 --> 00:37:19,760
-Probability that all three of them
-independently come up heads? 1 eighth. OK.
+409
+00:33:24,836 --> 00:33:28,256
+and heads and
+tails for coin 2.
 
-3720
-00:37:20,700 --> 00:37:30,640
-But now my question is, so what do I
-have? Then I have probability of heads, say
+410
+00:33:28,381 --> 00:33:33,094
+So the possibilities are coin one
+get heads and coin 2 gets heads.
 
-3737
-00:37:30,640 --> 00:37:38,620
-tails, heads, heads. I've got three indices
-here, eventually down to probability of
+411
+00:33:33,220 --> 00:33:35,305
+What's the
+probability of that?
 
-3750
-00:37:38,620 --> 00:37:43,440
-tails, tails, tails. Everybody sees that
-the numbers are going to be 1 eighth.
+412
+00:33:35,430 --> 00:33:37,766
+This is the
+unglued case.
 
-3764
-00:37:45,540 --> 00:37:47,200
-So where do those fit in?
+413
+00:33:37,891 --> 00:33:43,647
+So I'm going to create a little
+probability matrix of joint probabilities.
 
-3770
-00:37:49,960 --> 00:37:57,140
-They don't fit in a matrix, because I've
-got three indices here. So I guess what
+414
+00:33:43,772 --> 00:33:49,444
+That's really the key word
+that I'm discussing here--
 
-3786
-00:37:57,140 --> 00:38:03,140
-we're seeing, I sort of realized today,
-we're seeing for the first time a tensor. A
+415
+00:33:49,569 --> 00:33:50,946
+joint probability.
 
-3802
-00:38:03,180 --> 00:38:07,230
-tensor is a three
--way structure,
+416
+00:33:54,241 --> 00:33:57,452
+So let's complete
+that matrix.
 
-3808
-00:38:10,100 --> 00:38:13,570
-three -way matrix, you
-could say. So we have,
+417
+00:33:57,577 --> 00:34:00,789
+So I have unglued
+coins, independent coins.
 
-3817
-00:38:15,760 --> 00:38:25,960
-I guess I think of this instead of a square
-like that, an ordinary matrix. I have to
+418
+00:34:00,914 --> 00:34:02,040
+I flip them both.
 
-3835
-00:38:25,960 --> 00:38:36,720
-think of a cube, right? I have a cube with
-two rows, two columns, and two whatevers.
+419
+00:34:02,165 --> 00:34:06,044
+What is the chances of
+getting heads on both?
 
-3852
-00:38:39,980 --> 00:38:55,400
-Layers, somebody might say layers for that.
-Do you see that the matrix has become a
+420
+00:34:06,169 --> 00:34:07,963
+1/4.
 
-3868
-00:38:55,500 --> 00:39:04,720
-three -way thing, a tensor? And the entries
-in that tensor, so it's 2 by 2 by 2.
+421
+00:34:08,088 --> 00:34:11,841
+What are the chances
+of-- what do I put in here?
 
-3886
-00:39:06,960 --> 00:39:12,480
-Instead of m by n for a matrix, I have to
-give you the number of rows, the number of
+422
+00:34:11,967 --> 00:34:16,096
+This means heads on the first
+coin and tails on this second coin.
 
-3906
-00:39:12,480 --> 00:39:19,890
-columns, and the number of layers going
-into the board. So rows going one way,
+423
+00:34:16,221 --> 00:34:18,556
+And the probability
+of that is?
 
-3921
-00:39:20,560 --> 00:39:27,840
-columns, rows, and then layers are going
-in deep. So it will have eight entries.
+424
+00:34:18,682 --> 00:34:20,558
+1/4.
 
-3936
-00:39:29,960 --> 00:39:43,500
-And of course, in this simple case,
-each will be 1 8 in that unglued, totally
+425
+00:34:20,684 --> 00:34:24,980
+And 1/4 here
+and 1/4 here.
 
-3952
-00:39:43,500 --> 00:39:51,420
-independent way. But then you can imagine
-some dependence. So what would happen if I
+426
+00:34:25,105 --> 00:34:28,733
+So I've got four possibilities,
+which I put into a 2
 
-3967
-00:39:51,420 --> 00:39:53,500
-glued coins 1 and 3?
+427
+00:34:28,858 --> 00:34:31,945
+by 2 matrix, instead
+of a long vector.
 
-3972
-00:39:56,960 --> 00:40:03,590
-I would still have a tensor, still have a 2
-by 2 by 2 tensor of all the possibilities.
+428
+00:34:32,070 --> 00:34:38,243
+My four possibilities are heads heads,
+heads tails, tails heads, and tails tails.
 
-3991
-00:40:05,220 --> 00:40:10,860
-Now, but some of those are going to have
-probability 0, the joint probability. If
+429
+00:34:38,368 --> 00:34:39,786
+And they have
+equal probability--
 
-4006
-00:40:10,860 --> 00:40:18,880
-I've glued coin 1 to coin 3, then the
-probability of jointly seeing heads on 1,
+430
+00:34:39,911 --> 00:34:40,787
+1/4.
 
-4022
-00:40:19,600 --> 00:40:28,440
-whatever on 2, tails on 3 will be 0, right?
-Because that can't happen if I've glued
+431
+00:34:40,912 --> 00:34:47,919
+But now, if they're glued,
+heads and tails on the first coin,
 
-4039
-00:40:28,580 --> 00:40:31,560
-coins 1 and 3. So I'll
-have eight entries in here.
+432
+00:34:54,426 --> 00:35:01,224
+heads and tails on the second
+coin, now what do I put in there?
 
-4050
-00:40:35,380 --> 00:40:36,160
-The unglued case.
+433
+00:35:01,349 --> 00:35:03,226
+So the two coins
+are glued together.
 
-4053
-00:40:39,380 --> 00:40:42,680
+434
+00:35:03,351 --> 00:35:05,895
+What is the chance that
+they both come up heads?
+
+435
+00:35:10,150 --> 00:35:12,235
+1/2.
+
+436
+00:35:12,360 --> 00:35:16,364
+Because if one comes up
+heads, the other one is glued to it.
+
+437
+00:35:16,489 --> 00:35:18,033
+It will also.
+
+438
+00:35:18,158 --> 00:35:22,620
+What's the probability of
+heads tails, heads on one, tails
+
+439
+00:35:22,746 --> 00:35:24,247
+on the other,
+is of course?
+
+440
+00:35:24,372 --> 00:35:24,873
+AUDIENCE: Zero.
+
+441
+00:35:24,998 --> 00:35:26,374
+GILBERT STRANG:
+Zero, thanks.
+
+442
+00:35:26,499 --> 00:35:27,834
+And here, zero.
+
+443
+00:35:27,959 --> 00:35:29,753
+And here, 1/2.
+
+444
+00:35:29,878 --> 00:35:36,760
+So what I've created
+are those two setups,
+
+445
+00:35:36,885 --> 00:35:40,597
+two different scenarios
+of unglued and glued.
+
+446
+00:35:43,350 --> 00:35:50,357
+But each experimental setup
+has its matrix of joint probabilities.
+
+447
+00:35:53,610 --> 00:35:58,281
+That's the thing that there are
+four numbers here, four numbers.
+
+448
+00:35:58,406 --> 00:36:01,117
+We have all
+possibilities.
+
+449
+00:36:01,242 --> 00:36:08,291
+We have any possible x and
+at the same time any possible y.
+
+450
+00:36:08,416 --> 00:36:12,629
+So suppose we were
+running three experiments.
+
+451
+00:36:19,010 --> 00:36:22,722
+So what would be the what
+would be the situation if I
+
+452
+00:36:22,847 --> 00:36:30,397
+was running three experiments
+with three independent, fair coins.
+
+453
+00:36:30,522 --> 00:36:33,066
+I'd be in this
+unglued picture.
+
+454
+00:36:33,191 --> 00:36:39,030
+But I would have three different
+experiments that I'm running.
+
+455
+00:36:39,155 --> 00:36:44,411
+Then what would I
+be looking at then?
+
+456
+00:36:44,536 --> 00:36:51,459
+Just the whole idea is to see
+what is this like joint probability.
+
+457
+00:36:51,584 --> 00:36:56,589
+So suppose I have
+three coins unglued.
+
+458
+00:37:01,177 --> 00:37:06,099
+Then I want to know like the
+probability of getting heads
+
+459
+00:37:06,224 --> 00:37:09,519
+on the first, heads on the
+second, heads on the third.
+
+460
+00:37:09,644 --> 00:37:10,395
+Will be what?
+
+461
+00:37:10,520 --> 00:37:13,314
+Just give me
+that number.
+
+462
+00:37:13,440 --> 00:37:17,777
+What will be the probability that all
+three of them independently come up heads?
+
+463
+00:37:17,902 --> 00:37:18,361
+AUDIENCE: 1/8.
+
+464
+00:37:18,486 --> 00:37:20,405
+GILBERT
+STRANG: 1/8, OK.
+
+465
+00:37:20,530 --> 00:37:23,366
+But now my
+question is--
+
+466
+00:37:23,491 --> 00:37:27,162
+so what do I have?
+
+467
+00:37:27,287 --> 00:37:33,418
+Then I have probability of
+heads, of, say, tails heads heads.
+
+468
+00:37:33,543 --> 00:37:36,337
+I've got three indices
+here and eventually
+
+469
+00:37:36,463 --> 00:37:39,632
+down the probability
+of tails tails tails.
+
+470
+00:37:39,757 --> 00:37:43,386
+Everybody sees that the
+numbers are going to be 1/8.
+
+471
+00:37:43,511 --> 00:37:47,140
+But where do
+those fit in?
+
+472
+00:37:49,893 --> 00:37:56,316
+They don't fit in a matrix,
+because I've got 3 indices here.
+
+473
+00:37:56,441 --> 00:37:59,569
+So I guess what we're
+seeing, I sort of realized today,
+
+474
+00:37:59,694 --> 00:38:02,447
+we're seeing for the
+first time a tensor.
+
+475
+00:38:02,572 --> 00:38:09,579
+A tensor is a three-way structure,
+three-way matrix you could say.
+
+476
+00:38:12,832 --> 00:38:19,839
+So I guess I think of this
+instead of a square like that,
+
+477
+00:38:23,760 --> 00:38:27,972
+an ordinary matrix, I have
+to think of a cube, right?
+
+478
+00:38:28,097 --> 00:38:35,104
+I have a cube with two rows,
+two columns, and two whatevers.
+
+479
+00:38:39,609 --> 00:38:43,029
+Layer, somebody
+might say layers for that.
+
+480
+00:38:43,154 --> 00:38:50,161
+You see that the matrix has
+become a three-way thing, a tensor.
+
+481
+00:38:58,002 --> 00:39:01,214
+And the entries
+in that tensor--
+
+482
+00:39:01,339 --> 00:39:02,966
+so it's 2
+by 2 by 2.
+
+483
+00:39:06,594 --> 00:39:09,347
+But instead of m
+by n for a matrix,
+
+484
+00:39:09,472 --> 00:39:12,767
+I have to give you the number
+of rows, the number of columns,
+
+485
+00:39:12,892 --> 00:39:17,063
+and the number of layers
+going into the board.
+
+486
+00:39:17,188 --> 00:39:20,191
+So rows going
+one way--
+
+487
+00:39:20,316 --> 00:39:25,989
+you know, columns, rows, and
+then layers are going in deep.
+
+488
+00:39:26,114 --> 00:39:29,659
+So it will have
+eight entries.
+
+489
+00:39:29,784 --> 00:39:34,998
+And, of course,
+in this simple case
+
+490
+00:39:35,123 --> 00:39:42,130
+each will be 1/8 in that
+unglued, totally independent way.
+
+491
+00:39:45,008 --> 00:39:49,971
+But then you can
+imagine some dependence.
+
+492
+00:39:50,096 --> 00:39:53,391
+So what would happen
+if I glued coins 1 and 3?
+
+493
+00:39:56,853 --> 00:40:00,023
+I would still have a
+tensor, still have a 2 by 2
+
+494
+00:40:00,148 --> 00:40:05,945
+by 2 tensor of all
+the possibilities.
+
+495
+00:40:06,070 --> 00:40:10,491
+But some of those are going to have
+probability zero, the joint probability.
+
+496
+00:40:10,617 --> 00:40:16,372
+If I've glued coin 1 to coin 3,
+then the probability of jointly
+
+497
+00:40:16,497 --> 00:40:23,504
+seeing heads on one, whatever
+on two, tails on 3 will be 0, right?
+
+498
+00:40:25,298 --> 00:40:29,719
+Because that can't happen
+if I've glued coins 1 and 3.
+
+499
+00:40:29,844 --> 00:40:31,512
+So I'll have eight
+entries in here.
+
+500
+00:40:34,599 --> 00:40:36,225
+This is the
+unglued case.
+
+501
+00:40:39,270 --> 00:40:42,315
 And then I could have a case
 where two coins are glued.
 
-4065
-00:40:45,780 --> 00:40:53,920
-And as I say, I think I would have
-one quarter four times, probably.
+502
+00:40:45,693 --> 00:40:52,700
+And as I say, I think I'd
+1/4 four times probably.
 
-4079
-00:41:25,300 --> 00:41:27,760
-So what will be the situation
-for three coins glued?
+503
+00:40:59,040 --> 00:41:04,879
+And then if I had any spare
+glue, I glue all three coins.
 
-4089
-00:41:31,660 --> 00:41:38,600
-What will be the entries in the matrix of
-joint probabilities? What will be the joint
+504
+00:41:07,799 --> 00:41:14,806
+I flip that stuck together thing,
+and I never get heads tails heads.
 
-4105
-00:41:38,600 --> 00:41:43,900
-probability? So the probability of heads,
-heads, heads, of seeing heads from all
+505
+00:41:16,057 --> 00:41:19,227
+Only possibilities I get
+our heads heads heads and
 
-4118
-00:41:44,020 --> 00:41:51,640
-three will be 1 half. 1 half, because
-I'm flipping this heavy mix of three coins
+506
+00:41:19,352 --> 00:41:22,605
+tails, tails, tails, because
+they're glued together.
 
-4134
-00:41:51,640 --> 00:41:52,020
-together.
+507
+00:41:22,730 --> 00:41:27,860
+So what would be the
+situation for three coins glued?
 
-4135
-00:41:54,060 --> 00:41:54,780
-1 half, twice.
+508
+00:41:31,531 --> 00:41:37,537
+What will be the entries in the
+in the matrix of joint probabilities?
 
-4138
-00:41:59,020 --> 00:42:09,240
-Actually, this is a good introduction to
-tensors in a way. Because the first step in
+509
+00:41:37,662 --> 00:41:39,122
+What will be the
+joint probability?
 
-4154
-00:42:09,240 --> 00:42:16,460
-understanding tensors is to think of three
--way matrices. Think of three -way things.
+510
+00:41:39,247 --> 00:41:45,128
+So the probability of heads heads heads,
+of seeing heads from all three will be?
 
-4168
-00:42:18,320 --> 00:42:24,920
-We just haven't done that. And now we have
-to do it. And of course, four -way or n
+511
+00:41:45,253 --> 00:41:46,045
+AUDIENCE: 1/2.
 
-4187
-00:42:25,800 --> 00:42:35,560
--way tensors are now understood. So
-these are tensors with very special, simple
+512
+00:41:46,170 --> 00:41:47,296
+GILBERT
+STRANG: 1/2.
 
-4200
-00:42:35,560 --> 00:42:45,200
-things. So now I have to say, what is the
-covariance matrix? What's the covariance
+513
+00:41:47,422 --> 00:41:47,797
+1/2.
 
-4215
-00:42:45,200 --> 00:42:52,120
-matrix? So now I'm ready for that. And I'll
-put it here. That's the final topic for
+514
+00:41:47,922 --> 00:41:54,929
+Because I'm flipping this heavy mix
+of three coins together, I get 1/2 twice.
 
-4232
-00:42:52,120 --> 00:42:52,520
-today.
+515
+00:42:01,060 --> 00:42:06,065
+Actually, this is a good
+introduction to tensors
 
-4233
-00:42:56,100 --> 00:42:57,300
-So the covariance matrix.
+516
+00:42:06,190 --> 00:42:10,319
+in a way, because the first
+step in understanding tensor
 
-4237
-00:43:04,120 --> 00:43:10,280
-So I'm saying matrix, because I'm just
-going to have, yeah, the covariance matrix.
+517
+00:42:10,445 --> 00:42:17,952
+is to think of three-way
+matrices, think of three-way things.
 
-4251
-00:43:10,620 --> 00:43:23,460
-Yeah, it's going to be 2 by 2, or for two
-coins. So it is a matrix. For three coins,
+518
+00:42:18,077 --> 00:42:20,329
+We just haven't
+done that.
 
-4271
-00:43:23,520 --> 00:43:33,360
-it will be 3 by 3. But it is a matrix. OK.
-So how is it defined? And what am I going
+519
+00:42:20,455 --> 00:42:21,873
+And now we
+have to do it.
 
-4293
-00:43:33,420 --> 00:43:40,020
-to call it? I think I'll call it v,
-because really the key idea is variance.
+520
+00:42:21,998 --> 00:42:29,005
+And, of course, four-way or
+n-way tensors are now understood.
 
-4309
-00:43:41,540 --> 00:43:54,560
-Covariance is telling us that we're also
-interested in the joint outcome, an x and a
+521
+00:42:30,840 --> 00:42:36,971
+So these are tensors with
+very special, simple things.
 
-4325
-00:43:54,560 --> 00:44:05,740
-y. OK. So it's a variance. So I'm
-going to add up over all possible i and j.
+522
+00:42:37,096 --> 00:42:43,978
+So now, I have to say, what
+is the covariance matrix?
 
-4343
-00:44:08,840 --> 00:44:14,640
-Over all, sorry, all possible
-outcomes. Yeah, that's right.
+523
+00:42:44,103 --> 00:42:46,230
+What's the
+covariance matrix?
 
-4352
-00:44:45,560 --> 00:44:54,880
-The guy in our 2 by 2 matrix, like that
-one or that one, depending on the gluing or
+524
+00:42:46,355 --> 00:42:49,567
+So now I'm ready for
+that, and I'll put it here.
 
-4371
-00:44:54,880 --> 00:45:04,560
-not gluing. So pij, this is, let me say
-what it is. This is the probability that x
+525
+00:42:49,692 --> 00:42:52,320
+That's the final
+topic for today.
 
-4389
-00:45:06,960 --> 00:45:10,980
-is xi, and that the second
-output, that this is yj.
+526
+00:42:55,907 --> 00:42:57,533
+So the
+covariance matrix.
 
-4400
-00:45:13,900 --> 00:45:19,260
-And let me give you a second. An example
-to keep in mind. Suppose I'm looking at age
+527
+00:43:04,332 --> 00:43:08,377
+So I'm saying matrix, because
+I'm just going to have--
 
-4418
-00:45:19,260 --> 00:45:30,040
-and height. So suppose x is the age of the
-sample, the person, and y is the height.
+528
+00:43:08,503 --> 00:43:10,421
+yeah, the
+covariance matrix.
 
-4436
-00:45:31,340 --> 00:45:31,440
-Then
+529
+00:43:10,546 --> 00:43:17,553
+Yeah, it's going to be
+2 by 2 for two coins.
 
-4437
-00:45:33,960 --> 00:45:40,740
-I want to know, so what fraction have
-a certain age and a certain height? It's
+530
+00:43:20,181 --> 00:43:22,308
+So it is a matrix.
 
-4453
-00:45:40,740 --> 00:45:48,600
-every, I'm looking at every pair, age
-and height. Age 11, height 4 feet. Age 12,
+531
+00:43:22,433 --> 00:43:27,230
+For three coins,
+it will be 3 by 3.
 
-4469
-00:45:48,820 --> 00:45:56,920
-height 5 feet. Age 11, height 4, 5 feet.
-Each combination. So pij is the probability
+532
+00:43:27,355 --> 00:43:30,441
+But it is a matrix.
 
-4485
-00:45:56,920 --> 00:45:58,640
-that these will both happen.
+533
+00:43:30,566 --> 00:43:32,401
+So how is
+it defined?
 
-4490
-00:46:05,800 --> 00:46:12,880
-So what could, just, I'm going to add more
-to it here. But that joint probability is
+534
+00:43:32,527 --> 00:43:33,694
+And what am I
+going to call it?
 
-4507
-00:46:13,020 --> 00:46:18,920
-really important. So I'm going to ask you
-more about that. Suppose that I take these
+535
+00:43:33,820 --> 00:43:41,035
+I think I'll call v, because
+really the key ideas variance.
 
-4523
-00:46:18,920 --> 00:46:31,220
-pij's and that I add up p1j plus p2j plus
-p3j. In other words, I sum the pij's over
+536
+00:43:41,160 --> 00:43:45,373
+Covariance is telling
+us that we're also
 
-4542
-00:46:31,220 --> 00:46:44,520
-i. So I'm looking at a rho, rho i of my
-matrix. So what, just, so let me ask the
+537
+00:43:45,498 --> 00:43:52,463
+interested in the joint
+outcome, an x and y.
 
-4562
-00:46:44,520 --> 00:46:47,920
-question. If I, maybe I have
-to put it somewhere else.
+538
+00:43:55,007 --> 00:43:59,428
+So it's a variance.
 
-4573
-00:46:50,680 --> 00:46:53,320
-What is, what means,
+539
+00:43:59,554 --> 00:44:05,518
+So I'm going to add up
+over all plausible i and j--
 
-4577
-00:46:56,460 --> 00:47:09,380
-what's the meaning of the sum of pij over
-the i's? What does that quantity look like?
+540
+00:44:09,564 --> 00:44:13,442
+sorry, all possible
+outcomes.
 
-4594
-00:47:10,480 --> 00:47:15,900
-So that's a probability. pij is the
-probability of getting a certain i and a
+541
+00:44:13,568 --> 00:44:14,986
+Yeah, that's
+not right.
 
-4609
-00:47:15,900 --> 00:47:24,600
-certain j. But now I'm including all the
-i's. So what am I seeing there? pj. Thanks.
+542
+00:44:17,697 --> 00:44:23,953
+All possible
+xi and yj.
 
-4626
-00:47:25,000 --> 00:47:27,540
-pj. This is pj.
+543
+00:44:24,078 --> 00:44:28,207
+So I'm running these two
+experiments at the same time.
 
-4630
-00:47:31,000 --> 00:47:36,520
-That's the probability of seeing j in the
-second guy. Because I had to see something.
+544
+00:44:28,332 --> 00:44:31,085
+From experiment
+1, the output's an x.
 
-4646
-00:47:36,840 --> 00:47:42,480
+545
+00:44:31,210 --> 00:44:34,088
+From experiment
+2, the output's a y.
+
+546
+00:44:34,213 --> 00:44:36,841
+Then what is Pij?
+
+547
+00:44:40,511 --> 00:44:44,473
+What does that
+symbol mean?
+
+548
+00:44:44,599 --> 00:44:49,020
+That's the guy in
+our 2 by 2 matrix,
+
+549
+00:44:49,145 --> 00:44:56,360
+like that one or that one,
+depending on the gluing or not gluing.
+
+550
+00:44:56,485 --> 00:44:59,739
+So Pij, let me
+say what it is.
+
+551
+00:44:59,864 --> 00:45:06,871
+This is the probability that x is xi and
+that the second output that this is yj.
+
+552
+00:45:14,337 --> 00:45:17,298
+Let me give you a second
+example to keep in mind.
+
+553
+00:45:17,423 --> 00:45:21,010
+Suppose I'm looking
+at age and height.
+
+554
+00:45:21,135 --> 00:45:28,267
+So suppose x is the age
+of the sample, the person.
+
+555
+00:45:28,392 --> 00:45:29,769
+And y is
+the height.
+
+556
+00:45:34,440 --> 00:45:41,113
+I want to know so what fraction
+have a certain age and a certain height.
+
+557
+00:45:41,238 --> 00:45:44,158
+I'm looking at every
+pair, age and height.
+
+558
+00:45:44,283 --> 00:45:47,578
+Age 11,
+height 4 feet.
+
+559
+00:45:47,703 --> 00:45:49,622
+Age 12,
+height 5 feet.
+
+560
+00:45:49,747 --> 00:45:52,833
+Age 11,
+height 5 feet.
+
+561
+00:45:52,959 --> 00:45:54,919
+Each combination.
+
+562
+00:45:55,044 --> 00:45:59,882
+So Pij is the probability that
+these will both happen, both.
+
+563
+00:46:07,556 --> 00:46:10,351
+I'm going to add
+more to it here.
+
+564
+00:46:10,476 --> 00:46:14,146
+But that joint probability
+is really important.
+
+565
+00:46:14,271 --> 00:46:16,774
+So I'm going to ask
+you more about that.
+
+566
+00:46:16,899 --> 00:46:23,906
+Suppose that I take these Pijs and
+that I add up P1j plus P2j plus P3j.
+
+567
+00:46:26,993 --> 00:46:32,498
+In other words, I
+sum the Pijs over i.
+
+568
+00:46:32,623 --> 00:46:39,630
+So I'm looking at a
+row, row i, of my matrix.
+
+569
+00:46:43,467 --> 00:46:46,178
+So let me ask
+the question.
+
+570
+00:46:46,303 --> 00:46:47,972
+Maybe I have to put
+it somewhere else.
+
+571
+00:46:56,105 --> 00:47:02,570
+What's the meaning of
+the sum of Pij over the i's?
+
+572
+00:47:05,781 --> 00:47:10,202
+What does that
+quantity look like?
+
+573
+00:47:10,327 --> 00:47:12,038
+So that's a
+probability.
+
+574
+00:47:12,163 --> 00:47:17,209
+Pij is the probability of
+getting a certain i and a certain j.
+
+575
+00:47:17,334 --> 00:47:20,379
+But now I'm
+including all the i's.
+
+576
+00:47:20,504 --> 00:47:22,548
+So what am I
+seeing there?
+
+577
+00:47:22,673 --> 00:47:23,090
+AUDIENCE: Pj.
+
+578
+00:47:23,215 --> 00:47:23,966
+GILBERT STRANG: Pj.
+
+579
+00:47:24,091 --> 00:47:24,550
+Thanks.
+
+580
+00:47:24,675 --> 00:47:25,259
+Pj.
+
+581
+00:47:25,384 --> 00:47:27,386
+This is Pj.
+
+582
+00:47:30,848 --> 00:47:35,102
+That's the probability of
+seeing j in the second guy,
+
+583
+00:47:35,227 --> 00:47:36,604
+because I had
+to see something.
+
+584
+00:47:36,729 --> 00:47:42,068
 If I see j in the second one, I'm allowed
-to see anything here in the first one. But
+to see anything here in the first one.
 
-4665
-00:47:42,480 --> 00:47:48,240
-I'm adding those all up. So that's the
-point. Those would be called the marginals.
+585
+00:47:42,193 --> 00:47:43,652
+But I'm adding
+those all up.
 
-4680
-00:47:48,860 --> 00:47:58,760
-In my matrices, I would be adding up along
-a row or adding up down a column. Those are
+586
+00:47:43,778 --> 00:47:45,780
+So that's
+the point.
 
-4699
-00:47:58,760 --> 00:48:01,280
-called the marginals of
+587
+00:47:45,905 --> 00:47:48,908
+Those would be
+called the marginals.
 
-4703
-00:48:03,980 --> 00:48:10,280
-the joint probabilities. So the marginals
-would be the individual probabilities, pi
+588
+00:47:49,033 --> 00:47:56,040
+In my matrices, I would be adding up
+along a row or adding up down my column.
 
-4715
-00:48:10,280 --> 00:48:18,380
-and pj, in the case of two experiments
-going on at the same time. Yeah. It's just
+589
+00:47:58,250 --> 00:48:05,257
+Those are called the marginals
+of the joint probabilities.
 
-4732
-00:48:18,380 --> 00:48:24,620
-like new ideas. Everything today has
-been sort of straightforward, but it's
+590
+00:48:06,383 --> 00:48:09,887
+So the marginals would be
+the individual probabilities,
 
-4744
-00:48:24,620 --> 00:48:29,940
-different. OK. Now I'm going to complete
-the, the definition of this covariance
+591
+00:48:10,012 --> 00:48:17,103
+Pi and Pj, in the case of two
+experiments going on at the same time.
 
-4757
-00:48:29,940 --> 00:48:32,560
-matrix. So it's going to be,
+592
+00:48:17,228 --> 00:48:20,231
+Yeah, it's just
+like new ideas.
 
-4763
-00:48:35,060 --> 00:48:36,000
-I want to have a square.
+593
+00:48:20,356 --> 00:48:22,983
+Everything today has
+been sort of straightforward.
 
-4769
-00:48:38,520 --> 00:48:48,560
-So it's going to be, and it should be, this
-is putting x and the mean of x. Mean 1, I
+594
+00:48:23,109 --> 00:48:24,860
+But it's different.
 
-4790
-00:48:48,560 --> 00:48:51,520
-could call it, or
-mean of x. And y,
+595
+00:48:24,985 --> 00:48:31,117
+OK, now, I'm going to complete
+the definition of this covariance matrix.
 
-4799
-00:48:53,800 --> 00:49:02,120
-the distance from the mean of y, times, so
-it's going to be column times row. Same x
+596
+00:48:31,242 --> 00:48:32,284
+So it's going
+to be--
 
-4817
-00:49:02,340 --> 00:49:07,460
-minus the mean of x.
-y minus the mean of y.
+597
+00:48:34,787 --> 00:48:35,788
+I want to
+have a square.
 
-4828
-00:49:11,320 --> 00:49:12,260
-xi,
+598
+00:48:38,374 --> 00:48:40,876
+So it's going
+to be--
 
-4829
-00:49:15,860 --> 00:49:16,500
+599
+00:48:41,001 --> 00:48:47,466
+and it should be this is
+between x and the mean of x.
+
+600
+00:48:47,591 --> 00:48:50,511
+Mean 1 I could
+call it or mean of x.
+
+601
+00:48:50,636 --> 00:48:57,935
+And y, the distance from
+the mean of y times--
+
+602
+00:48:58,060 --> 00:49:00,896
+so it's going to be
+column times row--
+
+603
+00:49:01,021 --> 00:49:07,444
+same x minus the mean
+of x, y minus the mean of y.
+
+604
+00:49:10,698 --> 00:49:11,532
+xi.
+
+605
+00:49:17,246 --> 00:49:18,080
 yj.
 
-4830
-00:49:20,380 --> 00:49:20,620
-So
+606
+00:49:23,085 --> 00:49:25,796
+Can you look
+at this formula?
 
-4831
-00:49:23,300 --> 00:49:31,640
-can you look at this formula? Two
-experiments. Two experiments. Two coins.
+607
+00:49:25,921 --> 00:49:32,928
+So this is with two experiments,
+two coins, two experiments.
 
-4843
-00:49:32,060 --> 00:49:32,280
-Two experiments.
+608
+00:49:35,472 --> 00:49:36,891
+I get a 2
+by 2 matrix.
 
-4845
-00:49:35,560 --> 00:49:42,160
-I get a 2 by 2 matrix. Everybody sees that.
-A column times a row, 2 by 2 matrix. And
+609
+00:49:37,016 --> 00:49:37,766
+Everybody
+sees that.
 
-4865
-00:49:42,160 --> 00:49:51,040
-let's just see what would be the 1, 1 entry
-in that matrix. This is the covariance
+610
+00:49:37,892 --> 00:49:41,312
+A column times a
+row, 2 by 2 matrix.
 
-4882
-00:49:51,040 --> 00:49:54,940
-matrix. So what is the
-1, 1 entry in that matrix?
+611
+00:49:41,437 --> 00:49:47,151
+And let's just see what would
+be the 1, 1 entry in that matrix.
 
-4893
-00:49:57,760 --> 00:50:04,260
-That times that, which is that thing
-squared, times all the pijs. Add them up.
+612
+00:49:49,653 --> 00:49:52,573
+This is the
+covariance matrix.
 
-4908
-00:50:04,440 --> 00:50:13,840
-What do you think I get for that? I get the
-variance of the x experiment. The standard
+613
+00:49:52,698 --> 00:49:55,326
+So what is the 1, 1
+entry in that matrix?
 
-4926
-00:50:13,840 --> 00:50:23,020
-variance of the x experiment. So v, I have
-to tell you what v is now here. v, this is
+614
+00:49:55,451 --> 00:49:57,494
+So the 1, 1 entry
+is coming from that
 
-4946
-00:50:23,020 --> 00:50:33,700
-v. 2 by 2 matrix. I get the variance of the
-x experiment. What do I get down here? The
+615
+00:49:57,620 --> 00:50:03,459
+times that, which is that
+thing squared, times all the Pijs.
 
-4966
-00:50:33,700 --> 00:50:39,480
-variance of the y experiment by itself,
-because it's y's times y's that give me the
+616
+00:50:03,584 --> 00:50:04,168
+Add them up.
 
-4982
-00:50:39,480 --> 00:50:47,900
-2, 2 entry. So this is just sigma y
-squared. Sigma y squared. OK, but the
+617
+00:50:04,293 --> 00:50:07,379
+What do you
+think I get for that?
 
-4998
-00:50:47,900 --> 00:50:55,420
-novelty is the 1, 2, and it'll be
-symmetric. So it's a symmetric matrix. So
+618
+00:50:07,504 --> 00:50:12,760
+I get the variance
+of the x experiment,
 
-5013
-00:50:55,420 --> 00:51:03,420
-this is v transpose. I just have to see
-here. So I have pij times the distance of
+619
+00:50:12,885 --> 00:50:17,890
+the standard variance
+of the x experiment, so v--
 
-5031
-00:51:03,720 --> 00:51:11,840
-this guy times this guy. That's what's
-going to show up in the 1, 2 position.
+620
+00:50:18,015 --> 00:50:22,353
+I have to tell you
+what v is now.
 
-5047
-00:51:14,360 --> 00:51:22,020
-It'll be in row 1. It'll be in column 2.
-It's the x. It's the distances. So what
+621
+00:50:22,478 --> 00:50:26,815
+V, this is V. This
+is a 2 by 2 matrix.
 
-5065
-00:51:22,020 --> 00:51:27,660
-will it be in the case of unglued
-coins, independent coins? Zero.
+622
+00:50:26,941 --> 00:50:30,569
+Up here, I get the variance
+of the x experiment.
 
-5077
-00:51:29,820 --> 00:51:35,180
-I mean, I'm just feeling like 0. I haven't
-done the computation. But I know that when
+623
+00:50:30,694 --> 00:50:33,322
+What do I get
+down here?
 
-5094
-00:51:35,180 --> 00:51:40,880
-I have independent experiments, then this
-covariance, which everybody would write as
+624
+00:50:33,447 --> 00:50:36,116
+The variance of the
+y experiment by itself.
 
-5106
-00:51:40,880 --> 00:51:48,300
-sigma xy, and it's the same here. It's
-symmetric. Sigma yx, if you like. So those
+625
+00:50:36,242 --> 00:50:40,537
+Because it's y's times y's,
+it gives me that 2, 2 entry.
 
-5122
-00:51:48,300 --> 00:51:57,020
-subscripts are telling me that the sum
-of the p's, joint probabilities, times the
+626
+00:50:40,663 --> 00:50:47,294
+So this is just
+sigma y squared,
 
-5136
-00:51:57,020 --> 00:52:03,360
-distance of x from its mean, the distance
-of y from its mean, added up over all the
+627
+00:50:47,419 --> 00:50:53,300
+But the novelty is the 1,
+2, and it will be symmetric.
 
-5154
-00:52:03,360 --> 00:52:10,720
-possibilities. So the case of unglued
-coins, the case of independent ones, in
+628
+00:50:53,425 --> 00:50:55,135
+So it's a
+symmetric matrix.
 
-5167
-00:52:10,720 --> 00:52:19,420
-that case, those are 0. Maybe worth just
-writing that out. You would get 0. So you
+629
+00:50:55,261 --> 00:50:57,638
+This is V
+transpose.
 
-5184
-00:52:19,420 --> 00:52:25,500
-have a diagonal matrix. The diagonal matrix
-is just the separate variances, because
+630
+00:50:57,763 --> 00:50:59,556
+I just have
+to see here.
 
-5197
-00:52:25,500 --> 00:52:30,620
-that's all. You do independent. Experiments
-are independent. So all you can really
+631
+00:50:59,682 --> 00:51:06,689
+So I've Pij times the distance
+of this guy times this guy.
 
-5210
-00:52:30,920 --> 00:52:37,280
-expect information is sigma x squared and
-sigma y squared. But if the two coins are
+632
+00:51:07,898 --> 00:51:11,652
+That's what's going to
+show up in the 1, 2 position.
 
-5226
-00:52:37,320 --> 00:52:38,140
-glued together,
+633
+00:51:14,238 --> 00:51:15,322
+It'll be in row 1.
 
-5228
-00:52:40,280 --> 00:52:46,160
-then what? If the two coins are glued
-together, well, let me just say, because
+634
+00:51:15,447 --> 00:51:18,284
+It'll be in
+column 2.
 
-5243
-00:52:46,260 --> 00:52:52,060
-time is up, this matrix will be singular.
-If the two coins were glued together, this
+635
+00:51:18,409 --> 00:51:21,370
+It's the distances.
 
-5259
-00:52:52,140 --> 00:53:01,960
-would be, the determinant would be 0 here.
-The sigma xy in the glued case would be
+636
+00:51:21,495 --> 00:51:28,585
+So what will it be in the case of
+unglued coins, independent coins?
 
-5276
-00:53:01,960 --> 00:53:07,480
-squared, would be the same as
+637
+00:51:28,711 --> 00:51:29,586
+Zero.
+
+638
+00:51:29,712 --> 00:51:31,338
+I mean, it's just
+feeling like 0.
+
+639
+00:51:31,463 --> 00:51:33,132
+I haven't done
+the computation.
+
+640
+00:51:33,257 --> 00:51:37,386
+But I know that when I have
+independent experiments, then
+
+641
+00:51:37,511 --> 00:51:42,308
+this covariance, which everybody
+would write as sigma xy--
+
+642
+00:51:42,433 --> 00:51:43,392
+and it's the
+same here.
+
+643
+00:51:43,517 --> 00:51:47,229
+It's symmetric,
+sigma yx if you like.
+
+644
+00:51:47,354 --> 00:51:54,320
+So those subscripts are telling me that
+the sum of the P's, joint probabilities,
+
+645
+00:51:56,405 --> 00:52:00,492
+times the distance of x from
+its means, the distance of
+
+646
+00:52:00,617 --> 00:52:04,496
+y from its main, added
+up over all the possibilities.
+
+647
+00:52:04,621 --> 00:52:10,169
+So the case of unglued coins,
+the case of independent ones,
+
+648
+00:52:10,294 --> 00:52:14,256
+in that case,
+those are 0.
+
+649
+00:52:14,381 --> 00:52:16,925
+Maybe worth just
+writing that out.
+
+650
+00:52:17,051 --> 00:52:18,886
+You would get 0.
+
+651
+00:52:19,011 --> 00:52:21,805
+So you have a
+diagonal matrix.
+
+652
+00:52:21,930 --> 00:52:25,142
+The diagonal matrix is
+just separate variances,
+
+653
+00:52:25,267 --> 00:52:28,520
+because that's all the two independent--
+the experiments are independent.
+
+654
+00:52:28,645 --> 00:52:31,857
+So all you can
+really expect--
+
+655
+00:52:31,982 --> 00:52:35,194
+information is sigma x
+squared and sigma y squared.
+
+656
+00:52:35,319 --> 00:52:42,284
+But if the two coins are
+glued together, then what?
+
+657
+00:52:42,409 --> 00:52:44,703
+If the two coins
+are glued together--
+
+658
+00:52:44,828 --> 00:52:47,247
+well, let me just say
+because time is up.
+
+659
+00:52:47,373 --> 00:52:49,708
+This matrix
+will be singular.
+
+660
+00:52:49,833 --> 00:52:56,173
+If the two coins were glued together,
+the determinant would be 0 here.
+
+661
+00:52:56,298 --> 00:53:02,262
+The sigma xy in the
+glued case would be--
+
+662
+00:53:02,388 --> 00:53:07,142
+squared-- would be the same as
 sigma x squared sigma y squared.
 
-5288
-00:53:09,930 --> 00:53:16,880
-Actually, we're probably getting all these
-1 quarters, and that would make sense. So
+663
+00:53:10,354 --> 00:53:13,982
+Actually, we're probably
+getting all these 1/4s.
 
-5302
-00:53:16,880 --> 00:53:27,660
-the case of a, so I'll just end with
-this statement. This matrix is positive
+664
+00:53:14,108 --> 00:53:16,110
+And that would
+make sense.
 
-5317
-00:53:27,800 --> 00:53:35,560
-semidefinite always. Positive semidefinite
-always, because it's column times row. We
+665
+00:53:20,656 --> 00:53:23,450
+I'll just end with
+this statement.
 
-5328
-00:53:35,560 --> 00:53:40,900
-know that's positive semidefinite. And it's
-multiplied by numbers greater or equal 0.
+666
+00:53:23,575 --> 00:53:29,998
+This matrix is positive
+semidefinite always.
 
-5341
-00:53:41,420 --> 00:53:47,560
-So it's a combination of rank 1 positive
-semidefinite. So it's positive semidefinite
+667
+00:53:30,124 --> 00:53:31,792
+Positive
+semidefinite always.
 
-5354
-00:53:47,800 --> 00:53:54,400
-or positive definite. It's certainly
-positive definite in the independent case
+668
+00:53:31,917 --> 00:53:37,589
+Because it's column times row,
+we know that's positive semidefinite.
 
-5365
-00:53:54,480 --> 00:54:00,360
-when it's diagonal. And the totally
-dependent case, when the coins are
+669
+00:53:37,714 --> 00:53:41,135
+And it's multiplied by
+numbers greater or equal 0.
 
-5377
-00:54:00,360 --> 00:54:08,580
-completely stuck together, that will be the
-semidefinite case when these entries would
+670
+00:53:41,260 --> 00:53:45,597
+So it's a combination of rank
+1 positive semidefinite definite.
 
-5390
-00:54:08,580 --> 00:54:16,520
-all be the same, actually. So that's
-a first look at covariance matrices. It
+671
+00:53:45,722 --> 00:53:47,599
+So it's positive
+semidefinite definite.
 
-5404
-00:54:16,620 --> 00:54:21,540
-brought in tensors. It brought in joint
-probabilities. It brought in column times
+672
+00:53:47,724 --> 00:53:50,310
+Or positive
+definite.
 
-5417
-00:54:21,540 --> 00:54:29,260
-row. It kept symmetry. And we recognized
-positive definite or positive semidefinite.
+673
+00:53:50,436 --> 00:53:57,151
+It's certainly positive definite in the
+independent case when it's diagonal.
 
-5429
-00:54:30,000 --> 00:54:34,800
-So in between, coins that were
-partly glued, partly independent but not
+674
+00:53:57,276 --> 00:54:00,737
+And the totally dependent case,
+when the coins are completely
 
-5441
-00:54:35,020 --> 00:54:40,040
-completely independent experiments,
-then this number would be smaller. The
+675
+00:54:00,863 --> 00:54:05,325
+stuck together, that will
+be the semidefinite case
 
-5451
-00:54:40,040 --> 00:54:46,100
-determinant would be, this wouldn't be 0,
-but it would be smaller than these numbers.
+676
+00:54:05,451 --> 00:54:10,873
+when these entries would
+all be the same actually.
 
-5466
-00:54:47,460 --> 00:54:54,720
-OK, we're, I've run four minutes
-over. You're very kind to say. So have a
+677
+00:54:10,998 --> 00:54:16,128
+So that's a first look
+at covariance matrices.
 
-5481
-00:54:54,720 --> 00:55:00,000
-wonderful break. And I'll see you a
-week from Monday. Good. Thanks.
+678
+00:54:16,253 --> 00:54:17,504
+It brought
+in tensors.
+
+679
+00:54:17,629 --> 00:54:19,798
+It brought in
+joint probabilities.
+
+680
+00:54:19,923 --> 00:54:22,426
+It brought in
+column times row.
+
+681
+00:54:22,551 --> 00:54:24,595
+It kept symmetry.
+
+682
+00:54:24,720 --> 00:54:29,725
+And we recognized positive definite
+or positive semidefinite definite.
+
+683
+00:54:29,850 --> 00:54:32,769
+So in between, coins
+that were partly glued,
+
+684
+00:54:32,895 --> 00:54:35,814
+partly independent, but
+not completely independent
+
+685
+00:54:35,939 --> 00:54:39,443
+experiments, then this
+number would be smaller.
+
+686
+00:54:42,613 --> 00:54:45,782
+This wouldn't be 0, but it would
+be smaller than these numbers.
+
+687
+00:54:49,161 --> 00:54:51,371
+I've run four
+minutes over.
+
+688
+00:54:51,497 --> 00:54:53,832
+You're very
+kind to stay.
+
+689
+00:54:53,957 --> 00:54:55,959
+So have a
+wonderful break.
+
+690
+00:54:56,084 --> 00:54:58,295
+And I'll see you a
+week from Monday.
+
+691
+00:54:58,420 --> 00:54:58,795
+Good.
+
+692
+00:54:58,921 --> 00:55:00,255
+Thanks.
 

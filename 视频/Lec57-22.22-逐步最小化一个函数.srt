@@ -1,2071 +1,3176 @@
-1
-00:00:01,620 --> 00:00:06,160
-The following content is provided under a
-Creative Commons license. Your support will
+﻿1
+00:00:01,543 --> 00:00:05,172
+The following content is provided
+under a Creative Commons license.
+
+2
+00:00:05,297 --> 00:00:07,382
+Your support will help
+MIT OpenCourseWare
+
+3
+00:00:07,507 --> 00:00:11,470
+continue to offer high quality
+educational resources for free.
+
+4
+00:00:11,595 --> 00:00:14,056
+To make a donation or
+to view additional materials
+
+5
+00:00:14,181 --> 00:00:19,019
+from hundreds of MIT courses, visit
+MIT OpenCourseWare at ocw.mit.edu.
+
+6
+00:00:22,814 --> 00:00:26,068
+GILBERT STRANG: Well,
+OK, I am happy to be back,
+
+7
+00:00:26,193 --> 00:00:32,115
+and I am really happy about the
+project proposals that are coming in.
+
+8
+00:00:32,241 --> 00:00:36,703
+This is like, OK, this is really
+a good part of the course.
+
+9
+00:00:36,828 --> 00:00:42,251
+And so keep them coming,
+and I'm happy to give whatever
+
+10
+00:00:42,376 --> 00:00:49,007
+feedback I can on those
+proposals, and do make a start there.
+
+11
+00:00:49,132 --> 00:00:52,970
+They're really good, and
+if some are completed
+
+12
+00:00:53,095 --> 00:00:58,308
+before the end of the
+semester and we can to offer
+
+13
+00:00:58,433 --> 00:01:03,897
+you a chance to report on
+them, that that's good too.
 
 14
-00:00:06,160 --> 00:00:10,680
-help MIT OpenCourseWare continue to offer
-high quality educational resources for
+00:01:04,022 --> 00:01:07,818
+So well done with
+those proposals.
+
+15
+00:01:07,943 --> 00:01:12,698
+So today, I'm
+jumping to part six.
+
+16
+00:01:12,823 --> 00:01:15,742
+So part six and part
+seven are optimization
+
+17
+00:01:15,867 --> 00:01:19,871
+which is the fundamental algorithm
+that goes into deep learning.
+
+18
+00:01:19,997 --> 00:01:21,999
+So we've got to start
+with optimization.
+
+19
+00:01:22,124 --> 00:01:29,339
+Everybody has to get that picture,
+and then part seven will be the
+
+20
+00:01:29,464 --> 00:01:36,471
+structure of CNNs, Convolution Neural
+Nets, and all kinds of applications.
+
+21
+00:01:37,556 --> 00:01:41,310
+And so can we start
+with optimization?
+
+22
+00:01:41,435 --> 00:01:48,442
+So first, can I like get the basic facts
+about three terms of a Taylor series?
+
+23
+00:01:49,860 --> 00:01:50,902
+So that's
+the typical.
+
+24
+00:01:51,028 --> 00:01:56,825
+It's seldom that we would go up
+to third derivatives in optimization.
 
 25
-00:00:10,680 --> 00:00:15,180
-free. To make a donation or to view
-additional materials from hundreds of MIT
+00:01:56,950 --> 00:02:01,788
+So that's the most useful
+approximation to a function.
 
-39
-00:00:15,180 --> 00:00:25,320
-courses, visit MIT OpenCourseWare at ocw
-.mit .edu. Well, OK. I'm happy to be back.
+26
+00:02:01,913 --> 00:02:03,582
+Everybody
+recognizes it.
 
-54
-00:00:26,300 --> 00:00:33,100
-And I'm really happy about the project
-proposals that are coming in. This is like,
+27
+00:02:03,707 --> 00:02:10,797
+Here, I'm thinking of F as
+just one function, and x as just
 
-69
-00:00:33,560 --> 00:00:41,220
-OK, this is really a good part of the
-course. And so keep them coming. And I'm
+28
+00:02:10,922 --> 00:02:18,055
+one variable, but now I really
+want to go to more variables.
 
-86
-00:00:41,480 --> 00:00:47,300
-happy to give whatever feedback I can
-on those proposals. And do make a start.
+29
+00:02:18,180 --> 00:02:25,187
+So what do I have to change if
+F is a function of more variables?
 
-101
-00:00:48,400 --> 00:00:54,920
-They're really good. And if some are
-completed before the end of the semester
+30
+00:02:26,772 --> 00:02:30,942
+So now, I'm
+thinking of x as--
 
-115
-00:00:55,060 --> 00:01:02,240
-and we can produce a chance, offer you a
-chance to report on them, that's good too.
+31
+00:02:31,068 --> 00:02:32,736
+well, now
+let me see.
 
-132
-00:01:04,680 --> 00:01:13,820
-So well done with those proposals. So
-today, I'm jumping to part six. So part six
+32
+00:02:37,657 --> 00:02:42,329
+Yeah, I want n
+variables here.
 
-148
-00:01:13,840 --> 00:01:18,760
-and part seven are optimization, which is
-the fundamental algorithm that goes into
-
-161
-00:01:18,760 --> 00:01:21,920
-deep learning. So we've
-got to start with optimization.
-
-170
-00:01:25,060 --> 00:01:33,240
-Picture. And then part seven will be the
-structure of CNN's convolutional neural
-
-183
-00:01:33,240 --> 00:01:42,080
-nets and all kinds of applications. And so
-can we start with optimization? So first,
-
-198
-00:01:42,200 --> 00:01:50,880
-could I get the basic facts about
-three terms of a Taylor series? So that's
-
-213
-00:01:50,880 --> 00:01:57,280
-typical. It's seldom that we would go
-up to third derivatives in optimization. So
-
-227
-00:01:57,280 --> 00:02:04,340
-that's the most useful approximation to a
-function. Everybody recognize it? Here, I'm
-
-240
-00:02:04,380 --> 00:02:13,840
-thinking of f as just one function and x as
-just one variable. But now, I really want
-
-258
-00:02:13,840 --> 00:02:25,000
-to go to more variables. So what do I
-have to change if f is a function of more
-
-277
-00:02:25,000 --> 00:02:33,440
-variables? So now, I'm thinking
-of x as, well, no, let me see.
-
-290
-00:02:37,180 --> 00:02:40,260
-Yeah, I want n variables here.
-
-296
-00:02:42,600 --> 00:02:45,540
+33
+00:02:42,454 --> 00:02:45,165
 x is x1 up to xn.
 
-302
-00:02:49,060 --> 00:02:57,620
-So just to get the words straight so we can
-begin on optimization. So what will be the
+34
+00:02:48,835 --> 00:02:56,676
+So just to get the words straight so
+we can begin on optimization, so what
 
-320
-00:02:58,120 --> 00:03:08,020
-similar step? So the function f at x.
-Remember, x is n variables. OK, now what do
+35
+00:02:56,802 --> 00:03:02,599
+will be the similar step
+so the function F at x--
 
-337
-00:03:08,020 --> 00:03:16,000
-I have? Delta x. So what's the point about
-delta x now? It's a vector. Delta x1 to
+36
+00:03:02,724 --> 00:03:06,478
+remember, x
+is n variables.
 
-355
-00:03:16,060 --> 00:03:23,700
-delta xn. The derivative of f. It's a
-vector, too. The derivative of f with
+37
+00:03:06,603 --> 00:03:07,187
+OK?
 
-370
-00:03:23,700 --> 00:03:29,180
-respect to x1, the derivative of f with
-respect to x2, and so on. So what do I have
+38
+00:03:07,312 --> 00:03:08,230
+Now, what
+do I have?
 
-389
-00:03:29,660 --> 00:03:36,580
-to change about that? And now, those guys
-are vectors. So it's their dot product. So
+39
+00:03:08,355 --> 00:03:13,026
+Delta x, so what's the
+point about delta x now?
 
-405
-00:03:36,580 --> 00:03:45,240
-it's delta x transpose,
-that vector, times this df dx.
+40
+00:03:13,151 --> 00:03:20,075
+It's a vector, delta x1 to delta xn,
+and what about the derivative of F?
 
-415
-00:03:48,520 --> 00:03:58,320
-So now, I'm replacing this by all the
-derivatives. And it's the gradient. So the
+41
+00:03:20,200 --> 00:03:24,830
+It's a vector too, the
+derivative of F with respect to
 
-430
-00:03:58,320 --> 00:04:03,700
-gradient of f at x
-is the derivatives.
+42
+00:03:24,955 --> 00:03:29,543
+x1, the derivative of F with
+respect to x2, and so on.
 
-438
-00:04:07,600 --> 00:04:15,840
-Let's see. It's essential to get the
-notation straight here. Yeah. So it'll be
+43
+00:03:29,668 --> 00:03:32,295
+What do I have to
+change about that?
 
-452
-00:04:15,840 --> 00:04:26,360
-the partial derivatives of the function f.
-So grad f is the partial derivatives of f
+44
+00:03:32,421 --> 00:03:36,174
+I know those guys are
+vectors, so it's their dot product.
 
-468
-00:04:26,420 --> 00:04:33,440
-with respect to x1 down to partial
-derivative with respect to xn. OK, good.
+45
+00:03:36,299 --> 00:03:43,306
+So it's delta x transpose
+at vector times this dF/dx.
 
-482
-00:04:34,260 --> 00:04:40,940
-That's the linear term. And now, what's the
-quadratic term? 1 half. Now, delta x isn't
+46
+00:03:48,353 --> 00:03:55,360
+So now I'm replacing this by all
+the derivatives, and it's the gradient.
 
-498
-00:04:40,940 --> 00:04:42,780
-a scalar anymore. It's a vector.
+47
+00:03:58,029 --> 00:04:03,827
+So the gradient of F
+at x is the derivatives--
 
-504
-00:04:46,260 --> 00:04:52,460
-So I've got a function of f transpose and
-a delta x. And what goes in between is the
+48
+00:04:07,247 --> 00:04:09,791
+let's see.
 
-523
-00:04:52,460 --> 00:04:59,920
-second derivatives. But I've got a function
-of n variables. And so what does this
+49
+00:04:09,916 --> 00:04:14,212
+It's essential to get the
+notation straight here.
 
-538
-00:04:59,920 --> 00:05:05,720
-mean? So now, I have a matrix of second
-derivatives, right? And I'll call it h.
+50
+00:04:14,337 --> 00:04:17,007
+Yeah, so it'll be the
+partial derivatives
 
-554
-00:05:06,600 --> 00:05:09,000
-This is the matrix of
-second derivatives.
+51
+00:04:17,132 --> 00:04:24,139
+of the function F. So grad F
+is the partial derivatives of F
 
-561
-00:05:15,200 --> 00:05:26,220
-f with respect to x, j, and xk. And what's
-the name for this guy? The Hessian. Hessian
+52
+00:04:26,308 --> 00:04:32,522
+with respect to x1 down to
+partial derivative with respect to xn.
 
-579
-00:05:26,220 --> 00:05:26,680
-matrix.
+53
+00:04:32,647 --> 00:04:34,065
+OK, good.
 
-580
-00:05:30,380 --> 00:05:34,700
-How the Hessians got into this picture, I
-don't know. The only Hessians I know are
+54
+00:04:34,191 --> 00:04:37,360
+That's the linear term, and
+now what's the quadratic term?
 
-596
-00:05:34,700 --> 00:05:41,180
-the ones who fought in the Revolutionary
-War for somebody. Which side were they on?
+55
+00:04:37,486 --> 00:04:41,865
+1/2, now delta x
+isn't a scalar anymore.
 
-611
-00:05:42,060 --> 00:05:48,660
-I think maybe the wrong side. The French
-were on our side. And yeah, anyway, Hessian
+56
+00:04:41,990 --> 00:04:43,033
+It's a vector.
 
-627
-00:05:48,660 --> 00:05:54,240
-matrix. And what are the facts about that
-matrix? Well, the first fact is that it's
+57
+00:04:43,158 --> 00:04:50,040
+So I'm going to have delta x
+transpose and a delta x, and what goes in
 
-643
-00:05:54,240 --> 00:05:56,320
-them. And the key
-fact is it's symmetric.
+58
+00:04:50,165 --> 00:04:57,172
+between is the second derivatives,
+but I've got a function of n variables.
 
-651
-00:05:59,720 --> 00:06:12,100
-Yeah. OK. And again, it's an approximation.
-So and everybody recognizes that if n is
+59
+00:05:00,175 --> 00:05:04,095
+So now, I have a matrix
+of second derivatives,
 
-666
-00:06:12,100 --> 00:06:18,220
-very large and we have a function of many
-variables, then we had n derivatives to
+60
+00:05:04,221 --> 00:05:10,393
+and I'll call it H. This is the
+matrix of second derivatives,
 
-682
-00:06:18,300 --> 00:06:23,960
-compute here. And about half n squared
-derivatives using the half comes from the
+61
+00:05:10,519 --> 00:05:17,526
+Hjk is the second derivative
+of F with respect to xj and xk,
 
-696
-00:06:23,960 --> 00:06:31,060
-symmetry. But the key point is the n
-squared derivatives to compute there. So
+62
+00:05:19,819 --> 00:05:23,240
+and what's the
+name for this guy?
 
-710
-00:06:31,060 --> 00:06:41,440
-computing the gradient is feasible if n
-is small or moderately large. Actually, by
+63
+00:05:23,365 --> 00:05:26,493
+The Hessian,
+Hessian matrix.
 
-724
-00:06:41,440 --> 00:06:48,220
-using automatic differentiation, the key
-idea of back propagation, back prop, you
+64
+00:05:30,330 --> 00:05:33,124
+How the Hessians got into
+this picture I don't know.
 
-736
-00:06:48,220 --> 00:06:48,780
-can get,
+65
+00:05:33,250 --> 00:05:34,834
+The only Hessians
+I know are the ones
 
-738
-00:06:51,260 --> 00:06:56,620
-you can do, you can speed up the
+66
+00:05:34,960 --> 00:05:39,422
+who fought in the
+Revolutionary War for somebody.
+
+67
+00:05:39,548 --> 00:05:39,923
+Who?
+
+68
+00:05:40,048 --> 00:05:42,092
+Which side
+were they on?
+
+69
+00:05:42,217 --> 00:05:43,635
+I think maybe
+the wrong side.
+
+70
+00:05:43,760 --> 00:05:47,347
+The French were
+on our side and--
+
+71
+00:05:47,472 --> 00:05:52,227
+Anyway, Hessian matrix, and
+what are the facts about that matrix?
+
+72
+00:05:52,352 --> 00:05:54,104
+Well, the first fact is
+that it's [INAUDIBLE]
+
+73
+00:05:54,229 --> 00:05:56,898
+and the key fact
+is it's symmetric.
+
+74
+00:06:00,193 --> 00:06:02,028
+Yeah.
+
+75
+00:06:02,153 --> 00:06:07,284
+OK, and again, it's
+an approximation.
+
+76
+00:06:07,409 --> 00:06:12,747
+And everybody recognizes
+that if n is very large,
+
+77
+00:06:12,872 --> 00:06:16,251
+and we have a function
+of many variables.
+
+78
+00:06:16,376 --> 00:06:22,507
+Then, we had n derivatives to compute
+here, and about 1/2 n squared derivatives.
+
+79
+00:06:22,632 --> 00:06:25,844
+The 1/2 comes from the
+symmetry, but the key point
+
+80
+00:06:25,969 --> 00:06:30,557
+is the n squared
+derivatives to compute there.
+
+81
+00:06:30,682 --> 00:06:37,689
+So computing the gradient is feasible
+if n is small or moderately large.
+
+82
+00:06:40,066 --> 00:06:47,032
+Actually, by using automatic differentiation,
+the key idea of back propagation,
+
+83
+00:06:48,700 --> 00:06:55,707
+back prop, you can speed up the
 computation of derivatives quite amazingly.
 
-751
-00:06:57,060 --> 00:07:05,620
-But still, for the size of deep learning
-problems, that's out of reach. OK. So
+84
+00:06:56,833 --> 00:07:04,174
+But still for the size of deep
+learning problems that's out of reach.
 
-766
-00:07:05,620 --> 00:07:15,620
-that's the picture. And then I will want
-to solve, use this to solve equations. Let
+85
+00:07:04,299 --> 00:07:05,216
+OK.
 
-782
-00:07:15,620 --> 00:07:27,180
-me, there's a parallel picture for a vector
-f. So now this is a vector function. This
+86
+00:07:05,342 --> 00:07:12,349
+So that's the picture, and then I will
+want to use this to solve equations.
 
-799
-00:07:28,300 --> 00:07:39,340
-is f1 of x up to fn of
-x. And x is x1 to xn.
+87
+00:07:16,186 --> 00:07:23,151
+There is a parallel
+picture for a vector f.
 
-814
-00:07:42,060 --> 00:07:48,280
-So I have n functions of n variables.
-n functions of n variables. Well, that's
+88
+00:07:25,153 --> 00:07:26,821
+So now, this is
+a vector function.
 
-829
-00:07:48,360 --> 00:07:56,820
-exactly what I have in the gradient.
-That's, think of these two as parallel, the
+89
+00:07:26,946 --> 00:07:33,953
+This is f1 of x up to
+fn of x, an x is x1 to xn.
 
-844
-00:07:56,860 --> 00:08:10,480
-parallel being f is, corresponds to the
-gradient of f. n functions of n variables.
+90
+00:07:42,045 --> 00:07:47,592
+So I have n functions of n
+variables, n functions of n variables.
 
-859
-00:08:13,360 --> 00:08:19,940
-OK. So now maybe what I'm after here is
-to solve f equals 0. So I'm going to think
+91
+00:07:47,717 --> 00:07:51,388
+Well, that's exactly what
+I have in the gradient.
 
-878
-00:08:19,940 --> 00:08:23,680
-about the f at x plus delta x.
+92
+00:07:54,182 --> 00:07:57,102
+Think of these two
+as parallel, the parallel
 
-886
-00:08:25,800 --> 00:08:35,120
-So it starts with f of x. And then we have
-the correction times the matrix of first
+93
+00:07:57,227 --> 00:08:04,234
+being f corresponds to the gradient
+of F, n functions of n variables.
 
-904
-00:08:35,120 --> 00:08:38,860
-derivatives. And
-what's the name for that
+94
+00:08:10,782 --> 00:08:11,616
+OK.
 
-911
-00:08:41,559 --> 00:08:43,360
-matrix of first derivatives?
+95
+00:08:14,994 --> 00:08:18,623
+Now maybe, what I'm after
+here is to solve f equals 0.
 
-915
-00:08:45,980 --> 00:08:46,280
-Well,
+96
+00:08:18,748 --> 00:08:25,714
+So I'm going to think about the f at
+x plus delta x, so it starts with f of x.
 
-916
-00:08:48,860 --> 00:08:57,120
-if I'm just given n functions, and I,
-yeah, what am I, what am I after here? I'm
+97
+00:08:28,883 --> 00:08:34,431
+And then we have the
+correction times the matrix
 
-934
-00:08:57,120 --> 00:08:58,180
-looking for,
+98
+00:08:34,556 --> 00:08:41,521
+of first derivatives, and what's the
+name for that matrix of first derivatives?
 
-936
-00:09:30,770 --> 00:09:36,900
-and I'm stopping at first order there. OK.
-So that, these are the sort of like facts
+99
+00:08:45,859 --> 00:08:51,656
+Well, if I'm just
+given n functions--
 
-953
-00:09:36,900 --> 00:09:44,000
-of calculus. Facts of 1802, you could say.
-Multivariable calculus, that's the point.
+100
+00:08:54,284 --> 00:08:56,703
+yeah, what
+am I after here?
 
-966
-00:09:44,260 --> 00:09:50,360
-Notice that we're doing just like the first
-half of 1802, just differential calculus,
+101
+00:08:56,828 --> 00:09:03,835
+I'm looking for
+the Jacobian.
 
-980
-00:09:50,840 --> 00:09:56,280
-derivatives, Taylor series. We're not doing
-multiple integrals. That's not part of our
+102
+00:09:05,128 --> 00:09:10,467
+So here we'll go the Jacobian,
+J. This is the Jacobian named
 
-993
-00:09:56,280 --> 00:10:03,620
-world here. OK. So that's the background.
-Now I want to look at optimization.
+103
+00:09:10,592 --> 00:09:16,181
+after Jacoby,
+Jacobian matrix.
 
-1007
-00:10:05,660 --> 00:10:06,780
-OK. So over here,
+104
+00:09:16,306 --> 00:09:18,808
+And what
+are its entries?
 
-1011
-00:10:10,120 --> 00:10:17,880
-I want to optimize, well, over
-here, let me try to minimize
+105
+00:09:18,933 --> 00:09:22,937
+J, the jk entry
+is the derivative
 
-1023
-00:10:21,800 --> 00:10:22,260
-f of x.
+106
+00:09:23,062 --> 00:09:30,653
+of the J function with
+respect to the kth variable,
 
-1026
-00:10:24,380 --> 00:10:28,210
-And I'll be in the vector
-case here. And over here,
+107
+00:09:30,779 --> 00:09:34,407
+and I'm stopping
+at first order there.
 
-1037
-00:10:30,520 --> 00:10:45,900
-I want to solve f equals 0. And of course,
-that means, that means f of 1 equals 0 all
+108
+00:09:34,532 --> 00:09:40,872
+OK, so these are sort of like facts of
+calculus, facts of 18.02 you could say.
 
-1057
-00:10:45,900 --> 00:10:54,260
-the way along to fn equals 0. Here
-I have n equations and n unknowns.
+109
+00:09:40,997 --> 00:09:44,417
+Multivariable calculus,
+that's the point.
 
-1072
-00:10:59,780 --> 00:11:05,740
-Let me start with that one. And I'll start
-with Newton's method. Newton's method to
+110
+00:09:44,542 --> 00:09:47,754
+Notice that we're doing
+just like the first half of 18.02,
 
-1087
-00:11:05,860 --> 00:11:11,080
-solve these n equations and
-n unknowns. OK. So Newton.
+111
+00:09:47,879 --> 00:09:52,759
+just do differential calculus,
+derivatives, Taylor series.
 
-1097
-00:11:16,420 --> 00:11:17,000
-Newton's method.
+112
+00:09:52,884 --> 00:09:54,636
+We're not doing
+multiple integrals.
 
-1099
-00:11:21,820 --> 00:11:25,040
-Which is often not presented
-in 1802. That's a crime.
+113
+00:09:54,761 --> 00:09:56,930
+That's not part
+of our world here.
 
-1109
-00:11:27,540 --> 00:11:36,020
-Big application of gradients in Jacobians.
-So I'm trying to solve n equations and n
+114
+00:09:57,055 --> 00:10:00,225
+OK, so that's
+the background.
 
-1124
-00:11:36,020 --> 00:11:45,000
-unknowns. And so I want f at x plus delta
-x to be 0. Right? So I want f of x plus
+115
+00:10:00,350 --> 00:10:05,730
+Now, I want to
+look at optimization.
 
-1146
-00:11:45,060 --> 00:11:52,460
-delta x to be 0. So f at x plus delta x is,
-I'm putting in as 0. I'm just copying that
+116
+00:10:05,855 --> 00:10:12,487
+So over here, I
+want to optimize--
 
-1168
-00:11:52,460 --> 00:12:03,380
-equation. Is f at where I am. Let me use
-k for the case iteration. So I'm at a point
+117
+00:10:12,612 --> 00:10:19,619
+well, over here, let me
+try to minimize F of x,
 
-1188
-00:12:03,380 --> 00:12:14,680
-xk. I want to get to a point xk plus 1. And
-so I have 0 is f of x plus j at that point
+118
+00:10:24,290 --> 00:10:27,210
+and I'll be in the
+vector case here.
 
-1213
-00:12:14,960 --> 00:12:19,660
-times delta x, which
-is xk plus 1 minus xk.
+119
+00:10:27,335 --> 00:10:34,342
+And over here, I want
+to solve f equals 0,
 
-1223
-00:12:22,060 --> 00:12:30,840
-Good. That's Newton's method. Of course, 0
-isn't quite true. Well, 0 will be true for
+120
+00:10:38,596 --> 00:10:45,603
+and of course, that means f of 1
+equals 0 all the way along to fn equals 0.
 
-1239
-00:12:30,840 --> 00:12:40,120
-the, I'm constructing xk plus 1 here. I'm
-constructing xk plus 1. OK. So let me just
+121
+00:10:48,731 --> 00:10:54,070
+Here, I have n equations,
+and n unknowns.
 
-1256
-00:12:40,120 --> 00:12:46,120
-rewrite that. And we've got Newton's
-method. So we're looking for this change,
+122
+00:10:59,701 --> 00:11:05,331
+Let me start with that one, and I'll start
+with Newton's method, Newton's method
 
-1269
-00:12:47,260 --> 00:12:48,320
-xk plus 1
+123
+00:11:05,456 --> 00:11:09,752
+to solve these n
+equations and n unknowns.
 
-1272
-00:12:51,800 --> 00:12:55,880
-minus xk. I'll put it
-on this side as plus xk.
+124
+00:11:09,878 --> 00:11:16,885
+OK, so Newton, Newton's method
+which is often not presented in 18.02.
 
-1283
-00:12:58,440 --> 00:13:03,120
-So that's this. Now, I have to invert
-that and put it on the other side of the
+125
+00:11:24,225 --> 00:11:31,190
+That's a crime, because that's the big
+application of gradients in Jacobians.
 
-1301
-00:13:03,120 --> 00:13:07,640
-equation. So that'll go with a
-minus. This guy will be inverted.
+126
+00:11:33,192 --> 00:11:37,030
+OK, so I'm trying to solve n
+equations and n unknowns,
 
-1313
-00:13:10,700 --> 00:13:13,380
-And f at xk.
+127
+00:11:37,155 --> 00:11:42,785
+and so I want f at x
+plus delta x to be 0.
 
-1317
-00:13:15,700 --> 00:13:22,880
-So that's Newton's method. Natural. Let me
-just repeat that. You see where the xk plus
+128
+00:11:42,911 --> 00:11:43,369
+Right?
 
-1333
-00:13:22,920 --> 00:13:32,280
-1 minus xk is sitting. Right? And I moved f
-of xk to the other side with a minus sign.
+129
+00:11:43,494 --> 00:11:46,623
+So I want f of x
+plus delta x to be 0.
 
-1353
-00:13:32,960 --> 00:13:38,760
-And then I multiplied through by j inverse.
-So I got that. So that's Newton's method
+130
+00:11:46,748 --> 00:11:49,751
+So f at x plus
+delta x is--
 
-1369
-00:13:39,320 --> 00:13:42,440
-for a system of equations.
+131
+00:11:49,876 --> 00:11:51,044
+I'm putting in a 0.
 
-1374
-00:13:45,080 --> 00:13:48,880
-And over there, I'm going to write down
+132
+00:11:51,169 --> 00:11:53,212
+I'm just copying
+that equation--
+
+133
+00:11:53,338 --> 00:11:58,301
+is f at where I am.
+
+134
+00:11:58,426 --> 00:12:02,263
+Let me use K for
+the case iteration.
+
+135
+00:12:02,388 --> 00:12:04,349
+So I'm at
+a point xK.
+
+136
+00:12:04,474 --> 00:12:07,101
+I want to get to
+a point xK plus 1.
+
+137
+00:12:07,226 --> 00:12:14,776
+And so I have 0 is f of
+x plus J, at that point,
+
+138
+00:12:14,901 --> 00:12:21,574
+times delta x which
+is xK plus 1 minus xK.
+
+139
+00:12:21,699 --> 00:12:23,910
+Good.
+
+140
+00:12:24,035 --> 00:12:24,911
+That's Newton's
+method.
+
+141
+00:12:25,036 --> 00:12:28,873
+Of course, 0
+isn't quite true.
+
+142
+00:12:28,998 --> 00:12:35,129
+Well, 0 will be true if I'm
+constructing xK plus 1 here.
+
+143
+00:12:35,254 --> 00:12:37,840
+I'm constructing
+xK plus 1.
+
+144
+00:12:37,966 --> 00:12:38,925
+OK.
+
+145
+00:12:39,050 --> 00:12:43,304
+So let me just rewrite that,
+and we've got Newton's method.
+
+146
+00:12:43,429 --> 00:12:50,395
+So we're looking for this
+change, xK plus 1 minus xK.
+
+147
+00:12:52,730 --> 00:12:59,904
+I'll put it on this side
+as plus xK, so that's this.
+
+148
+00:13:00,029 --> 00:13:03,866
+Now, I have to invert that and put
+it on the other side of the equation.
+
+149
+00:13:03,992 --> 00:13:06,160
+So that will go
+with a minus.
+
+150
+00:13:06,285 --> 00:13:12,875
+This guy will be
+inverted and f at xK.
+
+151
+00:13:15,461 --> 00:13:17,046
+So that's
+Newton's methods.
+
+152
+00:13:17,171 --> 00:13:19,841
+It's natural.
+
+153
+00:13:19,966 --> 00:13:21,175
+So let me just
+repeat that.
+
+154
+00:13:21,300 --> 00:13:26,014
+You see where the xK
+plus 1 minus xK is sitting?
+
+155
+00:13:26,139 --> 00:13:27,557
+Right?
+
+156
+00:13:27,682 --> 00:13:32,812
+And I moved f of xK to the
+other side with a minus sign,
+
+157
+00:13:32,937 --> 00:13:37,025
+and then I multiplied through
+by J inverse, so I got that.
+
+158
+00:13:37,150 --> 00:13:44,907
+So that's Newton's method
+for a system of equations,
+
+159
+00:13:45,033 --> 00:13:48,911
+and over there, I'm going to write down
 Newton's method for minimizing a function.
 
-1388
-00:13:49,100 --> 00:13:56,280
-This is such basic stuff that we have to
-begin here. Let me even begin with an
+160
+00:13:49,037 --> 00:13:53,750
+This is such basic stuff
+that we have to begin here.
 
-1405
-00:13:56,280 --> 00:14:03,760
-extremely straightforward example of
-Newton's method here. Suppose my function,
+161
+00:13:53,875 --> 00:13:58,421
+Let me even begin with
+an extremely straightforward
 
-1415
-00:14:04,780 --> 00:14:12,680
-ah, suppose I've only got one function,
-actually. Suppose I only have one function.
+162
+00:13:58,546 --> 00:14:02,300
+example of Newton's
+method here.
 
-1429
-00:14:14,680 --> 00:14:18,800
-So suppose my function
-is x squared minus 9.
+163
+00:14:02,425 --> 00:14:09,432
+Suppose my function-- suppose
+I've only got one function actually.
 
-1438
-00:14:21,420 --> 00:14:30,520
-And I want to solve f of x equals 0. I want
-to find the square root of 9. So what is
+164
+00:14:10,892 --> 00:14:14,312
+Suppose I only
+had one function.
 
-1460
-00:14:30,520 --> 00:14:36,200
-Newton's method for it? We just should
-see. My point is just to see how Newton's
+165
+00:14:14,437 --> 00:14:21,444
+So suppose my function is x squared minus
+9, and I want to solve f of x equals 0.
 
-1476
-00:14:36,200 --> 00:14:42,120
-method is written. And then rewrite it a
-little bit so that we see the convergence.
+166
+00:14:26,032 --> 00:14:28,868
+I want to find the
+square root of 9.
 
-1492
-00:14:43,820 --> 00:14:51,840
-So of course, the Jacobian is 2x. So
-Newton's method says that xk plus 1. I'm
+167
+00:14:28,993 --> 00:14:33,664
+OK, so what is
+Newton's method for it?
 
-1508
-00:14:51,840 --> 00:15:01,660
-just going to copy that Newton's
-method. Minus 1 over 2xk, right? That's the
+168
+00:14:33,790 --> 00:14:37,251
+My point is just to see how
+Newton's method is written
 
-1522
-00:15:01,660 --> 00:15:08,840
-derivative. Times f at xk,
-which is xk squared minus 9.
+169
+00:14:37,376 --> 00:14:43,091
+and then rewrite it a little bit
+so that we see the convergence.
 
-1533
-00:15:12,180 --> 00:15:21,080
-OK. Followed the formula. This determines
-xk plus 1. And let's simplify it. So here I
+170
+00:14:43,216 --> 00:14:47,970
+OK, so of course,
+the Jacobian is 2x.
 
-1549
-00:15:21,080 --> 00:15:30,380
-have xk minus, that looks like a half
-of xk. So I think I have a half of xk. And
+171
+00:14:48,096 --> 00:14:51,474
+So Newton's method
+says that xK plus 1--
 
-1569
-00:15:30,380 --> 00:15:40,840
-then this times this is 9
-halves of 1 over xk. Is that right?
+172
+00:14:51,599 --> 00:14:56,104
+I'm just going to copy
+that Newton's method--
 
-1583
-00:15:43,660 --> 00:15:50,540
-Half of xk from this stuff. And
-plus 9 halves of 1 over xk. OK.
+173
+00:14:56,229 --> 00:14:59,065
+minus 1 over 2xK.
 
-1598
-00:15:54,100 --> 00:16:02,540
-Can I just, like, check that I know the
-answer is 3? Can I be sure that I get the
+174
+00:14:59,190 --> 00:15:00,942
+Right?
 
-1618
-00:16:02,540 --> 00:16:09,960
-right answer, 3? So this, that if xk was
-exactly 3, then of course I expect xk plus
+175
+00:15:01,067 --> 00:15:08,074
+That's the derivative times f at
+xK which is xK squared minus 9.
 
-1636
-00:16:10,040 --> 00:16:18,240
-1 to stay at 3. So does that happen? So
-half of 3 and 9 halves of 1 third. What's
+176
+00:15:12,203 --> 00:15:13,162
+OK.
 
-1656
-00:16:18,240 --> 00:16:29,340
-that? Half of 3 and 9 halves of 1 third.
-OK. That's 3 halves and 3 halves. That's 6
+177
+00:15:13,287 --> 00:15:20,211
+We followed the formula, this determines
+xK plus 1, and let's simplify it.
 
-1675
-00:16:29,340 --> 00:16:33,560
-halves. And that's 3. OK. OK.
+178
+00:15:20,336 --> 00:15:26,384
+So here I have xK minus
+that looks like 1/2 of xK,
 
-1681
-00:16:35,820 --> 00:16:40,320
-So we've checked that the method is
-consistent, which just means we kept the
+179
+00:15:26,509 --> 00:15:33,516
+so I think I have 1/2xK, and then
+this times this is 9/2 of 1 over xK.
 
-1695
-00:16:40,320 --> 00:16:47,860
-algebra straight. But then the really
-important point about Newton's method is to
+180
+00:15:40,148 --> 00:15:40,982
+Is that right?
 
-1708
-00:16:47,860 --> 00:16:56,840
-discover how fast it converges. So now let
-me do xk plus 1 minus 3. So now I'm looking
+181
+00:15:43,442 --> 00:15:49,991
+1/2 of xk from this stuff
+and plus 9/2 of 1 over xK.
 
-1727
-00:16:56,840 --> 00:17:04,800
-at the error, which is, I hope, approaching
-0. Is it approaching 0? How quickly is it
+182
+00:15:50,116 --> 00:15:50,950
+OK.
 
-1744
-00:17:04,800 --> 00:17:10,099
-approaching 0? These are the fundamental
-questions of optimization. So I'm going to
+183
+00:15:53,953 --> 00:15:59,709
+Can I just like check that
+I know the answer is 3?
 
-1757
-00:17:10,099 --> 00:17:11,880
-subtract 3 from
-both sides. Somehow.
+184
+00:15:59,834 --> 00:16:04,130
+Can I be sure that I
+get the right answer, 3?
 
-1763
-00:17:15,160 --> 00:17:21,780
-OK. From here. I guess I'm going
-to subtract 3. Can I just? So I was just
+185
+00:16:04,255 --> 00:16:11,596
+That if xK was exactly 3, then of
+course, I expect xK plus 1 to stay at 3.
 
-1780
-00:17:21,859 --> 00:17:31,380
-checking that it was correct. OK. Now, so
-xk plus 1 minus 3. I'm going to subtract 3
+186
+00:16:11,721 --> 00:16:13,598
+So does
+that happen?
 
-1798
-00:17:31,380 --> 00:17:39,000
-from both sides. I'm going to subtract
-3 there. And then I hope that that box is
+187
+00:16:13,723 --> 00:16:20,730
+So 1/2 of 3 and 9/2 of 1/3,
+what's that, 1/2 of 3 and 9/2 of 1/3?
 
-1815
-00:17:39,060 --> 00:17:45,520
-what goes down here, right? Subtracted 3
-from both sides. So I'm looking at the, I'm
+188
+00:16:25,443 --> 00:16:28,613
+OK, that's
+3/2 and 3/2.
 
-1831
-00:17:45,520 --> 00:17:53,840
-hoping it go, now hoping things go to 0.
-OK. So what do I have there? Let me factor
+189
+00:16:28,738 --> 00:16:31,449
+That's 6/2,
+and that's 3.
 
-1850
-00:17:53,840 --> 00:17:55,580
-out the 1 over xk.
+190
+00:16:31,574 --> 00:16:32,408
+OK.
 
-1855
-00:17:59,040 --> 00:18:04,180
-So what do I have then left?
-1 over xk. So there's a 9 halves
+191
+00:16:35,703 --> 00:16:38,748
+So we've checked that the method
+is consistent which just means
 
-1870
-00:18:06,560 --> 00:18:11,580
-from there. 1 over xk. So I really have
-a half of xk. So I'm going to subtract xk
+192
+00:16:38,873 --> 00:16:41,584
+we kept the
+algebra straight.
 
-1889
-00:18:11,580 --> 00:18:18,850
-squared, because I've divided by an xk.
-And this minus 3, I better put minus 3xk,
+193
+00:16:41,709 --> 00:16:46,297
+But then the really important
+point about Newton's method
 
-1905
-00:18:21,260 --> 00:18:26,970
-because I'm dividing by the xk. I
-claim that that's, now I've got it.
+194
+00:16:46,422 --> 00:16:50,593
+is to discover how
+fast it converges.
 
-1919
-00:18:31,060 --> 00:18:39,380
-And let's see. Let me take out the 2.
-2, forget these 2's, and make that a 6.
+195
+00:16:50,718 --> 00:16:55,223
+So now let me do
+xK plus 1 minus 3.
 
-1937
-00:18:41,640 --> 00:18:48,440
-So I have 1 over 2xk times 9 plus xk
-squared minus 6. Anything good about that?
+196
+00:16:55,348 --> 00:17:02,313
+So now, I'm looking at the error
+which is, I hope, approaching 0.
 
-1954
-00:18:51,100 --> 00:18:51,940
+197
+00:17:02,438 --> 00:17:03,648
+Is it
+approaching 0?
+
+198
+00:17:03,773 --> 00:17:05,399
+How quickly is
+it approaching 0?
+
+199
+00:17:05,524 --> 00:17:09,362
+These are the fundamental
+questions of optimization.
+
+200
+00:17:09,487 --> 00:17:14,825
+So I'm going to subtract 3
+from both sides somehow.
+
+201
+00:17:14,951 --> 00:17:20,831
+OK, from here, I guess,
+I'm going to subtract 3.
+
+202
+00:17:20,957 --> 00:17:24,460
+So I was just checking
+that it was correct.
+
+203
+00:17:24,585 --> 00:17:25,836
+OK.
+
+204
+00:17:25,962 --> 00:17:32,176
+Now, so xK plus 1 minus 3, I'm
+going to subtract 3 from both sides.
+
+205
+00:17:32,301 --> 00:17:38,057
+I'm going to subtract 3
+there, and then I hope that--
+
+206
+00:17:38,182 --> 00:17:39,976
+that box is what
+goes down here.
+
+207
+00:17:40,101 --> 00:17:40,935
+Right?
+
+208
+00:17:41,060 --> 00:17:48,818
+Subtracted 3 from both sides,
+so I'm hoping now things go to 0.
+
+209
+00:17:48,943 --> 00:17:52,071
+OK, so what
+do I have there?
+
+210
+00:17:52,196 --> 00:17:55,324
+Let me factor
+out the 1 over xK.
+
+211
+00:17:58,869 --> 00:18:01,706
+So what do I
+have then left?
+
+212
+00:18:01,831 --> 00:18:08,629
+1 over xK, so there's a
+9/2 from there, 1 over xK.
+
+213
+00:18:08,754 --> 00:18:14,969
+So I really have 1/2 of xK squared,
+because I've divided by an xK.
+
+214
+00:18:15,094 --> 00:18:22,059
+And this minus 3, I better put
+minus 3xK, because I'm dividing by xK.
+
+215
+00:18:23,227 --> 00:18:25,438
+I claim
+that that's--
+
+216
+00:18:25,563 --> 00:18:26,397
+now I've got it.
+
+217
+00:18:30,735 --> 00:18:37,742
+And let's see, let me take out the 2--
+2, forget these 2s, and make that a 6.
+
+218
+00:18:41,495 --> 00:18:47,084
+So I have 1 over 2xK times
+9 plus xK squared minus 6.
+
+219
+00:18:47,209 --> 00:18:48,419
+Anything good
+about that?
+
+220
+00:18:50,963 --> 00:18:51,881
 We hope so.
 
-1957
-00:18:56,560 --> 00:19:03,440
-We hope that that is something attractive.
-So this is, again, this is the error at
+221
+00:18:56,469 --> 00:19:00,306
+We hope that that is
+something attractive.
 
-1973
-00:19:03,480 --> 00:19:13,640
-step k plus 1. And it's 1 over 2xk times
-this thing. In brackets, 9 plus xk squared
+222
+00:19:00,431 --> 00:19:05,603
+So this is, again, the
+error at set K plus 1,
 
-1991
-00:19:13,640 --> 00:19:17,590
-minus 6xk. And we
-recognize that as
+223
+00:19:05,728 --> 00:19:11,817
+and it's 1 over 2xK times
+this thing in brackets--
 
-1998
-00:19:21,320 --> 00:19:23,020
-xk minus 3 squared.
+224
+00:19:11,942 --> 00:19:14,862
+9 plus xK squared
+minus 6xK.
 
-2002
-00:19:25,460 --> 00:19:37,360
-xk squared minus 6 of them plus 9. That's
-xk minus 3 squared. OK. That was the goal,
+225
+00:19:14,987 --> 00:19:21,994
+And we recognize that
+as xK minus 3 squared.
 
-2020
-00:19:37,540 --> 00:19:38,040
-of course.
+226
+00:19:25,998 --> 00:19:32,963
+xK squared minus 6 of them
+plus 9, that's xK minus 3 squared.
 
-2022
-00:19:41,180 --> 00:19:46,600
-The goal that shows why Newton's method
-is fantastic. If you can execute it, if you
+227
+00:19:34,715 --> 00:19:40,262
+OK, that was the
+goal, of course.
 
-2038
-00:19:46,600 --> 00:19:53,640
-can start near enough, notice that, so
-that's, so how do I describe this great
+228
+00:19:40,388 --> 00:19:44,266
+That's the goal that shows why
+Newton's method is fantastic.
 
-2053
-00:19:53,640 --> 00:20:01,100
-equation? It says that the error is squared
-at every step. Squared at every step. So
+229
+00:19:44,392 --> 00:19:50,731
+If you can execute it, if you can
+start near enough, notice that--
 
-2069
-00:20:01,100 --> 00:20:09,260
-if I'm converging to a limit,
-it will satisfy the, it will be 3.
+230
+00:19:50,856 --> 00:19:54,610
+so how do I describe
+this great equation?
 
-2083
-00:20:11,540 --> 00:20:18,260
-Or I guess minus 3. Is that possible?
-Yeah. Minus 3 is another solution here. So
+231
+00:19:54,735 --> 00:20:00,658
+It says that the error is squared at
+every step, squared at every step.
 
-2099
-00:20:18,260 --> 00:20:23,220
-we're, so we've got two solutions. The
-Newton's method could converge to 3.
+232
+00:20:00,783 --> 00:20:07,998
+So if I'm converging to
+a limit, it will satisfy the--
 
-2112
-00:20:25,720 --> 00:20:31,740
-Am I right? It could converge to minus
-3? So I could, I'd have a similar equation
+233
+00:20:08,124 --> 00:20:14,922
+it'll be 3, or I guess
+minus 3, is that possible?
 
-2129
-00:20:31,740 --> 00:20:37,980
-sort of centered at minus 3. Or
-what, does it always do one of those?
+234
+00:20:15,047 --> 00:20:17,800
+Yeah, minus 3 is
+another solution here.
 
-2144
-00:20:40,800 --> 00:20:47,440
-It could blow up. It could, so that, so
-those are, there are sort of regions of
+235
+00:20:17,925 --> 00:20:20,678
+So we've got
+two solutions.
 
-2161
-00:20:47,440 --> 00:20:52,540
-attraction. They're all the starting points
-that approach 3. And the whole point of
+236
+00:20:20,803 --> 00:20:22,972
+Newton's method
+could converge to 3.
 
-2175
-00:20:52,540 --> 00:20:59,060
-that equation is with quadratic
-convergence, the error being squared at
+237
+00:20:25,599 --> 00:20:29,061
+Am I right, it could
+converge to minus 3?
 
-2186
-00:20:59,060 --> 00:21:04,300
-every step, it zooms in on 3. Then there's
-a whole, all these starting points that
+238
+00:20:29,186 --> 00:20:34,775
+So I'd have a similar equation
+sort of centered at minus 3,
 
-2202
-00:21:04,300 --> 00:21:10,900
-would go to minus 3. And then there are
-the starting points that would blow up. So,
+239
+00:20:34,900 --> 00:20:37,903
+or does it always
+do one of those?
 
-2219
-00:21:11,100 --> 00:21:16,560
-and those, maybe for this very simple
-problem, that, the picture is not too
+240
+00:20:40,698 --> 00:20:41,699
+It could blow up.
 
-2233
-00:21:16,560 --> 00:21:24,860
-difficult to sort out those three regions.
-But if we had, and this is allowing for a
+241
+00:20:44,743 --> 00:20:48,289
+So there are sort of
+regions of attraction.
 
-2250
-00:21:24,860 --> 00:21:25,060
-vector,
+242
+00:20:48,414 --> 00:20:51,584
+They're all the starting
+points that approach 3,
 
-2251
-00:21:27,900 --> 00:21:33,380
-two equations or n equations, then we're
-in n variables. And it's really, you get
+243
+00:20:51,709 --> 00:20:55,796
+and the whole point of that
+equation is with quadratic
 
-2266
-00:21:33,380 --> 00:21:34,100
-beautiful pictures.
+244
+00:20:55,921 --> 00:20:59,592
+convergence the error
+being squared at every step.
 
-2268
-00:21:37,060 --> 00:21:42,820
-One of the type of pictures that gave rise
-to these books on fractals, picture books
+245
+00:20:59,717 --> 00:21:01,635
+It zooms in on 3.
 
-2284
-00:21:42,820 --> 00:21:49,300
-on fractals, to, for these basins of
-attraction. Does the, does the starting
+246
+00:21:01,760 --> 00:21:07,308
+Then, there is all the starting points
+that would go to minus 3, and then there
 
-2297
-00:21:49,300 --> 00:21:55,940
-point lead you to one of the solutions?
-Or does it lead you to infinity? Here, that
+247
+00:21:07,433 --> 00:21:10,811
+are the starting points
+that would blow up.
 
-2314
-00:21:55,940 --> 00:22:02,660
-would be interesting to just draw it for
-this. OK. But the essential point is the
+248
+00:21:10,936 --> 00:21:15,065
+And those, maybe for
+this very simple problem,
 
-2330
-00:22:02,660 --> 00:22:10,680
-quadratic convergence. If it's close
-enough. Close. If xk is, if x0 is pretty
+249
+00:21:15,191 --> 00:21:18,694
+the picture is not too difficult
+to sort out those three regions.
 
-2344
-00:22:10,680 --> 00:22:19,800
-near 3, then this is about 1 sixth of
-that. And there'll be a good region of
+250
+00:21:21,614 --> 00:21:28,871
+And this is allowing for a
+vector, two equations or n
 
-2361
-00:22:19,800 --> 00:22:29,840
-attraction in this case. OK. So that's,
-that's Newton's method for equations. And
+251
+00:21:28,996 --> 00:21:35,169
+equations, then we're in n variables,
+and really you get beautiful pictures.
 
-2374
-00:22:29,840 --> 00:22:34,600
-now I want to do Newton's method. I just
-want to convert all those words over to
+252
+00:21:35,294 --> 00:21:39,757
+You get some of the type
+of pictures that gave rise
 
-2391
-00:22:34,600 --> 00:22:43,080
-Newton's method for optimization. So
-remember, the, the, these boards were
+253
+00:21:39,882 --> 00:21:44,887
+to these books on fractals,
+picture books on fractals
 
-2402
-00:22:43,080 --> 00:22:49,720
-solving f equals 0. This board is
-minimizing capital F. And what's the
+254
+00:21:45,012 --> 00:21:46,805
+for these basins
+of attraction.
 
-2415
-00:22:49,720 --> 00:22:55,360
-connection between them? Well, of course,
-when we, this, this corresponds to solving
+255
+00:21:46,931 --> 00:21:52,269
+Does the starting point lead
+you to one of the solutions,
 
-2428
-00:22:55,360 --> 00:23:09,100
-the gradient equals 0. At a minimum, if I'm
-minimizing, I'm finding a point where all
+256
+00:21:52,394 --> 00:21:54,647
+or does it lead
+you to infinity?
 
-2444
-00:23:09,100 --> 00:23:15,540
-the first derivatives are 0. So, so that'll
-be the match between these. That, that
+257
+00:21:54,772 --> 00:21:59,652
+Here, that would be
+interesting to just draw it for this,
 
-2459
-00:23:15,540 --> 00:23:27,020
-this rad f in this picture is the small f
-in that picture. OK. Now, I guess here I
+258
+00:21:59,777 --> 00:22:05,533
+but the essential point is the quadratic
+convergence, if it's close enough.
 
-2478
-00:23:27,020 --> 00:23:36,240
-have, and this is sort of the heart of
-our applications of learning. We have very
+259
+00:22:05,658 --> 00:22:09,078
+You see that it
+has to be close.
 
-2494
-00:23:36,240 --> 00:23:41,080
-complicated loss functions to minimize.
-Functions of thousands or hundreds of
+260
+00:22:09,203 --> 00:22:15,626
+If x0 is pretty near 3, then
+this is about 1/6 of that,
 
-2505
-00:23:41,140 --> 00:23:47,880
-thousands of variables. OK. So that means
-that we would like to use Newton's method,
+261
+00:22:15,751 --> 00:22:21,298
+and there would be a good
+region of attraction in this case.
 
-2520
-00:23:47,880 --> 00:23:55,060
-but often we can't. Let, so let, so I need
-to, to put down here two methods. One that
-
-2539
-00:23:55,080 --> 00:24:01,120
-doesn't involve those high second
-derivatives. And one, a Newton's that does.
-
-2551
-00:24:01,900 --> 00:24:11,360
-So, so, so first, so, first I'll write down
-a method that does not involve. So, so
-
-2568
-00:24:11,360 --> 00:24:11,940
-method one.
-
-2570
-00:24:14,120 --> 00:24:16,560
-And this will be
-steepest descent.
-
-2576
-00:24:25,180 --> 00:24:36,200
-And what is that? That says that xk plus
-1, the new x, is the old x minus, Steepest
-
-2595
-00:24:36,200 --> 00:24:41,960
-descent means that I move in the steepest
-direction, which is the direction of the
-
-2610
-00:24:41,960 --> 00:24:50,400
-gradient of f. I move some distance, and
-I better have freedom to decide what that
-
-2626
-00:24:50,420 --> 00:24:55,000
-distance should be.
-So this is a step size s,
-
-2636
-00:24:59,140 --> 00:25:05,460
-or in the language of deep learning, it's
-often called the learning rate. So if you
-
-2652
-00:25:05,740 --> 00:25:06,140
-see learning rate.
-
-2655
-00:25:12,740 --> 00:25:12,740
+262
+00:22:21,423 --> 00:22:22,007
 OK.
 
-2656
-00:25:18,020 --> 00:25:25,500
-So is that, that, so, and it's natural to
-choose sk. We're going along, do you see
+263
+00:22:22,132 --> 00:22:29,515
+So that's Newton's
+method for equations.
 
-2673
-00:25:25,500 --> 00:25:29,580
-where, what this right hand side
-looks like? I'm at a point in n dimensions.
+264
+00:22:29,640 --> 00:22:31,725
+And now I want to
+do Newton's method.
 
-2688
-00:25:31,760 --> 00:25:38,360
-We're all, all, we're in n dimensions here.
-We have functions of n variables. There is
+265
+00:22:31,850 --> 00:22:38,315
+I just want to convert all those words
+over to Newton's method for optimization.
 
-2704
-00:25:38,360 --> 00:25:45,600
-a vector. There is a direction to move down
-the steepest slope of the, of the graph.
+266
+00:22:38,440 --> 00:22:45,698
+So remember, these boards
+were solving f equals 0.
 
-2721
-00:25:46,540 --> 00:25:55,240
-And here is a distance to move. And we
-will stop. We'll have to get off this step
+267
+00:22:45,823 --> 00:22:50,744
+This board is minimizing capital F, and
+what's the connection between them?
 
-2739
-00:25:55,240 --> 00:25:55,840
-normally.
+268
+00:22:50,869 --> 00:22:57,876
+Well of course, this corresponds
+to solving the gradient equals 0.
 
-2740
-00:25:59,540 --> 00:26:04,740
-If we, if we stay on it, it'll sway, it'll
-swing back, it'll, you know, take us off to
+269
+00:23:04,341 --> 00:23:07,303
+At a minimum, if
+I'm minimizing, I'm
 
-2759
-00:26:04,740 --> 00:26:13,280
-infinity. We, the, the, you would like to
-choose sk so that you minimize capital F.
+270
+00:23:07,428 --> 00:23:11,640
+finding a point where all
+the first derivatives are 0.
 
-2775
-00:26:13,820 --> 00:26:19,560
-You, you take the point on this line. So
-this is, I'm, I'm, this is a line in, in,
+271
+00:23:11,765 --> 00:23:15,936
+So that will be the
+match between these.
 
-2794
-00:26:19,860 --> 00:26:34,140
-in Rn. A direction in Rn. And for all the
-points on that line, in that direction, F
+272
+00:23:16,061 --> 00:23:22,401
+This grad F in this picture
+is the small f in that picture.
 
-2812
-00:26:34,200 --> 00:26:41,000
-has some value. And what you expect is that
-initially, because this, because you chose
+273
+00:23:22,526 --> 00:23:23,360
+OK.
 
-2827
-00:26:41,220 --> 00:26:48,760
-it sensibly, the value of F will drop. But
-then at a certain point, it'll, it'll turn,
+274
+00:23:25,738 --> 00:23:28,574
+Now, I guess
+here I have--
 
-2844
-00:26:48,760 --> 00:26:54,240
-turn back on you and, and increase. So that
-would be the natural stopping point. That
+275
+00:23:28,699 --> 00:23:33,787
+and this is sort of the
+heart of our applications
 
-2860
-00:26:54,240 --> 00:26:59,600
-would, I would call that an exact line
-search. So exact line search would be,
+276
+00:23:33,912 --> 00:23:37,958
+to deep learning-- we have
+very complicated loss functions
 
-2875
-00:27:02,820 --> 00:27:04,840
-exact line search
+277
+00:23:38,083 --> 00:23:42,755
+to minimize, functions of thousands
+or hundreds of thousands of variables.
 
-2878
-00:27:08,300 --> 00:27:09,260
-is the best S.
+278
+00:23:42,880 --> 00:23:44,715
+OK.
 
-2882
-00:27:12,020 --> 00:27:19,000
-Of course, that would take time to,
-to compute. And you probably, in deep
+279
+00:23:44,840 --> 00:23:49,845
+So that means that we would like to
+use Newton's method, but often we can't.
 
-2896
-00:27:19,000 --> 00:27:26,280
-learning, that's time you can't afford.
-So you fix the learning rate S. Maybe you
+280
+00:23:49,970 --> 00:23:54,266
+So I need him to put
+down here two methods--
 
-2911
-00:27:26,280 --> 00:27:33,980
-choose 0 .01 to be pretty safe. OK. So
-that's method 1, Steve. Now, method 2 will
+281
+00:23:54,391 --> 00:24:01,398
+one that doesn't involve those high
+second derivatives and Newton's that does.
 
-2928
-00:27:33,980 --> 00:27:35,040
+282
+00:24:02,733 --> 00:24:10,324
+So first, I'll write down a
+method that does not involve,
+
+283
+00:24:10,449 --> 00:24:16,372
+so method one, and this
+will be steepest descent.
+
+284
+00:24:25,047 --> 00:24:26,799
+And what is that?
+
+285
+00:24:26,924 --> 00:24:33,931
+That says that xK plus 1--
+the new x is the old x minus--
+
+286
+00:24:35,432 --> 00:24:39,978
+steepest descent means that I
+move in the steepest direction
+
+287
+00:24:40,104 --> 00:24:45,109
+which is the direction
+of the gradient of F.
+
+288
+00:24:45,234 --> 00:24:47,403
+I move some
+distance, and I better
+
+289
+00:24:47,528 --> 00:24:51,240
+have freedom to decide
+what that distance should be.
+
+290
+00:24:51,365 --> 00:24:58,372
+So this is a step size, s, or in
+the language of deep learning,
+
+291
+00:25:01,667 --> 00:25:06,463
+it's often called the learning
+rate, so if you see learning rate.
+
+292
+00:25:11,927 --> 00:25:12,761
+OK.
+
+293
+00:25:19,017 --> 00:25:23,313
+So and it's natural
+to choose sK.
+
+294
+00:25:23,439 --> 00:25:27,860
+We're going along, do you see
+what this right-hand side looks like?
+
+295
+00:25:27,985 --> 00:25:31,363
+I'm at a point
+in n dimensions.
+
+296
+00:25:31,488 --> 00:25:34,533
+We're in n
+dimensions here.
+
+297
+00:25:34,658 --> 00:25:37,661
+We have functions
+of n variables.
+
+298
+00:25:37,786 --> 00:25:38,912
+There is a vector.
+
+299
+00:25:39,037 --> 00:25:46,253
+There is a direction to move down
+the steepest slope of the graph.
+
+300
+00:25:46,378 --> 00:25:51,800
+And here is a distance
+to move, and we will stop.
+
+301
+00:25:51,925 --> 00:25:59,224
+We'll have to get
+off this step, normally.
+
+302
+00:25:59,349 --> 00:26:06,774
+If we stay on it, it will swing
+back, it'll take us off to infinity.
+
+303
+00:26:06,899 --> 00:26:12,321
+You would like to choose
+sK so that you minimize
+
+304
+00:26:12,446 --> 00:26:19,953
+capital F. You take the point
+on this line, so this a line in R
+
+305
+00:26:20,078 --> 00:26:24,333
+n, a direction
+in R n.
+
+306
+00:26:28,837 --> 00:26:33,675
+And for all the points on
+that line, in that direction,
+
+307
+00:26:33,801 --> 00:26:38,972
+F has some value, and what
+you expect is that initially,
+
+308
+00:26:39,097 --> 00:26:45,354
+because you chose it
+sensibly, the value of F will drop.
+
+309
+00:26:45,479 --> 00:26:50,984
+But then at a certain point, it
+will turn back on you and increase.
+
+310
+00:26:51,109 --> 00:26:54,321
+So that would be the
+natural stopping point.
+
+311
+00:26:54,446 --> 00:26:57,324
+I would call that
+an exact line search.
+
+312
+00:26:57,449 --> 00:27:04,456
+So I exact line search would
+be, exact line search is the best s.
+
+313
+00:27:11,964 --> 00:27:15,968
+Of course, that would
+take time to compute,
+
+314
+00:27:16,093 --> 00:27:19,221
+and you probably,
+in deep learning,
+
+315
+00:27:19,346 --> 00:27:25,561
+that's time you can't afford,
+so you fix the learning rate s.
+
+316
+00:27:25,686 --> 00:27:29,106
+Maybe you choose
+0.01 to be pretty safe.
+
+317
+00:27:29,231 --> 00:27:32,693
+OK, so that's method
+one, steepest descent.
+
+318
+00:27:32,818 --> 00:27:34,820
+Now, method two will
 be Newton's method.
 
-2931
-00:27:43,540 --> 00:27:50,420
-So now we have xk
-plus 1 equal to xk minus
+319
+00:27:43,370 --> 00:27:50,377
+So now, we have xK plus 1
+equal to xK minus something
 
-2942
-00:27:52,740 --> 00:27:54,260
-something times delta F.
+320
+00:27:53,088 --> 00:28:00,053
+times delta F, and now I'm
+going to do the right thing.
 
-2946
-00:27:59,620 --> 00:28:05,560
-And now I'm going to do the right thing.
-I'm going to live right here. And the right
+321
+00:28:01,805 --> 00:28:05,642
+I'm going to live right
+here, and the right thing
 
-2964
-00:28:05,640 --> 00:28:10,160
-thing is the Hessian, the second
-derivative. That's what, this, this was
+322
+00:28:05,767 --> 00:28:08,729
+is the Hessian, the
+second derivative.
 
-2976
-00:28:10,160 --> 00:28:16,320
-cheap. We just took the direction and, and
-went along it. Now we're getting really the
+323
+00:28:08,854 --> 00:28:10,647
+This was cheap.
 
-2992
-00:28:16,320 --> 00:28:22,040
-right direction by using the
-second derivative. So that's H inverse.
+324
+00:28:10,772 --> 00:28:14,151
+We just took the
+direction and went along it.
 
-3003
-00:28:24,120 --> 00:28:34,140
-OK. And what I've done is to, is
-to set that to 0. So that would be,
+325
+00:28:14,276 --> 00:28:17,738
+Now, we're getting
+really the right direction
 
-3020
-00:28:37,460 --> 00:28:45,940
-do you see that's Newton's method? It's
-totally parallel to this guy. Actually, I'm
+326
+00:28:17,863 --> 00:28:23,744
+by using the second
+derivative, so that's H inverse.
 
-3034
-00:28:45,940 --> 00:28:51,460
-really happy to have these two on the board
-parallel to each other. Because you have
+327
+00:28:23,869 --> 00:28:30,834
+OK, and what I've
+done is to set that 0.
 
-3050
-00:28:51,480 --> 00:28:55,850
-to kind of keep straight. Are you solving
-equations? Or are you minimizing functions?
+328
+00:28:37,883 --> 00:28:39,968
+Do you see that's
+Newton's method?
 
-3064
-00:28:56,880 --> 00:29:01,960
-And you're using different letters in the
-two problems. But now you see how they
+329
+00:28:40,093 --> 00:28:43,972
+It's totally parallel
+to this guy.
 
-3079
-00:29:01,960 --> 00:29:04,080
-match. The Jacobian of,
+330
+00:28:44,097 --> 00:28:48,727
+Actually, I'm really happy to
+have these two on the board
 
-3083
-00:29:06,420 --> 00:29:13,940
-so, so again, the match is F. Think of F as
-the gradient of F. That's, that's the way
+331
+00:28:48,852 --> 00:28:52,397
+parallel to each other, because
+you have to keep straight,
 
-3102
-00:29:13,940 --> 00:29:25,020
-you should think of it. So the Jacobian
-for, of the gradient is the Hessian. The
+332
+00:28:52,522 --> 00:28:56,693
+are you solving equations, or
+are you minimizing functions?
 
-3118
-00:29:25,020 --> 00:29:29,540
-Jacobian of the gradient is the Hessian.
-And that makes sense because we're taking,
+333
+00:28:56,818 --> 00:29:00,322
+And you're using different
+letters in the two problems,
 
-3132
-00:29:29,560 --> 00:29:33,760
-the first derivative of the first
-derivative is the second derivative. Only
+334
+00:29:00,447 --> 00:29:02,741
+but now you see
+how they match.
 
-3144
-00:29:33,760 --> 00:29:40,280
-we're doing matrix -wise. So that's, so
-the Jacobian of the gradient, we're doing a
+335
+00:29:02,866 --> 00:29:09,331
+The Jacobian of-- so again
+the matches, think of f as
 
-3159
-00:29:40,520 --> 00:29:46,680
-vector matrix sentence instead of a scalar
-sentence. The Jacobian of the gradient is a
+336
+00:29:09,456 --> 00:29:16,380
+the gradient of F. That's the
+way you should think of it.
 
-3174
-00:29:46,680 --> 00:29:54,680
-Hessian. Yeah. Right. OK. So that's what
-I wanted to start with. Just to get those
+337
+00:29:16,505 --> 00:29:23,512
+So the Jacobian of the
+gradient is the Hessian.
 
-3190
-00:29:54,760 --> 00:30:01,980
-basic facts down. And so the basic
-facts were the, were the three -term Taylor
+338
+00:29:24,930 --> 00:29:27,766
+The Jacobian of the
+gradient is the Hessian,
 
-3205
-00:30:01,980 --> 00:30:11,000
-series. And then the basic algorithms
-followed naturally from it by setting the
+339
+00:29:27,891 --> 00:29:30,686
+and that makes sense,
+because the first derivative
 
-3218
-00:30:11,000 --> 00:30:16,540
-F, F at the new point to 0, if that's what
-you were solving. Or by assuming you had
+340
+00:29:30,811 --> 00:29:33,355
+of the first derivative
+is the second derivative.
 
-3237
-00:30:16,560 --> 00:30:24,000
-the minimum. Right. Good. Good, good, good.
-OK. Now what? Now we have to think about
+341
+00:29:33,480 --> 00:29:39,528
+Only we're doing matrix y, so
+the Jacobian of the gradient--
 
-3253
-00:30:24,160 --> 00:30:31,300
-solving these problems, studying do they
-converge? What rate do they converge? Well,
+342
+00:29:39,653 --> 00:29:41,488
+we're doing a vector
+matrix sentence
 
-3266
-00:30:31,500 --> 00:30:38,240
-that's, the rate of convergence is like
-what I, why I took this, separated off this
+343
+00:29:41,613 --> 00:29:47,995
+instead of a scalar sentence-- the
+Jacobian of the gradient is a Hessian.
 
-3282
-00:30:38,240 --> 00:30:44,120
-example. So the convergence rate for
-Newton's method will be quadratic. The
+344
+00:29:48,120 --> 00:29:50,455
+Yeah, right.
 
-3294
-00:30:44,120 --> 00:30:45,260
-error gets squared.
+345
+00:29:50,580 --> 00:29:56,003
+OK, so that's what I wanted to start
+with, just to get those basic facts down.
 
-3297
-00:30:47,300 --> 00:30:53,380
-And of course, that means super fast
-convergence if you start close enough. The
+346
+00:29:56,128 --> 00:30:03,135
+And so the basic facts were
+the three-term Taylor series.
 
-3311
-00:30:53,380 --> 00:30:58,600
-rate of convergence for a steepest descent
-is, of course, not. You're not squaring
+347
+00:30:03,260 --> 00:30:09,266
+And then the basic algorithms
+followed naturally from it
 
-3325
-00:30:58,600 --> 00:31:03,580
-errors here because you're, you're just
-taking some number instead of the inverse
+348
+00:30:09,391 --> 00:30:13,311
+by setting f F at
+the new point to 0,
 
-3338
-00:31:03,580 --> 00:31:07,940
-of the correct matrix. So
-you, you, you can't expect
+349
+00:30:13,437 --> 00:30:16,898
+if that's what you were solving or
+by assuming you had the minimum.
 
-3348
-00:31:10,660 --> 00:31:17,680
-super speed. So a linear rate of
-convergence would be right. You expect that
+350
+00:30:17,024 --> 00:30:19,276
+Right, good,
+good, good, good.
 
-3362
-00:31:17,680 --> 00:31:23,260
-the error to, you would like to know that
-the error is multiplied by, at every step,
+351
+00:30:19,401 --> 00:30:20,986
+OK.
 
-3379
-00:31:23,820 --> 00:31:31,200
-by some constant below 1. That, that
-would be a linear rate compared to being
+352
+00:30:21,111 --> 00:30:22,779
+Now, what?
 
-3394
-00:31:31,200 --> 00:31:39,760
-multiplied by, being squared at every step.
-OK. And so this will be our, our basic,
+353
+00:30:22,904 --> 00:30:27,617
+Now, we have to think about
+solving these problems, studying.
 
-3410
-00:31:40,180 --> 00:31:43,530
-this is the basic formula
-that, that we build
+354
+00:30:27,743 --> 00:30:29,036
+Do they converge?
 
-3419
-00:31:45,560 --> 00:31:52,100
-on for, for, for large scale, for really
-large scale problems. And there are
+355
+00:30:29,161 --> 00:30:30,829
+What rate do
+they converge?
 
-3433
-00:31:52,100 --> 00:31:58,000
-methods, of course, people are going to
-come up with methods that, they're sort of
+356
+00:30:30,954 --> 00:30:37,961
+Well, the rate of convergence is
+like why I separated off this example.
 
-3448
-00:31:58,120 --> 00:32:05,520
-a cheap Newton's method. Levenberg
--Marquardt, and it's in the notes at the
+357
+00:30:39,421 --> 00:30:43,717
+So the convergence rate for
+Newton's method will be quadratic.
 
-3461
-00:32:05,520 --> 00:32:12,800
-end of this section, at the end of the 6 .4
-that we'll get to. So Levenberg -Marquardt
+358
+00:30:43,842 --> 00:30:47,846
+The error gets squared,
+and of course, that
 
-3479
-00:32:13,100 --> 00:32:17,980
-is a sort of cheap man's Newton, Newton's
-method. It does not compute the Hessian,
+359
+00:30:47,971 --> 00:30:53,018
+means super-fast convergence,
+if you start and close enough.
 
-3494
-00:32:18,700 --> 00:32:26,260
-but it, but it says, OK, I, I, from the
-gradient, I can see a sort of one term in
+360
+00:30:53,143 --> 00:30:57,481
+The rate of convergence for a
+steepest descent is, of course, not.
 
-3514
-00:32:26,260 --> 00:32:36,680
-the Hessian. So it grabs that term. But
-it's not fully, fully second order. OK. So
+361
+00:30:57,606 --> 00:31:00,358
+You're not squaring errors
+here, because you're just
 
-3530
-00:32:37,160 --> 00:32:43,040
-now we, now we have to think about
-problems. And I guess the whole, the, the
+362
+00:31:00,484 --> 00:31:03,487
+taking some number
+instead of the inverse
 
-3546
-00:32:43,040 --> 00:32:51,260
-message here is, and our starting point has
-to be convexity. Convexity is the key word
+363
+00:31:03,612 --> 00:31:10,619
+of the correct matrix, so
+you can't expect super speed.
 
-3562
-00:32:51,580 --> 00:32:57,360
-for this, for these, for these problems.
-For the, the function that we want to
+364
+00:31:12,621 --> 00:31:15,791
+So a linear rate of
+convergence would be right.
 
-3577
-00:32:57,360 --> 00:33:03,820
-minimize, if that's a convex function,
-well, first of all, the convex function is
+365
+00:31:18,418 --> 00:31:21,129
+You would like to
+know that the error is
 
-3591
-00:33:04,860 --> 00:33:14,040
-likely to have one minimum. And the picture
-that's in our mind steepest descent, this
+366
+00:31:21,254 --> 00:31:26,718
+multiplied at every step
+by some constant below 1.
 
-3606
-00:33:14,340 --> 00:33:20,380
-picture of a bowl. A bowl is the graph of
-a convex function. So that, so I'm turning
+367
+00:31:26,843 --> 00:31:33,850
+That would be a linear rate compared
+to being squared at every step.
 
-3624
-00:33:20,380 --> 00:33:25,560
-to convexity now. I'll leave that board
-there, because that's pretty crucial.
+368
+00:31:35,435 --> 00:31:42,192
+OK, and so this will
+be our basic formula
 
-3636
-00:33:28,340 --> 00:33:30,200
-And speak about
+369
+00:31:42,317 --> 00:31:49,324
+that we build on for
+really large scale problems.
+
+370
+00:31:50,826 --> 00:31:53,453
+And there are
+methods, of course,
+
+371
+00:31:53,578 --> 00:31:57,666
+people are going to come up
+with methods that they're sort
+
+372
+00:31:57,791 --> 00:32:01,128
+of a cheap
+Newton's method.
+
+373
+00:32:01,253 --> 00:32:04,881
+Levenberg-Marquardt,
+and it's in the notes
+
+374
+00:32:05,006 --> 00:32:10,971
+at the end of this section, at
+the end of 6.4 that we'll get to.
+
+375
+00:32:11,096 --> 00:32:16,017
+So Levenberg-Marquardt is a sort
+of cheap man's Newton's method.
+
+376
+00:32:16,143 --> 00:32:22,065
+It does not compute to
+Hessian, but it says, OK,
+
+377
+00:32:22,190 --> 00:32:27,028
+from the gradient, I can
+see one term in the Hessian.
+
+378
+00:32:27,154 --> 00:32:34,452
+So it grabs that term, but
+it's not fully second order.
+
+379
+00:32:34,578 --> 00:32:36,163
+OK.
+
+380
+00:32:36,288 --> 00:32:40,750
+So now, we have to
+think about problems,
+
+381
+00:32:40,876 --> 00:32:47,841
+and I guess the message here is, at
+our starting point, has to be convexity.
+
+382
+00:32:49,092 --> 00:32:54,973
+Convexity is the key
+word for these problems,
+
+383
+00:32:55,098 --> 00:32:57,601
+for the function that
+we want to minimize.
+
+384
+00:32:57,726 --> 00:33:01,688
+If that's a convex
+function, well first of all,
+
+385
+00:33:01,813 --> 00:33:07,444
+the convex function is
+likely to have one minimum.
+
+386
+00:33:07,569 --> 00:33:13,742
+And the picture that's in
+our mind of steepest descent,
+
+387
+00:33:13,867 --> 00:33:19,372
+this picture of a bowl, a bowl is
+the graph of the convex function.
+
+388
+00:33:19,497 --> 00:33:21,833
+So I'm turning
+to convexity now.
+
+389
+00:33:21,958 --> 00:33:28,131
+I'll leave that board there,
+because that's pretty crucial,
+
+390
+00:33:28,256 --> 00:33:31,885
+and speak about
 the idea of convexity.
 
-3643
-00:33:32,560 --> 00:33:35,240
-Convex function, convex set.
+391
+00:33:32,010 --> 00:33:39,851
+Convex function,
+convex set, so let's call
 
-3647
-00:33:38,570 --> 00:33:47,300
-So let's call the function f of x. And the
-typical convex set will be, I'll call it k.
+392
+00:33:39,976 --> 00:33:46,942
+the function f of x, and a typical
+convex set would be I'll call it K. OK.
 
-3666
-00:33:48,260 --> 00:33:48,260
+393
+00:33:50,570 --> 00:33:54,616
+So we just want to remember what
+does that word can convex mean,
+
+394
+00:33:54,741 --> 00:33:59,329
+and how do you know if you have
+a convex function or a convex set?
+
+395
+00:33:59,454 --> 00:34:01,790
+OK, let me start
+with convex set.
+
+396
+00:34:01,915 --> 00:34:05,168
+So because here is
+my general problem,
+
+397
+00:34:05,293 --> 00:34:12,300
+my convex minimization,
+which you hope to have,
+
+398
+00:34:16,972 --> 00:34:19,349
+and in many
+applications, you do have.
+
+399
+00:34:19,474 --> 00:34:26,481
+So you minimize a convex
+function for points in a convex set.
+
+400
+00:34:31,319 --> 00:34:34,447
+So that's like the
+ideal situation.
+
+401
+00:34:34,572 --> 00:34:38,118
+That's the ideal situation,
+to get something
+
+402
+00:34:38,243 --> 00:34:41,454
+on your side, something
+powerful, convexity.
+
+403
+00:34:41,579 --> 00:34:44,291
+The function is convex,
+and you say, well,
+
+404
+00:34:44,416 --> 00:34:47,585
+let me draw a convex
+function, the graph.
+
+405
+00:34:47,711 --> 00:34:54,843
+OK, so I'll draw a convex
+function, say a bowl.
+
+406
+00:34:54,968 --> 00:35:00,515
+So that's a graph of f of
+x, and then here are the x's.
+
+407
+00:35:00,640 --> 00:35:07,647
+Let me maybe put x1 and x2 in the
+base and the graph of f of 1x x2 up here.
+
+408
+00:35:16,114 --> 00:35:16,489
 OK.
 
-3667
-00:33:50,740 --> 00:33:56,120
-So we just want to remember what does that
-word convex mean? And how do you know if
+409
+00:35:16,614 --> 00:35:17,699
+Actually, I'm
+over there.
 
-3685
-00:33:56,200 --> 00:34:02,460
-you have a convex function or a convex set?
-OK. Let me start with convex set. So it's,
+410
+00:35:17,824 --> 00:35:21,328
+I should be calling
+this function F, I think.
 
-3703
-00:34:02,720 --> 00:34:07,450
-because here's my general
-problem. My convex minimization.
+411
+00:35:24,289 --> 00:35:25,749
+Is that right?
 
-3711
-00:34:43,179 --> 00:34:49,219
-Convex. And so let me draw a convex
-function, the graph. OK. So I'll draw a
+412
+00:35:29,169 --> 00:35:33,089
+Yeah, a little f would be
+the gradient of this guy.
 
-3727
-00:34:49,260 --> 00:34:59,080
-convex function, say a bowl. So that's a
-graph of f of x. And then, so here are the
+413
+00:35:33,214 --> 00:35:34,049
+Yeah, I think so.
 
-3746
-00:34:59,080 --> 00:35:11,740
-x's. Let me, maybe put x1 and x2 in the
-base. And the graph of f of x1, x2 up here.
-
-3767
-00:35:15,990 --> 00:35:23,100
-OK. Actually, I'm over there. I should
-be calling this function f, I think. Is
-
-3782
-00:35:25,400 --> 00:35:25,800
-that right?
-
-3784
-00:35:29,240 --> 00:35:35,080
-Yeah. Little f would be the gradient
-of this guy. Yeah, I think so. I won't.
-
-3800
-00:35:38,600 --> 00:35:39,120
+414
+00:35:38,553 --> 00:35:39,387
 OK.
 
-3801
-00:35:42,820 --> 00:35:49,860
-But now I'm minimizing over x in,
-over certain x's, not all x's. I might be
+415
+00:35:43,183 --> 00:35:48,980
+Now, I'm minimizing it
+over certain x's, not all x's.
 
-3817
-00:35:49,860 --> 00:35:51,450
-minimizing, for example,
+416
+00:35:49,105 --> 00:35:55,612
+I might be minimizing,
+for example,
 
-3820
-00:35:55,940 --> 00:36:00,680
-k might be the set
-where Ax equals b.
+417
+00:35:55,737 --> 00:36:02,744
+K might be the set where
+Ax equals B. K might be,
 
-3829
-00:36:03,820 --> 00:36:11,180
-k might be, in that case, a subspace. Or a
-shifted subspace, when I said subspace, but
+418
+00:36:05,246 --> 00:36:09,334
+in that case, a subspace
+or a shifted subspace.
 
-3846
-00:36:11,180 --> 00:36:18,080
-then 1806, is reminding me in my mind that
-I only have a subspace when b is 0. But I
+419
+00:36:09,459 --> 00:36:14,214
+I said subspace, but then 18.06
+is reminding me in my mind
 
-3866
-00:36:18,080 --> 00:36:25,480
-have a, you know the word for a subspace
-that's sort of moved over? Affine. So I'll
+420
+00:36:14,339 --> 00:36:16,716
+that I only have a
+subspace when B is 0.
 
-3883
-00:36:25,480 --> 00:36:27,000
-just put that word down.
+421
+00:36:19,344 --> 00:36:23,390
+You know the word for a
+subspace that's sort of moved over?
 
-3888
-00:36:30,340 --> 00:36:39,900
-Bunch of words to learn for this topic. But
-they're worth learning. OK. So it's like a
+422
+00:36:23,515 --> 00:36:27,102
+Affine, so I'll just put
+that word down here.
 
-3905
-00:36:39,900 --> 00:36:44,640
-plane, but not necessarily through the
-origin. If b is 0, it doesn't go through.
+423
+00:36:30,188 --> 00:36:36,653
+Bunch of words to learn for this
+topic, but they're worth learning.
 
-3920
-00:36:44,740 --> 00:36:49,340
-If b is not 0, it doesn't go through the
-origin. OK. Anyway, or I have some other
+424
+00:36:36,778 --> 00:36:37,487
+OK.
 
-3938
-00:36:49,500 --> 00:36:54,960
-convex set. Let me just put this
-convex set k in the base. And did
+425
+00:36:37,612 --> 00:36:42,575
+So it's like a plane but not
+necessarily through the origin.
 
-3953
-00:36:58,120 --> 00:37:09,240
-I make it convex? I think pretty luckily I
-did. So now what's the, well, the convex
+426
+00:36:42,700 --> 00:36:44,536
+If B is 0, it doesn't
+go through it.
 
-3970
-00:37:09,240 --> 00:37:14,560
-set, the constraint. So this is
-the constraint. The set constraint
+427
+00:36:44,661 --> 00:36:46,871
+If B it's not 0, it doesn't
+go through the origin.
 
-3981
-00:37:16,980 --> 00:37:28,820
-is that x must be x is in the set k. OK.
-And I drew it as a convex blob. Here was an
+428
+00:36:46,996 --> 00:36:47,372
+OK.
 
-4004
-00:37:28,820 --> 00:37:38,240
-example where it's a flat, not a blob, but
-a flat plane. But what does, let me come
+429
+00:36:47,497 --> 00:36:49,833
+Anyway, or I have
+some other convex set.
 
-4022
-00:37:38,240 --> 00:37:44,790
-back to what does convex mean. What's
-a convex set? Well, we have to do that.
+430
+00:36:49,958 --> 00:36:56,923
+Let me just put this convex set K in the
+base for you, and did I make it convex?
 
-4038
-00:37:46,420 --> 00:37:47,620
-Should have done that before.
+431
+00:36:59,467 --> 00:37:03,930
+I think pretty
+luckily I did.
 
-4043
-00:37:55,440 --> 00:38:02,560
-In the notes, I had the fun of figuring
-out if I took two, if I took a triangle, is
+432
+00:37:04,055 --> 00:37:05,181
+So now what's the?
 
-4063
-00:38:02,560 --> 00:38:06,360
-that a convex set?
+433
+00:37:07,851 --> 00:37:13,731
+Well, the convex sets the
+constraint, so this is the constraint set.
+
+434
+00:37:13,857 --> 00:37:20,822
+Constraint is that x must be in the
+set K. OK, and I drew it as a convex blob.
+
+435
+00:37:28,121 --> 00:37:36,004
+Here was an example where
+it's flat, not a blob but a flat plane.
+
+436
+00:37:36,129 --> 00:37:40,884
+But let me come back to
+what does convex mean.
+
+437
+00:37:41,009 --> 00:37:42,343
+What's a
+convex set?
+
+438
+00:37:42,469 --> 00:37:47,432
+Yeah, we have to do that,
+should have done that before.
+
+439
+00:37:55,148 --> 00:37:59,903
+In the notes, I had
+the fun of figuring out,
+
+440
+00:38:00,028 --> 00:38:04,741
+if I took a triangle,
+is that a convex set?
+
+441
+00:38:04,866 --> 00:38:05,825
 Let's just be sure.
 
-4071
-00:38:09,800 --> 00:38:15,760
-So what's a convex set? That is a convex
-set because if I take any two points in the
+442
+00:38:09,621 --> 00:38:11,414
+So what's a
+convex set?
 
-4090
-00:38:15,760 --> 00:38:24,460
-set and draw the line between them, it
-stays in the set. So that's convexity. Any
+443
+00:38:11,539 --> 00:38:13,875
+That is a convex
+set, because if I
 
-4106
-00:38:27,040 --> 00:38:38,680
-edge line from x1 to x2
-stays in the set. OK. Good.
+444
+00:38:14,000 --> 00:38:17,587
+take any two points
+in the set and draw
 
-4118
-00:38:41,600 --> 00:38:47,400
-So I've exercised to myself. What if I took
-the union of two triangles? All I wanted
+445
+00:38:17,712 --> 00:38:21,591
+the line between
+them, it stays in the set.
 
-4135
-00:38:47,400 --> 00:38:54,180
-to get you to do is to sort of visualize
-convex and not convex possibilities.
+446
+00:38:21,716 --> 00:38:28,723
+So that's convexity, any edge,
+line, from x1 to x2 stays in the set.
 
-4150
-00:38:54,760 --> 00:39:00,290
-Suppose I have one
-triangle. Even if it was obtuse,
+447
+00:38:37,982 --> 00:38:39,776
+OK, good.
 
-4160
-00:39:02,620 --> 00:39:08,640
-that's still convex, right? No problem.
-But now what if I put those two triangles
+448
+00:38:39,901 --> 00:38:43,238
+So here's my little
+exercise to myself.
 
-4175
-00:39:08,640 --> 00:39:16,180
-together, take their union? Well, if I take
-them sitting with a big gap between, like
+449
+00:38:43,363 --> 00:38:46,574
+What if I took the
+union of two triangles?
 
-4191
-00:39:16,180 --> 00:39:22,600
-I've lost. I mean, I've never had a chance
-that way. Because if I took one of my, if
+450
+00:38:46,699 --> 00:38:51,037
+All I want to get you
+to do is just visualize
 
-4210
-00:39:22,680 --> 00:39:26,620
-it was the union of these two, well, you
-know what I'm going to say. If I took that
+451
+00:38:51,162 --> 00:38:54,499
+convex and not
+convex possibilities.
 
-4229
-00:39:26,620 --> 00:39:34,300
-point and that point, of course, it goes
-outside and stupid. All right. But what if
+452
+00:38:54,624 --> 00:39:01,631
+Suppose I have one triangle, even if
+it was obtuse, that's still convex, right?
 
-4245
-00:39:34,300 --> 00:39:42,320
-the triangles, what if that triangle, that
-lower triangle kind of overlaps the upper
+453
+00:39:04,717 --> 00:39:06,094
+No problem.
 
-4259
-00:39:42,320 --> 00:39:44,300
-triangle? Is that a convex set?
+454
+00:39:06,219 --> 00:39:11,182
+But now what if I put those two
+triangles together, take their union?
 
-4265
-00:39:47,540 --> 00:39:53,600
-Everybody's right, saying no. How do I say
-that the union of those two triangles is
+455
+00:39:11,307 --> 00:39:17,188
+Well, if I take them sitting with
+a big gap between, like I've lost.
 
-4281
-00:39:53,680 --> 00:40:00,680
-not a convex set? Because you tell me where
-to pick two points where the line goes
+456
+00:39:17,313 --> 00:39:20,275
+I mean, I never had
+a chance that way,
 
-4298
-00:40:00,680 --> 00:40:06,080
-out. Well, I take one from that corner and
-one from that corner and the line between
+457
+00:39:20,400 --> 00:39:25,738
+because if it was the union of these two--
+well, you know what I'm going to say.
 
-4315
-00:40:06,080 --> 00:40:17,780
-them went outside. So
-union is usually not convex.
+458
+00:39:25,863 --> 00:39:30,159
+If I'm doing that point and that point,
+of course, it goes outside and stupid.
 
-4324
-00:40:21,740 --> 00:40:27,360
-Well, if I think of the union of two sets,
-my mind actually automatically goes to the
+459
+00:39:30,285 --> 00:39:31,119
+All right.
 
-4341
-00:40:27,360 --> 00:40:37,040
-other corresponding possibility, which is
-the intersection of the two sets. So if I
+460
+00:39:36,124 --> 00:39:42,839
+What if what if that triangle, that lower
+triangle, overlaps the upper triangle?
 
-4355
-00:40:37,120 --> 00:40:47,840
-take the intersection of the two sets. Now,
-what's the deal with that? When I had two
+461
+00:39:42,964 --> 00:39:44,257
+Is that a
+convex set?
 
-4372
-00:40:47,840 --> 00:40:54,680
-triangles, two separated triangles, what
-can we say about the intersection of those
+462
+00:39:47,010 --> 00:39:49,012
+Everybody's
+right saying no.
 
-4385
-00:40:54,680 --> 00:41:02,780
-two triangles? It's empty. So should we
-regard the empty set as a convex set? Yes.
+463
+00:39:49,137 --> 00:39:56,060
+Why how do I see that the union of
+those two triangles is not a convex set?
 
-4401
-00:41:04,060 --> 00:41:11,880
-Isn't it? Yes, it's vacuum. It's vacuous.
-So it hasn't got any problems, right? OK.
+464
+00:39:56,185 --> 00:40:00,815
+Guys, you tell me where to pick
+two points, where the line goes out.
 
-4416
-00:41:12,600 --> 00:41:20,840
-But now, is the intersection is always
-convex? I'm assuming the two sets that we
+465
+00:40:00,940 --> 00:40:03,568
+Well, I take one from
+that corner and one
 
-4431
-00:41:20,940 --> 00:41:27,040
-start with are. Now, that's an important
-fact, that the intersection of convex sets.
+466
+00:40:03,693 --> 00:40:08,114
+from that corner, and the line
+between them went outside.
 
-4445
-00:41:27,200 --> 00:41:30,680
+467
+00:40:08,239 --> 00:40:15,246
+So union is
+usually not convex.
+
+468
+00:40:22,003 --> 00:40:24,130
+Well, if I think of
+the union of two sets,
+
+469
+00:40:24,255 --> 00:40:29,427
+my mind automatically goes
+to the other corresponding
+
+470
+00:40:29,552 --> 00:40:36,434
+possibility which is the
+intersection of the two sets.
+
+471
+00:40:36,559 --> 00:40:39,395
+So if I take the
+intersection of two sets.
+
+472
+00:40:43,691 --> 00:40:46,778
+Now, what's the
+deal with that?
+
+473
+00:40:46,903 --> 00:40:50,531
+When I had two triangles,
+two separated triangles,
+
+474
+00:40:50,657 --> 00:40:55,328
+what can we say about the
+intersection of those two triangles?
+
+475
+00:40:55,453 --> 00:40:56,663
+AUDIENCE:
+[INAUDIBLE]
+
+476
+00:40:56,788 --> 00:40:58,373
+GILBERT STRANG:
+It's empty.
+
+477
+00:40:58,498 --> 00:41:02,251
+So should we regard the
+empty set as a convex set?
+
+478
+00:41:02,377 --> 00:41:03,836
+Yes.
+
+479
+00:41:03,961 --> 00:41:04,671
+Isn't it?
+
+480
+00:41:04,796 --> 00:41:06,172
+AUDIENCE:
+Yeah, it's vacuous.
+
+481
+00:41:06,297 --> 00:41:09,634
+GILBERT STRANG: Vacuous,
+so it hasn't got any problems.
+
+482
+00:41:09,759 --> 00:41:11,302
+Right?
+
+483
+00:41:11,427 --> 00:41:18,643
+OK, but now the
+intersection is always convex.
+
+484
+00:41:18,768 --> 00:41:22,522
+I'm assuming the two
+sets that we start with are.
+
+485
+00:41:22,647 --> 00:41:27,026
+Now, that's an important fact,
+that the intersection of convex sets.
+
+486
+00:41:27,151 --> 00:41:30,321
 Let's just draw a picture
 that shows an example.
 
-4454
-00:41:33,000 --> 00:41:40,940
-So what's the intersection? Just this part,
-and it's convex. OK. Can you give me a
-
-4470
-00:41:40,940 --> 00:41:50,100
-little proof that the intersection is
-convex? So I take two points in the
-
-4484
-00:41:50,100 --> 00:41:52,360
-intersection. Let
-me start the proof.
-
-4490
-00:41:54,480 --> 00:42:00,320
-To test if something's convex, how do you
-test it? You take two points in the set, in
-
-4508
-00:42:00,320 --> 00:42:05,920
-the intersection, and you want to
-show that the line between them is in the
-
-4523
-00:42:05,920 --> 00:42:13,940
-intersection. OK. Why is that? So take
-two points. Take x1 in the intersection of,
-
-4538
-00:42:14,440 --> 00:42:20,180
-we've got two sets here, and that's the
-symbol for intersection. And we've got
-
-4552
-00:42:20,180 --> 00:42:21,760
-another point in
-the intersection.
-
-4557
-00:42:24,720 --> 00:42:33,620
-And now we want to look at the line between
-them, the line from x1 to x2. What's the
-
-4576
-00:42:33,620 --> 00:42:34,840
-deal with that one?
-
-4580
-00:42:38,160 --> 00:42:40,600
-Is that fully in x1, in k1?
-
-4587
-00:42:43,040 --> 00:42:50,180
-Why is it fully in k1? I took two points in
-the intersection. I'm looking at the line
-
-4605
-00:42:50,180 --> 00:42:56,580
-between them. And I'm asking, is it in
-the first set, k1? And the answer is yes,
-
-4622
-00:42:57,060 --> 00:43:04,080
-because those points were in k1, and k1's
-convex. And is that line between them in
-
-4638
-00:43:04,080 --> 00:43:13,240
-k2? Yes, same reason. The two endpoints
-were in k2, so the line between them is in
-
-4655
-00:43:13,240 --> 00:43:20,600
-k2. So the intersection of convex sets is
-always convex. The intersection of convex
-
-4669
-00:43:21,840 --> 00:43:23,560
-sets is convex. Good.
-
-4673
-00:43:26,580 --> 00:43:31,620
-So you'll see in the notes these
-possibilities with two triangles. There's
-
-4685
-00:43:31,640 --> 00:43:38,620
-sometimes you can take the union, but
-not very often. Now what's the next thing I
-
-4701
-00:43:38,620 --> 00:43:39,320
-have to do?
-
-4704
-00:43:41,580 --> 00:43:47,770
-Convex functions. We've got convex sets.
-What are convex functions? Then we're good.
-
-4717
-00:43:48,140 --> 00:43:55,800
-Right, because this is our prototype of a
-problem. And I now know what it means to be
-
-4735
-00:43:55,800 --> 00:44:02,260
-for that f to be a conv. No, I'm sorry. I
-now know what it means for the set k to be
-
-4757
-00:44:02,260 --> 00:44:07,940
-convex set. But now I have to look at
-the other, often more important part of the
-
-4774
-00:44:07,940 --> 00:44:12,560
-problem. What's the function I'm
-minimizing? And I'm looking for functions
-
-4785
-00:44:12,600 --> 00:44:22,040
-with this kind of a picture. OK. The
-coolest way is to connect the definition of
-
-4801
-00:44:22,040 --> 00:44:31,540
-a convex function to the definition of a
-convex set. This is really the nicest way.
-
-4817
-00:44:32,020 --> 00:44:37,440
-It's a little quick. It just switches by
-you. But tell me, do you see a convex set
-
-4835
-00:44:37,460 --> 00:44:38,040
-in that picture?
-
-4838
-00:44:40,200 --> 00:44:45,840
-Do you see a convex set in that picture?
-That's the picture of a graph of a convex
-
-4856
-00:44:45,840 --> 00:44:51,540
-function. It's a picture of a bowl. Are the
-points on that surface, is that a convex
-
-4873
-00:44:51,540 --> 00:44:54,580
-set? No, certainly not.
-
-4877
-00:44:56,640 --> 00:45:01,600
-But where is a convex set to
-be found here in that picture?
-
-4890
-00:45:04,300 --> 00:45:09,580
-Yes? The set of y, the set of y is greater
-than the set of y. Yes, the points on and
-
-4911
-00:45:09,580 --> 00:45:14,320
-above the bowl, inside the
-bowl, we could say. These points.
-
-4922
-00:45:16,800 --> 00:45:34,480
-So convex function, yes, functions convex
-when the points are on and above the graph
-
-4937
-00:45:34,760 --> 00:45:37,340
-are a convex set.
-
-4941
-00:45:46,800 --> 00:45:53,380
-This is, you could say, OK, mathematicians
-are just being lazy, having got one
-
-4955
-00:45:53,380 --> 00:45:59,780
-definition straight for a convex set.
-Using that to give an easy definition of a
-
-4970
-00:45:59,780 --> 00:46:05,620
-convex function. Actually, it's quite
-useful for functions that could maybe equal
-
-4982
-00:46:05,620 --> 00:46:12,740
-infinity, sort of generalized functions.
-But it's not the quickest way to tell if
-
-4996
-00:46:12,740 --> 00:46:20,000
-the function is convex. It's not our usual
-test for convex functions. So now I want to
-
-5013
-00:46:20,000 --> 00:46:22,340
-give such a test. OK.
-
-5018
-00:46:24,860 --> 00:46:30,200
-So now I, definition.
-Of convex function.
-
-5025
-00:46:33,080 --> 00:46:45,000
-Of a smooth convex function. Yeah, this
-fact, I shouldn't rush off away from it.
-
-5040
-00:46:45,180 --> 00:46:55,740
-From the definition of a convex function
-as having a convex set above its graph, the
-
-5056
-00:46:55,740 --> 00:47:01,800
-really official French name for the set
-above the graph is the epic graph. But I
-
-5072
-00:47:01,800 --> 00:47:08,700
-won't even write that word down. OK. Why do
-I come back to that for a minute? Because
-
-5090
-00:47:08,700 --> 00:47:10,610
-I would like to think about
-
-5096
-00:47:13,620 --> 00:47:20,020
-two functions, f1 and f2. Out of two
-functions, I can always create the minimum
-
-5111
-00:47:20,860 --> 00:47:21,400
-or the maximum.
-
-5114
-00:47:26,400 --> 00:47:30,480
-So I could choose two functions,
-convex functions f1 and f2.
-
-5125
-00:47:34,740 --> 00:47:42,160
-OK. Then I could choose the minimum. I
-could choose my new function. Shall I call
-
-5141
-00:47:42,160 --> 00:47:49,300
-it little m for minimum? m of
-x is the minimum of f1 and f2.
-
-5156
-00:47:51,480 --> 00:48:00,260
-And I could choose a maximum function,
-which is the maximum of f1 of x and f2 of x
-
-5175
-00:48:00,740 --> 00:48:08,180
-at the same point x. It's just a natural
-thing. OK. I have two functions. I've got a
-
-5193
-00:48:08,180 --> 00:48:09,200
-bowl and I've got another bowl.
-
-5199
-00:48:11,460 --> 00:48:12,820
-And suppose they're both convex.
-
-5204
-00:48:18,200 --> 00:48:25,920
-So I'm just stretching the thing here. I've
-got the graphs of two convex functions. I
-
-5220
-00:48:25,920 --> 00:48:31,140
-would like to consider the minimum of
-those two functions and also the maximum of
-
-5235
-00:48:31,140 --> 00:48:37,000
-those two functions. I believe life is
-good. One of these will be convex and the
-
-5251
-00:48:37,000 --> 00:48:43,960
-other won't. And can you identify which
-one is convex and which one is not convex?
-
-5267
-00:48:46,400 --> 00:48:52,600
-What about the minimum? Is that a convex
-function? So just look at the graph. What
-
-5283
-00:48:52,600 --> 00:48:54,080
-does the minimum look like?
-
-5288
-00:48:59,840 --> 00:49:18,320
-The minimum is an
-independent periodic function,
-
-5295
-00:49:21,480 --> 00:49:30,220
-There's no proof. There is the maximum
-function. That was the minimum function. It
-
-5309
-00:49:30,220 --> 00:49:39,280
-had a kink. The maximum function is like
-that, and it is convex. So maximum, yes.
-
-5325
-00:49:40,780 --> 00:49:41,420
-Minimum, no.
-
-5327
-00:49:45,640 --> 00:49:52,800
-And we could have a maximum of 1 ,500
-functions. If the 1 ,500 functions are all
-
-5344
-00:49:52,800 --> 00:50:01,060
-convex, the maximum will be, because it's
-the part way above everybody's graph. And
-
-5358
-00:50:01,060 --> 00:50:10,600
-that would be the graph of the maximum. OK,
-good. And now, finally, let me just say,
-
-5375
-00:50:10,620 --> 00:50:16,600
-how do you know whether a function
-is convex? How to test. How to test.
-
-5390
-00:50:19,910 --> 00:50:26,600
-OK, so let me take just a function of
-one variable. What's the test you learn in
-
-5407
-00:50:26,600 --> 00:50:31,740
-calculus, freshman calculus,
-actually, to show that this
-
-5415
-00:50:34,280 --> 00:50:38,220
-is a convex function?
-What's the test for that?
-
-5424
-00:50:40,400 --> 00:50:47,060
-Second derivative should be positive,
-or possibly 0. So second derivative
-
-5435
-00:50:49,230 --> 00:50:50,680
-greater or equal 0.
-
-5439
-00:50:53,900 --> 00:50:54,640
+487
+00:41:34,158 --> 00:41:35,702
+So what's the
+intersection?
+
+488
+00:41:35,827 --> 00:41:39,455
+Just this part
+and it's convex.
+
+489
+00:41:39,580 --> 00:41:46,546
+OK, can you give me a little proof
+that the intersection is convex?
+
+490
+00:41:48,673 --> 00:41:50,925
+So I take two points
+in the intersection--
+
+491
+00:41:51,050 --> 00:41:53,928
+let me start
+the proof.
+
+492
+00:41:54,053 --> 00:41:57,432
+To test if something's
+convex, how do you test it?
+
+493
+00:41:57,557 --> 00:42:01,436
+You take two points in
+the set in the intersection,
+
+494
+00:42:01,561 --> 00:42:06,733
+and you want to show that the line
+between them is in the intersection.
+
+495
+00:42:06,858 --> 00:42:08,276
+OK, why is that?
+
+496
+00:42:08,401 --> 00:42:14,240
+So take two points, take
+x1 in the intersection.
+
+497
+00:42:14,365 --> 00:42:17,702
+We've got two sets here,
+and that's the symbol for
+
+498
+00:42:17,827 --> 00:42:22,039
+intersection, and we've got
+another point in the intersection.
+
+499
+00:42:24,625 --> 00:42:31,632
+And now, we want to look at the line
+between them, the line from x1 to 2x.
+
+500
+00:42:33,092 --> 00:42:35,219
+What's the deal
+with that one?
+
+501
+00:42:38,055 --> 00:42:40,933
+Is that
+fully in K1?
+
+502
+00:42:41,058 --> 00:42:42,685
+AUDIENCE: Yes.
+
+503
+00:42:42,810 --> 00:42:45,396
+GILBERT STRANG:
+Why is it fully in K1?
+
+504
+00:42:45,521 --> 00:42:48,691
+I took two points
+in the intersection,
+
+505
+00:42:48,816 --> 00:42:54,572
+I'm looking at the line between them,
+and I'm asking, is it in the first set K1?
+
+506
+00:42:54,697 --> 00:43:01,871
+And the answer is yes, because those
+points were in K1, and K1's convex.
+
+507
+00:43:01,996 --> 00:43:05,374
+And is that line
+between them in K2?
+
+508
+00:43:05,500 --> 00:43:12,507
+Yes, same reason, the two endpoints were
+in K2, so the line between them is in K2.
+
+509
+00:43:13,883 --> 00:43:17,345
+So the intersection of
+convex sets is always convex.
+
+510
+00:43:17,470 --> 00:43:22,850
+The intersection of
+convex sets is convex.
+
+511
+00:43:22,975 --> 00:43:23,810
+Good.
+
+512
+00:43:26,437 --> 00:43:31,442
+So you'll see in the note these
+possibilities with two triangles.
+
+513
+00:43:31,567 --> 00:43:35,655
+Sometimes, you can take
+the union but not very often.
+
+514
+00:43:35,780 --> 00:43:36,447
+OK.
+
+515
+00:43:36,572 --> 00:43:40,993
+Now, what's the next
+thing I have to do?
+
+516
+00:43:41,118 --> 00:43:48,459
+Convex functions, we got convex sets,
+what are convex functions, and we're good.
+
+517
+00:43:48,584 --> 00:43:53,005
+Because this is our
+prototype of a problem,
+
+518
+00:43:53,130 --> 00:43:57,802
+and I now want to know
+what it means for that F to be--
+
+519
+00:43:57,927 --> 00:43:58,511
+oh, I'm sorry.
+
+520
+00:43:58,636 --> 00:44:03,808
+I now know what it means
+for the set K to be convex set,
+
+521
+00:44:03,933 --> 00:44:08,020
+but now I have to look at the other
+often more important part of the problem.
+
+522
+00:44:08,145 --> 00:44:10,439
+What's the function
+I'm minimizing,
+
+523
+00:44:10,565 --> 00:44:14,986
+and I'm looking for functions
+with this kind of a picture.
+
+524
+00:44:15,111 --> 00:44:16,487
+OK.
+
+525
+00:44:16,612 --> 00:44:22,451
+The coolest way is to connect
+the definition of a convex
+
+526
+00:44:22,577 --> 00:44:28,207
+function to the
+definition of a convex set.
+
+527
+00:44:28,332 --> 00:44:31,711
+This is really
+the nicest way.
+
+528
+00:44:31,836 --> 00:44:32,670
+It's a little
+quick.
+
+529
+00:44:32,795 --> 00:44:34,505
+It just swishes
+by you.
+
+530
+00:44:34,630 --> 00:44:38,134
+But tell me, do you see a
+convex set in that picture?
+
+531
+00:44:38,259 --> 00:44:40,803
+[INAUDIBLE]
+
+532
+00:44:40,928 --> 00:44:43,431
+You see a convex
+set in that picture.
+
+533
+00:44:43,556 --> 00:44:46,183
+That's the picture of a
+graph of a convex function.
+
+534
+00:44:46,309 --> 00:44:48,728
+It's a picture
+of a bowl.
+
+535
+00:44:48,853 --> 00:44:53,274
+Are the points on that
+surface, is that a convex set?
+
+536
+00:44:53,399 --> 00:44:55,526
+No, certainly not.
+
+537
+00:44:55,651 --> 00:45:03,200
+No, but where is a convex set
+to be found here, in that picture?
+
+538
+00:45:03,326 --> 00:45:04,160
+Yes.
+
+539
+00:45:04,285 --> 00:45:07,121
+AUDIENCE: The set of y, if y
+is greater than [INAUDIBLE]
+
+540
+00:45:07,246 --> 00:45:11,083
+GILBERT STRANG: Yes, the
+points on and above the bowl,
+
+541
+00:45:11,208 --> 00:45:16,339
+inside the bowl, we
+could say, these points.
+
+542
+00:45:16,464 --> 00:45:21,469
+So convex function,
+yes, a function's
+
+543
+00:45:21,594 --> 00:45:28,601
+convex when the points on and
+above the graph are convex set.
+
+544
+00:45:48,663 --> 00:45:51,958
+You could say, OK,
+mathematicians are just being lazy.
+
+545
+00:45:52,083 --> 00:45:55,086
+Having got one definition
+straight for a convex set,
+
+546
+00:45:55,211 --> 00:46:00,800
+now they're just using that to give
+an easy definition of a convex function.
+
+547
+00:46:00,925 --> 00:46:04,053
+Actually, it's quite
+useful for functions
+
+548
+00:46:04,178 --> 00:46:08,975
+that could maybe equal infinity,
+sort of generalized functions.
+
+549
+00:46:09,100 --> 00:46:15,147
+But it's not the quickest way
+to tell if the function is convex.
+
+550
+00:46:15,272 --> 00:46:18,943
+It's not our usual test
+for convex functions.
+
+551
+00:46:19,068 --> 00:46:21,404
+So now I want to
+give such a test.
+
+552
+00:46:21,529 --> 00:46:22,363
+OK.
+
+553
+00:46:24,740 --> 00:46:31,747
+So now, the definition of convex
+function, of a smooth convex, yeah.
+
+554
+00:46:39,630 --> 00:46:45,052
+This fact, I shouldn't
+rush off away from it,
+
+555
+00:46:45,177 --> 00:46:52,184
+from the definition of a convex function
+as having a convex set above its graph.
+
+556
+00:46:55,021 --> 00:46:59,316
+The really official French name
+for the set above the graph
+
+557
+00:46:59,442 --> 00:47:03,654
+is the epigraph, but I won't
+even write that word down.
+
+558
+00:47:03,779 --> 00:47:05,573
+OK.
+
+559
+00:47:05,698 --> 00:47:08,159
+Why do I come back
+to that for a minute?
+
+560
+00:47:08,284 --> 00:47:15,291
+Because I would like to think
+about two functions, F1 and F2.
+
+561
+00:47:16,709 --> 00:47:23,007
+Out of two functions, I can always
+create the minimum or the maximum.
+
+562
+00:47:23,132 --> 00:47:30,139
+So suppose I have to convex
+functions, convex function F1 and F2.
+
+563
+00:47:34,435 --> 00:47:34,935
+OK.
+
+564
+00:47:35,061 --> 00:47:38,731
+Then, I could
+choose a minimum.
+
+565
+00:47:38,856 --> 00:47:41,317
+I could choose
+my new function.
+
+566
+00:47:41,442 --> 00:47:43,944
+Shall I call it little
+m for minimum?
+
+567
+00:47:44,070 --> 00:47:51,202
+m of x is the
+minimum of F1 and F2.
+
+568
+00:47:51,327 --> 00:47:57,333
+And I could choose a maximum
+function which would be
+
+569
+00:47:57,458 --> 00:48:03,756
+the maximum of F1 of x and
+F2 of x at the same point x.
+
+570
+00:48:03,881 --> 00:48:07,134
+It's just a natural to think,
+OK, I have two functions.
+
+571
+00:48:07,259 --> 00:48:12,556
+I've got a bowl and I've got another
+bowl, and suppose they're both convex.
+
+572
+00:48:18,020 --> 00:48:20,356
+So I'm just stretching
+you to think here.
+
+573
+00:48:20,481 --> 00:48:24,944
+If I've got the graphs
+of two convex functions,
+
+574
+00:48:25,069 --> 00:48:29,448
+and I would like to consider the
+minimum of those two functions
+
+575
+00:48:29,573 --> 00:48:32,034
+and also the maximum
+of those two functions.
+
+576
+00:48:32,159 --> 00:48:34,620
+I believe
+life is good.
+
+577
+00:48:34,745 --> 00:48:38,707
+One of these will be
+convex, and the other won't.
+
+578
+00:48:38,833 --> 00:48:43,295
+And can you identify which one is
+convex and which one is not convex?
+
+579
+00:48:46,298 --> 00:48:48,968
+What about
+the minimum?
+
+580
+00:48:49,093 --> 00:48:50,553
+Is that a convex
+function?
+
+581
+00:48:50,678 --> 00:48:52,346
+So just look
+at the graph.
+
+582
+00:48:52,471 --> 00:48:53,973
+What does the
+minimum look like?
+
+583
+00:48:54,098 --> 00:49:01,063
+The minimum is this guy until they meet
+somehow on some surface and then this guy.
+
+584
+00:49:01,188 --> 00:49:02,106
+Is that convex?
+
+585
+00:49:02,231 --> 00:49:05,776
+We have like one minute
+to answer that question.
+
+586
+00:49:05,901 --> 00:49:07,027
+Absolutely no.
+
+587
+00:49:07,153 --> 00:49:10,239
+It's got this
+bad kink in it.
+
+588
+00:49:10,364 --> 00:49:14,076
+What about the maximum
+of the two functions?
+
+589
+00:49:14,201 --> 00:49:16,370
+So the maximum is
+the one that is above,
+
+590
+00:49:16,495 --> 00:49:22,168
+all the points or things
+that are above or on.
+
+591
+00:49:26,005 --> 00:49:27,631
+There is the
+maximum function.
+
+592
+00:49:27,756 --> 00:49:29,884
+That was the
+minimum function.
+
+593
+00:49:30,009 --> 00:49:31,343
+It had a kink.
+
+594
+00:49:31,468 --> 00:49:38,475
+The maximum function is like that, and it
+is convex, so maximum yes, minimum no.
+
+595
+00:49:44,315 --> 00:49:50,613
+OK, and we could have a
+maximum of 1,500 functions.
+
+596
+00:49:50,738 --> 00:49:57,036
+If the 1,500 functions are all convex,
+the maximum will be, because it's the
+
+597
+00:49:57,161 --> 00:50:03,459
+part way above everybody's graph, and
+that would be the graph of the maximum.
+
+598
+00:50:03,584 --> 00:50:05,294
+OK, good.
+
+599
+00:50:05,419 --> 00:50:12,426
+And now finally, let me just say, how do
+you know whether a function is convex?
+
+600
+00:50:13,469 --> 00:50:16,555
+How to test,
+how of test.
+
+601
+00:50:20,351 --> 00:50:24,772
+OK, so let me take just a
+function of one variable.
+
+602
+00:50:24,897 --> 00:50:28,025
+What's the test you
+learned in calculus, freshman
+
+603
+00:50:28,150 --> 00:50:35,115
+calculus actually, just show
+that this is a convex function?
+
+604
+00:50:36,367 --> 00:50:38,410
+What's the
+test for that?
+
+605
+00:50:38,535 --> 00:50:39,954
+AUDIENCE: Use
+second derivative.
+
+606
+00:50:40,079 --> 00:50:41,789
+GILBERT STRANG: Second
+derivative should be?
+
+607
+00:50:41,914 --> 00:50:42,581
+AUDIENCE: Positive.
+
+608
+00:50:42,706 --> 00:50:45,084
+GILBERT STRANG:
+Positive or possibly 0,
+
+609
+00:50:45,209 --> 00:50:52,216
+so second derivative greater
+or equals 0 everywhere.
+
+610
+00:50:53,342 --> 00:50:54,343
 That's convex.
 
-5441
-00:50:57,620 --> 00:51:07,600
-OK, final question. Suppose f is a vector.
-So this is a vector. And so I have n
+611
+00:50:57,471 --> 00:51:02,810
+OK, final question,
+suppose F is a vector.
 
-5459
-00:51:07,600 --> 00:51:14,220
-functions of n variables. No, I don't. I
-have one. Sorry, I've got one function. But
+612
+00:51:02,935 --> 00:51:09,233
+So this is a vector, and so I
+have n functions of n variable.
 
-5475
-00:51:14,220 --> 00:51:15,140
-I'm in n variables.
+613
+00:51:09,358 --> 00:51:09,900
+No, I don't.
 
-5479
-00:51:19,920 --> 00:51:23,470
-So this was just one.
-What's the test for convexity?
+614
+00:51:10,025 --> 00:51:15,489
+I have one, sorry, I've got one
+function, but I'm in n variables.
 
-5489
-00:51:27,520 --> 00:51:36,380
-So it would be passed, for example, by x1
-squared plus x2 squared. Would it be passed
+615
+00:51:19,493 --> 00:51:21,537
+So this was
+just one.
 
-5506
-00:51:36,380 --> 00:51:43,860
-by? So here would be the question. Would
-it be passed by x transpose some symmetric
+616
+00:51:21,662 --> 00:51:23,372
+What's the test
+for convexity?
 
-5522
-00:51:43,860 --> 00:51:49,000
-matrix S? That would be a
+617
+00:51:27,334 --> 00:51:35,009
+So it would be passed, for example,
+by x1 squared plus x2 squared.
+
+618
+00:51:35,134 --> 00:51:37,553
+Would it be
+passed by--
+
+619
+00:51:37,678 --> 00:51:39,221
+so here would be
+the question-- would it
+
+620
+00:51:39,346 --> 00:51:45,686
+be passed by x transpose
+some symmetric matrix S?
+
+621
+00:51:45,811 --> 00:51:50,858
+That would be a
 quadratic, a pure quadratic.
 
-5532
-00:51:51,100 --> 00:51:54,740
+622
+00:51:50,983 --> 00:51:53,652
 Would it be convex?
-What would be the test?
 
-5541
-00:51:57,300 --> 00:52:02,760
-I'm looking for an n -dimensional
+623
+00:51:53,777 --> 00:51:54,778
+What would
+be the test?
+
+624
+00:51:57,489 --> 00:52:04,330
+I'm looking for an n dimensional
 equivalent of positive second derivative.
 
-5552
-00:52:03,760 --> 00:52:09,700
-The n -dimensional equivalent of positive
-second derivative is convexity. So I'm
+625
+00:52:04,455 --> 00:52:07,249
+The n dimensional equivalent
+of positive second derivative
 
-5564
-00:52:09,700 --> 00:52:14,550
-going to have to figure out what's the
-test. So I could apply it to this function,
+626
+00:52:07,374 --> 00:52:12,421
+is convexity, and we have
+to recognize what's the test.
 
-5581
-00:52:15,160 --> 00:52:20,180
+627
+00:52:12,546 --> 00:52:14,882
+So I could apply
+it to this function,
+
+628
+00:52:15,007 --> 00:52:20,095
 or I could apply it to any
 function of n variables.
 
-5592
-00:52:23,880 --> 00:52:25,120
-And I maybe should be OK.
+629
+00:52:24,183 --> 00:52:25,267
+It should be OK.
 
-5598
-00:52:28,100 --> 00:52:36,020
-What's the test here? Here I have a
-matrix instead of a number. So what's the
+630
+00:52:27,978 --> 00:52:29,104
+What's the
+test here?
 
-5614
-00:52:36,280 --> 00:52:41,840
-requirement going to be? Hessian is
-supposed to be definite? Positive definite,
+631
+00:52:29,229 --> 00:52:33,233
+Here, I have a matrix
+instead of a number.
 
-5626
-00:52:42,180 --> 00:52:50,200
-or semi -definite. Or semi -definite just
-as here. Yeah. So the test is positive semi
+632
+00:52:33,359 --> 00:52:37,946
+So what's the
+requirement going to be?
 
-5642
-00:52:50,200 --> 00:52:51,740
--definite Hessian.
+633
+00:52:38,072 --> 00:52:39,406
+Times out, yeah?
 
-5644
-00:52:54,600 --> 00:52:59,360
-And here the Hessian is actually that
-S, because the second derivatives will
+634
+00:52:39,531 --> 00:52:41,950
+[INAUDIBLE]
+Positive definite or
 
-5657
-00:52:59,360 --> 00:53:05,880
-produce. I'll put a half in there. The
-second derivatives will produce S equal the
+635
+00:52:42,076 --> 00:52:45,329
+semidefinite, or
+semidefinite just as here.
 
-5672
-00:53:05,880 --> 00:53:14,480
-Hessian H. So this here, the S. So positive
-semi -definite Hessian in general, second
+636
+00:52:45,454 --> 00:52:45,829
+Yeah.
 
-5687
-00:53:14,480 --> 00:53:25,780
-derivative matrix for a quadratic. So it's
-convex problems where we're going to get
+637
+00:52:45,954 --> 00:52:51,668
+So the test is positive,
+semidefinite, Hessian.
 
-5701
-00:53:26,160 --> 00:53:34,720
-farther with. We run into no saddle points.
-We run into no local minimum. Once we
+638
+00:52:54,505 --> 00:52:56,715
+And here, the Hessian
+is actually that S,
 
-5717
-00:53:34,720 --> 00:53:40,000
-found the minimum, it's the global minimum.
-These are the good problems. OK. Again,
+639
+00:52:56,840 --> 00:53:00,594
+because the second
+derivatives will produce--
 
-5731
-00:53:40,140 --> 00:53:42,440
-happy to see you today. And
-I look forward to Wednesday.
+640
+00:53:00,719 --> 00:53:02,096
+I'll put a 1/2
+in there--
+
+641
+00:53:02,221 --> 00:53:06,809
+the second derivatives will
+produce S equal the Hessian H.
+
+642
+00:53:06,934 --> 00:53:08,477
+So here, the S--
+
+643
+00:53:08,602 --> 00:53:11,688
+so positive
+semidefinite, Hessian
+
+644
+00:53:11,814 --> 00:53:17,778
+in general, second derivative
+matrix for a quadratic.
+
+645
+00:53:17,903 --> 00:53:19,029
+OK.
+
+646
+00:53:19,154 --> 00:53:26,161
+So its convex problems that
+we're going to get farther with.
+
+647
+00:53:28,163 --> 00:53:30,916
+We run into no
+saddle points.
+
+648
+00:53:31,041 --> 00:53:34,086
+We run into no
+local minimum.
+
+649
+00:53:34,211 --> 00:53:36,839
+Once we found the minimum,
+it's the global minimum.
+
+650
+00:53:36,964 --> 00:53:38,382
+These are the
+good problems.
+
+651
+00:53:38,507 --> 00:53:43,804
+OK, again, happy to see you today,
+and I look forward to Wednesday.
 

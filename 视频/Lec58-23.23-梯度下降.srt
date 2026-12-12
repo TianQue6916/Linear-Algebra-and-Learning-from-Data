@@ -1,1996 +1,3470 @@
-1
-00:00:01,620 --> 00:00:06,140
-The following content is provided under a
-Creative Commons license. Your support will
+﻿1
+00:00:01,543 --> 00:00:05,172
+The following content is provided
+under a Creative Commons license.
+
+2
+00:00:05,297 --> 00:00:07,382
+Your support will help
+MIT Open Courseware
+
+3
+00:00:07,507 --> 00:00:11,470
+continue to offer high quality
+educational resources for free.
+
+4
+00:00:11,595 --> 00:00:14,056
+To make a donation or
+to view additional materials
+
+5
+00:00:14,181 --> 00:00:18,560
+from hundreds of MIT courses, visit
+MITopencourseware@ocw.MIT.edu.
+
+6
+00:00:24,191 --> 00:00:28,946
+GILBERT STRANG: So I'm going
+to talk about the gradient descent
+
+7
+00:00:29,071 --> 00:00:32,449
+today to get to that
+central algorithm
+
+8
+00:00:32,574 --> 00:00:40,415
+of neural net deep learning, machine
+learning, and optimization in general.
+
+9
+00:00:40,540 --> 00:00:43,085
+So I'm trying to
+minimize a function.
+
+10
+00:00:43,210 --> 00:00:50,259
+And that's the way you do it if
+there are many, many variables,
+
+11
+00:00:50,384 --> 00:00:52,761
+too many to take
+second derivatives,
+
+12
+00:00:52,886 --> 00:00:56,765
+then we settle for first
+derivatives of the function.
+
+13
+00:00:56,890 --> 00:01:01,478
+So I introduced, and you've
+already met the idea of gradient.
 
 14
-00:00:06,140 --> 00:00:10,680
-help MIT OpenCourseWare continue to offer
-high quality educational resources for
+00:01:01,603 --> 00:01:04,189
+But let me just be
+sure to make some
+
+15
+00:01:04,314 --> 00:01:07,276
+comments about the
+gradient and the Hessian
+
+16
+00:01:07,401 --> 00:01:14,408
+and the role of convexity before
+we see the big crucial example.
+
+17
+00:01:15,617 --> 00:01:19,413
+So I've kind of prepared over
+here for this crucial example.
+
+18
+00:01:21,999 --> 00:01:29,006
+The function is a pure quadratic,
+two unknowns, x and y, pure quadratic.
+
+19
+00:01:30,257 --> 00:01:37,055
+So every pure quadratic I can write
+in terms of a symmetric matrix s.
+
+20
+00:01:37,180 --> 00:01:42,769
+And in this case, x1 squared
+was bx2 squared, the symmetric,
+
+21
+00:01:42,894 --> 00:01:45,689
+the matrix
+is just 2 by 2.
+
+22
+00:01:45,814 --> 00:01:46,898
+It's diagonal.
+
+23
+00:01:47,024 --> 00:01:52,321
+It's got eigenvalues 1 and
+b sitting on the diagonal.
+
+24
+00:01:52,446 --> 00:01:55,907
+I'm thinking of b as
+being the smaller one.
 
 25
-00:00:10,680 --> 00:00:15,180
-free. To make a donation or to view
-additional materials from hundreds of MIT
+00:01:56,033 --> 00:02:00,579
+So the condition
+number, which we'll see,
+
+26
+00:02:00,704 --> 00:02:07,085
+is all important in the question
+of the speed of convergence
+
+27
+00:02:07,210 --> 00:02:13,133
+is the ratio of the
+largest to the smallest.
+
+28
+00:02:13,258 --> 00:02:17,179
+In this case, the largest
+is 1 the smallest is b.
+
+29
+00:02:17,304 --> 00:02:19,139
+So that's 1 over b.
+
+30
+00:02:19,264 --> 00:02:23,226
+And when 1 over b is a
+big number, when b is a very
+
+31
+00:02:23,352 --> 00:02:27,147
+small number, then that's
+when we're in trouble.
+
+32
+00:02:31,568 --> 00:02:34,780
+When the matrix is
+symmetric, that condition
+
+33
+00:02:34,905 --> 00:02:37,491
+number is lambda
+max over lambda min.
+
+34
+00:02:37,616 --> 00:02:40,702
+If I had an
+unsymmetric matrix, I
+
+35
+00:02:40,827 --> 00:02:44,247
+would probably use sigma
+max over sigma min, of course.
+
+36
+00:02:44,373 --> 00:02:48,543
+But here, matrices
+are symmetric.
+
+37
+00:02:48,668 --> 00:02:52,047
+We're going to
+see something neat
+
+38
+00:02:52,172 --> 00:02:58,136
+is that we can actually take
+the steps of steepest descent,
 
 39
-00:00:15,180 --> 00:00:27,720
-courses, visit MIT OpenCourseWare at ocw
-.mit .edu. OK. So I'm going to talk about
+00:02:58,261 --> 00:03:01,306
+write down what
+each step gives us,
+
+40
+00:03:01,431 --> 00:03:05,185
+and see how quickly they
+converge to the answer.
+
+41
+00:03:05,310 --> 00:03:07,104
+And what is
+the answer?
+
+42
+00:03:07,229 --> 00:03:11,233
+So I haven't put in
+any linear term here.
+
+43
+00:03:11,358 --> 00:03:14,611
+So I just have a bowl
+sitting on the origin.
+
+44
+00:03:14,736 --> 00:03:18,865
+So of course, the minimum
+point is x equal 0, y equals 0.
+
+45
+00:03:18,990 --> 00:03:25,914
+So the minimum point
+x star, is 0, 0, of course.
+
+46
+00:03:26,039 --> 00:03:29,543
+So the question will be how
+quickly do we get to that one.
+
+47
+00:03:29,668 --> 00:03:33,338
+And you will say pretty
+small example, not typical.
+
+48
+00:03:33,463 --> 00:03:38,760
+But the terrific thing is that we
+see everything for this example.
+
+49
+00:03:38,885 --> 00:03:43,265
+We can see the actual
+steps of steepest descent.
+
+50
+00:03:43,390 --> 00:03:48,019
+We can see how quickly
+they converge to the x star,
+
+51
+00:03:48,145 --> 00:03:52,774
+the answer, the place where
+this thing is a minimum.
+
+52
+00:03:52,899 --> 00:03:59,906
+And we can begin to think
+what to do if it's too slow.
+
+53
+00:04:01,450 --> 00:04:05,370
+So I'll come to that
+example after some
 
 54
-00:00:27,720 --> 00:00:36,340
-Gradient Scent today, to get to that
-central algorithm of neural nets, deep
+00:04:05,495 --> 00:04:09,708
+general thoughts about
+gradients, Hessians.
 
-67
-00:00:36,340 --> 00:00:41,920
-learning, machine learning, and
-optimization in general. So I'm trying to
+55
+00:04:09,833 --> 00:04:12,169
+So what does the
+gradient tell us?
 
-78
-00:00:41,920 --> 00:00:50,400
-minimize a function. And that's the way you
-do it. If there are many, many variables,
+56
+00:04:12,294 --> 00:04:14,754
+So let me just take an
+example of the gradient.
 
-94
-00:00:50,400 --> 00:00:55,440
-too many to take second derivatives,
-then we settle for first derivatives of the
+57
+00:04:17,841 --> 00:04:23,972
+Let me take a linear function,
+f of xy equals say, 2x plus 5y.
 
-108
-00:00:55,440 --> 00:01:02,120
-function. OK. So I introduce, and you've
-already met the idea of gradient. But let
-
-123
-00:01:02,120 --> 00:01:09,160
-me just be sure to make some comments about
-the gradient and the Hessian and the role
-
-140
-00:01:09,160 --> 00:01:17,820
-of convexity before we see the big crucial
-example. So I've kind of prepared over here
-
-156
-00:01:18,220 --> 00:01:27,420
-for this crucial example. The function is
-a pure quadratic. Two unknowns, x and y.
-
-171
-00:01:28,960 --> 00:01:36,780
-Pure quadratic. So every pure quadratic I
-can write in terms of a symmetric matrix S.
-
-187
-00:01:37,300 --> 00:01:46,200
-And in this case, x1 squared was bx2
-squared. The matrix is just 2 by 2. It's
-
-204
-00:01:46,200 --> 00:01:53,600
-diagonal. It's got eigenvalues 1 and b
-sitting on the diagonal. I'm thinking of b
-
-219
-00:01:53,600 --> 00:02:03,080
-as being the smaller one. So the condition
-number, which we'll see is all important in
-
-235
-00:02:03,080 --> 00:02:05,280
-the question of the
-speed of convergence,
-
-242
-00:02:07,340 --> 00:02:15,200
-is the ratio of the largest to the
-smallest. In this case, the largest is 1.
-
-258
-00:02:15,340 --> 00:02:24,300
-The smallest is b. So that's 1 over b. And
-when 1 over b is a big number, when b is a
-
-280
-00:02:24,300 --> 00:02:29,600
-very small number, then that's when
-we're in trouble. The condition number of a
-
-294
-00:02:29,600 --> 00:02:36,340
-matrix, when the matrix is symmetric, that
-condition number is lambda max over lambda
-
-308
-00:02:36,340 --> 00:02:43,340
-min. If I had an unsymmetric matrix, I
-would probably use sigma max over sigma
-
-323
-00:02:43,340 --> 00:02:51,280
-min, of course. But here, matrices are
-symmetric. OK. We're going to see something
-
-337
-00:02:51,280 --> 00:02:59,260
-neat, is that we can actually take the
-steps of steepest descent, write down what
-
-352
-00:02:59,260 --> 00:03:05,880
-each step gives us, and see how quickly
-they converge to the answer. And what is
-
-368
-00:03:05,900 --> 00:03:13,740
-the answer? So I haven't put in any linear
-term here. So I just have a bowl sitting on
-
-387
-00:03:13,740 --> 00:03:19,760
-the origin. So of course, the minimum point
-is x equals 0, y equals 0. So the minimum
-
-405
-00:03:19,760 --> 00:03:28,820
-point x star is 0, 0, of course. So the
-question will be, how quickly do we get to
-
-424
-00:03:28,820 --> 00:03:34,640
-that one? And you'll see a pretty small
-example, not typical. But the terrific
-
-438
-00:03:34,640 --> 00:03:42,060
-thing is that we see everything for this
-example. We can see the actual steps of
-
-454
-00:03:42,080 --> 00:03:48,540
-steepest descent. We can see how quickly
-they converge to the x star, the answer,
-
-469
-00:03:49,270 --> 00:03:59,660
-the place where this thing is a minimum.
-And we can begin to think what to do if
-
-487
-00:03:59,660 --> 00:04:06,520
-it's too slow. So I'll come back. I'll
-come to that example after some general
-
-502
-00:04:06,520 --> 00:04:13,320
-thoughts about gradients, Hessians. So what
-does the gradient tell us? So let me just
-
-517
-00:04:13,320 --> 00:04:14,820
-take an example of the gradient.
-
-523
-00:04:17,760 --> 00:04:24,360
-Let me take a linear function.
-f of x, y equals, say, 2x plus 5y.
-
-538
-00:04:26,640 --> 00:04:30,000
+58
+00:04:26,558 --> 00:04:31,396
 I just think we ought to
 get totally familiar with these.
 
-549
-00:04:32,140 --> 00:04:39,540
-We're doing something. You know, we're
-jumping into an important topic. When I ask
+59
+00:04:31,521 --> 00:04:33,773
+We're doing
+something.
 
-563
-00:04:39,540 --> 00:04:46,500
-you, what's the gradient, that's a freshman
-question. But let's just be sure we know
+60
+00:04:33,899 --> 00:04:38,695
+We're jumping into
+an important topic.
 
-578
-00:04:46,500 --> 00:04:52,840
-how to interpret the gradient, how to
-compute it, what it means, how to see it
+61
+00:04:38,820 --> 00:04:43,658
+When I ask you what's the
+gradient, that's a freshman question.
 
-594
-00:04:52,840 --> 00:04:57,780
-geometrically. So what's the gradient
-of that function? It's a function of two
+62
+00:04:43,783 --> 00:04:48,330
+But let's just be sure we know
+how to interpret the gradient,
 
-607
-00:04:57,780 --> 00:05:07,900
-variables. So the gradient is a vector
-with two components. And they are the
+63
+00:04:48,455 --> 00:04:54,085
+how to compute it, what it
+means, how to see it geometrically.
 
-621
-00:05:07,920 --> 00:05:12,440
-derivative with respect to x, which is 2,
-and the derivative with respect to y, which
+64
+00:04:54,211 --> 00:04:56,505
+So what's the gradient
+of that function?
 
-637
-00:05:12,460 --> 00:05:16,470
-is 5. So in this case,
-the gradient is constant.
+65
+00:04:56,630 --> 00:04:58,256
+It's a function
+of two variables.
 
-647
-00:05:19,540 --> 00:05:26,720
-Which I often call h after Hessian. Or del
-squared f would tell us we're taking second
+66
+00:04:58,381 --> 00:05:01,968
+So the gradient is a vector
+with two components.
 
-664
-00:05:26,720 --> 00:05:33,440
-derivatives. That will be the second
-derivatives, obviously 0 in this case. So
+67
+00:05:02,093 --> 00:05:02,969
+And they are?
 
-677
-00:05:33,440 --> 00:05:42,620
-what shape is h here? It's 2 by 2, right?
-Everybody recognizes it. 2 by 2. This h
+68
+00:05:07,557 --> 00:05:09,309
+The derivative of
+this factor x, which
 
-695
-00:05:42,720 --> 00:05:50,180
-would have the, I take the second
-derivative of that. Oh, sorry. The first
+69
+00:05:09,434 --> 00:05:13,188
+is 2 and the derivative
+of this factor y, which is 5.
 
-709
-00:05:50,180 --> 00:05:54,520
-derivative of that with respect to x,
-obviously 0. The first derivative with
+70
+00:05:13,313 --> 00:05:16,983
+So in this case, the
+gradient is constant.
 
-722
-00:05:54,520 --> 00:06:03,440
-respect to y. The first derivative of that
-with respect to x, y. Anyway. Hessian 0 for
+71
+00:05:17,108 --> 00:05:22,531
+And the Hessian, which I
+often call H after Hessian,
 
-739
-00:06:03,440 --> 00:06:12,500
-sure. OK. So let me draw the surface. So
-x, y, and the surface. If I graph f in this
+72
+00:05:22,656 --> 00:05:27,869
+or del squared F would tell us we're
+taking the second derivatives, that
 
-759
-00:06:12,500 --> 00:06:20,060
-direction, then obviously I have a plane.
-And I'm at a typical point on the plane,
+73
+00:05:27,994 --> 00:05:33,041
+will be the second derivatives
+obviously 0 in this case.
 
-775
-00:06:20,060 --> 00:06:25,920
-let's say. Yeah. Yeah. So I'm at a point x,
-y, I should say. I'm at a point x, y. And
+74
+00:05:33,166 --> 00:05:38,088
+So what shape
+is H here?
 
-796
-00:06:25,920 --> 00:06:30,680
-let me put the plane through it. OK.
-So how do I interpret the gradient at that
+75
+00:05:38,213 --> 00:05:39,589
+It's 2 by 2.
 
-813
-00:06:30,700 --> 00:06:32,240
-particular point x, y?
+76
+00:05:39,714 --> 00:05:45,095
+Everybody recognizes 2
+by 2 is H would have the--
 
-817
-00:06:35,760 --> 00:06:47,240
-What does 2x plus 5y tell me? Or rather,
-what does grad f tell me about movement at
+77
+00:05:45,220 --> 00:05:49,099
+I'll take a second
+derivative of that--
 
-835
-00:06:47,240 --> 00:06:53,780
-that point x, y? Of course, the gradient is
-constant. So it really didn't matter what
+78
+00:05:49,224 --> 00:05:51,977
+sorry, the first derivative
+of that with respect to x,
 
-851
-00:06:54,020 --> 00:07:00,240
-point I'm moving from. But I'm taking a
-point here. So what's the deal? If I move,
+79
+00:05:52,102 --> 00:05:54,563
+obviously 0, the first
+derivative with respect
 
-868
-00:07:00,340 --> 00:07:06,760
-what's the fastest way to go up the
-surface? If I took the plane that went
+80
+00:05:54,688 --> 00:06:00,485
+to y, the first derivative
+of that with respect to x y.
 
-884
-00:07:06,840 --> 00:07:12,280
-through that point x, y, what's the fastest
-way to climb the plane? What direction
+81
+00:06:00,610 --> 00:06:04,698
+Anyway, Hessian
+0 for sure.
 
-899
-00:07:12,280 --> 00:07:17,840
-goes up fastest? The gradient direction,
-right? The gradient direction is the way
+82
+00:06:04,823 --> 00:06:07,951
+So let me draw
+the surface.
 
-912
-00:07:17,840 --> 00:07:24,560
-up. How am I going to put that in this
-picture? I guess I'm thinking of this plane
+83
+00:06:08,076 --> 00:06:13,415
+So x, y, and the surface, if
+I graph F in this direction,
 
-930
-00:07:24,560 --> 00:07:31,600
-as, so what plane, you could well ask, what
-plane have I drawn? Suppose I've drawn the
+84
+00:06:13,540 --> 00:06:16,835
+then obviously,
+I have a plane.
 
-947
-00:07:31,640 --> 00:07:36,980
-plane 2x plus 5y equals 0 even.
+85
+00:06:16,960 --> 00:06:20,714
+And I'm at a typical point
+on the plane let's say.
 
-954
-00:07:39,520 --> 00:07:43,480
-So I'll make it go through the area.
-OK. And I've taken a typical point on that
+86
+00:06:20,839 --> 00:06:21,798
+Yeah, yeah.
 
-971
-00:07:43,480 --> 00:07:52,920
-plane. OK. So if I decrease that function,
-I go perpendicular to the plane, right? If
+87
+00:06:21,923 --> 00:06:23,925
+So I'm at a point
+x, y, I should say.
 
-987
-00:07:52,920 --> 00:07:58,500
-I want to stay level with the function,
-if I want it to stay at 0, I stay in the
+88
+00:06:24,050 --> 00:06:25,552
+I'm at a
+point x, y.
 
-1007
-00:07:58,500 --> 00:08:02,760
-plane. So there are two key directions.
-Everybody knows this. I'm just repeating.
+89
+00:06:25,677 --> 00:06:28,221
+And let me put
+the plane through it.
 
-1020
-00:08:03,360 --> 00:08:10,800
-This is the direction of the gradient of f
-out of the plane, steepest upwards. This is
+90
+00:06:28,346 --> 00:06:32,225
+So how do I interpret the
+gradient at that particular point x, y?
 
-1037
-00:08:10,960 --> 00:08:17,260
-the downwards direction minus gradient of
-f, perpendicular to the plane, upwards. And
+91
+00:06:35,645 --> 00:06:38,106
+What does 2x
+plus 5y tell me?
 
-1050
-00:08:17,260 --> 00:08:25,660
-this is, that line is in the plane. That's
-part of a level set. 2x plus 5y equals 0
+92
+00:06:38,231 --> 00:06:45,238
+Or rather what does grad F tell me
+about movement from that point x, y?
 
-1069
-00:08:25,660 --> 00:08:34,900
-would be a level set. OK. That's my
-pretty amateur picture. Just all I want to
+93
+00:06:50,493 --> 00:06:51,911
+Of course, the
+gradient is constant.
 
-1085
-00:08:34,900 --> 00:08:47,380
-remember is these words.
-Level and steepest up or down.
+94
+00:06:52,037 --> 00:06:54,998
+So it really didn't matter
+what point I'm moving from.
 
-1095
-00:08:49,500 --> 00:08:58,720
-Down with the minus sign that we see
-in steepest descent. So we're in steepest
+95
+00:06:55,123 --> 00:06:57,542
+But taking
+a point here.
 
-1110
-00:08:58,720 --> 00:08:59,180
-descent. OK.
+96
+00:06:57,667 --> 00:07:00,170
+So what's the
+deal if I move?
 
-1112
-00:09:03,080 --> 00:09:06,560
+97
+00:07:00,295 --> 00:07:03,882
+What's the fastest way
+to go up the surface?
+
+98
+00:07:04,007 --> 00:07:08,970
+If I took the plane that
+went through that point x, y,
+
+99
+00:07:09,095 --> 00:07:11,514
+what's the fastest
+way to climb the plane?
+
+100
+00:07:11,640 --> 00:07:14,517
+What direction
+goes up fastest?
+
+101
+00:07:14,643 --> 00:07:16,102
+The gradient
+direction, right?
+
+102
+00:07:16,227 --> 00:07:18,938
+The gradient
+direction is the way up.
+
+103
+00:07:19,064 --> 00:07:22,567
+How am I going to
+put it in this picture?
+
+104
+00:07:22,692 --> 00:07:26,571
+I guess I'm thinking
+of this plane as--
+
+105
+00:07:26,696 --> 00:07:27,405
+so what plane?
+
+106
+00:07:27,530 --> 00:07:30,116
+You could well ask
+what plane have I drawn?
+
+107
+00:07:30,241 --> 00:07:37,248
+Suppose I've drawn the
+plane 2x plus 5y equals 0 even?
+
+108
+00:07:39,334 --> 00:07:41,419
+So I'll make it go
+through the arc.
+
+109
+00:07:41,544 --> 00:07:44,422
+And I've taken a typical
+point on that plane.
+
+110
+00:07:44,547 --> 00:07:51,554
+Now if I want to increase that
+function, I go perpendicular to the plane.
+
+111
+00:07:52,681 --> 00:07:54,557
+If I want to stay level
+with the function,
+
+112
+00:07:54,683 --> 00:07:58,478
+if I wanted to stay at
+0, I stay in the plane.
+
+113
+00:07:58,603 --> 00:08:00,522
+So there are two
+key directions.
+
+114
+00:08:00,647 --> 00:08:01,773
+Everybody
+knows this.
+
+115
+00:08:01,898 --> 00:08:03,066
+I'm just repeating.
+
+116
+00:08:03,191 --> 00:08:10,115
+This is the direction of the gradient
+of F out of the plane, steepest upwards.
+
+117
+00:08:10,240 --> 00:08:13,076
+This is the downwards
+direction minus gradient
+
+118
+00:08:13,201 --> 00:08:16,830
+of F, perpendicular to
+the plane downwards.
+
+119
+00:08:16,955 --> 00:08:21,668
+And that line
+is in the plane.
+
+120
+00:08:21,793 --> 00:08:23,545
+That's part of
+the level set.
+
+121
+00:08:23,670 --> 00:08:27,924
+2x plus 5y equals 0
+would be a level set.
+
+122
+00:08:28,049 --> 00:08:32,846
+That's my pretty
+amateur picture.
+
+123
+00:08:32,971 --> 00:08:39,936
+Just all I want to remember is these
+words level and steepest, up or down.
+
+124
+00:08:49,320 --> 00:08:54,492
+Down with a minus sign that
+we see in steepest descent.
+
+125
+00:08:54,617 --> 00:08:58,997
+So where in
+steepest descent.
+
+126
+00:09:03,001 --> 00:09:08,757
 And what's the Hessian
-telling me about the surface?
+telling me about the surface
 
-1121
-00:09:08,740 --> 00:09:15,280
-If I take the matrix of second derivatives,
-so I have this surface. So I have a
+127
+00:09:08,882 --> 00:09:12,677
+if I take the matrix
+of second derivatives?
 
-1138
-00:09:15,280 --> 00:09:18,390
-surface, f equal constant.
+128
+00:09:12,802 --> 00:09:14,554
+So I have
+this surface.
 
-1142
-00:09:22,450 --> 00:09:29,280
-That's the sort of level surface. So if I
-stay in that surface, the gradient of f is
+129
+00:09:14,679 --> 00:09:18,057
+So I have a surface
+F equal constant.
 
-1160
-00:09:29,280 --> 00:09:40,160
-0. Gradient of f
-is 0 on the surface.
+130
+00:09:22,979 --> 00:09:25,482
+That's the sort
+of level surface.
 
-1169
-00:09:43,580 --> 00:09:56,420
-The gradient of f points perpendicular.
-But what about the Hessian? The second
+131
+00:09:25,607 --> 00:09:29,402
+So if I stay in that surface,
+the gradient of F is 0.
 
-1182
-00:09:56,420 --> 00:10:00,010
-derivative? What is
-that telling me about
+132
+00:09:29,527 --> 00:09:33,364
+Gradient
+of F is 0 in--
 
-1189
-00:10:02,680 --> 00:10:08,660
-that surface in particular, when the
-Hessian is 0, or other surfaces? What does
+133
+00:09:36,951 --> 00:09:39,162
+on-- on is a
+better word--
 
-1203
-00:10:08,800 --> 00:10:18,640
-the Hessian tell me about? I'm thinking of
-the Hessian at a particular point. So I'm
+134
+00:09:39,287 --> 00:09:40,121
+on the surface.
 
-1219
-00:10:18,640 --> 00:10:23,420
-getting 0 for the Hessian
+135
+00:09:43,333 --> 00:09:46,085
+The gradient of F
+points perpendicular.
+
+136
+00:09:46,211 --> 00:09:53,218
+But what about the Hessian,
+the second derivative?
+
+137
+00:09:58,097 --> 00:10:03,311
+What is that telling
+me about that surface
+
+138
+00:10:03,436 --> 00:10:07,816
+in particular when the
+Hessian is 0 or other surfaces?
+
+139
+00:10:07,941 --> 00:10:10,401
+What does the
+Hessian tell me about--
+
+140
+00:10:13,363 --> 00:10:16,866
+I'm thinking of the
+Hessian at a particular point.
+
+141
+00:10:16,991 --> 00:10:23,998
+So I'm getting 0 for the Hessian
 because the surface is flat.
 
-1229
-00:10:25,680 --> 00:10:26,510
-If the surface
+142
+00:10:25,583 --> 00:10:32,590
+If the surface was
+convex upwards from--
 
-1232
-00:10:29,160 --> 00:10:42,080
-was convex upwards from, if it was a
-convex graph of f, the Hessian would be?
+143
+00:10:34,175 --> 00:10:41,182
+if it was a convex or a graph
+of F, the Hessian would be--
 
-1248
-00:10:45,040 --> 00:10:51,320
-So I just want to make that connection now.
-What's the connection between the Hessian
+144
+00:10:46,354 --> 00:10:48,690
+so I just want to make
+that connection now.
 
-1263
-00:10:51,780 --> 00:11:00,120
-and convexity of the function? The Hessian
-of the function and convexity of the
+145
+00:10:48,815 --> 00:10:55,446
+What's the connection between
+the Hessian and convexity of the--
 
-1277
-00:11:00,120 --> 00:11:09,200
-function. So the point is that convexity,
-the Hessian tells me whether or not the
+146
+00:10:55,572 --> 00:11:00,535
+the Hessian of the function
+and convexity of the function?
 
-1292
-00:11:09,200 --> 00:11:12,760
-surface is convex. And what is the test?
-Positive definiteness. GILBERT STRANGER -
+147
+00:11:00,660 --> 00:11:06,416
+So the point is
+that convexity--
 
-1305
-00:11:13,140 --> 00:11:18,620
-Positive definiteness or semi
--definiteness. I'm just looking for an
+148
+00:11:06,541 --> 00:11:10,211
+the Hessian tells me whether
+or not the surface is convex.
 
-1315
-00:11:18,800 --> 00:11:21,060
-excuse to write down convexity.
+149
+00:11:10,336 --> 00:11:11,421
+And what
+is the test?
 
-1320
-00:11:25,740 --> 00:11:31,300
-Strong or strict. Do I say strict or
-strong convexity? I've forgotten. Strict, I
+150
+00:11:11,546 --> 00:11:12,463
+AUDIENCE:
+[INAUDIBLE].
 
-1334
-00:11:31,300 --> 00:11:33,140
-think. Strictly convex.
+151
+00:11:12,589 --> 00:11:16,217
+GILBERT STRANG: Positive
+definite or semi definite.
 
-1337
-00:11:38,000 --> 00:11:48,120
-OK. So convexity, the Hessian is positive
-semi -definite or which includes, which I
+152
+00:11:16,342 --> 00:11:23,349
+I'm just looking for an excuse to
+write down convexity and strong.
 
-1351
-00:11:48,480 --> 00:11:51,460
-better say that right here,
-includes positive definite.
+153
+00:11:26,895 --> 00:11:29,647
+Do I say strict or
+strong convexity?
 
-1359
-00:11:57,260 --> 00:12:03,900
-And if I'm looking for a strict convexity,
-then I must require positive definite. H is
+154
+00:11:29,772 --> 00:11:30,523
+I've forgotten.
 
-1375
-00:12:03,920 --> 00:12:05,280
+155
+00:11:30,648 --> 00:11:32,025
+Strict, I think.
+
+156
+00:11:32,150 --> 00:11:33,026
+Strictly convex.
+
+157
+00:11:38,239 --> 00:11:45,246
+So convexity, the Hessian is positive
+semi-definite, or which includes--
+
+158
+00:11:48,333 --> 00:11:49,876
+I better say
+that right here--
+
+159
+00:11:50,001 --> 00:11:52,086
+includes
 positive definite.
 
-1377
-00:12:10,120 --> 00:12:18,560
-Semi -definite won't do. So semi -definite
-for convex. So in fact, the linear function
+160
+00:11:58,384 --> 00:12:03,097
+If I'm looking for a strict convexity,
+then I must require positive definite.
 
-1392
-00:12:18,560 --> 00:12:26,020
+161
+00:12:03,222 --> 00:12:05,850
+H is positive
+definite.
+
+162
+00:12:09,812 --> 00:12:12,190
+Semi-definite
+won't do.
+
+163
+00:12:12,315 --> 00:12:15,193
+So semi-definite
+for convex.
+
+164
+00:12:15,318 --> 00:12:22,033
+So that in fact, the linear function
 is convex, but not strictly convex.
-Strictly means it really bends upwards. H
 
-1405
-00:12:26,020 --> 00:12:32,920
-is positive definite. The curvatures
-are positive. So this would include linear
+165
+00:12:22,158 --> 00:12:25,036
+Strictly means it
+really bends upwards.
 
-1417
-00:12:32,920 --> 00:12:38,440
-functions. And that would not include
-linear functions. They're not strictly
+166
+00:12:25,161 --> 00:12:26,746
+The Hessian is
+positive definite.
 
-1428
-00:12:38,440 --> 00:12:46,280
-convex. OK. Good, good, good. Some
-examples. OK. The number one example, of
+167
+00:12:26,871 --> 00:12:31,000
+The curvatures
+are positive.
 
-1441
-00:12:46,280 --> 00:12:50,360
-course, is the one we're talking
-about over here. So examples.
+168
+00:12:31,125 --> 00:12:34,170
+So this would include
+linear functions,
 
-1452
-00:12:56,660 --> 00:12:59,940
-X equal 1 half x transpose Sx.
+169
+00:12:34,295 --> 00:12:37,340
+and that would not
+include linear function.
 
-1459
-00:13:03,100 --> 00:13:10,660
-And of course, I could have linear terms
-minus A transpose x, a linear term, and I
+170
+00:12:37,465 --> 00:12:40,635
+They're not
+strictly convex.
 
-1476
-00:13:10,740 --> 00:13:14,140
-could have a constant term. OK.
+171
+00:12:40,760 --> 00:12:42,387
+Good, good, good.
 
-1482
-00:13:16,800 --> 00:13:30,620
+172
+00:12:42,512 --> 00:12:46,474
+Some examples-- OK, the
+number one example, of course,
+
+173
+00:12:46,599 --> 00:12:49,268
+is the one we're
+talking about over here.
+
+174
+00:12:49,394 --> 00:12:56,401
+So examples f of x
+equal 1/2 x transpose Sx.
+
+175
+00:13:03,032 --> 00:13:10,164
+And of course, I could have linear
+terms minus a transpose x, a linear term.
+
+176
+00:13:10,289 --> 00:13:12,625
+And I could
+have a constant.
+
+177
+00:13:12,750 --> 00:13:13,584
+OK.
+
+178
+00:13:18,798 --> 00:13:25,805
 So this function is strictly convex when
-S is positive definite. H is now S for that
+S is positive definite, because H is now
 
-1499
-00:13:30,620 --> 00:13:38,520
-function. For that function, H. Usually
-H, the Hessian, is varying from point to
+179
+00:13:28,141 --> 00:13:33,688
+S for that function,
+for that function
 
-1513
-00:13:38,520 --> 00:13:43,800
-point. The nice thing about the pure
-quadratic is it's constant. It's the same S
+180
+00:13:33,813 --> 00:13:39,027
+H. Usually H, the Hessian is
+varying from point to point.
 
-1528
-00:13:43,800 --> 00:13:51,360
-at all points. OK. Let me just ask
-you, so that's a convex function.
+181
+00:13:39,152 --> 00:13:42,655
+The nice thing about a
+pure quadratic is its constant.
 
-1542
-00:13:53,620 --> 00:13:54,680
-And what's its minimum?
+182
+00:13:42,780 --> 00:13:46,409
+It's the same
+S at all points.
 
-1546
-00:13:56,720 --> 00:13:59,160
-What's the gradient, first of
-all? What's the gradient of that?
+183
+00:13:46,534 --> 00:13:49,454
+Let me just
+ask you--
 
-1557
-00:14:03,920 --> 00:14:12,940
-I'm asking really for differentiating,
-thinking in vector, doing all n derivatives
+184
+00:13:49,579 --> 00:13:53,249
+so that's a
+convex function.
 
-1569
-00:14:12,940 --> 00:14:20,240
-at once here. I'm asking for the whole
-vector of first derivatives. And because
+185
+00:13:53,374 --> 00:13:56,127
+And what's
+its minimum?
 
-1583
-00:14:20,240 --> 00:14:29,500
-here, I'm giving you the whole function
-with x for a vector x. Of course, we could
+186
+00:13:56,252 --> 00:13:57,754
+What's the
+gradient, first of all?
 
-1600
-00:14:29,560 --> 00:14:36,920
-take n to be 1. And then we would see that
-if n was 1, this would just be Sx squared,
+187
+00:13:57,879 --> 00:13:59,047
+What's the
+gradient of that?
 
-1621
-00:14:37,620 --> 00:14:45,540
-half Sx squared. And the derivative of a
-half Sx squared, let me just put that over
+188
+00:14:03,801 --> 00:14:09,432
+I'm asking really
+for differentiating
 
-1638
-00:14:45,540 --> 00:14:50,600
-here so we're sure to get it right, half of
-Sx squared. This is in the n equal 1 case.
+189
+00:14:09,557 --> 00:14:14,312
+thinking in vector, doing
+all n derivatives at once here.
 
-1658
-00:14:51,600 --> 00:14:55,840
-And the derivative is obviously
-Sx. And that's what it is here, Sx.
+190
+00:14:14,437 --> 00:14:19,734
+I'm asking for the whole
+vector of first derivatives.
 
-1671
-00:15:01,620 --> 00:15:02,800
-It really just,
+191
+00:14:19,859 --> 00:14:26,824
+Because here I'm giving you the
+whole function with x for vector x.
 
-1674
-00:15:05,540 --> 00:15:14,300
-you know, it's obviously simple. But if
-you haven't thought about that line, it's
+192
+00:14:28,159 --> 00:14:31,079
+Of course, we
+could take n to be 1.
 
-1688
-00:15:14,540 --> 00:15:23,320
-asking for all the first derivatives of
-that quadratic function. Oh, it's not. What
+193
+00:14:31,204 --> 00:14:33,623
+And then we would
+see that if n was 1,
 
-1702
-00:15:23,320 --> 00:15:31,340
-do I have to include now here? That's not
-right as it stands for the function that's
+194
+00:14:33,748 --> 00:14:39,754
+this would just be Sx
+squared, half Sx squared.
 
-1719
-00:15:31,440 --> 00:15:36,240
-written above it. What's the right
-gradient? Minus a. Minus a, thanks.
+195
+00:14:39,879 --> 00:14:44,050
+And the derivative
+of a half Sx squared--
 
-1731
-00:15:38,300 --> 00:15:42,480
-Because it's a linear function. It's
-partial derivatives. They're obviously just
+196
+00:14:44,175 --> 00:14:48,554
+let me just put that over here so we're
+sure to get it right-- half of Sx squared.
 
-1742
-00:15:42,480 --> 00:15:56,480
-the components of a. OK. And the Hessian
-H is S, the derivatives of that guy. OK.
+197
+00:14:48,679 --> 00:14:51,349
+This is in the
+n equal 1 case.
 
-1759
-00:15:56,860 --> 00:16:02,900
-Good, good, good, good. And the minimum
-value, we might as well, oh, yeah. What's
+198
+00:14:51,474 --> 00:14:53,726
+And the derivative
+is obviously Sx.
 
-1774
-00:16:02,940 --> 00:16:05,440
-the right words for
-a minimum value?
+199
+00:14:53,851 --> 00:14:55,520
+And that's what
+it is here, Sx.
 
-1781
-00:16:07,500 --> 00:16:15,960
-No, I'm sorry. The right word is minimum
-value, like f min. So I want to compute f
+200
+00:15:06,489 --> 00:15:13,412
+It's obviously simple, but if you
+haven't thought about that line,
 
-1799
-00:16:15,960 --> 00:16:21,900
-min. Well, first, I have to figure
-out where is that minimum reached?
+201
+00:15:13,538 --> 00:15:20,711
+it's asking for all the first
+derivatives of that quadratic function.
 
-1812
-00:16:24,080 --> 00:16:29,560
-And what's the answer to that? So we're
-putting everything on the board for this
+202
+00:15:20,837 --> 00:15:21,462
+Oh!
 
-1827
-00:16:29,940 --> 00:16:41,200
-simple case. The minimum of f of f
-of f of x, remember, it's x's. We're in n
+203
+00:15:21,587 --> 00:15:27,802
+It's not-- What do I
+have to include now here?
 
-1845
-00:16:41,200 --> 00:16:47,500
-dimensions. Is at x equal what?
+204
+00:15:27,927 --> 00:15:32,390
+That's not right as it stands for
+the function that's written above it.
 
-1851
-00:16:49,860 --> 00:16:52,380
+205
+00:15:32,515 --> 00:15:33,474
+What's the
+right gradient?
+
+206
+00:15:33,599 --> 00:15:34,392
+AUDIENCE:
+[INAUDIBLE].
+
+207
+00:15:34,517 --> 00:15:38,104
+GILBERT STRANG:
+Minus a, thanks.
+
+208
+00:15:38,229 --> 00:15:41,315
+Because the linear
+function, its partial derivatives
+
+209
+00:15:41,440 --> 00:15:44,986
+are obviously just
+the components of a.
+
+210
+00:15:45,111 --> 00:15:52,118
+And the Hessian H is S,
+derivatives of that guy.
+
+211
+00:15:56,038 --> 00:15:56,581
+OK.
+
+212
+00:15:56,706 --> 00:15:57,165
+Good.
+
+213
+00:15:57,290 --> 00:15:59,417
+Good, good, good.
+
+214
+00:15:59,542 --> 00:16:02,378
+And the minimum value--
+we might as well-- oh yeah!
+
+215
+00:16:02,503 --> 00:16:07,675
+What's the right words
+for a minimum value?
+
+216
+00:16:07,800 --> 00:16:09,427
+No, I'm sorry.
+
+217
+00:16:09,552 --> 00:16:14,307
+The right word is
+minimum value like f min.
+
+218
+00:16:14,432 --> 00:16:17,768
+So I want to
+compute f min.
+
+219
+00:16:17,894 --> 00:16:23,816
+Well, first I have to figure out
+where is that minimum reached?
+
+220
+00:16:23,941 --> 00:16:27,028
+And what's the
+answer to that?
+
+221
+00:16:27,153 --> 00:16:30,698
+We're putting everything on
+the board for this simple case.
+
+222
+00:16:30,823 --> 00:16:37,830
+The minimum
+of f of f of f of x--
+
+223
+00:16:38,998 --> 00:16:42,168
+remember, it's x is--
+we're in n dimensions--
+
+224
+00:16:42,293 --> 00:16:49,800
+is at x equal what?
+
+225
+00:16:49,926 --> 00:16:52,386
 Well, the minimum is
 where the gradient is 0.
 
-1860
-00:16:55,640 --> 00:16:57,600
-So what's the minimizing x?
+226
+00:16:55,473 --> 00:16:59,268
+So what's the
+minimizing x?
 
-1865
-00:16:59,840 --> 00:17:05,540
-S inverse a. Thanks.
-And what's the?
+227
+00:16:59,393 --> 00:17:01,103
+S inverse
+a, thanks.
 
-1872
-00:17:08,020 --> 00:17:10,240
-Sorry. That's not right.
+228
+00:17:08,194 --> 00:17:09,153
+Sorry.
 
-1876
-00:17:12,680 --> 00:17:14,220
+229
+00:17:09,278 --> 00:17:12,365
+That's not right.
+
+230
+00:17:12,490 --> 00:17:14,033
 It's here that I
 meant to write it.
 
-1884
-00:17:16,720 --> 00:17:22,579
-Really, my whole point for this little
-moment is to be sure that we keep straight
+231
+00:17:17,119 --> 00:17:20,414
+Really, my whole point
+for this little moment
 
-1900
-00:17:22,579 --> 00:17:29,660
-what I mean by the place where the minimum
-is reached and the minimum value. Those are
+232
+00:17:20,539 --> 00:17:23,125
+is to be sure that
+we keep straight what
 
-1917
-00:17:29,660 --> 00:17:38,000
-two different things. OK. So the minimum
-is reached at S inverse a, because that's
+233
+00:17:23,251 --> 00:17:29,048
+I mean by the place where the minimum
+is reached and the minimum value.
 
-1932
-00:17:38,000 --> 00:17:44,580
-obviously where the gradient is 0. It's
-the solution to Sx equal a. And what I was
+234
+00:17:29,173 --> 00:17:30,591
+Those are two
+different things.
 
-1949
-00:17:44,580 --> 00:17:55,240
-going to ask you is, what's the right word?
-Well, sort of word, made up word for this
+235
+00:17:34,345 --> 00:17:36,681
+So the minimum is
+reached at S inverse
 
-1967
-00:17:55,240 --> 00:18:00,600
-point x star where the minimum is reached?
-So it's not the minimum value. It's the
+236
+00:17:36,806 --> 00:17:40,142
+a, because that's obviously
+where the gradient is 0.
 
-1983
-00:18:00,640 --> 00:18:05,500
-point where it's reached. And that's
-called, the notation for that point is?
+237
+00:17:40,268 --> 00:17:42,937
+It's the solution
+to Sx equal a.
 
-1996
-00:18:08,120 --> 00:18:09,040
-Argmin. Argin. Thanks.
+238
+00:17:43,062 --> 00:17:48,859
+And what I was going to ask
+you is what's the right word--
 
-1999
-00:18:12,440 --> 00:18:24,780
-Argmin of my function. And that means
-the place, the point where f equals fmin.
+239
+00:17:48,985 --> 00:17:56,325
+well, sort of word, made
+up word-- for this point x star
 
-2014
-00:18:27,780 --> 00:18:32,300
-I haven't said yet what the minimum value
-is. This tells us the point. And that's
+240
+00:17:56,450 --> 00:17:58,619
+where the
+minimum is reached?
 
-2030
-00:18:32,300 --> 00:18:37,540
-usually what we're interested in. We're,
-to tell the truth, not that interested in a
+241
+00:17:58,744 --> 00:18:00,037
+So it's not the
+minimum value.
 
-2045
-00:18:37,540 --> 00:18:44,780
-typical example of what the minimum value
-is as much as, where is it? Where do we
+242
+00:18:00,162 --> 00:18:01,580
+It's the point
+where it's reached.
 
-2062
-00:18:44,780 --> 00:18:52,780
-reach that thing? And of
-course, so this is xmin. This is then
+243
+00:18:01,706 --> 00:18:06,877
+And that's called-- the notation
+for that point is AUDIENCE: Arg min.
 
-2075
-00:18:54,800 --> 00:18:57,620
-argmin of my function, f.
+244
+00:18:07,003 --> 00:18:10,131
+GILBERT STRANG:
+Arg min, thanks.
 
-2080
-00:18:59,840 --> 00:19:06,300
-That's the point. And it happens to be, in
-this case, the minimum value is actually 0.
+245
+00:18:10,256 --> 00:18:16,512
+Arg min of
+my function.
 
-2097
-00:19:07,260 --> 00:19:07,760
-So it goes,
+246
+00:18:16,637 --> 00:18:18,764
+And that means
+the place--
 
-2100
-00:19:10,740 --> 00:19:23,280
-because there's no linear term, a transpose
-x. I guess I feel, why am I talking about
+247
+00:18:18,889 --> 00:18:24,937
+the point where
+f equals f min.
 
-2117
-00:19:23,280 --> 00:19:29,860
-argmin when you've all seen it? I guess I
-think that somebody could just be reading
+248
+00:18:28,190 --> 00:18:30,484
+I haven't said yet what
+the minimum value is.
 
-2133
-00:19:30,460 --> 00:19:40,320
-this stuff, for example, learning about
-neural nets, and run into this expression
+249
+00:18:30,609 --> 00:18:31,694
+This tells
+us the point.
 
-2146
-00:19:40,320 --> 00:19:47,980
-argmin and think, what's that? So it's
-maybe a right time to say what it is. It's
+250
+00:18:31,819 --> 00:18:34,155
+And that's usually
+what we're interested in.
 
-2163
-00:19:47,980 --> 00:19:54,820
-the point where the minimum is reached. And
-that's, it's the, why those words, by the
+251
+00:18:34,280 --> 00:18:36,407
+We're, to tell
+the truth, not that
 
-2179
-00:19:54,820 --> 00:19:57,340
-way? Well, arg isn't
+252
+00:18:36,532 --> 00:18:40,328
+interested in a typical example
+and what the minimum value
+
+253
+00:18:40,453 --> 00:18:43,622
+is as much
+as where is it?
+
+254
+00:18:43,748 --> 00:18:46,459
+Where do we
+reach that thing?
+
+255
+00:18:46,584 --> 00:18:50,379
+And of course,
+so this is x min.
+
+256
+00:18:50,504 --> 00:18:57,470
+This is then arg
+min of my function f.
+
+257
+00:19:00,014 --> 00:19:00,806
+That's the point.
+
+258
+00:19:00,931 --> 00:19:06,520
+And it happens to be in this case,
+the minimum value is actually 0.
+
+259
+00:19:11,484 --> 00:19:15,196
+Because there's no
+linear term a transpose x.
+
+260
+00:19:20,076 --> 00:19:26,165
+Why am I talking about arg
+min when you've all seen it?
+
+261
+00:19:26,290 --> 00:19:28,876
+I guess I think that
+somebody could just
+
+262
+00:19:29,001 --> 00:19:34,632
+be reading this stuff,
+for example, learning
+
+263
+00:19:34,757 --> 00:19:41,764
+about neural net, and run into this
+expression arg min and think what's that?
+
+264
+00:19:43,349 --> 00:19:47,478
+So it's maybe a right
+time to say what it is.
+
+265
+00:19:47,603 --> 00:19:50,106
+It's the point where
+the minimum is reached.
+
+266
+00:19:52,942 --> 00:19:55,403
+Why those
+words, by the way?
+
+267
+00:19:55,528 --> 00:19:57,154
+Well, arg isn't
 much of a word.
 
-2187
-00:19:59,620 --> 00:20:07,520
-Strangled. But it's sort of short. I assume
-it's short. Nobody ever told me this. I
+268
+00:19:57,279 --> 00:20:00,032
+It sounds like you're
+getting strangled.
 
-2203
-00:20:07,520 --> 00:20:13,460
-assume it's short for argument. The word
-argument is a kind of long word for the
+269
+00:20:00,157 --> 00:20:03,411
+But it's sort
+of short.
 
-2219
-00:20:13,460 --> 00:20:22,440
-value of x. If I have a function f of x, f
-I call a function, and x is the argument of
+270
+00:20:03,536 --> 00:20:05,329
+I assume
+it's short.
 
-2241
-00:20:22,440 --> 00:20:29,220
-the function. You might often, more often,
-see the word variable. But argument, and
+271
+00:20:05,454 --> 00:20:07,164
+Nobody ever
+told me this.
 
-2255
-00:20:29,220 --> 00:20:34,100
-I'm assuming that's what that refers
-to. It's the argument that minimizes the
+272
+00:20:07,289 --> 00:20:10,084
+I assume it's
+short for argument.
 
-2268
-00:20:34,100 --> 00:20:42,480
-function. OK, good. And here it is, s
-inverse a. Now, but just by the way, what
+273
+00:20:10,209 --> 00:20:15,047
+The word argument is a kind
+of long word for the value of x.
 
-2285
-00:20:42,480 --> 00:20:47,250
-is f min? Do you know the minimum of a
-quadratic? I mean, this is the fundamental
+274
+00:20:15,172 --> 00:20:18,717
+If I have a
+function f of x, f, I
 
-2302
-00:20:47,960 --> 00:20:50,960
-minimization question,
-to minimize a quadratic.
+275
+00:20:18,843 --> 00:20:23,639
+call it function and x is the
+argument of that function.
 
-2308
-00:20:53,140 --> 00:20:57,760
-Electrical engineering, the quadratic
-regulator problem is the simplest problem
+276
+00:20:23,764 --> 00:20:27,309
+You might more often
+see the word variable.
 
-2318
-00:20:57,760 --> 00:21:03,320
-there. There could be constraints. And
-we'll see it with constraints included. But
+277
+00:20:27,435 --> 00:20:31,105
+But argument-- and I'm
+assuming that's what that refers to,
 
-2331
-00:21:03,420 --> 00:21:09,880
-right now, no constraints at all. We're
-just looking at the function f of x. And
+278
+00:20:31,230 --> 00:20:35,317
+it's the argument that
+minimizes the function.
 
-2347
-00:21:09,880 --> 00:21:19,540
-we, let me remove the b, because that just
-shifts the function by b. If I erase that,
+279
+00:20:35,443 --> 00:20:37,069
+OK, good.
 
-2365
-00:21:19,860 --> 00:21:25,860
-that's just to say it didn't matter. It's
-really that function. So that function
+280
+00:20:37,194 --> 00:20:40,948
+And here it
+is, S inverse a.
 
-2379
-00:21:25,860 --> 00:21:32,900
-actually goes through 0, right? As it is,
-when x is 0, we obviously get 0. But it's
+281
+00:20:41,073 --> 00:20:43,075
+Now but just by the
+way, what is f min?
 
-2397
-00:21:32,940 --> 00:21:40,140
-still on its way down, so to speak. It's
-on its way down to this point, s inverse a.
+282
+00:20:43,200 --> 00:20:45,619
+Do you know the
+minimum of a quadratic?
 
-2416
-00:21:40,440 --> 00:21:47,200
-That's where it bottoms out. And when it
-bottoms out, what do you get for f? One
+283
+00:20:45,744 --> 00:20:49,540
+I mean, this is the
+fundamental minimization
 
-2433
-00:21:47,200 --> 00:21:51,780
-thing I know, it's going to be negative,
-because it passed through 0, and it was on
+284
+00:20:49,665 --> 00:20:52,543
+question, to
+minimize a quadratic.
 
-2450
-00:21:51,880 --> 00:22:00,240
-its way below 0. So let's just figure out
-what that f min is. So I have a half. I'm
+285
+00:20:52,668 --> 00:20:56,297
+Electrical engineering, a
+quadratic regulator problem
 
-2470
-00:22:00,260 --> 00:22:07,120
-just going to plug in s inverse a, the
-bottom point, into the function and see
+286
+00:20:56,422 --> 00:20:58,174
+is the simplest
+problem there.
 
-2486
-00:22:07,120 --> 00:22:17,960
-where the surface bottoms out and at what
-level it bottoms out. So I have a half. So
+287
+00:20:58,299 --> 00:20:59,800
+There could
+be constraints.
 
-2504
-00:22:18,480 --> 00:22:25,220
-that's s inverse a is a transpose s
-inverse. s is symmetric, so I'll just write
+288
+00:20:59,925 --> 00:21:02,928
+And we'll see it with
+constraints included.
 
-2520
-00:22:25,220 --> 00:22:38,380
-s inverse transpose. s, s inverse a from
-the quadratic term minus a transpose. And x
+289
+00:21:03,053 --> 00:21:06,140
+But right now, no
+constraints at all.
 
-2536
-00:22:38,680 --> 00:22:44,040
-is s inverse a. Have you done this
-calculation? It just doesn't hurt to repeat
+290
+00:21:06,265 --> 00:21:08,559
+We're just looking
+at the function f of x.
 
-2551
-00:22:44,040 --> 00:22:44,790
-it.
+291
+00:21:11,479 --> 00:21:17,985
+Let me to remove the b, because
+that just shifts the function by b.
 
-2552
-00:22:47,300 --> 00:22:56,240
-Write in s inverse a. There, there, and
-there. OK, what have I got? Well, s inverse
+292
+00:21:18,110 --> 00:21:22,573
+If I erase that, just
+to say it didn't matter.
 
-2569
-00:22:56,340 --> 00:23:03,880
-cancels s. So I have a half of a transpose
-s inverse a minus 1 of a transpose inverse
+293
+00:21:22,698 --> 00:21:24,867
+It's really
+that function.
 
-2588
-00:23:03,880 --> 00:23:13,840
-a. So I get, finally, negative 1 half.
-Half of it minus 1 of it of a transpose s
+294
+00:21:24,992 --> 00:21:27,912
+So that function
+actually goes through 0.
 
-2607
-00:23:13,880 --> 00:23:20,560
-inverse a. Sorry, that's not. Brilliant
-use of the blackboard to squeeze that in
+295
+00:21:28,037 --> 00:21:32,166
+As it is, when x is 0,
+we obviously get 0.
 
-2621
-00:23:20,560 --> 00:23:32,620
-there, but that's easily repeatable. OK,
-good. So that's what a quadratic bowl, a
+296
+00:21:32,291 --> 00:21:35,836
+But it's still on its
+way down, so to speak.
 
-2635
-00:23:32,720 --> 00:23:41,820
-perfect quadratic problem minimizes to
-where that's its lowest level. OK, I wanted
+297
+00:21:35,961 --> 00:21:39,965
+It's on its way down
+to this point, S inverse a.
 
-2648
-00:23:41,820 --> 00:23:48,320
-to mention one other function, because I'm
-going to speak mostly about quadratic but,
+298
+00:21:40,090 --> 00:21:42,384
+That's where
+it bottoms out.
 
-2662
-00:23:48,700 --> 00:23:55,180
-obviously, the whole point is that it's
-the convexity that's really making things
+299
+00:21:42,510 --> 00:21:46,931
+And when it bottoms
+out, what do you get for f?
 
-2675
-00:23:55,180 --> 00:24:00,510
-work. So here, let me
-just put here a remarkable
+300
+00:21:47,056 --> 00:21:49,517
+One thing I know, it's
+going to be negative
 
-2685
-00:24:06,260 --> 00:24:07,500
-convex function.
+301
+00:21:49,642 --> 00:21:53,479
+because it passed through 0,
+and it was on its way below 0.
 
-2687
-00:24:11,920 --> 00:24:14,150
-And the notes tell
+302
+00:21:53,604 --> 00:21:57,107
+So let's just figure
+out what that f min is.
 
-2691
-00:24:17,300 --> 00:24:22,740
-what is the gradient of this function. They
-don't actually go as far as the Hessian.
+303
+00:21:57,233 --> 00:21:59,902
+So I have a half.
 
-2707
-00:24:23,180 --> 00:24:30,160
-Proving this is a convex. Proving that this
-function I'm going to write down is convex
+304
+00:22:00,027 --> 00:22:05,449
+I'm just going to plug in S
+inverse a, the bottom point
 
-2723
-00:24:33,020 --> 00:24:39,860
-takes a little thinking, but it's a
-fantastic function. You would never sort of
+305
+00:22:05,574 --> 00:22:11,747
+into the function, and see
+where the surface bottoms out
 
-2737
-00:24:39,980 --> 00:24:45,960
-imagine it if you didn't see it there
-sometime. So it's going to be a function of
+306
+00:22:11,872 --> 00:22:15,584
+and at what level
+it bottoms out.
 
-2754
-00:24:45,960 --> 00:24:50,560
-a matrix. It's a function of,
-those are n squared variables,
+307
+00:22:15,709 --> 00:22:17,086
+So I have a half.
 
-2765
-00:24:55,160 --> 00:24:55,520
-xij.
+308
+00:22:17,211 --> 00:22:23,175
+So that's S inverse a
+is a transpose S inverse.
 
-2766
-00:24:58,340 --> 00:25:04,600
-So it's a function of many variables.
-And here is this function. You take the
+309
+00:22:23,300 --> 00:22:26,845
+S symmetric, so I'll just
+write this inverse transpose.
 
-2781
-00:25:04,680 --> 00:25:10,320
-determinant of the matrix. That's clearly
-a function of all the n squared variables.
+310
+00:22:26,971 --> 00:22:33,936
+S, S inverse a from the
+quadratic term, minus a transpose.
 
-2795
-00:25:11,340 --> 00:25:17,440
-Then you take the log of the determinant
-and put in a minus. And you put in a minus
+311
+00:22:37,773 --> 00:22:39,900
+And x is S
+inverse a.
 
-2814
-00:25:17,440 --> 00:25:25,520
-sign, because we want convex. That turns
-out to be a convex function. And even to
+312
+00:22:40,025 --> 00:22:42,444
+Have you done
+this calculation?
 
-2830
-00:25:25,520 --> 00:25:31,400
-just check that for 2 by 2. Well, for 2 by
-2, you have four variables, because it's a
+313
+00:22:42,570 --> 00:22:46,115
+It just doesn't
+hurt to repeat it.
 
-2849
-00:25:31,400 --> 00:25:36,340
-2 by 2 matrix. We could maybe check it for
-a symmetric matrix and move down to three
+314
+00:22:46,240 --> 00:22:53,414
+So I've plugged in S inverse
+a there, there, and there.
 
-2867
-00:25:36,340 --> 00:25:47,100
-variables. But I'd be glad anybody who's
-ambitious to see why that log determinant
+315
+00:22:53,539 --> 00:22:54,915
+OK, what
+have I got?
 
-2881
-00:25:47,680 --> 00:25:57,700
-is a remarkable function. And let me see.
-I think it has, so the gradient of that
+316
+00:22:55,040 --> 00:22:59,211
+Well, S inverse cancels
+S. So I have a half of a
 
-2898
-00:25:57,700 --> 00:26:07,980
-thing is also amazing. The gradient of
-that function, I'm going to peek so I don't
+317
+00:22:59,336 --> 00:23:04,008
+transpose S inverse a minus
+1 of a transpose inverse a.
 
-2914
-00:26:07,980 --> 00:26:11,660
+318
+00:23:04,133 --> 00:23:08,220
+So I get finally
+negative a half.
+
+319
+00:23:08,345 --> 00:23:15,728
+Half of it minus one of it
+of a transpose S inverse a.
+
+320
+00:23:15,853 --> 00:23:21,233
+Sorry, that's not brilliant use of the
+blackboard to squeeze that in there.
+
+321
+00:23:21,358 --> 00:23:26,238
+But that's easily
+repeatable.
+
+322
+00:23:26,363 --> 00:23:29,658
+OK, good.
+
+323
+00:23:29,783 --> 00:23:34,455
+So that's what a quadratic
+bowl, a perfect quadratic problem
+
+324
+00:23:34,580 --> 00:23:40,252
+minimizes to that's
+its lowest level.
+
+325
+00:23:40,377 --> 00:23:45,257
+Ooh, I wanted to mention
+one other function,
+
+326
+00:23:45,382 --> 00:23:48,344
+because I'm going to speak
+mostly about quadratics,
+
+327
+00:23:48,469 --> 00:23:51,013
+but obviously,
+the whole point is
+
+328
+00:23:51,138 --> 00:23:56,393
+that it's the convexity that's
+really making things work.
+
+329
+00:23:56,518 --> 00:24:03,525
+So here, let me just put here,
+a remarkable convex function.
+
+330
+00:24:11,784 --> 00:24:18,791
+And the notes tell what's
+the gradient of this function.
+
+331
+00:24:20,709 --> 00:24:24,421
+They don't actually
+go as far as the Hessian.
+
+332
+00:24:24,546 --> 00:24:31,553
+Proving that this function I'm
+going to write down is convex,
+
+333
+00:24:32,763 --> 00:24:34,598
+it takes a
+little thinking.
+
+334
+00:24:34,723 --> 00:24:37,685
+But it's a
+fantastic function.
+
+335
+00:24:37,810 --> 00:24:43,982
+You would never sort of imagine
+it if you didn't see it sometime.
+
+336
+00:24:44,108 --> 00:24:48,445
+So it's going to be a function
+of a matrix, a function of--
+
+337
+00:24:48,570 --> 00:24:55,577
+those are n squared
+variables, x, i, j.
+
+338
+00:24:58,622 --> 00:25:00,999
+So it's a function
+of many variables.
+
+339
+00:25:01,125 --> 00:25:03,085
+And here is
+this function.
+
+340
+00:25:03,210 --> 00:25:07,172
+It's you take the
+determinant of the matrix.
+
+341
+00:25:07,297 --> 00:25:10,884
+That's clearly a function of
+all the n squared variables.
+
+342
+00:25:11,009 --> 00:25:15,681
+Then you take the
+log of the determinant
+
+343
+00:25:15,806 --> 00:25:21,729
+and put in a minus sign
+because we want convex.
+
+344
+00:25:21,854 --> 00:25:24,523
+That turns out to
+be a convex function.
+
+345
+00:25:24,648 --> 00:25:29,111
+And even to just check
+that for 2 by 2 well, for 2 by 2
+
+346
+00:25:29,236 --> 00:25:32,072
+you have four variables,
+because it's a 2 by 2 matrix.
+
+347
+00:25:32,197 --> 00:25:35,033
+We could maybe check
+it for a symmetric matrix.
+
+348
+00:25:35,159 --> 00:25:37,035
+I move it down
+to three variables.
+
+349
+00:25:37,161 --> 00:25:44,168
+But I'd be glad anybody
+who's ambitious to see
+
+350
+00:25:45,544 --> 00:25:51,341
+why that log determinant
+is a remarkable function.
+
+351
+00:25:51,467 --> 00:25:52,634
+And let me see.
+
+352
+00:25:56,054 --> 00:26:01,727
+So the gradient of that
+thing is also amazing.
+
+353
+00:26:01,852 --> 00:26:05,981
+The gradient of
+that function--
+
+354
+00:26:06,106 --> 00:26:11,612
+I'm going to peek so I don't
 write the wrong fact here.
 
-2919
-00:26:13,720 --> 00:26:23,840
-Yeah. So the partial derivatives of that
-function are the entries of, these are the
+355
+00:26:15,783 --> 00:26:23,081
+So the partial derivative of
+that function are the entries of--
 
-2934
-00:26:23,840 --> 00:26:27,840
-entries of a inverse.
-That's the, of x inverse.
+356
+00:26:23,207 --> 00:26:26,084
+these are the
+entries of a, a inverse.
 
-2943
-00:26:38,120 --> 00:26:44,140
-That's like, wow. Where did that come from?
-OK. And it might be minus the entries, of
+357
+00:26:26,210 --> 00:26:27,961
+That's the--
+of x inverse.
 
-2960
-00:26:44,140 --> 00:26:53,040
-course, because, yeah. Yeah. Yeah. So we've
-got n squared function. So think of the,
+358
+00:26:38,347 --> 00:26:39,765
+That's like, wow.
 
-2975
-00:26:53,340 --> 00:27:00,140
-what is a typical entry in x
-inverse? What is a typical x inverse ij?
+359
+00:26:39,890 --> 00:26:42,017
+Where did that
+come from?
 
-2990
-00:27:02,200 --> 00:27:10,380
-Just to remember that bit of pretty old
--fashioned linear algebra. The entries of
+360
+00:26:42,142 --> 00:26:45,270
+It might be minus
+the entries, of course.
 
-3004
-00:27:10,380 --> 00:27:16,100
-the inverse matrix, I'm sure to divide by
-what? Determinant. The determinant. That's
+361
+00:26:45,395 --> 00:26:46,814
+Yeah, yeah, yeah.
 
-3017
-00:27:16,120 --> 00:27:17,280
+362
+00:26:46,939 --> 00:26:53,111
+So we've got n
+squared function--
+
+363
+00:26:53,237 --> 00:26:56,448
+what is a typical
+entry in x inverse?
+
+364
+00:26:56,573 --> 00:27:01,954
+What does a
+typical x inverse i, j?
+
+365
+00:27:02,079 --> 00:27:09,795
+Just to remember that bit of pretty
+old fashioned linear algebra, the entry
+
+366
+00:27:09,920 --> 00:27:14,842
+is of the inverse matrix,
+I'm sure to divide by what?
+
+367
+00:27:14,967 --> 00:27:17,219
+The determinant, that's
 the one thing we know.
 
-3022
-00:27:21,800 --> 00:27:27,060
-And that's the reason we take the log.
-Because when you take derivatives of a log,
+368
+00:27:21,723 --> 00:27:24,518
+And that's the reason
+we take the log,
 
-3038
-00:27:27,820 --> 00:27:33,240
-that will put determinant of x in the
-denominator. And then the numerator will be
+369
+00:27:24,643 --> 00:27:27,729
+because when you
+take derivatives of a log,
 
-3053
-00:27:33,240 --> 00:27:38,720
-the derivatives of the determinant of
-x. Oh, can we get any idea what are the
+370
+00:27:27,855 --> 00:27:31,567
+that will put determinant
+of x in the denominator.
 
-3069
-00:27:38,720 --> 00:27:47,880
-derivatives of the determinant? Oh, my god.
-How did I ever get into this? So are you
+371
+00:27:31,692 --> 00:27:36,029
+And then the numerator will be the
+derivatives of the determinant of x.
 
-3086
-00:27:47,880 --> 00:27:55,060
-with me so far? This is going to be
-derivatives of determinant with respect to
+372
+00:27:36,154 --> 00:27:36,530
+Oh!
 
-3101
-00:27:55,060 --> 00:28:01,160
-all these variables divided by the
-determinant. Because that's what the log
+373
+00:27:36,655 --> 00:27:41,535
+Can we get any idea what are
+the derivatives of the determinant?
 
-3113
-00:28:01,160 --> 00:28:04,820
-achieved, right? So when I take the
-derivative of the log of something, the
+374
+00:27:41,660 --> 00:27:43,453
+Oh my god.
 
-3127
-00:28:04,880 --> 00:28:11,760
-chain rule says take the derivative of
-that something, divide by determinant of x,
+375
+00:27:43,579 --> 00:27:46,290
+How did I never
+get into this?
 
-3141
-00:28:12,220 --> 00:28:18,440
-divide by the function determinant
-of x. OK. So what's the derivative of the
+376
+00:27:46,415 --> 00:27:49,960
+So are you
+with me so far?
 
-3155
-00:28:18,440 --> 00:28:25,260
-determinant of a matrix with respect to its
-1, 1 entry? Yeah, sure. This is crazy to
+377
+00:27:50,085 --> 00:27:54,214
+This is going to be
+derivatives of determinant,
 
-3172
-00:28:25,500 --> 00:28:36,640
-be doing this, but it's healthy. OK. So I
-have a matrix x. Da, da, da. x, x, 1, 1. x,
+378
+00:27:54,339 --> 00:27:57,885
+the strength of all
+these variables divided
 
-3193
-00:28:36,700 --> 00:28:37,560
-1, n.
+379
+00:27:58,010 --> 00:28:02,014
+by the determinant, because
+that's what the log achieved.
 
-3195
-00:28:39,800 --> 00:28:50,320
-1, x, n, n. OK. And what am I looking
-for? I'm looking for the derivatives of the
+380
+00:28:02,139 --> 00:28:04,433
+So when I take the derivative
+of the log of something,
 
-3213
-00:28:50,320 --> 00:28:58,740
-detr. Do I want the derivatives of the
-determinant? Yes. So what's the derivative
+381
+00:28:04,558 --> 00:28:11,940
+that chain rule says take the
+derivative of that something
 
-3227
-00:28:58,740 --> 00:29:02,400
-of x of the determinant
+382
+00:28:12,065 --> 00:28:15,777
+divide by the function
+determinant of x.
 
-3232
-00:29:04,980 --> 00:29:09,920
-with respect to the
-first equals what?
+383
+00:28:15,903 --> 00:28:20,574
+So what's the derivative of
+the determinant of a matrix
 
-3239
-00:29:14,140 --> 00:29:18,500
-How could I figure out? If I change, so
-what's this asking me to do? It's asking me
+384
+00:28:20,699 --> 00:28:22,367
+with respect
+to its 1, 1 entry?
 
-3257
-00:29:18,500 --> 00:29:24,420
-to change x, 1, 1 by delta x and see what's
-the change in the determinant, right?
+385
+00:28:22,492 --> 00:28:22,868
+Yeah, sure.
 
-3274
-00:29:25,680 --> 00:29:32,380
-That's what derivatives are. Change x, 1, 1
-a little bit. How much did the determinant
+386
+00:28:22,993 --> 00:28:24,828
+This is crazy.
 
-3290
-00:29:32,380 --> 00:29:32,880
-change?
+387
+00:28:24,953 --> 00:28:26,371
+But it's crazy
+to be doing this.
 
-3291
-00:29:35,560 --> 00:29:40,920
-I, what has the determinant of the
+388
+00:28:26,496 --> 00:28:27,873
+But it's healthy.
+
+389
+00:28:27,998 --> 00:28:28,832
+OK.
+
+390
+00:28:31,960 --> 00:28:38,967
+So I have a matrix x, da, da, da, x,
+x, 1, 1, x, 1n, et cetera, xn, 1, x, n, n.
+
+391
+00:28:43,388 --> 00:28:44,932
+OK.
+
+392
+00:28:45,057 --> 00:28:46,308
+And what am
+I looking for?
+
+393
+00:28:46,433 --> 00:28:52,022
+I'm looking for that for
+the derivatives of the--
+
+394
+00:28:52,147 --> 00:28:55,525
+do I want the derivatives
+of the determinant?
+
+395
+00:28:55,651 --> 00:28:57,444
+Yes.
+
+396
+00:28:57,569 --> 00:29:05,327
+So what's the derivative of x
+of the determinant with respect
+
+397
+00:29:05,452 --> 00:29:10,082
+to the first
+equals what?
+
+398
+00:29:13,794 --> 00:29:15,837
+How can I
+figure out?
+
+399
+00:29:15,963 --> 00:29:17,673
+So what's this
+asking me to do?
+
+400
+00:29:17,798 --> 00:29:22,678
+It's asking me to change x,
+1, 1 by delta x and see what's
+
+401
+00:29:22,803 --> 00:29:25,847
+the change in
+the determinant.
+
+402
+00:29:25,973 --> 00:29:28,100
+That's what
+derivatives are.
+
+403
+00:29:28,225 --> 00:29:30,894
+Change x, 1,
+1 a little bit.
+
+404
+00:29:31,019 --> 00:29:32,604
+How much did the
+determinant change?
+
+405
+00:29:36,149 --> 00:29:42,739
+What has the determinant of the
 whole matrix got to do with x, 1, 1?
 
-3307
-00:29:43,080 --> 00:29:49,380
-You remember that there's a formula
-for determinants. So I need that fact. The
+406
+00:29:42,864 --> 00:29:47,160
+You remember that there is
+a formula for determinants.
 
-3321
-00:29:49,540 --> 00:29:56,860
-determinant of x is x, 1, 1 times
-something. And it's that something that I
+407
+00:29:47,285 --> 00:29:49,037
+So I need
+that fact.
 
-3336
-00:29:56,860 --> 00:30:03,180
-really want to know, plus x, 1, 2 times
-other something, plus, say, along the first
+408
+00:29:49,162 --> 00:29:55,460
+The determinant of x is
+x, 1, 1 times something.
 
-3352
-00:30:03,180 --> 00:30:05,540
-row, times another something.
+409
+00:29:55,585 --> 00:29:58,380
+Is that something that
+I really want to know?
 
-3356
-00:30:09,460 --> 00:30:10,140
-What are these
+410
+00:29:58,505 --> 00:30:01,758
+Plus x, 1, 2 times
+other something plus
 
-3359
-00:30:12,320 --> 00:30:21,840
-factors that multiply the x's to give
-the determinant? What, that gives a linear
+411
+00:30:01,883 --> 00:30:06,346
+say, along the first row
+times another something.
 
-3373
-00:30:22,240 --> 00:30:28,100
-combination of the first row times certain
-factors gives the determinant. And how do I
+412
+00:30:09,349 --> 00:30:16,356
+What are these factors that multiply
+the x's to give the determinant?
 
-3388
-00:30:28,100 --> 00:30:32,680
-know that there will be such factors?
-Because the fundamental property of the
+413
+00:30:19,776 --> 00:30:22,404
+What [INAUDIBLE]
+a linear combination
 
-3401
-00:30:32,680 --> 00:30:39,740
-determinant is that it's linear in row
-1. If I don't mess with other rows, it's a
+414
+00:30:22,529 --> 00:30:27,200
+of the first row time certain
+factors gives the determinant?
 
-3418
-00:30:39,740 --> 00:30:47,300
-linear function of row 1. So it has the
-form x, 1, 1 times something. And what is
+415
+00:30:27,325 --> 00:30:30,412
+And how do I know that
+there will be such factors,
 
-3436
-00:30:47,340 --> 00:30:52,780
-that something? Determinant of the same
-length. The determinant of this. So what
+416
+00:30:30,537 --> 00:30:33,040
+because the fundamental
+property of the determinant
 
-3449
-00:30:52,780 --> 00:30:58,440
-does x, 1, 1 multiply when you compute
-determinants? x, 1, 1 will not multiply any
+417
+00:30:33,165 --> 00:30:39,171
+is that it's linear in row 1 if I
+don't mess with other rows.
 
-3465
-00:30:58,440 --> 00:31:05,280
-other guys in its row, because you're never
-multiplying two x's in the same row or the
+418
+00:30:39,296 --> 00:30:43,133
+It's a linear
+function of row 1.
 
-3482
-00:31:05,300 --> 00:31:11,920
-same column. What x, 1, 1 is multiplying
-are all these guys. In fact, it turns out
+419
+00:30:43,258 --> 00:30:46,386
+So it has a form x,
+1, 1 times something.
 
-3499
-00:31:11,960 --> 00:31:19,380
-to be it's the determinant. And what is
-this called? That one smaller determinant
+420
+00:30:46,511 --> 00:30:48,180
+And what is
+something?
 
-3513
-00:31:19,380 --> 00:31:27,820
-that I get by throwing away the first row
-and first column. It's called a? 1, 1, 1.
+421
+00:30:48,305 --> 00:30:49,056
+AUDIENCE:
+[INAUDIBLE].
 
-3531
-00:31:28,040 --> 00:31:36,140
-Minor is good. Yes. Minor is good. There
-are two words that can be used. Minor and
+422
+00:30:49,181 --> 00:30:52,184
+GILBERT STRANG:
+The determinant of this.
 
-3548
-00:31:36,140 --> 00:31:36,480
-cofactor.
+423
+00:30:52,309 --> 00:30:56,438
+So what does x, 1, 1 multiply
+when you compute determinants?
 
-3549
-00:31:41,960 --> 00:31:47,980
-Yeah. And what is it? I mean, how do I
-compute it? What is the number? This is a
+424
+00:30:56,563 --> 00:31:00,150
+X, 1, 1 will not multiply
+any other guys in its row,
 
-3568
-00:31:47,980 --> 00:31:59,880
-number. And it's this number. But maybe
-I think of the minor as this determinant.
+425
+00:31:00,275 --> 00:31:06,156
+because you're never multiplying two
+x's in the same row or the same column.
 
-3583
-00:32:01,260 --> 00:32:07,920
-Cancel that. Maybe I think of the minor
-as this smaller matrix. And the cofactor,
+426
+00:31:06,281 --> 00:31:10,077
+What x, 1, 1 is
+multiplying all these guys.
 
-3598
-00:32:08,420 --> 00:32:10,760
-which is the
+427
+00:31:10,202 --> 00:31:14,915
+And in fact, it turns out
+to be is the determinant.
+
+428
+00:31:15,040 --> 00:31:17,042
+And what is
+this called?
+
+429
+00:31:17,167 --> 00:31:22,798
+That one smaller determinant
+that I get by throwing away
+
+430
+00:31:22,923 --> 00:31:24,841
+the first row
+and first column?
+
+431
+00:31:24,966 --> 00:31:27,594
+It's called a--
+
+432
+00:31:27,719 --> 00:31:28,762
+Minor is good.
+
+433
+00:31:28,887 --> 00:31:30,722
+Yes, minor is good.
+
+434
+00:31:30,847 --> 00:31:36,895
+I was saying there are two words
+that can be used, minor and co-factor.
+
+435
+00:31:42,859 --> 00:31:43,443
+Yeah.
+
+436
+00:31:43,568 --> 00:31:44,611
+And what is it?
+
+437
+00:31:44,736 --> 00:31:45,946
+I mean, how
+do I compute it?
+
+438
+00:31:46,071 --> 00:31:47,239
+What is the number?
+
+439
+00:31:47,364 --> 00:31:48,198
+This is a number.
+
+440
+00:31:51,159 --> 00:31:52,119
+It's just a number.
+
+441
+00:31:56,873 --> 00:32:00,961
+Maybe I think of the
+minor as this determinant--
+
+442
+00:32:01,086 --> 00:32:01,628
+Ah!
+
+443
+00:32:01,753 --> 00:32:03,338
+Let me cancel that.
+
+444
+00:32:03,463 --> 00:32:06,883
+Maybe I think of the minor
+as this smaller matrix, and
+
+445
+00:32:07,008 --> 00:32:10,470
+the co-factor, which is the
 determinant of the minor.
 
-3605
-00:32:15,300 --> 00:32:22,020
-And there's a plus or minus. Everything
-about determinants, there's a plus or minus
+446
+00:32:15,183 --> 00:32:16,768
+And there is a
+plus or minus.
 
-3619
-00:32:22,020 --> 00:32:29,520
-choice to be made. And we're not
-going to worry about that. But so anyway,
+447
+00:32:16,893 --> 00:32:20,105
+Everything about
+determinants, there's
 
-3634
-00:32:32,080 --> 00:32:35,540
-so it's the cofactor. Let
-me sort of call it C, 1, 1.
+448
+00:32:20,230 --> 00:32:23,316
+a there's a plus or
+minus choice to be made.
 
-3647
-00:32:37,740 --> 00:32:44,820
-And so that's the formula for the
-determinant. That's the cofactor expansion
+449
+00:32:23,441 --> 00:32:27,487
+And we're not going
+to worry about that.
 
-3659
-00:32:45,620 --> 00:32:46,320
-of a determinant.
+450
+00:32:27,612 --> 00:32:33,201
+But so anyway, so
+it's the co-factor.
 
-3662
-00:32:54,540 --> 00:33:01,580
-OK. And that will connect back to
-this amazing fact that the gradient is the
+451
+00:32:33,326 --> 00:32:35,287
+Let me call
+it C, 1, 1.
 
-3677
-00:33:01,580 --> 00:33:08,820
-entries of x inverse. And the inverse is
-the ratio of cofactor to determinant. So x
+452
+00:32:37,956 --> 00:32:42,586
+And so that's the
+formula for a determinant.
 
-3693
-00:33:08,820 --> 00:33:15,420
-inverse, 1, 1, is that cofactor
-over the determinant.
+453
+00:32:42,711 --> 00:32:46,840
+That's the co-factor
+expansion of a determinant.
 
-3702
-00:33:19,160 --> 00:33:30,220
-Yeah. So that's where this all comes from.
-Anyway, I'm just mentioning that as a very
+454
+00:32:54,222 --> 00:32:55,974
+OK.
 
-3718
-00:33:30,220 --> 00:33:39,760
-interesting example of convex function.
-OK. I'll leave that. That's just for like
+455
+00:32:56,099 --> 00:32:59,269
+And that will connect
+back to this amazing fact
 
-3731
-00:33:39,760 --> 00:33:49,720
-education. OK. Now I'm ready to go to work
-on gradient descent. So actually, the rest
+456
+00:32:59,394 --> 00:33:02,647
+that the gradient is
+the entries of x inverse,
 
-3747
-00:33:49,720 --> 00:33:55,500
-of this class and Friday's class about
-gradient descent are very fundamental parts
+457
+00:33:02,772 --> 00:33:07,611
+because the inverse is the
+ratio of co-factor to determinant.
 
-3760
-00:33:55,500 --> 00:34:04,180
-of this, of 18 .065. And that will be one
-of our examples. And then the general case
+458
+00:33:07,736 --> 00:33:14,701
+So x inverse 1, 1 is that
+co-factor over the determinant.
 
-3778
-00:34:04,180 --> 00:34:12,580
-here. OK. So I'm using this. I'm not going
-to. It would be interesting to minimize
+459
+00:33:18,663 --> 00:33:20,081
+Yeah.
 
-3794
-00:34:12,580 --> 00:34:21,100
-that thing. But we're not going there.
-Let's hide it so we don't see it again. And
+460
+00:33:20,207 --> 00:33:22,417
+So that's where
+this all comes from.
 
-3811
-00:34:21,100 --> 00:34:22,980
-I'll work with that example.
+461
+00:33:22,542 --> 00:33:29,549
+Anyway, I'm just mentioning
+that as a very interesting example
 
-3816
-00:34:26,540 --> 00:34:28,260
-So here is gradient descent.
+462
+00:33:32,677 --> 00:33:35,680
+of a convex
+function.
 
-3821
-00:35:01,760 --> 00:35:04,190
-OK. So we can
-take it as constant.
+463
+00:33:35,805 --> 00:33:37,140
+OK.
 
-3829
-00:35:06,640 --> 00:35:11,460
-If we take too big a learning rate, the
-thing will oscillate all over the place.
+464
+00:33:37,265 --> 00:33:37,807
+I'll leave that.
 
-3845
-00:35:12,380 --> 00:35:20,120
-And it's a disaster. If we take too small a
-learning rate, too small steps, what's the
+465
+00:33:37,933 --> 00:33:41,603
+That's just for
+like, education.
 
-3862
-00:35:20,120 --> 00:35:28,040
-matter with that? Takes too long. Takes
-too long. So the problem is to get it just
+466
+00:33:41,728 --> 00:33:42,938
+OK.
 
-3879
-00:35:28,040 --> 00:35:28,460
-right.
+467
+00:33:43,063 --> 00:33:48,401
+Now I'm ready to go to
+work on gradient descent.
 
-3880
-00:35:30,520 --> 00:35:37,640
-And one way that you could say get it right
-would be to think of optimize. Choose the
+468
+00:33:48,526 --> 00:33:52,155
+So actually, the rest of
+this class and Friday's class
 
-3898
-00:35:37,640 --> 00:35:44,580
-optimal SK. Of course, that takes longer
-than just deciding an SK in advance, which
+469
+00:33:52,280 --> 00:33:59,204
+about gradient descent are
+very fundamental parts of 18.065.
 
-3913
-00:35:44,580 --> 00:35:52,420
-is what people do. So I think what people
-do is, on really big problems, is take an
+470
+00:33:59,329 --> 00:34:01,623
+And that will be
+one of our examples.
 
-3931
-00:35:52,420 --> 00:35:58,960
-SK, estimate a suitable SK, and then go
-with it for a while, and then look back to
+471
+00:34:01,748 --> 00:34:06,544
+And then the
+general case here.
 
-3949
-00:35:58,960 --> 00:36:05,740
-see, was it, if it was too big, they'll
-see oscillations in the, you know, it'll be
+472
+00:34:06,670 --> 00:34:10,924
+So I'm using this.
 
-3966
-00:36:05,780 --> 00:36:07,100
-bouncing all over the place.
+473
+00:34:11,049 --> 00:34:15,303
+It would be interesting to minimize
+that thing, but we're not going there.
 
-3971
-00:36:09,460 --> 00:36:13,620
-Or, of course, an
+474
+00:34:15,428 --> 00:34:20,350
+Let's hide it, so we
+don't see it again.
+
+475
+00:34:20,475 --> 00:34:23,019
+And I'll work
+with that example.
+
+476
+00:34:26,439 --> 00:34:28,608
+So here's
+gradient descent.
+
+477
+00:34:37,784 --> 00:34:44,749
+Is xk plus 1 is xk minus Sk the
+step size times the gradient of f at xk.
+
+478
+00:34:52,924 --> 00:34:55,969
+So the only thing
+left that requires
+
+479
+00:34:56,094 --> 00:35:02,976
+us to input some decision making
+is a step size, the learning rate.
+
+480
+00:35:03,101 --> 00:35:06,396
+We can take
+it as constant.
+
+481
+00:35:06,521 --> 00:35:11,276
+If we take too big a
+learning rate, the thing will
+
+482
+00:35:11,401 --> 00:35:15,989
+oscillate all over the
+place and it's a disaster.
+
+483
+00:35:16,114 --> 00:35:22,495
+If we take too small a learning rate, too
+small steps, what's the matter with that?
+
+484
+00:35:22,620 --> 00:35:24,080
+Takes too long.
+
+485
+00:35:24,205 --> 00:35:26,124
+Takes too long.
+
+486
+00:35:26,249 --> 00:35:30,295
+So the problem is
+to get it just right.
+
+487
+00:35:30,420 --> 00:35:36,885
+And one way that you could say get
+it right would be to think of optimize.
+
+488
+00:35:37,010 --> 00:35:38,803
+Choose the
+optimal Sk.
+
+489
+00:35:38,928 --> 00:35:43,308
+Of course, that takes longer
+than just deciding an Sk
+
+490
+00:35:43,433 --> 00:35:46,227
+in advance, which
+is what people do.
+
+491
+00:35:46,353 --> 00:35:53,026
+So I'll tell you what people do is
+on really big problems is take an Sk--
+
+492
+00:35:53,151 --> 00:35:57,405
+estimate a suitable Sk, and
+then go with it for a while.
+
+493
+00:35:57,530 --> 00:36:05,205
+And then look back to see if it
+was too big, they'll see oscillations.
+
+494
+00:36:05,330 --> 00:36:09,084
+It'll be bouncing
+all over the place.
+
+495
+00:36:09,209 --> 00:36:13,505
+Or of course, an
+exact line search--
+
+496
+00:36:16,716 --> 00:36:18,968
+so you see that this
+expression often.
+
+497
+00:36:19,094 --> 00:36:26,101
+The exact line search choose
+Sk to make my function
+
+498
+00:36:30,814 --> 00:36:37,821
+f at xk plus 1 a minimum
+on the line, on the search line,
+
+499
+00:36:44,035 --> 00:36:48,248
+a minimum in the
+search direction.
+
+500
+00:36:54,170 --> 00:36:57,799
+The search direction
+is given by the gradient.
+
+501
+00:36:57,924 --> 00:36:59,634
+That's the direction
+we're moving.
+
+502
+00:36:59,759 --> 00:37:05,306
+This is the distance we're moving, or
+measure of the distance we're moving.
+
+503
+00:37:05,432 --> 00:37:09,436
+And an exact search
+would be to go along there.
+
+504
+00:37:09,561 --> 00:37:13,982
+If I have a convex function,
+then as I move along this line,
+
+505
+00:37:14,107 --> 00:37:19,237
+as I increase Sk, I'll see
+the function start down,
+
+506
+00:37:19,362 --> 00:37:25,243
+because the gradient,
+negative gradient means down.
+
+507
+00:37:25,368 --> 00:37:27,954
+But at some point
+it'll turn up again.
+
+508
+00:37:28,079 --> 00:37:33,209
+And an exact line search would
+find that point and stop there.
+
+509
+00:37:36,296 --> 00:37:38,715
+That doesn't
+mean we would--
+
+510
+00:37:38,840 --> 00:37:40,467
+we will see in this
+example where
+
+511
+00:37:40,592 --> 00:37:46,848
+we will do exact line searches
+that for a small value of b,
+
+512
+00:37:46,973 --> 00:37:52,520
+it's extremely slow, that the
+condition number controls the speed.
+
+513
+00:37:52,645 --> 00:37:58,943
+That's really what my message will be
+just in these last minutes and next time
+
+514
+00:37:59,068 --> 00:38:03,198
+the sort of key lecture
+on gradient descent.
+
+515
+00:38:03,323 --> 00:38:06,534
+So an exact line
+search would be that.
+
+516
+00:38:06,659 --> 00:38:09,078
+So what a backtracking
+line search--
+
+517
+00:38:15,877 --> 00:38:22,884
+backtracking would be
+take a fixed S like one.
+
+518
+00:38:24,677 --> 00:38:32,185
+And then be prepared
+to come backwards.
+
+519
+00:38:32,310 --> 00:38:33,937
+Cut back by half.
+
+520
+00:38:34,062 --> 00:38:36,105
+See what you
+get at that point.
+
+521
+00:38:36,231 --> 00:38:40,068
+Cut back by half of that to
+a quarter of the original step.
+
+522
+00:38:40,193 --> 00:38:41,194
+See what that is.
+
+523
+00:38:44,656 --> 00:38:52,330
+So the full step might have taken
+you back to the upward sweep.
+
+524
+00:38:52,455 --> 00:38:55,291
+Halfway forward it might
+still be on the upward sweep.
+
+525
+00:38:55,416 --> 00:39:00,630
+Might be too much, but so
+backtracking cuts the step size
+
+526
+00:39:00,755 --> 00:39:04,842
+in pieces and
+checks until it--
+
+527
+00:39:08,429 --> 00:39:13,059
+So S0, half of
+S0, quarter of S0,
+
+528
+00:39:13,184 --> 00:39:18,106
+or obviously, a different
+parameter, aS0, a squared S0,
+
+529
+00:39:18,231 --> 00:39:25,613
+and so on until you're
+satisfied with that step.
+
+530
+00:39:25,738 --> 00:39:27,949
+And there are of course,
+many, many refinements.
+
+531
+00:39:28,074 --> 00:39:31,703
+We're talking about
+the big algorithm
+
+532
+00:39:31,828 --> 00:39:38,793
+here that everybody has,
+depending on their function,
+
+533
+00:39:40,253 --> 00:39:44,132
+has different
+experiences with.
+
+534
+00:39:44,257 --> 00:39:46,676
+So here's my
+fundamental question.
+
+535
+00:39:50,597 --> 00:39:53,474
+Let's think of an
 exact line search.
 
-3978
-00:36:16,900 --> 00:36:20,420
-So you see that this expression
-often, an exact line search.
-
-3989
-00:36:23,020 --> 00:36:28,100
-Choose SK to make
-
-3993
-00:36:30,160 --> 00:36:43,880
-my function f at xk plus 1 a minimum on the
-line, on the search line, in the search, a
-
-4013
-00:36:43,880 --> 00:36:47,700
-minimum in the search direction.
-
-4018
-00:36:54,660 --> 00:36:59,100
-The search direction is given by
-the gradient. That's the direction we're
-
-4030
-00:36:59,100 --> 00:37:04,880
-moving. This is the distance we're moving,
-or a measure of the distance we're moving.
-
-4045
-00:37:05,580 --> 00:37:12,660
-And an exact search would be to go along
-there. If I have a convex function, then as
-
-4063
-00:37:12,660 --> 00:37:20,060
-I move along this line, as I increase SK,
-I'll see the function start down, because
-
-4079
-00:37:20,640 --> 00:37:28,340
-the gradient negative gradient means down.
-But at some point, it'll turn up again. And
-
-4094
-00:37:28,340 --> 00:37:37,400
-an exact line search would find that point
-and stop there. OK. That doesn't mean we
-
-4110
-00:37:37,400 --> 00:37:42,240
-would, you know, we will see in this
-example where we will do exact line
-
-4125
-00:37:42,240 --> 00:37:43,560
-searches that
-
-4127
-00:37:45,580 --> 00:37:51,800
-for a small value of b, it's extremely
-slow. That the condition number controls
-
-4141
-00:37:51,800 --> 00:37:58,560
-the speed. That's really what my message
-will be just in these last minutes and next
-
-4157
-00:37:58,560 --> 00:38:04,920
-time, the sort of key lecture on gradient
-descent. OK. So an exact line search would
-
-4173
-00:38:05,020 --> 00:38:09,220
-be that. So what a
-backtracking line search.
-
-4181
-00:38:16,200 --> 00:38:30,840
-Backtracking would be take a fixed s. Like
-1. And then be prepared to come backwards.
-
-4197
-00:38:32,480 --> 00:38:38,460
-Cut back by half. See what you get at
-that point. Cut back by half of that to a
-
-4216
-00:38:38,460 --> 00:38:45,920
-quarter of the original step. See what that
-is. And when you, if you're, so the full
-
-4233
-00:38:45,920 --> 00:38:54,120
-step might have taken you back to the
-upward sweep. Halfway forward might still
-
-4247
-00:38:54,120 --> 00:39:01,100
-be on the upward sweep. Might be too
-much. So backtracking cuts the step size in
-
-4263
-00:39:01,440 --> 00:39:04,640
-pieces and checks until it,
-
-4268
-00:39:07,960 --> 00:39:17,440
-so s0, half of s0, quarter of s0, or
-obviously a different parameter, a s0, a
-
-4284
-00:39:17,680 --> 00:39:19,740
-squared s0, and
-so on until you're
-
-4291
-00:39:22,000 --> 00:39:28,320
-satisfied with that step. And there are,
-of course, many, many refinements. We're
-
-4304
-00:39:28,380 --> 00:39:39,820
-talking about a big algorithm here that
-everybody finds has, depending on their
-
-4317
-00:39:39,820 --> 00:39:46,240
-function, has different experiences with.
-OK. OK. So here's my fundamental question.
-
-4329
-00:39:48,240 --> 00:39:55,720
-What, if I do, let's think of an exact.
-Like how much does that reduce the
-
-4345
-00:39:55,720 --> 00:40:03,720
-function? How much does that reduce the
-function? So that's really what the bounds
-
-4359
-00:40:03,780 --> 00:40:12,360
-that I want are. How much does that reduce
-the function? And it will, we'll see that
-
-4376
-00:40:12,420 --> 00:40:16,000
-the reduction involves
-
-4379
-00:40:22,680 --> 00:40:25,080
-the condition number, m over m.
-
-4385
-00:40:29,000 --> 00:40:37,560
-So why don't I turn to the example first,
-and then where we know exact answers. That
-
-4402
-00:40:37,560 --> 00:40:48,880
-gives us a basis for comparison. And then
-the math goal is prove, get bounds on the
-
-4419
-00:40:48,920 --> 00:40:55,840
-size of f that match. So we can match what
-we see exactly in that example, where we
-
-4437
-00:40:55,880 --> 00:41:04,500
-know everything. We know the gradient. We
-know the Hessian. It's that matrix. We know
-
-4452
-00:41:04,500 --> 00:41:09,770
-the condition number. So what
-happens if I start at a point x0, y0?
-
-4466
-00:41:13,560 --> 00:41:15,380
-That's on my surface.
-
-4470
-00:41:18,500 --> 00:41:25,690
-Sorry. What do I want to do here?
-That, yeah. I take a point, x0, y0.
-
-4486
-00:41:28,360 --> 00:41:30,320
-And I iterate.
-
-4489
-00:41:32,400 --> 00:41:51,840
-OK. So here's the new x, y, k
-plus 1 is x, y, k minus the s, times,
-
-4507
-00:41:54,140 --> 00:41:58,700
-which I can compute, times the gradient
-of f. So I'm going to put in gradient of f.
-
-4525
-00:41:58,860 --> 00:42:00,080
-What is the gradient here?
-
-4530
-00:42:02,500 --> 00:42:12,720
-The gradient, the derivative is with
-respect to x. So I have a 2x, k, and 2by,
-
-4547
-00:42:13,940 --> 00:42:19,540
-k. Right? That's my, and
-this is the step size. OK.
-
-4558
-00:42:22,220 --> 00:42:28,280
-And for this small problem, where we're
-going to get such a revealing answer, I'm
-
-4573
-00:42:28,280 --> 00:42:34,340
-going to choose exact line search. I'm
-going to choose the best x, k. OK. And
-
-4589
-00:42:34,560 --> 00:42:39,740
-what's the answer? So let me, I just want
-to tell you what the iterations are for
-
-4606
-00:42:39,740 --> 00:42:47,970
-that particular function, starting at
-x0, y0. Start. So let me put start x0,
-
-4620
-00:42:51,340 --> 00:42:51,600
-y0.
-
-4621
-00:43:21,850 --> 00:43:25,400
-And I'll tell you about that in a month,
-in two or three weeks. And I'll tell you
-
-4639
-00:43:25,400 --> 00:43:35,100
-about that. So OK. So here are the x, k's
-and the y, k's and the f and the function
-
-4659
-00:43:35,100 --> 00:43:37,260
-values. OK. So x, k.
-
-4664
-00:43:40,360 --> 00:43:41,620
-So where am I going to start?
-
-4671
-00:43:44,920 --> 00:43:51,920
-Yeah. So I'm starting from the point x0, y0
-equal b, 1. Turns out that'll make it. Our
-
-4689
-00:43:52,060 --> 00:44:04,080
-formula is very convenient. x0, y0 equals
-b, 1. Good. So OK. So x, k is b times the
-
-4708
-00:44:04,080 --> 00:44:17,790
-key ratio, b minus 1 over b plus 1 to
-the k -th power. And y, k happens to be 1.
-
-4729
-00:44:22,120 --> 00:44:27,320
-Ratio. And my function
-f has the same ratio, too.
-
-4739
-00:44:29,700 --> 00:44:38,120
-This is f, k. Has that same ratio, 1 minus
-b over 1 plus b to the k -th times f, 0.
-
-4761
-00:44:39,360 --> 00:44:46,700
-That's my, that's the beautiful
-formula that we're going to.
-
-4771
-00:44:51,920 --> 00:44:58,720
-Take as the best example possible. Let's
-just see. At k equals 0, I have x, k equal
-
-4789
-00:44:58,720 --> 00:45:07,940
-b, y, k equal 1, b starting at b, 1. And
-that tells me the rate of decrease of the
-
-4809
-00:45:07,940 --> 00:45:15,540
-function. It's the same ratio. So what am I
-learning from this example? What's jumping
-
-4824
-00:45:15,540 --> 00:45:26,520
-out is that this ratio, 1 minus b over 1
-plus b is crucial. That that's the, if b is
-
-4844
-00:45:26,540 --> 00:45:33,580
-near 1, that ratio is small. If b is near
-1, that's near 0 over 2. And I converge
-
-4863
-00:45:33,580 --> 00:45:42,800
-quickly. No problem at all. But if b is
-near 0, if my condition number is bad, so
-
-4881
-00:45:43,520 --> 00:45:51,440
-the bad case, the
-hard case, is small b.
-
-4890
-00:46:21,740 --> 00:46:28,200
-So I'm going to change that picture to a
+536
+00:39:53,600 --> 00:39:57,562
+How much does that
+reduce the function?
+
+537
+00:39:57,687 --> 00:40:00,273
+How much does that
+reduce the function?
+
+538
+00:40:00,398 --> 00:40:05,236
+So that's really what the
+bounds that I want are.
+
+539
+00:40:05,361 --> 00:40:08,323
+How much does that
+reduce the function?
+
+540
+00:40:08,448 --> 00:40:15,455
+And we'll see that the reduction
+involves the condition number,
+
+541
+00:40:24,339 --> 00:40:31,304
+m over M. So why don't I
+turn to the example first?
+
+542
+00:40:32,722 --> 00:40:37,143
+And then where we
+know exact answers.
+
+543
+00:40:37,268 --> 00:40:39,854
+That gives us a
+basis for comparison.
+
+544
+00:40:39,979 --> 00:40:46,027
+And then our
+math goal is prove--
+
+545
+00:40:46,152 --> 00:40:52,033
+get S dead bounds on the
+size of f that match what we
+
+546
+00:40:52,158 --> 00:40:57,997
+see exactly in that example
+where we know everything.
+
+547
+00:40:58,122 --> 00:41:01,376
+We know
+the gradient.
+
+548
+00:41:01,501 --> 00:41:03,002
+We know
+the Hessian.
+
+549
+00:41:03,127 --> 00:41:03,961
+It's that matrix.
+
+550
+00:41:04,087 --> 00:41:05,505
+We know the
+condition number.
+
+551
+00:41:05,630 --> 00:41:12,637
+So what happens if I start at a
+point x0 y0 that's on my surface?
+
+552
+00:41:19,102 --> 00:41:20,103
+Sorry.
+
+553
+00:41:20,228 --> 00:41:22,605
+What do I want
+to do here?
+
+554
+00:41:22,730 --> 00:41:23,106
+Yeah.
+
+555
+00:41:23,231 --> 00:41:30,238
+I take a point, x0
+y0 and I iterate.
+
+556
+00:41:34,367 --> 00:41:41,332
+So the new xy k plus
+1 is xyk minus the S,
+
+557
+00:41:54,053 --> 00:41:56,806
+which I can compute
+times the gradient of f.
+
+558
+00:41:56,931 --> 00:41:58,599
+So I'm going to
+put in gradient f.
+
+559
+00:41:58,725 --> 00:42:00,017
+What is the
+gradient here?
+
+560
+00:42:02,770 --> 00:42:05,648
+The derivative
+is we expect to x.
+
+561
+00:42:05,773 --> 00:42:11,988
+So I have a
+2xk and 2by.
+
+562
+00:42:16,617 --> 00:42:18,244
+And this is
+the step size.
+
+563
+00:42:22,123 --> 00:42:25,835
+And for this small problem
+where we're going to get such
+
+564
+00:42:25,960 --> 00:42:29,756
+a revealing answer, I'm going
+to choose exact line search.
+
+565
+00:42:29,881 --> 00:42:31,257
+I'm going to
+choose the best xk.
+
+566
+00:42:34,051 --> 00:42:35,094
+And what's
+the answer?
+
+567
+00:42:35,219 --> 00:42:39,390
+So I just want to tell you
+what the iterations are
+
+568
+00:42:39,515 --> 00:42:43,519
+for that particular
+function starting at x0 y0.
+
+569
+00:42:46,063 --> 00:42:51,444
+So let me put
+start x0 y0.
+
+570
+00:42:54,822 --> 00:42:56,657
+And I haven't done
+this calculation myself.
+
+571
+00:42:56,783 --> 00:43:01,329
+It's taken from the book by
+Steven Boyd and Vandenberghe
+
+572
+00:43:01,454 --> 00:43:03,122
+called Convex
+Optimization.
+
+573
+00:43:03,247 --> 00:43:05,875
+Of course, they weren't
+the first to do this either.
+
+574
+00:43:06,000 --> 00:43:11,464
+But I'm happy to mention
+that book Convex Optimization.
+
+575
+00:43:11,589 --> 00:43:14,050
+And Steven Boyd will
+be on campus this spring
+
+576
+00:43:14,175 --> 00:43:18,054
+actually, in April
+for three lectures.
+
+577
+00:43:18,179 --> 00:43:19,889
+This is April,
+maybe.
+
+578
+00:43:20,014 --> 00:43:20,890
+Yeah, OK.
+
+579
+00:43:21,015 --> 00:43:24,268
+So it's this month in
+two or three weeks.
+
+580
+00:43:24,393 --> 00:43:26,354
+And I'll tell
+you about that.
+
+581
+00:43:26,479 --> 00:43:33,486
+So here are the xk's and the yk's
+and the f and the function values.
+
+582
+00:43:40,201 --> 00:43:41,410
+So where am I
+going to start?
+
+583
+00:43:44,831 --> 00:43:45,331
+Yeah.
+
+584
+00:43:45,456 --> 00:43:50,336
+So I'm starting from
+the point x0 y0 equal b1.
+
+585
+00:43:50,461 --> 00:43:57,385
+Turns out that will make our formulas
+very convenient, x0 y0 equals b1.
+
+586
+00:43:57,510 --> 00:43:58,219
+Good.
+
+587
+00:43:58,344 --> 00:44:00,388
+So OK.
+
+588
+00:44:00,513 --> 00:44:07,520
+So xk is b times the key ratio b
+minus 1 over b plus 1 to the kth power.
+
+589
+00:44:11,440 --> 00:44:15,319
+And yk
+happens to be--
+
+590
+00:44:20,283 --> 00:44:23,911
+it has this
+same ratio.
+
+591
+00:44:24,036 --> 00:44:29,458
+And my function f
+has the same ratio too.
+
+592
+00:44:29,584 --> 00:44:30,710
+This is fk.
+
+593
+00:44:30,835 --> 00:44:37,800
+It has that same ratio 1 minus b
+over 1 plus b to the kth times f0.
+
+594
+00:44:39,719 --> 00:44:46,726
+That's the beautiful
+formula that we're
+
+595
+00:44:51,147 --> 00:44:54,317
+going to take as the
+best example possible.
+
+596
+00:44:54,442 --> 00:44:55,026
+Let's just see.
+
+597
+00:44:55,151 --> 00:45:02,158
+If k equals 0, I have xk equal
+b yk equal 1 b starting at b1.
+
+598
+00:45:04,785 --> 00:45:09,582
+And that tells me the rate
+of decrease of the function.
+
+599
+00:45:09,707 --> 00:45:11,542
+It's this
+same ratio.
+
+600
+00:45:11,667 --> 00:45:14,587
+So what am I learning
+from this example?
+
+601
+00:45:14,712 --> 00:45:20,885
+What's jumping out is that this
+ratio 1 minus b over 1 plus b is crucial.
+
+602
+00:45:25,932 --> 00:45:29,393
+If b is near 1,
+that ratio is small.
+
+603
+00:45:29,518 --> 00:45:32,730
+If b is near 1,
+that's near 0 over 2.
+
+604
+00:45:32,855 --> 00:45:35,942
+And I converge quickly,
+no problem at all.
+
+605
+00:45:36,067 --> 00:45:42,365
+But if b is near 0, if my
+condition number is bad--
+
+606
+00:45:42,490 --> 00:45:49,497
+so the bad case, the
+hard case is small b.
+
+607
+00:45:55,211 --> 00:46:01,175
+Of course, when b is small,
+that ratio is very near 1.
+
+608
+00:46:01,300 --> 00:46:02,468
+It's below 1.
+
+609
+00:46:02,593 --> 00:46:06,097
+The ratio is below 1, so
+I'm getting convergence.
+
+610
+00:46:06,222 --> 00:46:07,223
+I do get
+convergence.
+
+611
+00:46:07,348 --> 00:46:09,350
+I do go downhill.
+
+612
+00:46:09,475 --> 00:46:13,688
+But what happens is I don't
+go downhill very far until I'm
+
+613
+00:46:13,813 --> 00:46:15,773
+headed back
+uphill again.
+
+614
+00:46:15,898 --> 00:46:20,611
+So the picture
+to draw for this--
+
+615
+00:46:20,736 --> 00:46:27,702
+let me change that picture to a
 picture in the xy plane of the level sets.
 
-4908
-00:46:29,080 --> 00:46:36,240
-Yeah. So the picture really to see is
-in the xy plane. The level sets f equal
+616
+00:46:29,412 --> 00:46:33,749
+So the picture really
+to see is in the xy plane.
 
-4925
-00:46:36,240 --> 00:46:42,140
-constant. That's what a level set is. It's
-a set of points x and y where f has the
-
-4944
-00:46:42,140 --> 00:46:45,220
-same value. And what
-do those look like?
-
-4952
-00:46:47,240 --> 00:46:47,980
-Let's see.
-
-4954
-00:46:52,640 --> 00:46:57,420
-What do you think? What do you think?
-What do the level sets look like for this
-
-4971
-00:46:57,620 --> 00:47:05,040
-particular function? If I look at the curve
-x squared plus b y squared equal constant,
-
-4987
-00:47:05,360 --> 00:47:12,100
-that's what a level set is. This is x
-squared plus b y squared equal a constant.
-
-5004
-00:47:13,680 --> 00:47:15,080
-What kind of a curve is that?
-
-5011
-00:47:17,620 --> 00:47:24,940
-That's an ellipse. And what's up with that
-ellipse? What's the shape of it? So it's
-
-5027
-00:47:25,000 --> 00:47:34,460
-because there's no xy term, that ellipse
-is well lined up with the axes. The major
-
-5043
-00:47:34,460 --> 00:47:39,960
-axes of the ellipse are in the x and y
-directions because there is no cross term
-
-5060
-00:47:39,960 --> 00:47:48,180
-here. And we could always have diagonalized
-our matrix if it wasn't diagonal. And that
-
-5075
-00:47:48,200 --> 00:47:53,900
-wouldn't have changed anything. So this
-is just rotating the space. And we've done
-
-5089
-00:47:53,900 --> 00:48:02,380
-that. OK. So what do the level sets look
-like? They're ellipses. And suppose b is a
-
-5106
-00:48:02,460 --> 00:48:11,740
-small number. Then what's with the
-ellipses? If b is small, I have to take a
-
-5122
-00:48:11,760 --> 00:48:18,500
-pretty large y to match a change in x. I
-think maybe they're ellipses of that sort.
-
-5139
-00:48:18,500 --> 00:48:18,900
-Are they?
-
-5141
-00:48:49,480 --> 00:48:55,980
-It comes down steeply in the y direction.
-But in the x direction, I'm crossing the
-
-5157
-00:48:55,980 --> 00:49:05,580
-valley slow. Is that right? So what happens
-if I take a point there? Oh, yeah. Ah, I
-
-5175
-00:49:05,580 --> 00:49:14,840
-remember what to do. So let's start at that
-point on that ellipse. OK. And those were
-
-5192
-00:49:14,840 --> 00:49:16,840
-the level sets, f
+617
+00:46:33,874 --> 00:46:37,253
+The level sets f
 equal constant.
 
-5198
-00:49:19,480 --> 00:49:23,920
-Search direction. What
-direction do I move from x0, y0?
+618
+00:46:37,378 --> 00:46:38,796
+That's what
+a level set is.
 
-5208
-00:49:28,600 --> 00:49:34,440
-Do I move along the ellipse? Absolutely
-not, because along the ellipse, f is
+619
+00:46:38,921 --> 00:46:43,426
+It's a set of points, x and y
+where f has the same value.
 
-5222
-00:49:34,440 --> 00:49:40,100
-constant. The gradient direction is
-perpendicular to the ellipse. So I move
+620
+00:46:43,551 --> 00:46:46,387
+And what do
+those look like?
 
-5234
-00:49:40,100 --> 00:49:43,420
-perpendicular to the
-ellipse. And when do I stop?
+621
+00:46:46,512 --> 00:46:48,014
+Oh, let's see.
 
-5243
-00:49:45,540 --> 00:49:57,000
-Pretty soon. Because very soon, I'm going
-back up again. So I start some, well, I
+622
+00:46:50,933 --> 00:46:53,561
+I think-- what
+do you think?
 
-5259
-00:49:57,000 --> 00:49:57,840
-don't know whether you will.
+623
+00:46:53,686 --> 00:46:59,734
+What do the level sets look
+like for this particular function?
 
-5264
-00:49:59,920 --> 00:50:06,940
-Yeah. I haven't practiced with this curve,
-but I know. And time's up, thank God. But
+624
+00:46:59,859 --> 00:47:04,405
+If I look at the curve x
+squared plus b y squared equal
 
-5280
-00:50:07,020 --> 00:50:18,260
-what do I know is going to happen? And by
-Friday, we'll make it happen. So what do we
+625
+00:47:04,530 --> 00:47:07,116
+a constant, that's
+what the level set is.
 
-5299
-00:50:18,340 --> 00:50:28,340
-see for the curve, the track of the,
-say it? Zigzag. It's a zigzag. Yeah. So we
+626
+00:47:07,241 --> 00:47:13,497
+This is x squared plus by
+squared equal a constant.
 
-5316
-00:50:28,340 --> 00:50:33,900
-would like to get here, but we're not aimed
-here at all. So we zig, zig, zigzag, and
+627
+00:47:13,622 --> 00:47:16,292
+What kind of
+a curve is that?
 
-5334
-00:50:33,900 --> 00:50:36,980
+628
+00:47:16,417 --> 00:47:17,209
+AUDIENCE:
+[INAUDIBLE].
+
+629
+00:47:17,334 --> 00:47:19,336
+GILBERT STRANG:
+That's an ellipse.
+
+630
+00:47:19,462 --> 00:47:21,756
+And what's up
+with that ellipse?
+
+631
+00:47:21,881 --> 00:47:24,633
+What's the
+shape of it?
+
+632
+00:47:24,759 --> 00:47:31,766
+Because there is no xy term, that ellipse
+is like, well lined up with the axes.
+
+633
+00:47:33,184 --> 00:47:37,646
+The major axes of the ellipse
+are in the x and y directions,
+
+634
+00:47:37,772 --> 00:47:42,026
+because there is
+no cross term here.
+
+635
+00:47:42,151 --> 00:47:47,490
+We could always have diagonalized
+our matrix if it wasn't diagonal.
+
+636
+00:47:47,615 --> 00:47:49,158
+And that wouldn't
+have changed anything.
+
+637
+00:47:49,283 --> 00:47:52,620
+So it's just
+rotating this space.
+
+638
+00:47:52,745 --> 00:47:54,080
+And we've
+done that.
+
+639
+00:47:57,583 --> 00:47:59,001
+What do the
+levels set look like?
+
+640
+00:47:59,126 --> 00:48:00,753
+They're ellipses.
+
+641
+00:48:00,878 --> 00:48:06,550
+And suppose b is a small number,
+then what's with the ellipses?
+
+642
+00:48:06,675 --> 00:48:10,387
+If b is small, I
+have to go pretty--
+
+643
+00:48:10,513 --> 00:48:13,933
+I have to take a pretty
+large y to match a--
+
+644
+00:48:14,058 --> 00:48:14,975
+change an x.
+
+645
+00:48:15,101 --> 00:48:18,229
+I think maybe they're
+ellipses of that sort.
+
+646
+00:48:18,354 --> 00:48:19,188
+Are they?
+
+647
+00:48:24,235 --> 00:48:26,654
+They're lined
+up for the axes.
+
+648
+00:48:26,779 --> 00:48:30,491
+And I hope I'm drawing
+in the right direction.
+
+649
+00:48:30,616 --> 00:48:33,702
+They're long
+and thin.
+
+650
+00:48:33,828 --> 00:48:34,245
+Is that right?
+
+651
+00:48:34,370 --> 00:48:40,000
+Because I would have to take a
+pretty big y to make up for a small b.
+
+652
+00:48:40,126 --> 00:48:41,710
+OK.
+
+653
+00:48:41,836 --> 00:48:44,004
+So what happens
+when I'm descending?
+
+654
+00:48:44,130 --> 00:48:45,798
+This is a narrow
+valley then.
+
+655
+00:48:45,923 --> 00:48:52,096
+Think of it as a valley
+which comes down steeply
+
+656
+00:48:52,221 --> 00:48:57,434
+in the y direction, but in the x
+direction I'm crossing the valley slow--
+
+657
+00:48:57,560 --> 00:49:00,146
+Oh, is that right?
+
+658
+00:49:00,271 --> 00:49:04,191
+So what happens if
+I take a point there?
+
+659
+00:49:04,316 --> 00:49:06,569
+Oh yeah, I
+remember what to do.
+
+660
+00:49:06,694 --> 00:49:10,865
+So let's start at that
+point on that ellipse.
+
+661
+00:49:14,076 --> 00:49:17,371
+And those were the
+levels sets f equal constant.
+
+662
+00:49:17,496 --> 00:49:20,875
+So what's the first
+search direction?
+
+663
+00:49:21,000 --> 00:49:23,335
+What direction do
+I move from x0 y0?
+
+664
+00:49:28,507 --> 00:49:31,093
+Do I move
+along the ellipse?
+
+665
+00:49:31,218 --> 00:49:35,347
+Absolutely not, because
+along the ellipse f is constant.
+
+666
+00:49:35,472 --> 00:49:39,310
+The gradient direction is
+perpendicular to the ellipse.
+
+667
+00:49:39,435 --> 00:49:42,146
+So I move perpendicular
+to the ellipse.
+
+668
+00:49:42,271 --> 00:49:43,272
+And when do I stop?
+
+669
+00:49:47,026 --> 00:49:50,946
+Pretty soon, because very
+soon I'm going back up again.
+
+670
+00:50:02,416 --> 00:50:04,001
+I haven't practiced
+with this curve.
+
+671
+00:50:04,126 --> 00:50:08,255
+But I know-- and
+time is up, thank God.
+
+672
+00:50:08,380 --> 00:50:10,674
+So what do I know
+is going to happen?
+
+673
+00:50:10,799 --> 00:50:13,636
+And by Friday we'll
+make it happen?
+
+674
+00:50:13,761 --> 00:50:20,768
+So what do we see for
+the curve, the track of the--
+
+675
+00:50:22,853 --> 00:50:24,647
+it's say it?
+
+676
+00:50:24,772 --> 00:50:25,648
+AUDIENCE: Zigzag.
+
+677
+00:50:25,773 --> 00:50:27,983
+GILBERT STRANG:
+It's a zigzag, yeah.
+
+678
+00:50:28,108 --> 00:50:30,986
+We would like to get here,
+but we're not aimed here at all.
+
+679
+00:50:31,111 --> 00:50:36,533
+So we zig, zig, zig zag, and
 very slowly approach that point.
 
-5339
-00:50:39,320 --> 00:50:47,800
-And how slowly? With that? With that
-multiplier, 1 minus b over 1 plus b. So
+680
+00:50:39,203 --> 00:50:41,789
+And how slowly?
 
-5355
-00:50:47,800 --> 00:50:54,420
-that's what I'm learning from this example,
-that that's a key number. And then you
+681
+00:50:41,914 --> 00:50:48,879
+With that multiplier, 1
+minus b over 1 plus b.
 
-5370
-00:50:54,420 --> 00:50:59,360
-could ask, well, what about general
-examples? This was one specially chosen
+682
+00:50:49,004 --> 00:50:52,883
+That's what I'm learning from this
+example, that that's a key number.
 
-5382
-00:50:59,360 --> 00:51:04,220
-example with the exact solution. Well,
-we'll see at the beginning of next time
+683
+00:50:53,008 --> 00:50:56,637
+And then you could ask, well,
+what about general examples?
 
-5396
-00:51:04,680 --> 00:51:11,720
-that for a convex function, this
-is typical. It's this 1 minus b is the
+684
+00:50:56,762 --> 00:51:01,350
+This was one specially chose
+an example with exact solution.
 
-5411
-00:51:11,800 --> 00:51:19,280
-critical quantity, or 1 over b, or how
-small is b compared to 1. So that will be
+685
+00:51:01,475 --> 00:51:04,395
+Well, we'll see at the
+beginning of next time
 
-5429
-00:51:19,280 --> 00:51:24,860
-the critical quantity. And we see it in
-this ratio, 1 minus b over 1 plus b. So if
+686
+00:51:04,520 --> 00:51:08,274
+that for a convex
+function this is typical.
 
-5448
-00:51:24,860 --> 00:51:35,220
-b is 1 hundredth, this is 0 .99 over 1 .01.
-It's virtually 1. OK. So next time is sort
+687
+00:51:08,399 --> 00:51:14,405
+This is 1 minus b is the
+critical quantity, or 1 over b,
 
-5468
-00:51:35,220 --> 00:51:45,160
-of a key lecture to see what I've just
-said, that this controls convergence of
+688
+00:51:14,530 --> 00:51:17,616
+or the how small
+is b compared to 1?
 
-5483
-00:51:45,220 --> 00:51:52,740
-steepest descent, and then to see an
-idea that speeds it up. That idea is called
+689
+00:51:17,741 --> 00:51:19,994
+So that will be
+the critical quantity.
 
-5499
-00:51:52,740 --> 00:52:02,530
-momentum, or heavy ball. So the physical
-idea is if you had a heavy ball right there
+690
+00:51:20,119 --> 00:51:24,248
+And we see it in this ratio
+1 minus b over 1 plus b.
 
-5516
-00:52:02,920 --> 00:52:08,740
-and wanted to get it down the valley toward
-the bottom, you wouldn't go perpendicular
+691
+00:51:24,373 --> 00:51:30,087
+So if b is 100, this
+is 0.99 over 1.01.
 
-5531
-00:52:08,740 --> 00:52:14,020
-to the level sets. Not at all. You'd let
-the momentum of the ball take over and let
+692
+00:51:30,212 --> 00:51:31,714
+It's virtually 1.
 
-5549
-00:52:14,020 --> 00:52:22,380
-it roll down. So the idea of momentum
-is to model the possibility of letting that
+693
+00:51:31,839 --> 00:51:32,339
+OK.
 
-5565
-00:52:22,380 --> 00:52:30,900
-heavy ball roll instead of directing it by
-steepest descent at every point. So there's
+694
+00:51:32,464 --> 00:51:36,635
+So next time is a
+sort of a key lecture
 
-5580
-00:52:30,900 --> 00:52:37,220
-an extra term in steepest descent, the
-momentum term that accelerates it. OK. So
+695
+00:51:36,760 --> 00:51:43,267
+to see what I've just
+said, that this controls
 
-5594
-00:52:37,220 --> 00:52:40,900
-Friday is the day. See you then.
+696
+00:51:43,392 --> 00:51:51,025
+the convergence of steepest descent,
+and then to see an idea that speeds it up.
+
+697
+00:51:51,150 --> 00:51:54,528
+That idea is called
+momentum or heavy ball.
+
+698
+00:51:54,653 --> 00:52:01,660
+So the physical idea is if you
+had a heavy ball right there
+
+699
+00:52:02,828 --> 00:52:06,790
+and wanted to get it down
+the valley toward the bottom,
+
+700
+00:52:06,915 --> 00:52:10,544
+you wouldn't go
+perpendicular to the level sets.
+
+701
+00:52:10,669 --> 00:52:11,170
+Not at all.
+
+702
+00:52:11,295 --> 00:52:16,884
+You'd let the momentum of the
+ball take over and let it roll down.
+
+703
+00:52:17,009 --> 00:52:21,388
+So the idea of momentum
+is to model the possibility
+
+704
+00:52:21,513 --> 00:52:26,101
+of letting that heavy ball
+roll instead of directing it
+
+705
+00:52:26,226 --> 00:52:30,272
+by the steepest
+descent at every point.
+
+706
+00:52:30,397 --> 00:52:32,941
+So there's an extra
+term in steepest
+
+707
+00:52:33,067 --> 00:52:36,111
+descent, the momentum
+term that accelerates.
+
+708
+00:52:36,236 --> 00:52:36,737
+OK.
+
+709
+00:52:36,862 --> 00:52:39,406
+So Friday
+is the day.
+
+710
+00:52:39,531 --> 00:52:40,074
+Good.
+
+711
+00:52:40,199 --> 00:52:42,117
+See you then.
 

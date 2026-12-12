@@ -1,2210 +1,3265 @@
-1
-00:00:00,000 --> 00:00:04,800
-The following content is provided under a Creative Commons license.
+﻿1
+00:00:01,543 --> 00:00:05,172
+The following content is provided
+under a Creative Commons license.
 
 2
-00:00:04,800 --> 00:00:10,940
-Your support will help MIT OpenCourseWare continue to offer high-quality educational resources for free.
+00:00:05,297 --> 00:00:07,382
+Your support will help
+MIT OpenCourseWare
 
 3
-00:00:11,640 --> 00:00:15,620
-To make a donation or to view additional materials from hundreds of MIT courses,
+00:00:07,507 --> 00:00:11,470
+continue to offer high-quality
+educational resources for free.
 
 4
-00:00:16,480 --> 00:00:24,760
-visit MIT OpenCourseWare at ocw.mit.edu.
-Okay, let me start one minute early.
+00:00:11,595 --> 00:00:14,056
+To make a donation or
+to view additional materials
+
+5
+00:00:14,181 --> 00:00:19,519
+from hundreds of MIT courses, visit
+MIT OpenCourseWare at ocw.mit.edu.
 
 6
-00:00:24,760 --> 00:00:39,960
-So this being MIT, I just came from a terrific faculty member, Andy Lowe, in Sloan School.
+00:00:22,481 --> 00:00:24,733
+GILBERT STRANG: OK, let
+me start one minute early.
 
 7
-00:00:40,520 --> 00:00:42,900
-And I have to tell you what he told us.
+00:00:28,320 --> 00:00:35,035
+So this being MIT, I just came
+from a terrific faculty member,
 
 8
-00:00:42,900 --> 00:00:47,560
-And then I had to leave before he could explain why it's true.
+00:00:35,160 --> 00:00:42,960
+Andy Lowe in the Sloan School,
+and I have to tell you what he told us.
 
 9
-00:00:48,320 --> 00:00:53,580
-But this is like an amazing fact, which
-I don't want to forget. So here you go.
+00:00:43,085 --> 00:00:48,131
+And then I had to leave before
+he could explain why it's true,
+
+10
+00:00:48,257 --> 00:00:54,596
+but this is like an amazing fact which
+I don't want to forget, so here you go.
 
 11
-00:00:54,080 --> 00:01:00,099
-This is... Everything will be on that
-board. So it's an observation about us.
+00:00:54,721 --> 00:00:57,266
+Everything will
+be on that board.
+
+12
+00:00:57,391 --> 00:01:04,398
+So it's an observation about us
+or other people, maybe not us.
+
+13
+00:01:06,024 --> 00:01:09,611
+So suppose you
+have a biased coin.
 
 14
-00:01:01,019 --> 00:01:09,220
-Or other people. Maybe not us, but...
-So suppose you have a biased coin.
+00:01:09,736 --> 00:01:13,740
+Maybe the people playing
+this game don't know,
 
-17
-00:01:09,220 --> 00:01:13,240
-Maybe you don't... The people
-playing this game don't know,
-
-19
-00:01:13,920 --> 00:01:21,100
+15
+00:01:13,865 --> 00:01:20,872
 but it's 75% likely to produce
 heads, 25% likely to produce tails.
 
+16
+00:01:22,165 --> 00:01:27,379
+And then the player
+has to guess for one flip
+
+17
+00:01:27,504 --> 00:01:34,511
+after another heads or tails,
+and you get $1 if you're right,
+
+18
+00:01:36,847 --> 00:01:39,391
+you pay $1 if
+you're wrong.
+
+19
+00:01:39,516 --> 00:01:43,562
+So you just want to get
+as many right choices
+
+20
+00:01:43,687 --> 00:01:48,400
+as possible from this
+coin flip that continues.
+
 21
-00:01:22,180 --> 00:01:31,240
-And then the player... Has to guess,
-for one flip after another, heads or tails.
+00:01:48,525 --> 00:01:50,986
+So what
+should you do?
+
+22
+00:01:51,111 --> 00:01:58,243
+Well what I hope we
+would do is we would not
 
 23
-00:01:33,039 --> 00:01:39,039
-And you get a dollar if you're
-right. You pay a dollar if you're wrong.
+00:01:58,368 --> 00:02:03,623
+know what the probabilities
+were, so we would guess maybe
+
+24
+00:02:03,749 --> 00:02:10,464
+heads the first time, tails the second
+time, heads the third time, and so on.
 
 25
-00:01:39,840 --> 00:01:47,840
-So you just want to get as many right choices as possible from this coin flip that continues.
+00:02:10,589 --> 00:02:15,135
+But the actual result
+would be mostly heads,
 
 26
-00:01:48,720 --> 00:01:53,820
-So what should you do? Well...
-What I guess... Well... Well... Well...
+00:02:15,260 --> 00:02:21,224
+so we would learn at some point
+that-- maybe not quite as soon as that.
+
+27
+00:02:21,350 --> 00:02:26,480
+We would eventually learn that we
+should keep guessing heads, right?
+
+28
+00:02:26,605 --> 00:02:32,361
+And that would be our optimal
+strategy, to guess heads all the time.
+
+29
+00:02:32,486 --> 00:02:36,490
+But what do
+people actually do?
+
+30
+00:02:36,615 --> 00:02:43,038
+They start like this, the
+same way, and then they're
+
+31
+00:02:43,163 --> 00:02:48,585
+beginning to learn that
+heads is more common.
 
 32
-00:01:53,820 --> 00:02:01,500
-What I guess I hope we would do is we would not know what the probabilities were.
+00:02:48,710 --> 00:02:55,342
+So maybe they do
+more heads than tails,
 
 33
-00:02:01,500 --> 00:02:09,579
-So we would guess maybe heads the first time, tails the second time, heads the third time, and so on.
+00:02:55,467 --> 00:02:59,304
+but sometimes tails is right,
+and then after a little while,
 
 34
-00:02:09,579 --> 00:02:14,060
-But the actual result would be mostly heads.
+00:02:59,429 --> 00:03:04,309
+they maybe see
+that it's-- yeah.
 
 35
-00:02:14,060 --> 00:02:21,060
-So we would learn at some point that maybe not quite as soon as that.
+00:03:04,434 --> 00:03:10,941
+Well maybe they're not counting, they're
+just operating like ordinary people.
 
 36
-00:02:21,060 --> 00:02:23,140
-We would eventually learn...
+00:03:11,066 --> 00:03:16,154
+And what do ordinary people
+actually do in the long run?
 
 37
-00:02:23,140 --> 00:02:26,739
-We would eventually learn that we should keep guessing heads, right?
+00:03:16,279 --> 00:03:20,158
+You would think guess
+heads every time, right?
 
 38
-00:02:26,739 --> 00:02:28,859
-And then we would be...
+00:03:20,283 --> 00:03:22,411
+But they don't.
 
 39
-00:02:28,859 --> 00:02:32,660
-That would be our optimal strategy, to guess heads all the time.
+00:03:22,536 --> 00:03:25,997
+In the long run, people
+and maybe animals
 
 40
-00:02:32,660 --> 00:02:42,579
-But what do people actually do?
-They do start like this, same way.
+00:03:26,123 --> 00:03:31,628
+and whatever guess heads
+three quarters of the time and tails
+
+41
+00:03:31,753 --> 00:03:33,171
+one quarter
+of the time.
 
 42
-00:02:44,160 --> 00:02:48,739
-And then they're beginning to learn that heads is more common.
+00:03:33,296 --> 00:03:35,173
+Isn't that
+unbelievable?
 
 43
-00:02:48,739 --> 00:02:57,380
-So maybe they do more heads.
-And tails. But sometimes tails is right.
+00:03:35,298 --> 00:03:42,013
+They're guessing tails a quarter of the
+time when the odds are never changing.
+
+44
+00:03:42,139 --> 00:03:47,894
+Anyway, that's something that
+economists and other people
+
+45
+00:03:48,019 --> 00:03:51,940
+have to explain, and if I had
+been able to stay another hour,
 
 46
-00:02:57,380 --> 00:03:03,519
-And then after a little while, they maybe see that it's, yeah.
+00:03:52,065 --> 00:03:54,234
+I could tell you
+about the explanation.
 
 47
-00:03:03,519 --> 00:03:06,519
-Or they're just, well, maybe they're not counting.
+00:03:57,070 --> 00:03:58,780
+Oh, I see I've written
+that on a board
 
 48
-00:03:06,519 --> 00:03:11,160
-They're just like operating like ordinary people.
+00:03:58,905 --> 00:04:02,325
+that I have no way to bury,
+so it's going to be there,
 
 49
-00:03:11,160 --> 00:03:16,380
-And what do ordinary people actually do in the long run?
+00:04:02,451 --> 00:04:08,915
+and it's not the subject of
+18.065 but it's kind of amazing.
 
 50
-00:03:16,380 --> 00:03:21,779
-You would think guess heads every time,
-right? But they don't. But they don't.
+00:04:09,040 --> 00:04:12,794
+All right, so there's good
+math problems everywhere.
+
+51
+00:04:12,919 --> 00:04:13,545
+OK.
+
+52
+00:04:13,670 --> 00:04:20,218
+Can I just leave you with
+what I know, and if I learn more,
 
 53
-00:03:21,779 --> 00:03:27,920
-But they don't. In the long run,
-people, and maybe animals and whatever,
+00:04:20,343 --> 00:04:22,387
+I'll come back
+to that question.
+
+54
+00:04:22,512 --> 00:04:24,639
+OK.
 
 55
-00:03:27,920 --> 00:03:33,400
-guess heads 3 quarters of the
-time and tails 1 quarter of the time.
+00:04:24,764 --> 00:04:28,518
+Please turn attention
+this way, right?
+
+56
+00:04:28,643 --> 00:04:29,728
+Norms.
 
 57
-00:03:33,400 --> 00:03:38,140
-Isn't that unbelievable? They're
-guessing tails a quarter of the time
+00:04:29,853 --> 00:04:35,609
+A few words on norms, like that
+should be a word in your language.
+
+58
+00:04:35,734 --> 00:04:37,611
+And so you should
+know what it means
 
 59
-00:03:38,140 --> 00:03:42,220
-when the odds are never changing.
+00:04:37,736 --> 00:04:41,490
+and you should know a
+few of the important norms.
 
 60
-00:03:42,220 --> 00:03:49,240
-Anyway, that's something that economists
-and other people have to explain.
+00:04:41,615 --> 00:04:44,743
+Again, a norm is
+a way to measure
+
+61
+00:04:44,868 --> 00:04:49,623
+the size of a vector or the
+size of a matrix or the size
 
 62
-00:03:49,240 --> 00:03:50,280
-And if I had been able to stay another hour, I could tell you,
+00:04:49,748 --> 00:04:52,083
+of a tensor,
+whatever we have.
 
 63
-00:03:50,280 --> 00:03:51,200
-I'm not sure if I would have been able to stay another hour.
+00:04:52,209 --> 00:04:52,959
+Or a function.
 
 64
-00:03:51,200 --> 00:03:51,400
-But I'm sure that's something that economists and other people
+00:04:53,084 --> 00:04:54,377
+Very important.
 
 65
-00:03:51,400 --> 00:03:57,779
-have to explain. But
-anyway, that's, oh, I see.
+00:04:54,503 --> 00:04:58,673
+A norm would be a
+function like sine x.
+
+66
+00:04:58,798 --> 00:05:02,636
+From 0 to pi, what would
+be the size of that function?
 
 67
-00:03:57,779 --> 00:04:02,440
-I've written that on a board that I have
-no way to bury. So it's going to be there.
+00:05:02,761 --> 00:05:06,848
+Well if it was 2 sine x, the
+size would be twice as much,
+
+68
+00:05:06,973 --> 00:05:09,434
+so the norm
+should reflect that.
 
 69
-00:04:02,440 --> 00:04:10,019
-And it's not the subject of
-18065. But it's kind of amazing.
+00:05:12,896 --> 00:05:17,484
+So yesterday, or
+Wednesday, I told you that--
+
+70
+00:05:17,609 --> 00:05:24,908
+so p equals 2, 1,
+actually infinity,
 
 71
-00:04:10,019 --> 00:04:18,940
-So there's good math problems everywhere.
-OK, can I just leave you with what I know?
+00:05:25,033 --> 00:05:29,371
+and then I'm going to put in
+the 0 norm with a question mark
+
+72
+00:05:29,496 --> 00:05:33,124
+because you'll see
+that it has a problem.
 
 73
-00:04:18,940 --> 00:04:24,919
-And if I learn more, I'll come back to
-that quickly. But I have a question. OK.
+00:05:33,250 --> 00:05:35,961
+But let me just
+recall from last time.
+
+74
+00:05:36,086 --> 00:05:42,968
+So p equal to 2 is the usual
+sum of squares square root.
+
+75
+00:05:43,093 --> 00:05:44,970
+Usual length
+of a vector.
 
 76
-00:04:24,919 --> 00:04:32,120
-Please turn attention this way.
-Right? Norms. A few words on norms.
+00:05:45,095 --> 00:05:51,685
+p equal 1 is this very
+important norm, so I would
+
+77
+00:05:51,810 --> 00:05:58,567
+call that the l1 norm,
+and we'll see a lot of that.
+
+78
+00:05:58,692 --> 00:06:00,777
+I mentioned that
+it plays a very
+
+79
+00:06:00,902 --> 00:06:03,613
+significant part now
+in compressed sensing.
 
 80
-00:04:32,120 --> 00:04:35,640
-Just like that should be a word in your language.
+00:06:03,738 --> 00:06:08,868
+It really was a bombshell in
+signal processing to discover--
 
 81
-00:04:35,640 --> 00:04:37,880
-And so you should know what it means.
+00:06:08,994 --> 00:06:11,162
+and in other fields,
+too-- to discover
 
 82
-00:04:37,880 --> 00:04:41,740
-And you should know a few of the important norms.
+00:06:11,288 --> 00:06:17,085
+that some things really
+work best in the l1 norm.
 
 83
-00:04:41,740 --> 00:04:47,080
-Again, a norm is a way to measure the size of a vector,
+00:06:17,210 --> 00:06:20,630
+The maximum norm
+has a natural part to play,
 
 84
-00:04:47,080 --> 00:04:53,240
-or the size of a matrix, or the size of a
-tensor, whatever. We have. Or a function.
+00:06:20,755 --> 00:06:26,303
+and we'll see that,
+or its matrix analog.
+
+85
+00:06:26,428 --> 00:06:29,806
+So I didn't mention
+the l0 norm.
+
+86
+00:06:29,931 --> 00:06:31,683
+All this lp
+business.
 
 87
-00:04:53,240 --> 00:05:00,200
-Very important. A norm would be
-a function like sine x from 0 to pi.
+00:06:31,808 --> 00:06:38,815
+So the lp norm, for any p,
+is you take the pth power--
+
+88
+00:06:45,363 --> 00:06:47,240
+to the pth power.
 
 89
-00:05:00,200 --> 00:05:02,979
-What would be the size of that function?
+00:06:47,365 --> 00:06:49,492
+Up here, p was 2.
 
 90
-00:05:02,979 --> 00:05:07,000
-Well, if it was 2 sine x, the size would be twice as much.
+00:06:49,618 --> 00:06:51,911
+And you take
+the pth root.
 
 91
-00:05:07,000 --> 00:05:09,580
-So the norm should reflect that.
+00:06:52,037 --> 00:06:54,706
+So maybe I should
+write it to the 1/p.
 
 92
-00:05:13,020 --> 00:05:23,359
-So yesterday, or Wednesday, I
-told you the, so there, p equals 2. 1.
+00:06:57,542 --> 00:07:00,712
+Then that way, taking
+pth powers and pth
+
+93
+00:07:00,837 --> 00:07:07,927
+roots, we do get the norm of 2v has
+a factor 2 compared to the norm of v.
+
+94
+00:07:08,053 --> 00:07:10,013
+So p equal to
+2, you see it.
 
 95
-00:05:23,359 --> 00:05:29,620
-Actually, infinity. And then I'm going to
-put in the 0 norm with a question mark,
+00:07:10,138 --> 00:07:11,473
+We've got
+it right there.
+
+96
+00:07:11,598 --> 00:07:17,145
+p equal 1, you see it here because
+it's just the sum of the absolute values.
 
 97
-00:05:29,620 --> 00:05:36,140
-because you'll see that it has a problem.
-But let me just recall from last time.
+00:07:17,270 --> 00:07:24,027
+p equal to infinity, if I move p
+up and up and up, it will pick out--
+
+98
+00:07:24,152 --> 00:07:27,739
+as I increase p, whichever
+one is biggest is going to
 
 99
-00:05:36,140 --> 00:05:43,240
-So these are the p equal to 2 is
-the usual sum of squares, square root.
+00:07:27,864 --> 00:07:31,326
+just take over, and that's
+why you get the max norm.
 
-101
-00:05:43,240 --> 00:05:51,440
-Usual length of a vector. p equal 1 is
-this very important norm. So I would.
-
-104
-00:05:51,440 --> 00:05:58,380
-I would call that the L1 norm.
-And we'll see a lot of that.
-
-106
-00:05:58,380 --> 00:06:03,840
-Really, I mentioned that it plays a very
-significant part now in compressed sensing.
-
-108
-00:06:03,840 --> 00:06:09,140
-It really was a bombshell in signal processing to discover,
-
-109
-00:06:09,140 --> 00:06:11,420
-and in other fields too, to discover
-
-110
-00:06:11,420 --> 00:06:17,360
-that some things really work well, work best in the L1 norm.
-
-111
-00:06:17,360 --> 00:06:20,880
-The maximum norm has
-a natural part to play. OK.
-
-113
-00:06:20,880 --> 00:06:30,000
-And we'll see that, or its matrix
-analog. So I didn't mention the L0 norm.
-
-115
-00:06:30,000 --> 00:06:45,640
-All this LP business. So the LP norm
-for any p is you take the pth power
-
-117
-00:06:45,640 --> 00:06:52,140
-to the pth power up here. P
-was 2. And you take. The pth root.
-
-121
-00:06:52,140 --> 00:06:57,680
-So maybe I should write it to the 1 over p.
-
-122
-00:06:57,680 --> 00:07:01,620
-Then that way, taking pth powers and pth roots,
-
-123
-00:07:01,620 --> 00:07:08,159
-we do get the norm of 2v as a
-factor 2 compared to the norm of v.
-
-125
-00:07:08,159 --> 00:07:11,700
-So p equal to 2, you see that we've got it right there.
-
-126
-00:07:11,700 --> 00:07:17,740
-P equal 1, you see it here because it's
-just just the sum of the absolute values.
-
-128
-00:07:17,740 --> 00:07:22,120
-P equal infinity. If I. If I move p. I
-move. I move. Up and up and up.
-
-134
-00:07:22,120 --> 00:07:27,620
-It will pick out, as I increase p, whichever one is biggest
-
-135
-00:07:27,620 --> 00:07:31,560
-is going to just take over. And
-that's why you get the max norm.
-
-137
-00:07:31,560 --> 00:07:39,659
-Now the 0 norm, where I'm using
+100
+00:07:31,451 --> 00:07:38,458
+Now the zero norm, where I'm using
 that word improperly, as you'll see.
 
-139
-00:07:39,659 --> 00:07:41,700
-So what is the 0 norm?
+101
+00:07:39,501 --> 00:07:41,503
+So what is
+the zero norm?
 
-140
-00:07:46,380 --> 00:07:50,140
-So let me write
-this. Sorry, complete.
+102
+00:07:44,756 --> 00:07:51,763
+So let me write it [INAUDIBLE] It's
+the number of non-zero components.
 
-142
-00:07:50,140 --> 00:07:59,520
-It's the number of non-zeros, of non-zero components.
-
-143
-00:08:05,099 --> 00:08:10,520
+103
+00:08:04,984 --> 00:08:09,989
 It's the thing that you'd like to
 know about in question of sparsity.
 
-145
-00:08:10,520 --> 00:08:17,460
-Is there just one non-zero component?
-Are there 11? Are there 101? Like, what?
+104
+00:08:10,115 --> 00:08:12,784
+Is there just one
+non-zero component?
 
-149
-00:08:17,460 --> 00:08:24,260
-You might want to minimize that.
-Because sparse vectors and sparse matrices
+105
+00:08:12,909 --> 00:08:13,702
+Are there 11?
 
-151
-00:08:24,260 --> 00:08:27,599
-are much faster to compute
-with. You've got good stuff.
+106
+00:08:13,827 --> 00:08:16,746
+Are there 101?
 
-153
-00:08:27,599 --> 00:08:33,319
-But now I claim that's not a norm,
-the number of non-zero components.
+107
+00:08:16,871 --> 00:08:22,836
+That you might want to minimize
+that because sparse vectors
 
-155
-00:08:33,319 --> 00:08:36,439
-Because what's the norm of 2?
+108
+00:08:22,961 --> 00:08:25,922
+and sparse matrices are
+much faster to compute with.
 
-156
-00:08:36,439 --> 00:08:43,980
-How does the norm of 2v compare with a norm
-of v, the 0 norm? It would be the same.
+109
+00:08:26,047 --> 00:08:27,382
+You've got
+good stuff.
 
-158
-00:08:43,980 --> 00:08:50,140
-2v has the same number of non-zeros
-as v. So it violates the rule for a norm.
+110
+00:08:27,507 --> 00:08:30,093
+But now I claim that's
+not a norm, the number
 
-160
-00:08:50,140 --> 00:09:00,420
-So I think with these norms and all the p's in between,
+111
+00:08:30,218 --> 00:08:37,183
+of non-zero components,
+because how does the norm of 2v
 
-161
-00:09:00,420 --> 00:09:07,760
-so actually the math papers are
-full of let p be between 1 and infinity.
+112
+00:08:38,643 --> 00:08:42,480
+compare with the norm
+of v, the zero norm?
 
-163
-00:09:07,760 --> 00:09:12,920
-Because that's the range where you
-do have a proper norm, as we will see.
+113
+00:08:42,605 --> 00:08:43,732
+It would be
+the same.
 
-165
-00:09:12,920 --> 00:09:15,960
-I think the good thing to do with these norms
+114
+00:08:43,857 --> 00:08:47,318
+2v has the same
+number of non-zeros as v.
 
-166
-00:09:15,960 --> 00:09:19,540
-is to have a picture in your mind, the
-geometry of a norm. OK. OK. OK. OK. OK. OK.
+115
+00:08:47,444 --> 00:08:50,905
+So it violates the
+rule for a norm.
 
-173
-00:09:19,540 --> 00:09:21,699
-OK. OK. OK. OK. OK. OK. OK. OK. OK. OK.
-OK. OK. OK. OK. OK. OK. OK. OK. OK. OK. OK.
+116
+00:08:51,030 --> 00:08:58,037
+So I think with these norms
+and all the p's in between--
 
-194
-00:09:21,699 --> 00:09:24,100
-OK. OK. OK. OK. So you've
-got a 2D norm is really good.
+117
+00:09:00,290 --> 00:09:04,127
+so actually, the math
+papers are full of,
 
-199
-00:09:24,100 --> 00:09:25,699
+118
+00:09:04,252 --> 00:09:08,047
+let p be between 1 and
+infinity, because that's
+
+119
+00:09:08,173 --> 00:09:12,677
+the range where you do have
+a proper norm, as we will see.
+
+120
+00:09:12,802 --> 00:09:18,725
+I think the good thing to do with these
+norms is to have a picture in your mind.
+
+121
+00:09:18,850 --> 00:09:21,770
+The geometry of
+a norm is good.
+
+122
+00:09:21,895 --> 00:09:28,943
 So the picture I'm going to suggest
+is, plot all the vectors, let's say in 2D.
 
-200
-00:09:25,699 --> 00:09:34,020
-is plot all the vectors, let's say, in
-2D, so two-dimensional space, R 2.
+123
+00:09:29,068 --> 00:09:33,823
+So two-dimensional
+space, R2.
 
-202
-00:09:34,020 --> 00:09:43,160
+124
+00:09:33,948 --> 00:09:40,955
 So I want to plot the vectors that
 have v equal 1 in these different norms.
 
-204
-00:09:43,160 --> 00:09:49,960
-So let me ask you what so here's 2D space, R 2.
+125
+00:09:43,041 --> 00:09:45,543
+So let me ask you--
 
-205
-00:09:49,960 --> 00:09:58,640
-And now I want to plot all the vectors
-that have the ordinary L2 length equal 1.
+126
+00:09:45,668 --> 00:09:50,215
+so here's 2D
+space, R2, and now I
 
-207
-00:09:58,640 --> 00:10:03,120
-So what does that picture look like? I just
-think a picture is really worth something.
+127
+00:09:50,340 --> 00:09:57,347
+want to plot all the vectors that
+their ordinary l2 lengths equal 1.
 
-209
-00:10:03,120 --> 00:10:07,400
-It's a circle. Thanks.
-It's a circle. It's a circle.
+128
+00:09:58,640 --> 00:10:00,767
+So what does that
+picture look like?
 
-213
-00:10:07,400 --> 00:10:13,640
+129
+00:10:00,892 --> 00:10:02,894
+I just think a picture is
+really worth something.
+
+130
+00:10:03,019 --> 00:10:04,646
+It's a circle,
+thanks.
+
+131
+00:10:04,771 --> 00:10:06,231
+It's a circle.
+
+132
+00:10:06,356 --> 00:10:07,148
+It's a circle.
+
+133
+00:10:07,273 --> 00:10:13,571
 This circle has the equation, of course,
 v1 squared plus v2 squared equal 1.
 
-215
-00:10:13,640 --> 00:10:26,780
+134
+00:10:17,992 --> 00:10:24,999
 So I would call that the unit ball
 for the norm or whatever is a circle.
 
+135
+00:10:26,668 --> 00:10:30,088
+OK, now here comes
+more interesting.
+
+136
+00:10:30,213 --> 00:10:31,965
+What about in
+the l1, though?
+
+137
+00:10:35,760 --> 00:10:42,767
+So again, tell me how to plot all the
+points that have v1 plus v2 equal 1.
+
+138
+00:10:46,145 --> 00:10:49,774
+What's the boundary
+going to look like now?
+
+139
+00:10:49,899 --> 00:10:51,734
+It's going to
+be, let's see.
+
+140
+00:10:51,860 --> 00:10:54,529
+Well I can put down a
+certain number of points.
+
+141
+00:10:54,654 --> 00:11:00,159
+There up at 1 and there at 1 and
+there at minus 1 and there at minus 1.
+
+142
+00:11:00,285 --> 00:11:07,292
+That would reflect the vector 1, 0 and
+this would reflect the vector 0, minus 1.
+
+143
+00:11:09,502 --> 00:11:10,753
+So yeah.
+
+144
+00:11:10,879 --> 00:11:11,713
+OK.
+
+145
+00:11:11,838 --> 00:11:15,133
+So those are like four
+points easy to plot.
+
+146
+00:11:15,258 --> 00:11:18,428
+Easy to see
+the l1 norm.
+
+147
+00:11:18,553 --> 00:11:26,144
+But what's the rest
+of the boundary here?
+
+148
+00:11:26,269 --> 00:11:27,604
+It's a diamond,
+good.
+
+149
+00:11:27,729 --> 00:11:29,856
+It's a diamond.
+
+150
+00:11:29,981 --> 00:11:35,445
+We have linear
+set equal to 1.
+
+151
+00:11:35,570 --> 00:11:38,114
+Up here in the
+positive quadrant,
+
+152
+00:11:38,239 --> 00:11:42,535
+it's just v1 plus v2 equal to 1, and
+the graph of that is a straight line.
+
+153
+00:11:45,413 --> 00:11:51,377
+So all these guys-- this is all
+the points with v1 plus v2 equal 1.
+
+154
+00:11:51,502 --> 00:11:55,173
+And over here and
+over here and over here.
+
+155
+00:11:55,298 --> 00:12:01,512
+So the unit ball in the
+l1 norm is a diamond.
+
+156
+00:12:01,638 --> 00:12:04,807
+And that's a very
+important picture.
+
+157
+00:12:04,933 --> 00:12:08,937
+It reflects in a very
+simple way something
+
+158
+00:12:09,062 --> 00:12:15,985
+important about the l1 norm and the
+reason it's just exploded in importance.
+
+159
+00:12:16,110 --> 00:12:17,403
+Let me
+continue, though.
+
+160
+00:12:17,528 --> 00:12:20,281
+What about
+the max norm?
+
+161
+00:12:20,406 --> 00:12:23,785
+v max or v
+infinity equal to 1.
+
+162
+00:12:23,910 --> 00:12:26,579
+So again, let me
+plot these guys,
+
+163
+00:12:26,704 --> 00:12:31,668
+and these guys are certainly
+going to be in it again
+
+164
+00:12:31,793 --> 00:12:39,300
+because 0 [INAUDIBLE] plus or minus
+i and plus or minus j are good friends.
+
+165
+00:12:39,425 --> 00:12:42,512
+What's the rest of the
+boundary look like now?
+
+166
+00:12:42,637 --> 00:12:49,644
+Now this means max
+of the v's equal to 1.
+
+167
+00:12:52,271 --> 00:12:54,440
+So what are the
+rest of the points?
+
+168
+00:12:57,735 --> 00:13:00,321
+You see, it does take a little
+thought, but then you get it
+
+169
+00:13:00,446 --> 00:13:03,408
+and you
+don't forget it.
+
+170
+00:13:03,533 --> 00:13:07,245
+OK, so what's up?
+
+171
+00:13:07,370 --> 00:13:09,414
+I'm looking.
+
+172
+00:13:09,539 --> 00:13:12,750
+So suppose the
+maximum is v1.
+
+173
+00:13:12,875 --> 00:13:19,882
+I think it's going to look like
+that, out to 1, 0 and up to 0, 1.
+
+174
+00:13:27,682 --> 00:13:34,689
+And up here, the vector would be 1.4 or
+something, so the maximum would be 1.
+
+175
+00:13:38,568 --> 00:13:40,403
+Is that OK?
+
+176
+00:13:40,528 --> 00:13:45,783
+So somehow, what really sees,
+as you change this number p,
+
+177
+00:13:45,908 --> 00:13:50,246
+you start with p equal
+to 1, or a diamond,
+
+178
+00:13:50,371 --> 00:13:55,501
+and it kind of swells out
+to be a circle at p equal to 2,
+
+179
+00:13:55,626 --> 00:14:03,092
+and then it kind of keeps swelling
+to be a square and p equal to infinity.
+
+180
+00:14:03,217 --> 00:14:05,344
+That's an
+interesting thing.
+
+181
+00:14:05,470 --> 00:14:06,304
+And yeah.
+
+182
+00:14:09,057 --> 00:14:12,977
+Now what's the problem
+with the zero norm?
+
+183
+00:14:15,521 --> 00:14:17,065
+This is the number
+of non-zeros.
+
+184
+00:14:21,235 --> 00:14:23,321
+OK, let me draw it.
+
+185
+00:14:23,446 --> 00:14:26,407
+Where are the points
+with one non-zero?
+
+186
+00:14:29,077 --> 00:14:33,623
+So I'm plotting
+the unit ball.
+
+187
+00:14:33,748 --> 00:14:39,712
+Where are the vectors in this
+thing that have one non-zero?
+
+188
+00:14:39,837 --> 00:14:42,090
+Not zero non-zero.
+
+189
+00:14:42,215 --> 00:14:43,966
+So that's
+not included.
+
+190
+00:14:48,554 --> 00:14:50,139
+So what do I have?
+
+191
+00:14:50,264 --> 00:14:55,478
+I'm not allowed the vector
+1/3, 2/3 because that has two
+
+192
+00:14:55,603 --> 00:15:00,900
+non-zeros, so where are the
+points with only one non-zero?
+
+193
+00:15:01,025 --> 00:15:03,402
+Yeah, on the
+axes, yeah.
+
+194
+00:15:03,528 --> 00:15:04,529
+That tells you.
+
+195
+00:15:04,654 --> 00:15:08,116
+So it can be
+there and there.
+
+196
+00:15:08,241 --> 00:15:11,077
+Oops, without
+that guy.
+
+197
+00:15:11,202 --> 00:15:13,830
+And of course those
+just keep going out.
+
+198
+00:15:13,955 --> 00:15:17,041
+So it totally
+violates the--
+
+199
+00:15:20,419 --> 00:15:26,008
+so maybe the point that I
+should make about these figures--
+
+200
+00:15:26,134 --> 00:15:27,552
+so like, what's
+happening?
+
+201
+00:15:27,677 --> 00:15:30,138
+When I go
+down to zero--
+
+202
+00:15:30,263 --> 00:15:33,808
+and really, that figure should
+be at the other end, right?
+
+203
+00:15:33,933 --> 00:15:35,726
+Oh no, shoot.
+
+204
+00:15:35,852 --> 00:15:37,061
+This guy's in
+the middle.
+
+205
+00:15:37,186 --> 00:15:40,731
+This is a badly
+drawn figure.
+
+206
+00:15:40,857 --> 00:15:43,151
+l2 is kind of
+the center guy.
+
+207
+00:15:43,276 --> 00:15:48,072
+l1 is at one end, l
+infinity is at the other end,
+
+208
+00:15:48,197 --> 00:15:53,578
+and this one has gone
+off the end at the left there.
+
+209
+00:15:53,703 --> 00:15:56,664
+The diamond has-- yeah,
+what's happened here,
+
+210
+00:15:56,789 --> 00:16:02,211
+as that one goes down towards
+zero, none of these will be OK.
+
+211
+00:16:02,336 --> 00:16:09,343
+These balls or these
+sets will lose weight.
+
+212
+00:16:12,597 --> 00:16:14,974
+So they'll always
+have these points in,
+
+213
+00:16:15,099 --> 00:16:19,770
+but they'll be like this and
+then like this and then finally
+
+214
+00:16:19,896 --> 00:16:23,941
+in the unacceptable
+limit, but none of those--
+
+215
+00:16:24,066 --> 00:16:25,610
+this was not
+any good either.
+
+216
+00:16:25,735 --> 00:16:28,779
+This was for people
+equal 1/2, let's say.
+
 217
-00:10:26,780 --> 00:10:32,199
-OK, now here comes more
-interesting. What about in the L1 norm?
+00:16:31,824 --> 00:16:35,995
+That's a p equal to 1/2
+and that's not a good norm.
+
+218
+00:16:36,120 --> 00:16:36,537
+Yeah.
 
 219
-00:10:35,920 --> 00:10:46,240
-So again, tell me how to plot all the
-points that have v1 plus v2. v2 equal 1.
+00:16:36,662 --> 00:16:44,045
+So maybe the property
+of the circle, the diamond,
+
+220
+00:16:44,170 --> 00:16:51,302
+and the square, which is a nice
+math property of those three
+
+221
+00:16:51,427 --> 00:16:57,016
+sets and is not
+possessed by this.
 
 222
-00:10:46,240 --> 00:10:51,939
-What's the boundary going to look
-like now? It's going to be, let's see.
+00:16:57,141 --> 00:17:01,395
+As this thing loses
+weight, I lose the property.
+
+223
+00:17:01,520 --> 00:17:03,522
+And then of course it's
+totally lost over there.
 
 224
-00:10:51,939 --> 00:10:54,760
-Well, I can put it on a certain number of points.
+00:17:03,648 --> 00:17:06,400
+Do you know what
+that property would be?
 
 225
-00:10:54,760 --> 00:11:00,380
-There out at 1, and there at 1, and
-there at minus 1, and there at minus 1.
+00:17:06,525 --> 00:17:07,985
+It's what?
+
+226
+00:17:08,110 --> 00:17:09,278
+Concave, convex.
 
 227
-00:11:00,380 --> 00:11:04,680
-That would be the vector.
-That would reflect the vector 1, 0.
+00:17:09,403 --> 00:17:10,780
+Convex, I
+would say.
 
-229
-00:11:04,680 --> 00:11:10,939
-And this would reflect the
-vector 0 minus 1. So yeah.
-
-231
-00:11:10,939 --> 00:11:18,699
-OK, so those are like four points.
-Easy to plot. Easy to see the L1 norm.
-
-234
-00:11:18,699 --> 00:11:30,120
-But what's the rest of the boundary
-here? It's a diamond. Good. It's a diamond.
-
-238
-00:11:30,120 --> 00:11:38,340
-We have linear set equal to 1.
-Up here in the positive quadrant,
-
-240
-00:11:38,340 --> 00:11:43,280
-it's just v1 plus v2 equal 1. And
-the graph of that is a straight line. OK.
-
-243
-00:11:43,280 --> 00:11:51,640
-So all these guys, this is all the
-points with v1 plus v2 equal 1.
-
-245
-00:11:51,640 --> 00:11:55,420
-And over here, and over here, and over here.
-
-246
-00:11:55,420 --> 00:12:01,780
-So the unit ball in the L1 norm is a diamond.
-
-247
-00:12:01,780 --> 00:12:09,199
-And that's a very important picture. It
-reflects in a very simple way something
-
-249
-00:12:09,199 --> 00:12:12,480
-important about the L1 norm and
-the reason it's just, it's just a diamond.
-
-251
-00:12:12,480 --> 00:12:17,640
-It's a diamond. But it didn't explode
-in importance. Let me continue though.
-
-254
-00:12:17,640 --> 00:12:24,060
-What about the max norm?
-v max or v infinity equal 1.
-
-256
-00:12:24,060 --> 00:12:26,819
-So again, let me plot these guys.
-
-257
-00:12:26,819 --> 00:12:32,280
-And these guys are certainly going to be in it again.
-
-258
-00:12:32,280 --> 00:12:39,540
-The 0, the plus or minus i and
-plus or minus j are good friends.
-
-260
-00:12:39,540 --> 00:12:42,800
-What's the rest of the
-boundary look like now? No.
-
-262
-00:12:42,800 --> 00:12:54,560
-Now, this means max of the v's equal
-1. So what are the rest of the points?
-
-264
-00:12:57,839 --> 00:13:03,599
-You see, it does take a little thought, but
-then you get it, and you don't forget it.
-
-266
-00:13:03,599 --> 00:13:13,000
-OK, so what's up? I'm looking.
-So suppose the maximum is v1.
-
-269
-00:13:13,000 --> 00:13:17,580
-I think you're going to go, I
-think it's going to look like that.
-
-271
-00:13:21,120 --> 00:13:35,760
-Out to 1, 0, and up to 0, 1. And up here,
-the vector would be 1.4 or something.
-
-273
-00:13:35,760 --> 00:13:39,060
-So the maximum
-would be 1. Is that OK?
-
-275
-00:13:39,060 --> 00:13:46,000
-So somehow, what really sees, as you change this number p,
-
-276
-00:13:46,000 --> 00:13:50,439
-you start with p equal 1 or diamond,
-
-277
-00:13:50,439 --> 00:13:55,740
-and it kind of swells out to be a circle at p equal to 2.
-
-278
-00:13:55,740 --> 00:14:03,300
-And then it kind of keeps swelling
-to be a square at p equal infinity.
-
-280
-00:14:03,300 --> 00:14:09,160
-That's an interesting
-thing. And yeah, yeah.
-
-282
-00:14:09,160 --> 00:14:13,020
-Now, what's the problem with the zero norm?
-
-283
-00:14:15,600 --> 00:14:16,920
-This is the number of non-zeros.
-
-284
-00:14:21,380 --> 00:14:27,640
-OK, let me draw it. Where
-are the points with 1 non-zero?
-
-286
-00:14:27,640 --> 00:14:35,640
-So I'm plotting the unit ball. Where
-are the points? Where are the points?
-
-289
-00:14:35,640 --> 00:14:42,360
-Where are the vectors in this thing
-that have 1 non-zero, not 0 non-zero?
-
-291
-00:14:42,360 --> 00:14:44,100
-So that's not included.
-
-292
-00:14:48,699 --> 00:14:54,040
-So what do I have? I'm not
-allowed the vector 1 third, 2 thirds,
-
-294
-00:14:54,040 --> 00:15:01,260
-because that has 2 non-zeros. So
-where are the points with only 1 non-zero?
-
-296
-00:15:01,260 --> 00:15:07,980
-Yeah, on the axes. Yeah, that tells you.
-So it can be. It can be there and there.
-
-300
-00:15:07,980 --> 00:15:14,079
-Oops, without that guy. And of
-course, those just keep going out.
-
-302
-00:15:14,079 --> 00:15:22,459
-So it totally violates the, you know, so maybe the point
-
-303
-00:15:22,459 --> 00:15:30,000
-that I should make about these figures. So
-like what's happening when I go down to 0?
-
-305
-00:15:30,000 --> 00:15:34,060
-I'm sort of, really, that figure
-should be at the other end, right?
-
-307
-00:15:34,060 --> 00:15:37,300
-Oh, no, it shouldn't. It shouldn't.
-This guy is in the middle.
-
-310
-00:15:37,300 --> 00:15:46,500
-This is a badly drawn figure. L2 is
-kind of the center guy. L1 is at one end.
-
-313
-00:15:46,500 --> 00:15:53,800
-L infinity is at the other end. And this
-one has gone off the end at the left there.
-
-315
-00:15:53,800 --> 00:15:56,980
-The diamond has, yeah, what's happened here,
-
-316
-00:15:56,980 --> 00:16:02,840
-as that 1 goes down towards 0, none of
-these will be OK. These balls. These balls.
-
-319
-00:16:02,840 --> 00:16:04,840
-These balls. These balls.
-These balls. These balls.
-
-323
-00:16:04,840 --> 00:16:09,900
-These balls will, or these sets will lose weight.
-
-324
-00:16:12,720 --> 00:16:18,620
-So they'll always have these points in, but
-they'll be like this, and then like this,
-
-326
-00:16:18,620 --> 00:16:24,200
-and then finally in the
-unacceptable limit. But none of those.
-
-328
-00:16:24,200 --> 00:16:31,200
-This was not any good either.
-This was for p equal 1 half, let's say.
-
-330
-00:16:31,200 --> 00:16:36,800
-Sort of, that's a p equal 1 half,
-and that's not a good norm. Yeah.
-
-333
-00:16:36,800 --> 00:16:43,500
-So maybe the thing, so there's a property of the circle,
-
-334
-00:16:43,500 --> 00:16:52,720
-the diamond, and the square, which is
-a nice math property of those three sets,
-
-336
-00:16:52,720 --> 00:17:01,560
-and is not possessed by this. As this
-thing loses weight, I lose the property.
-
-338
-00:17:01,560 --> 00:17:04,280
-And then, of course, that's totally
-lost over there. Do you know what?
-
-340
-00:17:04,280 --> 00:17:11,060
-What that property would be? What? Explain.
-Concave convex. Convex, I would say.
-
-345
-00:17:11,060 --> 00:17:11,560
+228
+00:17:10,905 --> 00:17:11,739
 Convex.
 
-346
-00:17:14,060 --> 00:17:22,579
-This is a true norm, has the convex unit ball.
+229
+00:17:14,033 --> 00:17:21,832
+This is a true norm
+as the convex unit.
 
-347
-00:17:22,579 --> 00:17:29,200
-Maybe for ball, I'm taking all of these less or equal 1.
+230
+00:17:21,958 --> 00:17:28,839
+Well maybe for ball, I'm taking
+all the v's less or equal to 1.
 
-348
-00:17:29,200 --> 00:17:34,160
-Yeah, so I'm allowing the insides of these
-shapes. Yeah. So this is not a concave.
+231
+00:17:28,965 --> 00:17:32,927
+Yeah, so I'm allowing the
+insides of these shapes.
 
-351
-00:17:34,160 --> 00:17:41,480
-Convex set. That set, which I
-should maybe, so not convex,
+232
+00:17:33,052 --> 00:17:35,137
+So this is not
+a convex set.
 
-353
-00:17:41,480 --> 00:17:54,800
-would be this one with, like so. And that
-reflects the fact that the rules for a norm
+233
+00:17:35,263 --> 00:17:37,765
+That set, which I
+should maybe--
 
-355
-00:17:54,800 --> 00:18:02,640
-are broken. The triangle inequality is
-probably broken, and the other stuff. Yeah.
+234
+00:17:37,890 --> 00:17:44,897
+so not convex would
+be this one like so.
 
-359
-00:18:02,640 --> 00:18:06,340
-I think that's sort of like
-working. It's worth remembering.
+235
+00:17:48,317 --> 00:17:55,908
+And that reflects the fact that the rules
+for a norm are broken in the triangle.
 
-361
-00:18:06,340 --> 00:18:20,620
-And then one more norm that's natural to think about is,
+236
+00:17:56,033 --> 00:18:00,121
+Inequality is probably
+broken in the--
 
-362
-00:18:20,620 --> 00:18:24,320
-so S, as in the Piazza question, S
+237
+00:18:00,246 --> 00:18:02,373
+other stuff, yeah.
 
-363
-00:18:24,320 --> 00:18:30,160
-does always represent a symmetric matrix in 18.065.
+238
+00:18:02,498 --> 00:18:06,085
+I think that's sort of
+worth remembering.
 
-364
-00:18:30,160 --> 00:18:36,960
-And now I'm going to ask, my norm is going
-to be. So I'm going to call it the S norm.
+239
+00:18:06,210 --> 00:18:13,217
+And then one more norm
+that's natural to think about is--
 
-366
-00:18:36,960 --> 00:18:41,740
-So S is a, actually, it's a positive
+240
+00:18:20,474 --> 00:18:24,061
+so S, as in the
+Piazza question, S
+
+241
+00:18:24,186 --> 00:18:29,900
+does always represent a
+symmetric matrix in 18.065.
+
+242
+00:18:30,026 --> 00:18:33,487
+And now my norm
+is going to be--
+
+243
+00:18:33,612 --> 00:18:36,699
+so I'm going to
+call it the S norm.
+
+244
+00:18:36,824 --> 00:18:41,495
+So actually, it's a positive
 definite symmetric matrix.
 
-368
-00:18:41,740 --> 00:18:45,720
-F is a positive definite symmetric
-matrix. And what will I do?
+245
+00:18:41,620 --> 00:18:44,290
+S is a positive definite
+symmetric matrix.
 
-370
-00:18:45,720 --> 00:18:57,920
-I'll take V transpose AV. SV, sorry. SV.
-OK, what's our word for that? The energy.
+246
+00:18:44,415 --> 00:18:45,458
+And what do I do?
 
-375
-00:18:57,920 --> 00:19:04,220
-That's the energy in the vector V. And I'll
-take the square root. OK. OK. OK. OK. OK.
+247
+00:18:45,583 --> 00:18:47,335
+I'll take v
+transpose Sv.
 
-381
-00:19:04,220 --> 00:19:13,660
-So that I now have the length of 2 if I double V, from V to 2V.
+248
+00:18:53,924 --> 00:18:56,594
+OK, what's our
+word for that?
 
-382
-00:19:13,660 --> 00:19:18,900
-Then I get a 2 here and a 2 here. And when
-I take the square root, I get an overall 2.
+249
+00:18:56,719 --> 00:18:57,636
+The energy.
 
-384
-00:19:18,900 --> 00:19:25,100
-And that's what I want. I want the
-norm to grow linearly with the 2 or 3
+250
+00:18:57,762 --> 00:19:00,431
+That's the energy in
+the vector v. And I'll
 
-386
-00:19:25,100 --> 00:19:31,800
-or whatever I multiply by. But what is
-the shape of this thing? So what is the?
+251
+00:19:00,556 --> 00:19:07,521
+take the square root so that
+I now have the length of two
 
-389
-00:19:33,720 --> 00:19:39,600
-What is the shape of?
-Let me put it on this board.
+252
+00:19:10,274 --> 00:19:13,402
+if I double v,
+from v to 2v.
 
-391
-00:19:39,600 --> 00:19:41,660
-I'm going to get a picture like that.
+253
+00:19:13,527 --> 00:19:15,279
+Then I got a 2
+here and a 2 here,
 
-392
-00:19:41,660 --> 00:19:54,720
-So what is the shape of V transpose
-SV equal 1, or less or equal 1?
+254
+00:19:15,404 --> 00:19:20,117
+and when I take the square root, I
+get a overall 2 and that's what I want.
 
-394
-00:19:54,720 --> 00:19:59,720
-If S is, this is a positive, symmetric positive definite.
+255
+00:19:20,242 --> 00:19:26,499
+I want the norm to grow linearly with the
+two or three or whatever I multiply by.
 
-395
-00:19:59,720 --> 00:20:06,780
-People use those three letters to tell us.
-I'm claiming that we get a bunch of norms.
+256
+00:19:26,624 --> 00:19:30,586
+But what is the
+shape of this thing?
 
-397
-00:20:06,780 --> 00:20:15,380
-When do we get the L2 norm? What
-matrix S would this give us the L2 norm?
+257
+00:19:30,711 --> 00:19:36,425
+So what is
+the shape of--
 
-399
-00:20:15,380 --> 00:20:21,380
-The identity, certainly. Now, what's going
-to happen if I use some different matrix S?
+258
+00:19:36,550 --> 00:19:39,345
+let me put it
+on this board.
 
-401
-00:20:21,380 --> 00:20:26,080
-This circle is going to change shape.
+259
+00:19:39,470 --> 00:19:41,389
+I'm going to get
+a picture like that.
 
-402
-00:20:26,080 --> 00:20:29,040
-I'm going to have a different norm depending on S.
+260
+00:19:41,514 --> 00:19:48,521
+So what is the shape of v transpose
+Sv equal 1 or less or equal 1?
 
-403
-00:20:29,040 --> 00:20:33,160
-And a typical case would be S equal 2, 3.
+261
+00:19:55,444 --> 00:19:59,490
+This is a symmetric
+positive definite.
 
-404
-00:20:33,160 --> 00:20:40,640
-That's a positive definite symmetric matrix.
+262
+00:19:59,615 --> 00:20:03,661
+People use those
+three letters to tell us.
 
-405
-00:20:40,640 --> 00:20:48,820
+263
+00:20:03,786 --> 00:20:06,664
+I'm claiming that we
+get a bunch of norms.
+
+264
+00:20:06,789 --> 00:20:10,167
+When do we
+get the l2 norm?
+
+265
+00:20:10,292 --> 00:20:15,172
+What matrix S would
+this give us the l2 norm?
+
+266
+00:20:15,297 --> 00:20:17,133
+The identity,
+certainly.
+
+267
+00:20:17,258 --> 00:20:21,137
+Now what's going to happen
+if I use some different matrix S?
+
+268
+00:20:21,262 --> 00:20:25,933
+This circle is going
+to change shape.
+
+269
+00:20:26,058 --> 00:20:28,644
+I might have a different
+norm, depending on S.
+
+270
+00:20:28,769 --> 00:20:33,983
+And a typical case
+would be S equal 2, 3, say.
+
+271
+00:20:37,319 --> 00:20:40,364
+That's a positive
+definite symmetric matrix.
+
+272
+00:20:40,489 --> 00:20:47,496
 And now I would be drawing the
-graph of 2V1 squared plus 3V2 squared.
+graph of 2v1 squared plus 3v2 squared.
 
-407
-00:20:48,820 --> 00:20:52,040
-That would be the
-energy, right? Equal 1.
+273
+00:20:48,664 --> 00:20:50,458
+That would be
+the energy, right?
 
-409
-00:20:52,040 --> 00:20:59,520
-And I just want you to tell me what shape
-that is. So that's a perfectly good norm.
+274
+00:20:50,583 --> 00:20:51,750
+Equal 1.
 
-411
-00:20:59,520 --> 00:21:03,120
-You could check all its
-properties. They all come out easily.
+275
+00:20:51,876 --> 00:20:56,046
+And I just want you to
+tell me what shape that is.
 
-413
-00:21:03,120 --> 00:21:09,699
-But I get a new picture, a new norm that's kind of adjustable.
+276
+00:20:56,172 --> 00:21:01,719
+So that's a perfectly good norm
+that you could check all its properties.
 
-414
-00:21:09,699 --> 00:21:14,300
-You could say it's a weighted norm.
-Weights mean that you kind of have
+277
+00:21:01,844 --> 00:21:03,804
+They all come
+out easily.
 
-416
-00:21:14,300 --> 00:21:18,679
-picked some numbers sort of
-appropriate to the particular problem.
+278
+00:21:03,929 --> 00:21:06,348
+But I get a
+new picture--
 
-418
-00:21:18,679 --> 00:21:26,560
-Well, suppose those numbers are 2 and 3.
-What shape is the unit ball in this S norm?
+279
+00:21:06,474 --> 00:21:09,435
+a new norm that's
+kind of adjustable.
 
-420
-00:21:26,560 --> 00:21:29,780
-It's an ellipse,
-right. It's an ellipse.
+280
+00:21:09,560 --> 00:21:11,270
+You could say it's
+a weighted norm.
 
-422
-00:21:29,780 --> 00:21:33,060
-And I guess it'll actually be, so the larger
+281
+00:21:11,395 --> 00:21:14,648
+Weights mean that you
+kind of have picked some
 
-423
-00:21:33,060 --> 00:21:39,300
-number 3 will mean you can't go as far as the smaller number 2.
+282
+00:21:14,773 --> 00:21:18,527
+numbers sort of appropriate
+to the particular problem.
 
-424
-00:21:39,300 --> 00:21:43,560
-I think it would probably be an ellipse like this.
+283
+00:21:18,652 --> 00:21:20,946
+Well, suppose those
+numbers are 2 and 3.
 
-425
-00:21:43,560 --> 00:21:46,820
-And the axis length of the ellipse
+284
+00:21:21,071 --> 00:21:26,327
+What shape is the
+unit ball in this S norm?
 
-426
-00:21:46,820 --> 00:21:50,639
-would probably have something to do with the 2 and the 3.
+285
+00:21:26,452 --> 00:21:28,162
+It's an
+ellipse, right.
 
-427
-00:21:50,639 --> 00:21:56,899
-OK, so that's just now you know really all the vector norms
+286
+00:21:28,287 --> 00:21:29,538
+It's an ellipse.
 
-428
-00:21:56,899 --> 00:22:02,659
-that are sort of natural
-to use. These come up.
+287
+00:21:29,663 --> 00:21:31,916
+And I guess it
+will actually be--
 
-430
-00:22:03,060 --> 00:22:10,200
-They're all, as we said, the identity
-matrix brings us back to the 2 norm.
+288
+00:21:32,041 --> 00:21:39,048
+so the larger number, 3, will mean you
+can't go as far as the smaller number, 2.
 
-432
-00:22:10,200 --> 00:22:15,020
-So these are all sort of variations on the 2 norm.
+289
+00:21:39,173 --> 00:21:43,302
+I think it would probably
+be an ellipse like this,
 
-433
-00:22:15,020 --> 00:22:21,120
-And these are variations as p runs from 1 up to 2
+290
+00:21:43,427 --> 00:21:46,555
+and the axes
+length of the ellipse
 
-434
-00:22:21,120 --> 00:22:27,860
-onto infinity and is not allowed
-to go below 1. OK, that's norms.
+291
+00:21:46,680 --> 00:21:50,392
+would probably have something
+to do with the 2 and the 3.
 
-436
-00:22:30,840 --> 00:22:34,740
+292
+00:21:50,518 --> 00:21:57,525
+OK, so now you know really all the vector
+norms that are sort of naturally used.
+
+293
+00:22:01,362 --> 00:22:04,823
+These come up
+in a natural way.
+
+294
+00:22:04,949 --> 00:22:09,912
+As we said, the identity matrix
+brings us back to the two norm.
+
+295
+00:22:10,037 --> 00:22:14,708
+So these are all sort of
+variations on the two norm.
+
+296
+00:22:14,833 --> 00:22:20,839
+And these are variations
+as p runs from 1 up to 2
+
+297
+00:22:20,965 --> 00:22:26,554
+on to infinity and is not
+allowed to go below 1.
+
+298
+00:22:26,679 --> 00:22:27,972
+OK, that's norms.
+
+299
+00:22:30,724 --> 00:22:34,603
 And then maybe you can
-actually see. See from this picture.
+actually see from this picture--
 
-438
-00:22:34,740 --> 00:22:48,060
-Here is a like somewhat hokey idea of why
-it is that this norm minimizing the error
+300
+00:22:34,728 --> 00:22:41,026
+here is a, like,
+somewhat hokey idea
 
-440
-00:22:48,060 --> 00:22:55,820
-in this norm. So what do I mean by
-that? Here would be a typical problem.
+301
+00:22:41,151 --> 00:22:48,158
+of why it is that minimizing
+the area in this norm--
 
-443
-00:22:55,820 --> 00:23:12,120
-Minimize subject to Ax equal b. The L1,
-sorry, I'm using x now. The L1 norm of x.
+302
+00:22:49,326 --> 00:22:52,454
+so what do I
+mean by that?
 
-446
-00:23:17,260 --> 00:23:21,200
-So that would be an important
-problem. Actually, it has a name.
+303
+00:22:52,580 --> 00:22:55,583
+Here would be a
+typical problem.
 
-448
-00:23:21,200 --> 00:23:25,320
+304
+00:22:55,708 --> 00:23:02,715
+Minimize, subject to Ax equal b,
+the l2-- sorry, I'm using x now--
+
+305
+00:23:09,471 --> 00:23:11,974
+the l1 norm of x.
+
+306
+00:23:16,895 --> 00:23:19,440
+So that would be an
+important problem.
+
+307
+00:23:19,565 --> 00:23:20,983
+Actually, it
+has a name.
+
+308
+00:23:21,108 --> 00:23:25,070
 People have spent a lot of time
 thinking of a fast way to solve it.
 
-450
-00:23:25,320 --> 00:23:31,639
-It's almost like least squares. What would
-make it more like least squares would be?
+309
+00:23:25,195 --> 00:23:26,780
+It's almost like
+least squares.
 
-452
-00:23:31,639 --> 00:23:38,000
-Change that to 2. Yeah, yeah.
+310
+00:23:26,905 --> 00:23:32,953
+What would make it more like least
+squares would be, change that to 2.
 
-454
-00:23:38,000 --> 00:23:43,540
-Can I just sort of sketch without making a big argument
+311
+00:23:35,748 --> 00:23:37,750
+Yeah.
 
-455
-00:23:43,540 --> 00:23:52,159
-here the difference between L equal
-1 or 2 here? I'll just draw a picture.
+312
+00:23:37,875 --> 00:23:43,297
+Can I just sort of sketch,
+without making a big argument
 
-457
-00:23:52,159 --> 00:24:02,379
-Now, I'll erase this ellipse, but you won't
-forget. OK, so this is our problem. The L.
+313
+00:23:43,422 --> 00:23:49,345
+here, the difference
+between l equal 1 or 2 here.
 
-460
-00:24:02,379 --> 00:24:06,020
-With L1. Yeah. L1, it has a
-famous name, basis pursuit.
+314
+00:23:49,470 --> 00:23:51,930
+Yeah, I'll just
+draw a picture.
 
-463
-00:24:06,020 --> 00:24:10,020
-Well, famous to people who work in optimization.
+315
+00:23:52,056 --> 00:23:56,435
+Now I'll erase this ellipse,
+but you won't forget.
 
-464
-00:24:10,020 --> 00:24:12,840
-For L2, it has an important name.
+316
+00:23:56,560 --> 00:23:58,937
+OK.
 
-465
-00:24:12,840 --> 00:24:20,220
-Well, it's sort of like least squares,
-ridge regression, all sorts of.
+317
+00:23:59,063 --> 00:24:01,899
+So this is
+our problem.
 
-467
-00:24:20,220 --> 00:24:23,080
-This is like a beautiful model problem.
+318
+00:24:02,024 --> 00:24:05,819
+With l1, it has a famous
+name, basis pursuit.
 
-468
-00:24:23,080 --> 00:24:26,220
-Among all solutions to Ax, suppose this is just one
+319
+00:24:05,944 --> 00:24:09,782
+Well famous to people
+who work in optimization.
 
-469
-00:24:26,220 --> 00:24:36,440
-equation, like c1 x1 plus c2 x2 e3.
-Let's say x equals some right side b.
+320
+00:24:09,907 --> 00:24:12,618
+For l2, it has an
+important name.
 
-471
-00:24:36,440 --> 00:24:43,580
-So the x's, the constraint says
-that vectors x have to be on a line.
+321
+00:24:12,743 --> 00:24:16,205
+Well it's sort of
+like least squares.
 
-473
-00:24:43,580 --> 00:24:51,780
-Suppose that's a graph of that line.
-So among all these x's, which one?
+322
+00:24:16,330 --> 00:24:20,042
+Ridge regression.
 
-475
-00:24:51,780 --> 00:24:57,919
-Yeah, I never realizing what I'm
-going to say is going to be smart. OK?
+323
+00:24:20,167 --> 00:24:22,878
+This is like a beautiful
+model problem.
 
-477
-00:24:57,919 --> 00:25:02,600
-I mean, it's going to be nice.
-It's not going to be difficult.
+324
+00:24:23,003 --> 00:24:29,093
+Among all solutions to
+Ax, suppose this is just one
 
-479
-00:25:02,600 --> 00:25:08,379
-to the one we know best, l2.
-So here's a picture of the line.
+325
+00:24:29,218 --> 00:24:35,849
+equation, like c1x1 plus
+c2x2 equals some right side, b.
 
-481
-00:25:08,379 --> 00:25:19,600
-Let me make it a little more tilted
-so you, yeah, yeah, yeah, like 2, 3.
+326
+00:24:35,974 --> 00:24:43,357
+So the constraint says that the
+vectors x have to be on a line.
 
-483
-00:25:19,600 --> 00:25:25,439
-OK, where, this is the xy
-plane. Here's x1, here's x2.
+327
+00:24:43,482 --> 00:24:46,443
+Suppose that's a
+graph of that line.
 
-485
-00:25:25,439 --> 00:25:29,179
-Here are the points that satisfy my condition.
+328
+00:24:46,568 --> 00:24:51,365
+So among all these
+x's, which one--
 
-486
-00:25:29,180 --> 00:25:37,700
-Which one minimizes, which point on that
-line minimizes as the smallest l2 norm?
+329
+00:24:51,490 --> 00:24:56,745
+oh, I'm realizing what I'm
+going to say is going to be smart.
 
-488
-00:25:37,700 --> 00:25:44,060
-Which point on the line has the smallest l2 norm?
+330
+00:24:56,870 --> 00:25:00,374
+I mean, it's
+going to be nice.
 
-489
-00:25:44,060 --> 00:25:49,140
-Yeah, you're drawing the right figure with your hands.
+331
+00:25:00,499 --> 00:25:05,713
+Not going to be difficult. Let's
+do the one we know best, l2.
 
-490
-00:25:49,140 --> 00:25:55,280
-The smallest l2 norm, l2,
-remember, is just how far out you go.
+332
+00:25:05,838 --> 00:25:07,423
+So here's a
+picture of the line.
 
-492
-00:25:55,280 --> 00:25:59,180
-It's circular here, so it doesn't
-matter what direction there.
+333
+00:25:07,548 --> 00:25:11,385
+Let me make it a little
+more tilted so you--
 
-494
-00:25:59,180 --> 00:26:02,880
-It's all giving the same
-l2 norm. It's just how far.
+334
+00:25:15,973 --> 00:25:19,351
+yeah, like 2, 3.
 
-496
-00:26:02,880 --> 00:26:07,240
-So we're looking for the closest point on the line,
+335
+00:25:19,476 --> 00:25:20,894
+OK.
 
-497
-00:26:07,240 --> 00:26:12,000
-because we don't want to go any further.
-We want to go a minimum distance with l.
+336
+00:25:21,019 --> 00:25:22,354
+This is the
+xy plane.
 
-499
-00:26:12,000 --> 00:26:13,560
+337
+00:25:22,479 --> 00:25:25,190
+Here's x1,
+here's x2.
+
+338
+00:25:25,315 --> 00:25:28,902
+Here are the points
+that satisfy my condition.
+
+339
+00:25:29,027 --> 00:25:33,657
+Which point on
+that line minimizes--
+
+340
+00:25:33,782 --> 00:25:37,453
+has the smallest
+l2 norm?
+
+341
+00:25:37,578 --> 00:25:43,792
+Which point on the line
+has the smallest l2 norm?
+
+342
+00:25:43,917 --> 00:25:48,881
+Yeah, you're drawing the
+right figure with your hands.
+
+343
+00:25:49,006 --> 00:25:50,507
+The smallest
+l2 norm--
+
+344
+00:25:50,632 --> 00:25:55,053
+l2, remember, is just
+how far out you go.
+
+345
+00:25:55,179 --> 00:25:59,308
+It's circular here, so it
+doesn't matter what direction.
+
+346
+00:25:59,433 --> 00:26:02,603
+They're all giving the same
+l2 norm, it's just how far.
+
+347
+00:26:02,728 --> 00:26:06,940
+So we're looking for the
+closest point on the line
+
+348
+00:26:07,065 --> 00:26:08,609
+because we don't
+want to go any further.
+
+349
+00:26:08,734 --> 00:26:11,737
+We want to go a
+minimum distance with--
+
+350
+00:26:11,862 --> 00:26:13,447
 I'm doing l2 now.
 
-500
-00:26:16,980 --> 00:26:19,020
-So where is the point at minimum distance?
+351
+00:26:16,867 --> 00:26:18,786
+So where is the point
+at minimum distance?
 
-501
-00:26:19,020 --> 00:26:26,620
-Yeah, it should show me again once
-more with hands or whatever. It'll be that.
+352
+00:26:18,911 --> 00:26:23,665
+Yeah, just show me again once
+more, with hands or whatever.
 
-504
-00:26:26,620 --> 00:26:31,320
-I didn't want 45 degree angles
-there. I'm going to erase it again.
+353
+00:26:23,791 --> 00:26:26,293
+It'll be that.
 
-506
-00:26:31,320 --> 00:26:41,139
-And really, this time I'm going to get
-angles that are not 45. Is that obviously?
+354
+00:26:26,418 --> 00:26:29,713
+I didn't want 45
+degree angles there.
 
-508
-00:26:41,139 --> 00:26:46,000
-All right, brilliant. Got
-it. OK, that's my line.
+355
+00:26:29,838 --> 00:26:33,217
+I'm going to erase
+it again and really--
 
-511
-00:26:46,000 --> 00:26:51,179
-OK, and what's the nearest point in the
-l2 norm? Here's the winner in l2, right?
+356
+00:26:33,342 --> 00:26:36,094
+this time, I'm
+going to get angles
 
-513
-00:26:51,179 --> 00:26:55,340
+357
+00:26:36,220 --> 00:26:42,768
+that are not 45 [INAUDIBLE]
+All right, brilliant.
+
+358
+00:26:42,893 --> 00:26:44,061
+Got it.
+
+359
+00:26:44,186 --> 00:26:45,771
+OK, that's my line.
+
+360
+00:26:45,896 --> 00:26:48,315
+OK, and what's the
+nearest point in the l2 norm?
+
+361
+00:26:48,440 --> 00:26:50,901
+Here's the
+winner in l2, right?
+
+362
+00:26:51,026 --> 00:26:53,737
 The nearest point.
-Everybody sees that picture?
 
-515
-00:26:55,340 --> 00:26:58,879
-So that's the, that's, you know, that's a basic, you know,
+363
+00:26:53,862 --> 00:26:55,155
+Everybody sees
+that picture?
 
-516
-00:26:58,880 --> 00:27:06,140
-basic picture for minimizing something with a constraint,
+364
+00:26:55,280 --> 00:27:02,287
+So that's a basic picture
+for minimizing something
 
-517
-00:27:06,140 --> 00:27:09,860
-which is the fundamental problem of optimization,
+365
+00:27:04,373 --> 00:27:07,543
+with a constraint, which is
+the fundamental problem
 
-518
-00:27:09,860 --> 00:27:16,760
-of neural nets, of everything, really,
-of life. Well, I'm getting philosophical.
+366
+00:27:07,668 --> 00:27:12,464
+of optimization, of neural
+nets, of everything, really.
 
-520
-00:27:16,760 --> 00:27:22,880
-So OK, that's, but of course, the question always is,
+367
+00:27:12,589 --> 00:27:14,424
+Of life.
 
-521
-00:27:22,880 --> 00:27:28,680
-and maybe it's true in life too, which
-norm are you using? OK. Now. OK.
+368
+00:27:14,550 --> 00:27:16,969
+Well I'm getting
+philosophical.
 
-525
-00:27:28,680 --> 00:27:34,740
-So that was the minimum in l2.
+369
+00:27:19,763 --> 00:27:23,851
+But the question always
+is, and maybe it's true in life,
 
-526
-00:27:34,740 --> 00:27:38,100
-That's the shortest distance, where distance means what we
+370
+00:27:23,976 --> 00:27:26,562
+too, which norm
+are you using?
 
-527
-00:27:38,100 --> 00:27:44,240
+371
+00:27:26,687 --> 00:27:34,528
+OK, now that was
+the minimum in l2.
+
+372
+00:27:34,653 --> 00:27:36,446
+That's the shortest
+distance, where
+
+373
+00:27:36,572 --> 00:27:40,325
+distance means what we
 usually think of it as meaning.
-But now let's go for the l1 norm.
 
-529
-00:27:44,240 --> 00:27:53,300
-Which point on the line has the smallest
-l1 norm? So now I'm going to add the two.
+374
+00:27:40,450 --> 00:27:43,996
+But now, let's go
+for the l1 norm.
 
-531
-00:27:53,300 --> 00:27:57,980
-So if this is some point a, this is some point a0,
+375
+00:27:44,121 --> 00:27:49,710
+Which point on the line
+has the smallest l1 norm?
 
-532
-00:27:57,980 --> 00:28:07,160
-and this is some point 0b, right there. So
-those two points are obviously important.
+376
+00:27:49,835 --> 00:27:53,046
+So now I'm going
+to add the 2.
 
-534
-00:28:07,160 --> 00:28:10,340
-And that point we could figure out the formula for,
+377
+00:27:53,171 --> 00:28:00,178
+So if this is some point a, 0 and
+this is some point 0, b right there.
 
-535
-00:28:10,340 --> 00:28:17,360
-because we know what the geometry
-is. But I've just put those two points in.
+378
+00:28:04,516 --> 00:28:06,894
+So those two points
+are obviously important.
 
-537
-00:28:17,360 --> 00:28:24,440
-So did I get a 0b? Yeah, that's a 0.
-So let me just ask you the question.
+379
+00:28:07,019 --> 00:28:08,604
+And that point,
+we could figure out
 
-540
-00:28:24,440 --> 00:28:28,280
-What point on that line has the smallest
-l1 norm? Which has the smallest l1 norm?
+380
+00:28:08,729 --> 00:28:14,443
+the formula for because we
+know what the geometry is.
 
-542
-00:28:28,280 --> 00:28:34,300
-Which has the smallest
-l1 norm? Somebody said it.
+381
+00:28:14,568 --> 00:28:17,112
+But I've just put
+those two points in.
 
-544
-00:28:34,300 --> 00:28:37,780
-Just say it a little louder so that you're on tape forever.
+382
+00:28:17,237 --> 00:28:19,031
+So did I
+get a 0, b?
 
-545
-00:28:40,899 --> 00:28:47,300
-0b. This point. That's the
-winner. This is the l1 winner.
+383
+00:28:19,156 --> 00:28:22,659
+Yeah, that's
+a zero.
 
-549
-00:28:49,760 --> 00:28:51,500
-And this was the l2 winner.
+384
+00:28:22,784 --> 00:28:24,202
+So let me just ask
+you the question.
 
-550
-00:28:54,300 --> 00:28:58,820
-And notice what I said earlier.
-And I didn't see it coming.
+385
+00:28:24,328 --> 00:28:28,457
+What point on that line
+has the smallest l1 norm?
 
-552
-00:28:58,820 --> 00:29:08,040
-But now I realize this is a figure to put
-in the notes. The winner has the most 0s.
+386
+00:28:28,582 --> 00:28:30,709
+Which has the
+smallest l1 norm?
 
-554
-00:29:08,040 --> 00:29:10,960
-It's the sparsest
-vector. It's got a 0.
+387
+00:28:33,462 --> 00:28:34,046
+Somebody said it.
 
-556
-00:29:10,960 --> 00:29:16,960
-Well, out of two components, it didn't have
-much freedom. But it has a 0 component.
+388
+00:28:34,171 --> 00:28:37,424
+Just say it a little louder so
+that you're on tape forever.
 
-558
-00:29:16,960 --> 00:29:27,240
-It's on the axes. It's the things on
-the axes that have the smallest number,
+389
+00:28:40,135 --> 00:28:40,844
+AUDIENCE: 0, b.
 
-560
-00:29:27,240 --> 00:29:35,980
+390
+00:28:40,969 --> 00:28:43,013
+GILBERT STRANG:
+0, b, this point.
+
+391
+00:28:43,138 --> 00:28:45,390
+That's the winner.
+
+392
+00:28:45,515 --> 00:28:51,438
+This is the l1 winner and
+this was the l2 winner.
+
+393
+00:28:54,191 --> 00:28:58,695
+And notice what I said earlier,
+and I didn't see it coming,
+
+394
+00:28:58,820 --> 00:29:02,407
+but now I realize this is a
+figure to put in the notes.
+
+395
+00:29:02,532 --> 00:29:07,788
+The winner has
+the most zeros.
+
+396
+00:29:07,913 --> 00:29:10,749
+It's the [?
+sparsest ?] vector.
+
+397
+00:29:10,874 --> 00:29:14,378
+Well out of two components,
+it didn't have much freedom,
+
+398
+00:29:14,503 --> 00:29:16,713
+but it has a
+zero component.
+
+399
+00:29:16,838 --> 00:29:23,845
+It's on the axes.
+
+400
+00:29:23,971 --> 00:29:28,350
+It's the things on the axes that have
 the smallest number of components.
-So this is the picture in l2. In 2.
 
-563
-00:29:35,980 --> 00:29:40,860
-Sorry, the picture in two
-dimensions. So I'm in 2D.
+401
+00:29:28,475 --> 00:29:35,482
+So yeah, this is the
+picture in two dimensions.
 
-565
-00:29:40,860 --> 00:29:47,400
+402
+00:29:36,775 --> 00:29:39,111
+So I'm in 2D.
+
+403
+00:29:39,236 --> 00:29:42,864
 And you can see that the winner
-has a 0 component. Yeah. Yeah.
+has a zero component, yeah.
 
-568
-00:29:47,400 --> 00:29:52,580
-And that's a fact that extends into higher dimensions, too.
+404
+00:29:46,660 --> 00:29:50,914
+And that's a fact that extends
+into higher dimensions too
 
-569
-00:29:52,580 --> 00:29:57,200
-And that makes the l1 norm
-special, as I've said. Yeah.
+405
+00:29:51,039 --> 00:29:55,127
+and that makes the l1
+norm special, as I've said.
 
-571
-00:29:57,200 --> 00:30:01,940
-So I'm not going to go into too much detail about that example.
+406
+00:29:55,252 --> 00:29:55,627
+Yeah.
 
-572
-00:30:01,940 --> 00:30:11,240
-For a simple 2D question, that really makes
-the point. That the l1 winner is there.
+407
+00:29:55,752 --> 00:30:00,007
+Is there more to say
+about that example?
 
-574
-00:30:11,240 --> 00:30:14,320
-It's not further. You don't
-go further up the line, right?
+408
+00:30:00,132 --> 00:30:04,845
+For a simple 2D
+question, that really makes
 
-576
-00:30:14,320 --> 00:30:19,680
-Because then you have even, that's bad in all ways.
+409
+00:30:04,970 --> 00:30:09,057
+the point that the
+l1 winner is there.
 
-577
-00:30:19,680 --> 00:30:26,320
-When you go up further, you're
-adding some non-zero first component.
+410
+00:30:09,182 --> 00:30:09,933
+It's not further.
 
-579
-00:30:26,320 --> 00:30:29,940
-And you're increasing the non-zero
-component. So that's a bad idea.
+411
+00:30:10,058 --> 00:30:11,935
+You don't go further
+up the line, right?
 
-582
-00:30:29,940 --> 00:30:38,660
-That's a bad idea. This is the winner.
-And in a way, here's the picture. Yeah.
+412
+00:30:12,060 --> 00:30:17,399
+Because that's
+bad in all ways.
 
-586
-00:30:38,660 --> 00:30:46,080
-Oh, yeah. I should prepare these lectures.
-But this one's coming out all right anyway.
+413
+00:30:17,524 --> 00:30:23,655
+When you go up further, you're adding
+some non-zero first component and
 
-589
-00:30:46,080 --> 00:30:53,740
-So the picture there is the nearest
-ball hits at that point. And what is it?
+414
+00:30:23,780 --> 00:30:29,703
+you're increasing the non-zero
+second component, so that's a bad idea.
 
-591
-00:30:53,740 --> 00:31:00,399
-Can you see that? So that star is outside
-the. The circle. This is the l1 winner.
+415
+00:30:29,828 --> 00:30:30,746
+That's a bad idea.
 
-595
-00:31:00,399 --> 00:31:08,820
-So and that's the nearest. That's
+416
+00:30:30,871 --> 00:30:32,372
+This is the winner.
+
+417
+00:30:32,497 --> 00:30:38,462
+And in a way,
+here's the picture.
+
+418
+00:30:38,587 --> 00:30:40,380
+Oh yeah.
+
+419
+00:30:40,505 --> 00:30:44,926
+I should prepare these lectures, but
+this one's coming out all right anyway.
+
+420
+00:30:45,052 --> 00:30:52,350
+So the picture there is the
+nearest ball hits at that point.
+
+421
+00:30:52,476 --> 00:30:53,518
+And what is it?
+
+422
+00:30:53,643 --> 00:30:54,394
+Can you see that?
+
+423
+00:30:54,519 --> 00:30:57,731
+So that star is
+outside the circle.
+
+424
+00:30:57,856 --> 00:31:04,821
+This is the l1 winner and that's
 the blow up the l1 norm until it hits.
 
-597
-00:31:08,820 --> 00:31:19,159
-That's the point where the l1 norm hits. Do
-you see it? Just give it a little thought.
+425
+00:31:08,742 --> 00:31:13,872
+That's the point
+where the l1 norm hits.
 
-600
-00:31:19,159 --> 00:31:23,000
-Another geometric way to see the answer to this problem
+426
+00:31:13,997 --> 00:31:16,124
+Do you see it?
 
-601
-00:31:23,000 --> 00:31:26,600
-is you start at the origin, and then you blow up the norm,
+427
+00:31:16,249 --> 00:31:20,837
+Just give it a little thought,
+that another geometric way
 
-602
-00:31:26,600 --> 00:31:32,419
-until you get a point on the
-line. That satisfies your constraint.
+428
+00:31:20,962 --> 00:31:25,967
+to see the answer to this problem is,
+you start at the origin and you blow up
 
-604
-00:31:32,419 --> 00:31:36,980
-And because you were blowing up the norm, when it hits first,
+429
+00:31:26,093 --> 00:31:32,140
+the norm until you get a point on
+the line that satisfies your constraint.
 
-605
-00:31:36,980 --> 00:31:43,679
-that's the smallest blow up possible.
-That's the guy that minimizes. Yeah.
+430
+00:31:32,265 --> 00:31:36,728
+And because you were blowing
+up the norm, when it hits first,
 
-608
-00:31:43,679 --> 00:31:49,879
-Just think about that picture, and
-I'll draw it better somewhere, too.
+431
+00:31:36,853 --> 00:31:39,231
+that's the smallest
+blow-up possible.
 
-610
-00:31:49,879 --> 00:31:52,699
-Well, that's vector norms.
+432
+00:31:39,356 --> 00:31:42,859
+That's the guy
+that minimizes.
 
-611
-00:31:55,659 --> 00:32:00,800
-And then. I introduced some matrix norms,
+433
+00:31:42,984 --> 00:31:49,616
+Yeah, so just think about that picture
+and I'll draw it better somewhere, too.
+
+434
+00:31:49,741 --> 00:31:52,828
+Well that's
+vector norms.
+
+435
+00:31:55,539 --> 00:32:00,752
+And then I introduce some matrix norms,
 and let me just say a word about those.
 
-614
-00:32:06,939 --> 00:32:16,820
-A word about matrix norms.
-So the matrix norms were the.
+436
+00:32:05,465 --> 00:32:08,301
+OK, a word about
+matrix norms.
 
-616
-00:32:16,820 --> 00:32:26,120
-So now I have a matrix A, and I want
-to define those same three norms again,
+437
+00:32:08,426 --> 00:32:15,392
+So the matrix
+norms were the--
 
-618
-00:32:26,120 --> 00:32:36,679
-for a matrix. And this was the 2-norm.
-And what was the 2-norm of a matrix?
+438
+00:32:16,726 --> 00:32:23,733
+so now I have a matrix A and I
+want to define those same three
 
-621
-00:32:36,679 --> 00:32:41,260
-Well, it was sigma 1.
+439
+00:32:25,068 --> 00:32:27,737
+norms again
+for a matrix.
 
-622
-00:32:44,580 --> 00:32:49,320
-Turned out to be. So that doesn't
-define it. Or it could define it.
+440
+00:32:27,863 --> 00:32:34,870
+And this was the 2 norm, and
+what was the 2 norm of a matrix?
 
-625
-00:32:49,320 --> 00:32:54,419
+441
+00:32:36,663 --> 00:32:43,670
+Well it was sigma
+1, it turned out to be.
+
+442
+00:32:45,714 --> 00:32:47,757
+So that doesn't
+define it.
+
+443
+00:32:47,883 --> 00:32:49,092
+Or we could
+define it.
+
+444
+00:32:49,217 --> 00:32:54,181
 Just say, OK, the largest singular
-value is the 2-norm of the matrix.
+value is the 2 norm of the matrix.
 
-627
-00:32:54,419 --> 00:32:56,459
-But actually, it comes from
-something. It comes from somewhere.
+445
+00:32:54,306 --> 00:32:56,224
+But actually, it comes
+from somewhere.
 
-629
-00:32:56,459 --> 00:32:59,820
-So I want to speak about this one first.
+446
+00:32:56,349 --> 00:33:03,356
+So I want to speak about
+this one first, the 2 norm.
 
-630
-00:33:03,219 --> 00:33:08,479
-The 2-norm. So it's
-the 2-norm of a matrix.
+447
+00:33:04,649 --> 00:33:08,945
+So it's the 2 norm of
+a matrix, and one way
 
-632
-00:33:08,479 --> 00:33:21,280
-And one way to see the 2-norm of a matrix
-is to connect it to the 2-norm of vectors.
+448
+00:33:09,070 --> 00:33:16,077
+to see the 2 norm of a matrix is to
+connect it to the 2 norm of vectors.
 
-634
-00:33:23,919 --> 00:33:29,520
-I'd like to connect the 2-norm. of
-matrices to the 2-norm of vectors.
+449
+00:33:23,793 --> 00:33:29,257
+I'd like to connect the 2 norm of
+matrices to the 2 norm of vectors.
 
-636
-00:33:29,520 --> 00:33:40,620
-And how shall I do that? I think I'm going
-to look at the 2-norm of Ax over the 2-norm
+450
+00:33:29,382 --> 00:33:32,260
+And how
+shall I do that?
 
-638
-00:33:40,620 --> 00:33:49,500
-of x. So in a way, to me, that
+451
+00:33:32,385 --> 00:33:39,392
+I think I'm going to look at the 2
+norm of Ax over the 2 norm of x.
+
+452
+00:33:43,438 --> 00:33:49,236
+So in a way, to me, that
 ratio is like the blow-up factor.
 
-640
-00:33:49,500 --> 00:33:55,159
-If A was 7 times the identity, to take
-an easy case, if A is 7 times the identity.
+453
+00:33:49,361 --> 00:33:53,573
+If A was seven times the
+identity, to take an easy case--
 
-642
-00:33:55,160 --> 00:34:07,300
-What will that ratio be? Say it,
-yeah? 7. If A is 7i, this will be 7x.
+454
+00:33:53,698 --> 00:33:57,160
+if A is seven times the
+identity, what will that ratio be?
 
-646
-00:34:07,300 --> 00:34:16,720
-And this will be x. And norms, the factor
-7 comes out. So that ratio will be 7. OK.
+455
+00:34:00,372 --> 00:34:01,623
+Say it, yeah.
 
-650
-00:34:16,720 --> 00:34:21,320
-For me, the norm is, that's the blow-up factor.
+456
+00:34:01,748 --> 00:34:03,208
+Seven.
 
-651
-00:34:21,320 --> 00:34:30,320
-So here's the idea of a matrix
-norm. Now I'm doing matrix.
+457
+00:34:03,333 --> 00:34:09,464
+If A is 7i, this will be 7x
+and this will be x, and norms,
 
-653
-00:34:30,320 --> 00:34:39,320
-Matrix norm from vector norm. And
-the answer will be the maximum blow-up.
+458
+00:34:09,589 --> 00:34:14,552
+the factor seven comes out,
+so that ratio will be seven.
 
-655
-00:34:39,320 --> 00:34:45,320
-The maximum of this ratio. I
-call that ratio the blow-up factor.
+459
+00:34:14,678 --> 00:34:16,471
+OK.
 
-657
-00:34:45,320 --> 00:34:47,320
-That's the maximum. So I'm
-going to do a matrix norm.
+460
+00:34:16,596 --> 00:34:19,849
+For me, the
+norm is--
 
-659
-00:34:47,320 --> 00:34:49,320
-And I'm going to do a vector norm.
-And I'm going to do a vector norm.
+461
+00:34:19,975 --> 00:34:21,184
+that's the
+blow-up factor.
 
-661
-00:34:49,320 --> 00:34:51,320
-And I'm going to do a vector norm.
-And I'm going to do a vector norm.
+462
+00:34:23,979 --> 00:34:29,025
+So here's the idea
+of a matrix norm.
 
-663
-00:34:51,320 --> 00:34:56,260
-It's just a made-up name.
-The maximum over all x's.
+463
+00:34:29,150 --> 00:34:31,027
+Now I'm
+doing matrix.
 
-665
-00:34:58,900 --> 00:35:02,640
-I look to see which vector gets blown up the most.
+464
+00:34:31,152 --> 00:34:34,990
+Matrix norm
+from vector norm.
 
-666
-00:35:02,640 --> 00:35:12,580
-And that is the norm of the matrix. I
-know I've settled on norms of vectors.
+465
+00:34:38,827 --> 00:34:42,789
+And the answer will be
+the maximum blow-up.
 
-668
-00:35:12,580 --> 00:35:18,700
-That's done upstairs there. Now
-I'm looking at norms of matrices.
+466
+00:34:46,209 --> 00:34:48,628
+The maximum
+of this ratio.
 
-670
-00:35:18,700 --> 00:35:21,240
-And this is one
-way to get it. Good.
+467
+00:34:48,753 --> 00:34:50,797
+I call that ratio
+the blow-up factor.
 
-672
-00:35:21,240 --> 00:35:26,240
-So I'm going to do a matrix norm of a
-matrix that kind of comes from the 2-norm.
+468
+00:34:50,922 --> 00:34:53,091
+That's just a
+made-up name.
 
-674
-00:35:26,240 --> 00:35:31,240
-So there would be other norms for
-matrices coming from other vector norms.
+469
+00:34:53,216 --> 00:34:57,595
+The maximum
+over all x.
 
-676
-00:35:31,240 --> 00:35:37,240
-And those we haven't seen. But the
-2-norm is, this is a very important one.
+470
+00:34:57,721 --> 00:34:58,638
+All of x.
 
-678
-00:35:37,240 --> 00:35:45,240
-So what is the maximum value
-of this, of that ratio, for a matrix A?
+471
+00:34:58,763 --> 00:35:02,475
+I look to see which vector
+gets blown up the most
 
-680
-00:35:45,240 --> 00:35:51,240
-The claim is that it's sigma 1.
-Can I put a big equality there? Yeah.
+472
+00:35:02,600 --> 00:35:09,524
+and that is the
+norm of the matrix.
 
-683
-00:35:51,240 --> 00:35:53,740
-So it's just a very important factor.
-And that's a very important factor.
+473
+00:35:09,649 --> 00:35:12,319
+I've settled on
+norms of vectors.
 
-685
-00:35:53,740 --> 00:35:59,160
-Now can we see why is sigma 1 the answer to this problem?
+474
+00:35:12,444 --> 00:35:15,405
+That's done
+upstairs there.
 
-686
-00:36:03,240 --> 00:36:07,459
+475
+00:35:15,530 --> 00:35:18,450
+Now I'm looking at
+norms of matrices.
+
+476
+00:35:18,575 --> 00:35:22,537
+And this is one way to get
+a good norm of a matrix that
+
+477
+00:35:22,662 --> 00:35:24,622
+kind of comes
+from the 2 norm.
+
+478
+00:35:24,748 --> 00:35:27,375
+So there would be other
+norms for matrices coming
+
+479
+00:35:27,500 --> 00:35:31,171
+from other vector norms,
+and those, we haven't seen,
+
+480
+00:35:31,296 --> 00:35:35,467
+but the 2 norm is a
+very important one.
+
+481
+00:35:35,592 --> 00:35:39,888
+So what is the
+maximum value of this?
+
+482
+00:35:40,013 --> 00:35:43,308
+Of that ratio
+for a matrix A?
+
+483
+00:35:43,433 --> 00:35:47,771
+The claim is
+that it's sigma 1.
+
+484
+00:35:47,896 --> 00:35:49,898
+I'll just put a big
+equality there.
+
+485
+00:35:53,109 --> 00:35:58,365
+Now, can we see, why is sigma
+1 the answer to this problem?
+
+486
+00:36:03,203 --> 00:36:07,082
 I can see a couple of ways to think about
-that. But that's a very important fact.
+that but that's a very important fact.
 
-688
-00:36:07,459 --> 00:36:16,720
+487
+00:36:07,207 --> 00:36:14,214
 In fact, this is a way to discover what
 sigma 1 is without all the other sigmas.
 
-690
-00:36:16,720 --> 00:36:19,919
-If I look for the x that has the biggest blowup factor.
+488
+00:36:16,633 --> 00:36:19,719
+If I look for the x that has
+the biggest blow-up factor--
 
-691
-00:36:19,919 --> 00:36:22,359
-And by the way, which is the
-biggest blowup factor? x will it be?
+489
+00:36:19,844 --> 00:36:22,138
+and by the way,
+which x will it be?
 
-693
-00:36:22,359 --> 00:36:26,680
-Which x will win the max competition here
+490
+00:36:22,263 --> 00:36:29,270
+Which x will win the max competition
+here and be sigma 1 times as large as--
 
-694
-00:36:26,680 --> 00:36:36,180
-and be sigma 1 times as large as
-the ratio be sigma 1? That'll be sigma 1.
+491
+00:36:30,313 --> 00:36:34,776
+the ratio will
+be sigma 1.
 
-696
-00:36:36,180 --> 00:36:42,299
-When is this thing sigma 1
-times as large as that? For which x?
+492
+00:36:34,901 --> 00:36:35,985
+That will
+be sigma 1.
 
-698
-00:36:42,299 --> 00:36:50,299
-Not for an eigenvector. If x was an
-eigenvector, what would that ratio be?
+493
+00:36:36,111 --> 00:36:39,406
+When is this thing sigma
+1 times as large as that?
 
-700
-00:36:50,300 --> 00:36:56,800
-Lambda. But if A is
-not a symmetric matrix,
+494
+00:36:39,531 --> 00:36:42,075
+For which x?
 
-702
-00:36:56,800 --> 00:37:03,280
-maybe the eigenvectors don't tell you the exact way to go.
+495
+00:36:42,200 --> 00:36:44,994
+Not for an
+eigenvector.
 
-703
-00:37:03,280 --> 00:37:07,720
-So what vector would you now
-guess? It's not an eigenvector.
+496
+00:36:45,120 --> 00:36:49,958
+If x was an eigenvector,
+what would that ratio be?
 
-705
-00:37:07,720 --> 00:37:16,220
-It is a singular vector. And which singular
-vector is it probably going to be? V1.
+497
+00:36:50,083 --> 00:36:50,917
+Lambda.
 
-708
-00:37:16,220 --> 00:37:20,300
-Yeah, V1. Makes sense. Winner.
-So the winner of this competition
+498
+00:36:53,211 --> 00:36:56,548
+But if A is not a
+symmetric matrix,
 
-712
-00:37:20,300 --> 00:37:29,980
-is x equal V1, the first right singular vector.
+499
+00:36:56,673 --> 00:37:03,054
+maybe the eigenvectors don't
+tell you the exact way they go.
 
-713
-00:37:33,080 --> 00:37:39,880
-And we better be able to check that.
-So again, this maximization problem,
+500
+00:37:03,179 --> 00:37:05,974
+So what vector
+would you now guess?
 
-715
-00:37:39,880 --> 00:37:46,580
-the answer tells you is in terms of the singular vector.
+501
+00:37:06,099 --> 00:37:10,353
+It's not an eigenvector,
+it is a singular vector.
 
-716
-00:37:46,580 --> 00:37:52,240
+502
+00:37:10,478 --> 00:37:14,065
+And which singular vector
+is it probably going to be?
+
+503
+00:37:14,190 --> 00:37:16,025
+v1.
+
+504
+00:37:16,151 --> 00:37:17,444
+Yeah, v1
+makes sense.
+
+505
+00:37:17,569 --> 00:37:18,236
+Winner.
+
+506
+00:37:18,361 --> 00:37:25,368
+So the winner of this competition is x
+equal v1, the first right singular vector.
+
+507
+00:37:32,959 --> 00:37:34,586
+And we better be
+able to check that.
+
+508
+00:37:34,711 --> 00:37:42,302
+So again, this maximization
+problem, the answer
+
+509
+00:37:42,427 --> 00:37:46,306
+is in terms of the
+singular vector.
+
+510
+00:37:46,431 --> 00:37:52,020
 So that's a way to find this first
 singular vector without finding them all.
 
-718
-00:37:52,240 --> 00:38:02,860
-And let's just plug in the first singular
-vector and see that the ratio is sigma 1.
+511
+00:37:52,145 --> 00:37:55,732
+And let's just plug in
+the first singular vector
 
-720
-00:38:02,860 --> 00:38:14,880
-So now let me plug it in. So what do I
-have? I want A V1 over length of V1. OK.
+512
+00:37:55,857 --> 00:38:02,489
+and see that the
+ratio is sigma 1.
 
-724
-00:38:14,880 --> 00:38:19,860
-And I'm hoping to get that answer. Well,
-what's the bottom of the denominator?
+513
+00:38:02,614 --> 00:38:04,782
+So now let
+me plug it in.
 
-726
-00:38:19,860 --> 00:38:25,620
-What's the bottom of the
-denominator here? The length of V1 is 1.
+514
+00:38:04,908 --> 00:38:06,159
+So what do I have?
 
-728
-00:38:25,620 --> 00:38:33,540
-So no big deal there. That's 1. What's
-the length of the top one? So is A V1.
+515
+00:38:06,284 --> 00:38:12,790
+I want Av1 over
+length of v1.
 
-732
-00:38:33,540 --> 00:38:40,240
-Now, what is A V1? If V1 is
-the first right singular vector,
+516
+00:38:12,916 --> 00:38:14,626
+OK.
 
-734
-00:38:40,240 --> 00:38:48,920
-then A V1 is sigma 1 times u1. What?
-Remember? What? What? What? What? What?
+517
+00:38:14,751 --> 00:38:17,879
+And I'm hoping
+to get that answer.
 
-742
-00:38:48,920 --> 00:38:53,220
-What? What? What? Remember
-that our equals were Av equals sigma u,
+518
+00:38:18,004 --> 00:38:20,340
+Well what's the
+denominator here?
 
-746
-00:38:53,220 --> 00:38:57,620
-Avk equals sigma kuk. Avk equals sigma
-kuk. V equals sigma k. V equals sigma k.
+519
+00:38:20,465 --> 00:38:23,718
+The length
+of v1 is one.
 
-750
-00:38:57,620 --> 00:39:02,180
-Remember that. Avk equals sigma k. It's the
-same thing. So they're not eigenvectors.
+520
+00:38:23,843 --> 00:38:25,553
+So no big
+deal there.
 
-754
-00:39:02,180 --> 00:39:11,720
-They're singular vectors. So that
-is, A V1 is the length of sigma 1u1,
+521
+00:38:25,678 --> 00:38:27,222
+That's one.
 
-756
-00:39:11,720 --> 00:39:19,160
-and it's divided by 1, and of course, u1 is
-also a unit vector. So I just get sigma 1.
+522
+00:38:27,347 --> 00:38:29,599
+What's the length
+of the top one?
 
-759
-00:39:19,160 --> 00:39:27,480
-OK. So that's another way to
-say that you can find sigma 1
+523
+00:38:32,519 --> 00:38:34,229
+Now what is Av1?
 
-761
-00:39:27,480 --> 00:39:35,339
-by solving this maximum problem.
-And you get that sigma 1. OK.
+524
+00:38:34,354 --> 00:38:41,361
+If v1 is the first right singular
+vector, than Av1 is sigma 1 times u1.
 
-764
-00:39:35,339 --> 00:39:39,080
-And I could get other norms, matrix norms,
+525
+00:38:45,573 --> 00:38:52,455
+Remember, the singular vector
+deals were Av equals sigma u.
 
-765
-00:39:39,080 --> 00:39:45,000
-by maximizing that blow-up factor in that vector norm.
+526
+00:38:52,580 --> 00:38:58,628
+Avk equals
+sigma k uk.
 
-766
-00:39:45,000 --> 00:39:50,880
-I won't do that now, just to keep control of what we've got.
+527
+00:38:58,753 --> 00:38:59,754
+You remember that.
 
-767
-00:39:50,880 --> 00:39:56,100
-Now, what was the next matrix norm that came in last time?
+528
+00:38:59,879 --> 00:39:01,798
+So they're not
+eigenvectors.
 
-768
-00:39:56,100 --> 00:40:01,200
-Very, very important one for deep learning and neural nets.
+529
+00:39:01,923 --> 00:39:03,007
+They're
+singular vectors.
 
-769
-00:40:01,200 --> 00:40:08,240
-Somehow it's a little simpler than this
-guy. And what was that matrix norm?
+530
+00:39:03,132 --> 00:39:10,139
+So Av1 is the length of sigma
+1 u1 and it's divided by 1.
 
-771
-00:40:08,240 --> 00:40:10,760
-What letter whose name goes here?
+531
+00:39:13,101 --> 00:39:18,982
+And of course, u1 is also a
+unit vector, so I just get sigma 1.
 
-772
-00:40:13,500 --> 00:40:19,180
-Frobenius. So capital. F for
-Frobenius. And what was that?
+532
+00:39:19,107 --> 00:39:19,899
+OK.
 
-776
-00:40:19,180 --> 00:40:25,380
-That was the square root of the sum of all the add up, add,
+533
+00:39:23,236 --> 00:39:25,154
+So that's another
+way to say that you
 
-777
-00:40:25,380 --> 00:40:36,620
-all the aij squareds for all over the
+534
+00:39:25,280 --> 00:39:30,285
+can find sigma 1 by solving
+this maximum problem.
+
+535
+00:39:30,410 --> 00:39:32,912
+And you get
+that sigma 1.
+
+536
+00:39:33,037 --> 00:39:35,081
+OK.
+
+537
+00:39:35,206 --> 00:39:38,835
+And I could get
+other matrix norms
+
+538
+00:39:38,960 --> 00:39:44,632
+by maximizing that blow-up
+factor in that vector norm.
+
+539
+00:39:44,757 --> 00:39:50,638
+I won't do that now, just to
+keep control of what we've got.
+
+540
+00:39:50,763 --> 00:39:55,852
+Now what was the next matrix
+norm that came in last time?
+
+541
+00:39:55,977 --> 00:40:00,940
+Very, very important one for
+deep learning and neural nets.
+
+542
+00:40:01,065 --> 00:40:04,569
+Somehow it's a little
+simpler than this guy.
+
+543
+00:40:04,694 --> 00:40:07,739
+And what was
+that matrix norm?
+
+544
+00:40:07,864 --> 00:40:12,368
+What letter whose
+name goes here?
+
+545
+00:40:12,493 --> 00:40:13,828
+Frobenius.
+
+546
+00:40:13,953 --> 00:40:17,081
+So capital F
+for Frobenius.
+
+547
+00:40:17,206 --> 00:40:18,916
+And what was that?
+
+548
+00:40:19,042 --> 00:40:23,296
+That was the square
+root of the sum of all the--
+
+549
+00:40:23,421 --> 00:40:30,428
+add all the aij squares, for all over the
 matrix, and then take the square root.
 
-779
-00:40:36,620 --> 00:40:41,580
-And then somebody asked a good
-question after class on Wednesday.
+550
+00:40:36,601 --> 00:40:40,021
+And then somebody asked
+a good question after class
 
-781
-00:40:41,580 --> 00:40:44,900
-What has that got to
-do with the sigmas? OK.
+551
+00:40:40,146 --> 00:40:44,567
+on Wednesday, what has
+that got to do with the sigmas?
 
-783
-00:40:44,900 --> 00:40:52,140
-Because my point was that these norms are the guys that
+552
+00:40:44,692 --> 00:40:51,908
+Because my point was that
+these norms are the guys that
 
-784
-00:40:52,140 --> 00:40:58,320
+553
+00:40:52,033 --> 00:40:58,081
 go with the sigmas, that have nice
-formulas for the sigmas. And here it is.
+formulas for the sigmas, and here it is.
 
-786
-00:40:58,320 --> 00:41:02,280
-It's the square root of the sum of the squares of all the sigmas.
+554
+00:40:58,206 --> 00:41:02,168
+It's the square root of the sum
+of the squares of all the sigmas.
 
-787
-00:41:07,160 --> 00:41:10,020
-This is the psi. Let me
-write Frobenius again.
+555
+00:41:07,131 --> 00:41:09,884
+So let me write
+Frobenius again.
 
-789
-00:41:14,900 --> 00:41:20,580
-But this notation with an f is now pretty standard.
+556
+00:41:14,806 --> 00:41:20,311
+But this notation with an
+F is now pretty standard,
 
-790
-00:41:20,580 --> 00:41:26,660
-And we should be able to see why
+557
+00:41:20,436 --> 00:41:26,693
+and we should be able to see why
 that number is the same as that number.
 
-792
-00:41:35,160 --> 00:41:42,500
-Yeah. I could give you a reason, or
-I couldn't put it on the problem set.
+558
+00:41:34,951 --> 00:41:35,785
+Yeah.
 
-795
-00:41:44,900 --> 00:41:49,040
-Yeah. I think it's better
-on the problem set.
+559
+00:41:39,414 --> 00:41:42,208
+I could give you a reason or I
+could put it on the problem set.
 
-797
-00:41:49,040 --> 00:41:52,560
-Because first of all, I'll get off the hook right away.
+560
+00:41:46,337 --> 00:41:48,381
+Yeah, I think that's
+better on the problem
 
-798
-00:41:52,560 --> 00:41:58,220
-And secondly, this connection between in Frobenius,
+561
+00:41:48,506 --> 00:41:51,426
+set, because first of
+all, I get off the hook
 
-799
-00:41:58,220 --> 00:42:00,960
-that's like a beautiful fact about Frobenius norm
+562
+00:41:51,551 --> 00:41:56,764
+right away, and secondly,
+this connection between--
 
-800
-00:42:00,960 --> 00:42:06,500
-that you add up all the sigma squareds.
-This is m times n of them, because it's
+563
+00:41:56,889 --> 00:42:00,685
+in Frobenius, that's a beautiful
+fact about Frobenius norm
 
-802
-00:42:06,500 --> 00:42:09,740
-all filled matrix.
-Or you add up.
+564
+00:42:00,810 --> 00:42:03,271
+that you add up all
+the sigma squares--
 
-804
-00:42:09,740 --> 00:42:14,720
-So another way to say it is, we
-haven't written down the SVD today. A.
+565
+00:42:03,396 --> 00:42:09,485
+it's just m times n of them
+because it's a filled matrix.
 
-807
-00:42:14,720 --> 00:42:16,759
-A equals u sigma v transpose.
+566
+00:42:09,610 --> 00:42:12,864
+So another way to say it
+is, we haven't written down
 
-808
-00:42:21,080 --> 00:42:27,080
-And the point is that for the Frobenius norm, actually
+567
+00:42:12,989 --> 00:42:16,617
+the SVD today, A equal
+u sigma v transposed.
 
-809
-00:42:27,080 --> 00:42:32,839
-for all these norms, I can change
-u. It doesn't change the norm.
+568
+00:42:20,955 --> 00:42:26,419
+And the point is that,
+for the Frobenius norm--
 
-811
-00:42:32,839 --> 00:42:38,180
-So I can make u the identity. u, as
-we all know, is an orthogonal matrix.
+569
+00:42:26,544 --> 00:42:29,172
+actually, for all
+these norms--
 
-813
-00:42:38,180 --> 00:42:41,299
-And what I'm saying is orthogonal matrix u
+570
+00:42:29,297 --> 00:42:30,673
+I can change u.
 
-814
-00:42:41,299 --> 00:42:46,660
-doesn't change any of these particular
-norms. So suppose it was the identity.
+571
+00:42:30,798 --> 00:42:35,094
+It doesn't change the norm,
+so I can make u the identity.
 
-816
-00:42:46,660 --> 00:42:50,700
-Same here. That could be the
-identity without changing the norm.
+572
+00:42:35,219 --> 00:42:37,930
+u, as we all know, is
+an orthogonal matrix,
 
-818
-00:42:50,700 --> 00:42:58,620
-So we're down to the norm of the Frobenius.
-So what's the Frobenius norm of that guy?
+573
+00:42:38,055 --> 00:42:41,100
+and what I'm saying
+is, orthogonal matrix u
 
-820
-00:43:01,279 --> 00:43:06,320
-What's the Frobenius norm of that diagonal matrix?
+574
+00:42:41,225 --> 00:42:43,853
+doesn't change any of
+these particular norms.
 
-821
-00:43:06,320 --> 00:43:11,080
-Well, you're supposed to add up the
-squares of all the numbers in the matrix.
+575
+00:42:43,978 --> 00:42:46,397
+So suppose it
+was the identity.
 
-823
-00:43:11,080 --> 00:43:18,800
-And what do you get? You get that.
-So that's why this is the same as this,
+576
+00:42:46,522 --> 00:42:47,440
+Same here.
 
-826
-00:43:18,800 --> 00:43:22,480
-because the orthogonal guy there and the orthogonal guy there
+577
+00:42:47,565 --> 00:42:50,443
+That could be the identity
+without changing the norm.
 
-827
-00:43:22,480 --> 00:43:25,960
-make no difference in the
-norm. But that takes checking.
+578
+00:42:50,568 --> 00:42:54,989
+So we're down to
+the norm of Frobenius.
 
-829
-00:43:29,020 --> 00:43:33,040
+579
+00:42:55,114 --> 00:42:58,493
+So what's the Frobenius
+norm of that guy?
+
+580
+00:43:01,162 --> 00:43:06,334
+What's the Frobenius norm
+of that diagonal matrix?
+
+581
+00:43:06,459 --> 00:43:08,544
+Well you're supposed
+to add up the squares
+
+582
+00:43:08,669 --> 00:43:13,299
+of all the numbers in the
+matrix and what do you get?
+
+583
+00:43:13,424 --> 00:43:15,843
+You get
+that, right?
+
+584
+00:43:15,968 --> 00:43:18,554
+So that's why this
+is the same as this
+
+585
+00:43:18,679 --> 00:43:22,225
+because the orthogonal guy
+there and the orthogonal guy there
+
+586
+00:43:22,350 --> 00:43:24,101
+make no difference
+in the norm.
+
+587
+00:43:24,227 --> 00:43:27,522
+But that takes
+checking, right?
+
+588
+00:43:27,647 --> 00:43:28,773
+Yeah.
+
+589
+00:43:28,898 --> 00:43:32,693
 But that's another way to see
 why the Frobenius norm gives this.
 
-831
-00:43:33,040 --> 00:43:35,920
-And then finally, this was the nuclear norm.
+590
+00:43:32,819 --> 00:43:35,321
+And then finally, this
+was the nuclear norm.
 
-832
-00:43:38,540 --> 00:43:42,900
-And actually, just before my lunch lecture on the subject
+591
+00:43:38,407 --> 00:43:43,329
+And actually, just before my lunch
+lecture on the subject of probability--
 
-833
-00:43:42,900 --> 00:43:48,580
-of probably learning morning, the lunch lecture
+592
+00:43:43,454 --> 00:43:47,208
+I've had a
+learning morning.
 
-834
-00:43:48,580 --> 00:43:55,660
-was about this crazy way that humans
-behave. Not us, but other humans.
+593
+00:43:47,333 --> 00:43:51,921
+The lunch lecture was about
+this crazy way that humans behave.
 
-836
-00:43:58,140 --> 00:44:03,680
-Other actual. Well, no, I don't want
-to say that. Take that out of the tape.
+594
+00:43:52,046 --> 00:43:57,885
+Not us but
+other humans.
 
-839
-00:44:06,140 --> 00:44:12,700
-Yeah. OK. Anyway, that was that lecture.
-Well, before that was a lecture for an hour
+595
+00:43:58,010 --> 00:44:02,181
+Other actual-- well, no,
+I don't want to say that.
 
-843
-00:44:12,700 --> 00:44:18,339
-plus about deep learning by somebody who really, really has
+596
+00:44:02,306 --> 00:44:05,977
+Take that out
+of the tape.
 
-844
-00:44:18,339 --> 00:44:21,939
-begun to understand what is happening inside.
+597
+00:44:06,102 --> 00:44:06,853
+Yeah, OK.
 
-845
-00:44:21,939 --> 00:44:27,520
-How does that gradient descent optimization algorithm pick out?
+598
+00:44:06,978 --> 00:44:09,230
+Anyway, that was that
+lecture, but before that
 
-846
-00:44:27,520 --> 00:44:33,680
-What does it pick out as the thing it learns?
+599
+00:44:09,355 --> 00:44:16,112
+was a lecture for an hour plus
+about deep learning by somebody
 
-847
-00:44:33,680 --> 00:44:39,700
-This is going to be our goal in
-this course. We're not there yet.
+600
+00:44:16,237 --> 00:44:21,701
+who really, really has begun to
+understand what is happening inside.
 
-849
-00:44:39,700 --> 00:44:46,520
-But his conjecture is. That, yeah, so it's
-a conjecture. He doesn't have a proof.
+601
+00:44:21,826 --> 00:44:25,371
+How does that gradient
+descent optimization
 
-852
-00:44:46,520 --> 00:44:51,080
-He's got proofs of some nice cases where things commute.
+602
+00:44:25,496 --> 00:44:32,503
+algorithm pick out, what does
+it pick out as the thing it learns.
 
-853
-00:44:51,080 --> 00:44:55,980
-But he hasn't got the whole
-thing yet. But it's pretty terrific work.
+603
+00:44:33,546 --> 00:44:38,092
+This is going to be
+our goal in this course.
 
-855
-00:44:55,980 --> 00:45:03,460
-So this was Professor Srebro, who's in Chicago.
+604
+00:44:38,217 --> 00:44:39,427
+We're not
+there yet.
 
-856
-00:45:03,460 --> 00:45:05,740
-So he just announced his conjecture.
+605
+00:44:39,552 --> 00:44:43,764
+But his
+conjecture is that--
 
-857
-00:45:05,740 --> 00:45:11,859
-And his conjecture is that in a model case, the deep learning
+606
+00:44:43,890 --> 00:44:45,182
+yeah, so it's
+a conjecture.
 
-858
-00:45:11,860 --> 00:45:15,760
-problem is going to be the same as the one that we'll learn
+607
+00:44:45,308 --> 00:44:46,267
+He doesn't
+have a proof.
 
-859
-00:45:15,760 --> 00:45:22,480
-about with the gradient descent that
-we'll learn about to find the best weights.
+608
+00:44:46,392 --> 00:44:49,604
+He's got proofs
+of some nice cases
 
-861
-00:45:22,480 --> 00:45:28,780
-The point is that in a typical deep learning problem
+609
+00:44:49,729 --> 00:44:52,607
+where things commute but he
+hasn't got the whole thing yet,
 
-862
-00:45:28,780 --> 00:45:33,760
-these days, there are many more weights than samples.
+610
+00:44:52,732 --> 00:44:55,735
+but it's pretty
+terrific work.
 
-863
-00:45:33,760 --> 00:45:37,360
-And so there are a lot of possible minimum.
+611
+00:44:55,860 --> 00:45:03,326
+So this was Professor
+Srebro who's in Chicago.
 
-864
-00:45:37,360 --> 00:45:41,600
-Many different weights give the same minimum loss, because there
+612
+00:45:03,451 --> 00:45:05,494
+So he just announced
+his conjecture,
 
-865
-00:45:41,600 --> 00:45:46,580
-are too many variables. But it turns
-out to be a very, very good thing.
+613
+00:45:05,620 --> 00:45:11,584
+and his conjecture is that, in a
+modeled case, the deep learning
 
-867
-00:45:46,580 --> 00:45:54,920
-That's part of the success. And he
-believes that in a model situation,
+614
+00:45:11,709 --> 00:45:14,795
+that we'll learn about
+with the gradient descent
 
-869
-00:45:54,920 --> 00:46:00,220
+615
+00:45:14,921 --> 00:45:19,091
+that we'll learn about
+to find the best weights--
+
+616
+00:45:19,216 --> 00:45:24,764
+the point is that, in a
+typical deep learning
+
+617
+00:45:24,889 --> 00:45:29,936
+problem these days, there are
+many more weights than samples
+
+618
+00:45:30,061 --> 00:45:34,065
+and so there are a
+lot of possible minima.
+
+619
+00:45:34,190 --> 00:45:37,109
+Many different weights
+give the same minimum loss
+
+620
+00:45:37,234 --> 00:45:39,946
+because there are
+so many weights.
+
+621
+00:45:40,071 --> 00:45:43,866
+The problem is, like,
+got too many variables,
+
+622
+00:45:43,991 --> 00:45:46,327
+but it turns out to be
+a very, very good thing.
+
+623
+00:45:46,452 --> 00:45:48,204
+That's part of
+the success.
+
+624
+00:45:48,329 --> 00:45:55,294
+And he believes that in a model situation,
 that optimization by gradient descent
 
-870
-00:46:00,220 --> 00:46:06,980
-picks out the weights that minimize the nuclear norm.
+625
+00:46:00,091 --> 00:46:06,847
+picks out the weights that
+minimize the nuclear norm.
 
-871
-00:46:06,980 --> 00:46:11,920
-So this would be a norm of a lot
-of weights. Yeah. Yeah. Yeah. Yeah.
+626
+00:46:06,973 --> 00:46:10,518
+So this would be a
+norm of a lot of weights.
 
-876
-00:46:11,920 --> 00:46:16,480
-He thinks that's where the
-system goes. We'll see this.
+627
+00:46:10,643 --> 00:46:14,981
+And he thinks that's
+where the system goes.
 
-878
-00:46:16,480 --> 00:46:21,560
+628
+00:46:15,106 --> 00:46:16,023
+We'll see this.
+
+629
+00:46:16,148 --> 00:46:21,278
 This comes up in compressed
 sensing, as I mentioned last time.
 
-880
-00:46:21,560 --> 00:46:26,940
-But now I have to remember what was the definition.
+630
+00:46:21,404 --> 00:46:26,701
+But now I have to remember
+what was the definition.
 
-881
-00:46:26,940 --> 00:46:29,420
-Do you remember what the nuclear norm was?
+631
+00:46:26,826 --> 00:46:30,454
+Do you remember
+what the nuclear norm?
 
-882
-00:46:29,420 --> 00:46:35,220
-It's also, he often used a little star instead of an n.
+632
+00:46:30,579 --> 00:46:34,917
+He often used a little
+star instead of an N.
 
-883
-00:46:35,220 --> 00:46:40,980
-I'll put that in the notes. Other people
-call it the trace norm. But I think this n.
+633
+00:46:35,042 --> 00:46:36,877
+I'll put that
+in the notes.
 
-886
-00:46:40,980 --> 00:46:47,860
-Yeah. This n kind of gives it a
-name or notation you can remember.
+634
+00:46:37,003 --> 00:46:39,672
+Other people call
+it the trace norm.
 
-888
-00:46:47,860 --> 00:46:54,400
-So let's call it the nuclear norm. Do you
-remember what that one was? It was, yeah.
+635
+00:46:39,797 --> 00:46:47,596
+But I think this N kind of gives
+it a notation you can remember.
 
-891
-00:46:54,400 --> 00:47:01,380
-Somebody's saying it right. Add the
-sigmas. Yeah. Just the sum of the sigmas.
+636
+00:46:47,722 --> 00:46:49,598
+So let's call it
+the nuclear norm.
 
-895
-00:47:01,380 --> 00:47:09,680
-Like the L1 norm. Yeah. In a way, that's
-the idea is that this is the natural sort
+637
+00:46:49,724 --> 00:46:51,142
+Do you remember
+what that one was?
 
-898
-00:47:09,680 --> 00:47:14,320
-of L1 type. It's the L1
+638
+00:46:54,020 --> 00:46:56,439
+Yeah, somebody's
+saying it right.
+
+639
+00:46:56,564 --> 00:46:57,940
+Add the
+sigmas, yeah.
+
+640
+00:46:58,065 --> 00:47:05,489
+Just the sum of the sigmas,
+like the l1 norm, in a way.
+
+641
+00:47:05,614 --> 00:47:07,825
+So that's the
+idea, is that this is
+
+642
+00:47:07,950 --> 00:47:14,081
+the natural sort of l1
 type of norm for matrices.
 
-900
-00:47:14,320 --> 00:47:17,620
-It's the L1 norm, yeah, of that sigma vector.
+643
+00:47:14,206 --> 00:47:17,209
+It's the l1 norm for
+that sigma vector.
 
-901
-00:47:17,620 --> 00:47:21,980
-This would be the L2 norm of the sigma
-vector. That would be the L infinity norm.
+644
+00:47:17,334 --> 00:47:19,128
+This would be the l2
+norm of the sigma vector.
 
-903
-00:47:21,980 --> 00:47:27,640
-Notice that the vector numbers, infinity, 2, and 1,
+645
+00:47:19,253 --> 00:47:21,756
+That would be
+the l infinity norm.
 
-904
-00:47:27,640 --> 00:47:38,900
-get changed around when you look at the
-matrix. Well, so that's an exciting idea,
+646
+00:47:21,881 --> 00:47:27,887
+Notice that the vector
+numbers, infinity, 2, and 1, get
 
-906
-00:47:38,900 --> 00:47:48,040
-and it remains to be proved. And people
-are experimenting to see, is it true? Yeah.
+647
+00:47:28,012 --> 00:47:35,186
+changed around when
+you look at the matrix guy.
 
-909
-00:47:48,040 --> 00:47:55,680
-So that's a big thing for the future. Yes.
-OK. So today, we've talked about norms,
+648
+00:47:35,311 --> 00:47:42,318
+So that's an exciting idea
+and it remains to be proved.
 
-913
-00:47:55,680 --> 00:47:59,820
-and this section of the notes will be all about norms.
+649
+00:47:42,443 --> 00:47:46,947
+And expert people are
+experimenting to see, is it true?
 
-914
-00:48:02,660 --> 00:48:10,700
+650
+00:47:47,073 --> 00:47:47,782
+Yeah.
+
+651
+00:47:47,907 --> 00:47:50,701
+So that's a big
+thing for their future.
+
+652
+00:47:50,826 --> 00:47:51,660
+Yes.
+
+653
+00:47:51,786 --> 00:47:55,414
+OK, so today, we've
+talked about norms
+
+654
+00:47:55,539 --> 00:47:59,710
+and this section of the
+notes will be all about norms.
+
+655
+00:48:02,546 --> 00:48:09,804
 We've taken a big leap into a
-comment about deep learning. And.
+comment about deep learning
 
-916
-00:48:11,260 --> 00:48:18,220
-I think this is what I want to say the
-most. And I say it to every class I teach
+656
+00:48:09,929 --> 00:48:14,767
+and this is what I
+want to say the most.
 
-918
-00:48:18,220 --> 00:48:22,180
-at the near the start of the semester.
+657
+00:48:14,892 --> 00:48:21,941
+And I say it to every class I teach
+near the start of the semester.
 
-919
-00:48:22,180 --> 00:48:26,520
-My feeling about what my job is is to teach you things,
+658
+00:48:22,066 --> 00:48:26,278
+My feeling about what my
+job is to teach you things,
 
-920
-00:48:26,520 --> 00:48:32,380
-or to join with you in learning things, as
-has happened today. It's not to grade you.
+659
+00:48:26,403 --> 00:48:30,741
+or to join with you in learning
+things, as happened today.
 
-922
-00:48:32,380 --> 00:48:39,960
-I don't spend any time like losing sleep.
-Should that person take a one pointer?
+660
+00:48:30,866 --> 00:48:32,118
+It's not to
+grade you.
 
-924
-00:48:39,960 --> 00:48:40,660
-Should that person take a one pointer?
-Should that person take a one pointer?
+661
+00:48:32,243 --> 00:48:37,665
+I don't spend any time
+losing sleep-- you know,
 
-926
-00:48:40,660 --> 00:48:41,240
-Should that person take a one pointer?
-Should that person take a one pointer?
+662
+00:48:37,790 --> 00:48:42,419
+should that person take a
+one point or epsilon penalty
 
-928
-00:48:41,260 --> 00:48:49,480
-Epsilon penalty for turning it in
-four minutes late. Hell with that.
+663
+00:48:42,545 --> 00:48:47,341
+for turning it in
+four minutes late?
 
-930
-00:48:49,480 --> 00:48:55,260
-We've got a lot to do here. And
-so anyway, we'll get on with the job.
+664
+00:48:47,466 --> 00:48:49,260
+To Hell with
+that, right?
 
-932
-00:48:55,260 --> 00:49:03,040
-So homework three coming up. And
-we'll be using the notes that you already
+665
+00:48:49,385 --> 00:48:52,638
+We've got a
+lot to do here.
 
-934
-00:49:03,040 --> 00:49:09,220
+666
+00:48:52,763 --> 00:48:55,015
+So anyway, we'll
+get on with the job.
+
+667
+00:48:55,141 --> 00:49:02,815
+So homework three coming up, and
+you'll be using the notes that you already
+
+668
+00:49:02,940 --> 00:49:08,988
 have posted in Stellar for those
 sections eight and nine and so on.
 
-936
-00:49:09,220 --> 00:49:14,640
-And we'll keep going on Monday. OK.
-See you Monday, and have a great weekend.
+669
+00:49:09,113 --> 00:49:11,157
+And we'll keep
+going on Monday.
+
+670
+00:49:11,282 --> 00:49:14,577
+OK, see you on Monday
+and have a great weekend.
 

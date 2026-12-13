@@ -3227,7 +3227,7 @@ U^TBV = \begin{bmatrix} D & 0 \\ 0 & 0 \end{bmatrix}
 
 每个 rank（秩）为 $r$ 的矩阵都可以分解为 $B = CR = (m \times r)(r \times n)$。
 
-借助 SVD，我们可以要求 $C$ 有 $r$ 个 orthogonal（正交）列（$C^TC = $ 对角矩阵 $D$），并要求 $R$ 有 $r$ 个 orthonormal（标准正交）行（$RR^T = $ 对角矩阵）。我们的目标正是 $C = U_k\Sigma_k^{1/2}$ 与 $R = \Sigma_k^{1/2}V_k^T$。
+借助 SVD，我们可以要求 $C$ 有 $r$ 个 orthogonal（正交）列（$C^TC = $ 对角矩阵 $D$），并要求 $R$ 有 $r$ 个 orthonormal（标准正交）行（$RR^T = I$）。我们的目标正是 $C = U_k\Sigma_k^{1/2}$ 与 $R = \Sigma_k^{1/2}V_k^T$。
 
 对 $E = \|A - CR\|_F^2$ 求导，以找出使 $E$ 最小的矩阵 $C$ 与 $R$：
 
@@ -4169,7 +4169,7 @@ R_1(v) = \frac{v^T S v}{5a^2 + 8ab + 5b^2} \qquad \text{and} \qquad R_2(f) = \fr
 
 一个向量 $v$ 的范数是一个正数 $\|v\|$。这个数度量的是向量的"长度"（length）。长度的有用度量方式有很多种（也就是很多不同的范数）。
 
-<span style="color:#2471a3;font-weight:bold;">[definition]</span> 每一个针对 vectors（向量）、functions（函数）或 matrices（矩阵）的范数，都必须共享一个数 $v$ 的 absolute value（绝对值）$|v|$ 所具有的下面两个性质：
+<span style="color:#2471a3;font-weight:bold;">[definition]</span> 每一个针对 vectors（向量）、functions（函数）或 matrices（矩阵）的范数，都必须共享一个数 $c$ 的 absolute value（绝对值）$|c|$ 所具有的下面两个性质：
 
 **乘以 $c$（缩放 Rescaling）**——所有范数都必须满足
 

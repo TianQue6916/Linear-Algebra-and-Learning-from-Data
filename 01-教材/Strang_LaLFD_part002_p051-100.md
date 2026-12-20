@@ -10,9 +10,82 @@
 
 - 该矩阵 $S$ 是 positive definite（正定）的：它的 eigenvalues（特征值）2 和 6 都是正的。
 - 若 $Q^T = Q^{-1}$，则 $Q^T S Q$ 也是 positive definite（正定）的：得到同样的 eigenvalues（特征值）2 和 6。
+
 - $A^T A$ 是 positive definite（正定）的，若 $A$ 是 invertible（可逆）的（这一点并不明显）。
 - $S$ 是 positive definite（正定）的，当且仅当 $a > 0$ 且 $ac > b^2$。
 - $S$ 只是 positive semidefinite（半正定）的：它有 $\lambda \ge 0$，但没有 $\lambda > 0$。
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：为什么 $Q^T S Q$ 仍然正定）:</span>
+>
+> **一句话**
+> 当 $Q^T = Q^{-1}$ 时，$Q^T S Q$ 与 $S$ 是 similar（相似）的矩阵，eigenvalues（特征值）原样继承。
+>
+> **为什么**
+> 先把「$S$ 乘任意矩阵 $M$」这条路堵死：$SM$ 一般不再 symmetric（对称）。
+> 课堂里 Strang 说，他讲的必须限于 symmetric matrices（对称矩阵），否则「实 eigenvalues（特征值）」这个前提就没了。
+>
+> 🎥 *Strang 在视频 6.6 的 00:34:38–00:34:40 说到：* "And I'm only dealing with symmetric matrices."（翻译：而我正在处理的仅限于对称矩阵。）
+>
+> 左右各夹一个 $Q^T$ 与 $Q$，symmetric（对称）就保住了：
+> $(Q^TSQ)^T = Q^T S^T Q = Q^T S Q$。
+>
+> **怎么做**：两条路都通往 positive definite（正定）
+> 1. similar（相似）路径：记 $M = Q^T$，则 $M^{-1} = Q$，于是 $Q^T S Q = M^{-1} S M$。
+> 2. similar（相似）矩阵有相同的 eigenvalues（特征值），这是课堂原话的结论。
+> 3. energy（能量）路径：$x^T(Q^TSQ)x = (Qx)^T S (Qx)$。
+> 4. 令 $y = Qx$，就得到 $y^T S y$，这是 $S$ 在 $y$ 处的 energy（能量）。
+> 5. $Q$ 可逆，$x \neq 0 \Rightarrow y \neq 0$，所以 $y^T S y > 0$。
+>
+> 🎥 *Strang 在视频 6.6 的 00:36:25–00:36:30 说到：* "this is a similar matrix to S. Do you remember what similar means from last time?"（翻译：这是一个与 S 相似的矩阵。你们还记得上次讲的相似是什么意思吗？）
+>
+> 🎥 *Strang 在视频 6.6 的 00:37:29–00:37:36 说到：* "So this energy would be the same as Y transpose S, Y."（翻译：因此，该能量将等于 Y transpose S, Y。）
+>
+> **验算**
+> 取课堂的 $S = \begin{bmatrix}3&4\\4&6\end{bmatrix}$，$Q = \frac{1}{\sqrt2}\begin{bmatrix}1&-1\\1&1\end{bmatrix}$：
+> 算得 $Q^T S Q = \begin{bmatrix}8.5&1.5\\1.5&0.5\end{bmatrix}$。
+> 它的 eigenvalues（特征值）仍是 $S$ 的 $(9 \pm \sqrt{73})/2 \approx 8.77,\ 0.23$。
+> 两个 leading determinants（前导行列式）$8.5$ 与 $2$ 也都为正。
+>
+> 这一条正好接回 Highlights（要点回顾）最后一项：eigenvalues（特征值）相同，检验 1 直接通过。
+
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：半正定是正定的边界）:</span>
+>
+> **一句话**
+> positive semidefinite（半正定）就在 positive definite（正定）的边界上：五种检验一起改写，前三条直接等价，后两条必须加限定。
+>
+> **为什么**
+> 课堂的比喻：把 positive definite matrices（正定矩阵）想成矩阵空间里的一个团块。
+> positive semidefinite（半正定）是这团块的边缘，不算在里面，也不算在外面。
+>
+> 🎥 *Strang 在视频 6.6 的 00:40:10–00:40:18 说到：* "Well, if you think of the positive definite matrices as some clump in matrix space,"（翻译：那么，如果你把正定矩阵看作是矩阵空间中的某个团块，）
+>
+> 🎥 *Strang 在视频 6.6 的 00:40:19–00:40:29 说到：* "then the positive semi -definite ones are sort of the edge of that clump. They're the boundary of the clump, the ones that are not quite inside, but"（翻译：然后半正定矩阵就像是那个簇的边缘。它们是该簇的边界，那些不完全在内部，但）
+>
+> 课堂用同一个 2×2 族 $\begin{bmatrix}3&4\\4&c\end{bmatrix}$ 演示边界：
+> - $c = 5$：$\det = -1 < 0$，是 indefinite（不定）矩阵。
+> - $c = 6$：$\det = 2 > 0$，是 positive definite（正定）矩阵。
+> - 临界值 $c = 16/3$：$\det = 3c - 16 = 0$，所以有一个 $\lambda = 0$。
+>
+> 再补一句：$\operatorname{trace} = 3 + 16/3 = 25/3 > 0$，所以另一个 eigenvalue（特征值）是 $25/3$。
+> 这正是 positive semidefinite（半正定）：$\lambda \ge 0$ 成立，但没有 $\lambda > 0$。
+>
+> **怎么做**：五条检验的放宽版
+> 1. 检验 1：所有 eigenvalue（特征值）$\ge 0$。
+> 2. 检验 2：energy（能量）$c^TSc \ge 0$ 对所有 $c$ 成立，允许在非零 $c$ 上取 0。
+> 3. 检验 3：$S = A^TA$，但 $A$ 的 columns（列）允许 dependent（相关）。
+> 4. 检验 4：所有 **principal minor（主子式）** $\ge 0$；只查 leading determinant（前导行列式）$\ge 0$ 只是 necessary（必要）条件，不够。
+> 5. 检验 5：只查 pivot（主元）$\ge 0$ 同样只是 necessary（必要）条件。
+>
+> 🎥 *Strang 在视频 6.6 的 00:41:50–00:41:54 说到：* "for semi -definite. The eigenvalue is greater or equal to 0."（翻译：对于半正定矩阵，其特征值大于或等于 0。）
+>
+> **验算**：3×3 的全 1 矩阵 $J_3$（课堂例子）
+> 1. rank（秩）为 1，只有一个非零 eigenvalue（特征值）；trace（迹）为 3，故它是 $3$。
+> 2. 所以 $J_3$ 的 eigenvalues（特征值）是 $3, 0, 0$：它是 positive semidefinite（半正定），不是 positive definite（正定）。
+> 3. 按放宽后的检验 3，写成 $J_3 = A^TA$：$A = \begin{bmatrix}1&1&1\end{bmatrix}$，三列完全相同。
+> 4. 按检验 1 的写法：$J_3 = 3\,u u^T$，$u = (1,1,1)/\sqrt3$ —— 一个 eigenvalue（特征值）支起整个矩阵。
+>
+> p47 那个 $c=(1,-2,1)$ 的 zero energy（零能量），就是这里检验 2 取等号的情形。
 
 > <span style="color:#1e8449;">**译者注：** 本页顶部 "Highlights（要点回顾）" 列表的开头几项连同其示例矩阵 $S$ 位于上一页，本页 OCR 仅保留了以上可辨读的各项。</span>
 
@@ -35,6 +108,32 @@ c^T S c > 0 \quad \text{对每个向量 } c \neq 0 \tag{1}
 当然 $S = I$ 是 positive definite（正定）的：所有 $\lambda_i = 1$。
 该 energy（能量）$c^T I c = c_1^2 + \cdots + c_n^2$ 在 $c \neq 0$ 时为正。
 让我在一个 $2 \times 2$ 矩阵中演示这个 energy（能量），它依赖于 $c_1$ 和 $c_2$：
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：每个矩阵元素都有一份 energy（能量））:</span>
+>
+> **一句话**
+> 把 $c^TSc$ 乘开：$S$ 的对角元给 squares（平方），两个非对角元各给一份交叉项，合计两倍。
+>
+> **怎么做**
+> 用课堂的 $S = \begin{bmatrix}3&4\\4&6\end{bmatrix}$ 与 $c = (x, y)$：
+> 1. 先算 $Sc = (3x + 4y,\ 4x + 6y)$。
+> 2. 再用 $(x, y)$ 左乘：$c^T S c = 3x^2 + 8xy + 6y^2$。
+> 3. 对照矩阵：对角元 $3, 6$ 给出 $3x^2, 6y^2$；两个 $4$ 各给出 $4xy$，合计 $8xy$。
+>
+> 🎥 *Strang 在视频 6.6 的 00:11:48–00:11:50 说到：* "And every number in the matrix"（翻译：矩阵中的每一个数字）
+>
+> 🎥 *Strang 在视频 6.6 的 00:11:50–00:11:52 说到：* "gives me a piece of the energy."（翻译：给我一部分能量。）
+>
+> **为什么**
+> 课堂说，这个名字来自它是 quadratic（二次）的，就像动能或势能那样。
+>
+> 🎥 *Strang 在视频 6.6 的 00:10:00–00:10:06 说到：* "the word energy comes in because it's quadratic, the way kinetic energy or"（翻译：「能量」这个词出现是因为它是二次的，就像动能或）
+>
+> **易错处**
+> $8xy$ 可正可负：$x, y$ 异号时为负。
+> 整体仍为正，是因为 $3x^2 + 6y^2$ 压得住它：
+> 配方 $3x^2 + 8xy + 6y^2 = 3\left(x + \frac{4}{3}y\right)^2 + \frac{2}{3}y^2 > 0$。
+> 这就是 positive definite（正定）与 positive energy（正能量）的同一句话。
 
 ```math
 \text{Energy } c^T S c = 2c_1^2 + 8c_1c_2 + 9c_2^2
@@ -125,7 +224,36 @@ c^T S c = 2c_1^2 + 8c_1c_2 + 9c_2^2 = 2(c_1 + 2c_2)^2 + c_2^2 > 0
 
 - **检验 3（Test 3）**：$S = A^T A$，其中 $A$ 是具有 independent columns（独立列）的矩阵。
 - **检验 4（Test 4）**：$S$ 的所有 leading determinants（前导行列式）$D_1, D_2, \dots, D_n$ 都是正的。
+
 - **检验 5（Test 5）**：$S$ 的所有 pivots（主元）都是正的（在 elimination（消元）中）。
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：leading 的含义与反例）:</span>
+>
+> **一句话**
+> leading determinant（前导行列式）要从左上角按 $1\times1, 2\times2, \dots$ 的顺序逐个查，只查整个 determinant（行列式）不够。
+>
+> **为什么**：课堂的反例
+> 取 $S = \begin{bmatrix}-3&4\\4&-6\end{bmatrix}$。
+> - $\det S = (-3)(-6) - 16 = 2 > 0$，只查 determinant（行列式）会误判为合格。
+> - 但 $D_1 = -3 < 0$：检验 4 第一关就失败。
+> - 它的 eigenvalues（特征值）是 $-8.77$ 与 $-0.23$，其实是 negative definite（负定）矩阵。
+>
+> 反方向的例子是课堂开头的 $S = \begin{bmatrix}3&4\\4&5\end{bmatrix}$：$\det = -1 < 0$。
+> 它过了 $D_1 = 3 > 0$ 这关，却栽在 $D_2 = -1$，是 indefinite（不定）矩阵。
+>
+> 🎥 *Strang 在视频 6.6 的 00:06:37–00:06:40 说到：* "Just the determinant itself would not do it. Let me give you an example."（翻译：仅仅是行列式本身是不够的。我来举个例子。）
+>
+> 🎥 *Strang 在视频 6.6 的 00:07:15–00:07:18 说到：* "You have to check n things, because you've got n eigenvalues."（翻译：你必须检查 n 个东西，因为你有 n 个特征值。）
+>
+> **怎么做**
+> 1. 依次算 $D_1, \dots, D_n$：$D_k$ 是左上角 $k\times k$ 子矩阵的 determinant（行列式）。
+> 2. 每一步都要求 $D_k > 0$；出现 $\le 0$ 就立刻判非 positive definite（正定）。
+> 3. 为什么是 $n$ 个：$S$ 有 $n$ 个 eigenvalue（特征值），需要 $n$ 个符号条件全部锁定。
+> 4. 第 $k$ 个 pivot（主元）$= D_k / D_{k-1}$（本页后面会写），所以检验 4 与检验 5 同步。
+>
+> **验算**：课堂的 $S = \begin{bmatrix}3&4\\4&6\end{bmatrix}$
+> $D_1 = 3 > 0$，$D_2 = 2 > 0$，pivot（主元）是 $3$ 与 $2/3$，全部为正。
+
 
 检验 3（Test 3）适用于 $S = A^T A$。为什么在这个 test（检验）中 $A$ 的 columns（列）必须 independent（独立）？请看这些 parentheses（括号）：
 
@@ -286,6 +414,26 @@ S = LU
 关于 $S$，判断正定性的 five tests（五个检验）涉及线性代数的不同部分——来自消元的主元、行列式、特征值，以及 $S = A^TA$。
 
 每一个检验都能独立给出完整的答案：positive definite（正定）、semidefinite（半正定），或者两者都不是。
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：$S^{-1}$ 的正定性与选接口）:</span>
+>
+> **一句话**
+> $S$ 是 positive definite（正定）的，则它的 inverse（逆）$S^{-1}$ 也是；最快的检验是正 eigenvalues（特征值），不是 determinant（行列式）。
+>
+> **怎么做**
+> 1. 先确认 symmetric（对称）：$(S^{-1})^T = (S^T)^{-1} = S^{-1}$。
+> 2. 若 $Sc = \lambda c$，左乘 $S^{-1}$ 得 $c = \lambda S^{-1}c$，即 $S^{-1}c = \lambda^{-1} c$。
+> 3. 所以 $S^{-1}$ 的 eigenvalue（特征值）是 $1/\lambda_i$；$\lambda_i > 0 \Rightarrow 1/\lambda_i > 0$，检验 1 通过。
+>
+> 🎥 *Strang 在视频 6.6 的 00:33:13–00:33:16 说到：* "The first one is the good one for this question,"（翻译：第一个是这个问题的好答案，）
+>
+> 🎥 *Strang 在视频 6.6 的 00:33:30–00:33:31 说到：* "1 over lambda."（翻译：lambda 分之一。）
+>
+> **易错处**
+> 单看 determinant（行列式）不行：$\det(S^{-1}) = 1/\det(S) > 0$ 只给出乘积的符号，排除不了两个 eigenvalue（特征值）同为负。
+> 课堂说 determinant（行列式）"not good"，正是这个原因。
+>
+> 这道题就是注 3「五个等价检验作为证明策略模板」的一次选接口演示。
 
 正的能量 $c^TSc > 0$ 是最好的定义：它把所有这些检验都联系在了一起。
 
@@ -473,6 +621,51 @@ S = LU
 **Linear algebra（线性代数）**：二阶导数组成的矩阵 $S$（Hessian matrix，即海森矩阵）在 $x^*$ 处是正定的。
 
 若 $S$ 在所有点都正定（或半正定 semidefinite），则函数 $f(x)$ 是 convex（凸的）。若 $S$ 的特征值始终高于某个正数，则函数 $f(x)$ 是 strictly convex（严格凸的）。这些是最值得优化的函数。它们只有一个最小值，梯度下降必定能找到它。严格凸性保证函数只有一个碗底，这正是梯度下降不会陷入多个局部最小值的原因。
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：扁长碗里的 gradient descent（梯度下降））:</span>
+>
+> **一句话**
+> positive definite（正定）保证碗底唯一；但 gradient descent（梯度下降）快不快，看 bowl（碗）有多扁——$\kappa = \lambda_{\max}/\lambda_{\min}$ 这个 condition number（条件数）越大，越慢。
+>
+> **为什么**：课堂的长窄碗
+> 课堂说，若两个 eigenvalue（特征值）是 $1$ 和一个很小的数，碗就长而窄。
+> 沿 steepest direction（最陡方向）一步会横穿山谷，很快又爬上来。
+>
+> 🎥 *Strang 在视频 6.6 的 00:26:54–00:27:02 说到：* "or the two eigenvalues, you could say, are 1 and a very small number. The bowl is long and thin. Are you with me?"（翻译：对于这两个特征值，你可以说它们是 1 和一个非常小的数。这个碗又长又窄。你们跟上了吗？）
+>
+> 🎥 *Strang 在视频 6.6 的 00:27:11–00:27:14 说到：* "But you cross the valley. And very soon, you're climbing again."（翻译：但你穿过了山谷。很快，你又在攀爬了。）
+>
+> 🎥 *Strang 在视频 6.6 的 00:27:57–00:28:02 说到：* "you're quickly going up the other side, down, up, down, up, down."（翻译：你正在快速上升另一边，下降，上升，下降，上升，下降。）
+>
+> **反向**：圆碗（$S = I$）没有这个问题
+> $S = I$ 时函数是 $x^2 + y^2$，gradient（梯度）总指向圆心，一步就穿到中心。
+> 课堂的结论：eigenvalues（特征值）靠得近才好，离得远就会出问题。
+>
+> **验算**：$\kappa = 100$ 的 2×2 例子（numpy 复算）
+> 取 $S = \operatorname{diag}(1, 100)$，$f(x) = x^T S x$，起点 $(1, 0.01)$，用精确 line search（线搜索）：
+> - 第 1 步后 $f$ 从 $1.01$ 降到 $0.9704$，只乘以 $0.9608$。
+> - 100 步后 $f \approx 0.0185$，还剩初始值的 $1.8\%$。
+> - 同样的步法在 $\kappa = 1$ 的 $I$ 上，一步就到 $0$。
+>
+> p49 注 4 的末尾已点出 $\kappa$ 决定收敛速度；这里补的是课堂给的几何画面。
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：quadratic（二次）函数的凸性与半正定）:</span>
+>
+> **一句话**
+> 对 quadratic（二次）的 $f$，convex（凸）与 positive semidefinite（半正定）是同一件事；要 strictly convex（严格凸），才需要 positive definite（正定）。
+>
+> **为什么**
+> $f(x) = x^T S x$ 的 second derivative matrix（二阶导数矩阵）是 $2S$。
+> 一维的检验升级成矩阵版：$f'' \ge 0$ 对应 $2S$ 是 positive semidefinite（半正定）；$f'' > 0$ 对应 $2S$ 是 positive definite（正定）。
+> - $2S$ 半正定：图像向上弯，是 convex（凸）的。
+> - $2S$ 正定：每个方向都严格向上弯，是 strictly convex（严格凸）的。
+> - 半正定但非正定（某个 $\lambda_i = 0$）：沿对应 eigenvector（特征向量）方向是平的，凸但不严格。
+>
+> **反向**
+> $S$ 只要有负 eigenvalue（特征值），沿该 eigenvector（特征向量）方向能量为负：不是 convex（凸）。
+> 但 convex（凸）不只属于 quadratic（二次）：一般凸函数可以「up, but it could have wiggles」，深度学习更是可以 non-convex（非凸）。
+>
+> 🎥 *Strang 在视频 6.6 的 00:19:38–00:19:45 说到：* "But convex means it goes up, but it could have wiggles. It doesn't have to be just"（翻译：但凸意味着它向上弯曲，但可能有波动。它不必是单一的）
 
 机器学习（machine learning）产生的 loss functions（损失函数）中含有成千上万个变量。它们度量 error（误差）——正是我们要最小化的量。但要计算二阶导数完全不可能。我们利用一阶导数来告诉我们移动的方向——误差在最陡方向上下降最快。然后我们沿新的方向再迈出一步下降。这是 least squares（最小二乘）、neural nets（神经网络）和 deep learning（深度学习）中的核心计算。在这些情形下，只有一阶导数可用，梯度下降便成为训练这些模型的基本算法。
 
@@ -1039,6 +1232,29 @@ A = \begin{bmatrix}3 & 0\\ 4 & 5\end{bmatrix}
 矩阵 $A$ 不是 symmetric（对称的），所以 $V$ 与 $U$ 不同。
 矩阵的 rank（秩）为 2，所以有两个 singular values（奇异值）：$\sigma_1 = 3\sqrt{5}$ 与 $\sigma_2 = \sqrt{5}$。
 它们的乘积 $3\sqrt{5} \cdot \sqrt{5} = 15$ 正是 $A$ 的 determinant（行列式）（在这方面，singular values（奇异值）很像 eigenvalues（特征值））。
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：为什么 $\sigma_1\sigma_2=|\det A|$——视频 7.7 的 40:06–40:45）:</span>
+>
+> **一句话**
+> 对 square matrix（方阵）$A$，奇异值之积等于 $|\det A|$；
+> 证据是把 $A=U\Sigma V^T$ 取一次 determinant（行列式）。
+>
+> **怎么做**
+> 1. $A=U\Sigma V^T$，故 $\det A=\det U\cdot\det\Sigma\cdot\det V^T$。
+> 2. $U$、$V$ 都是 orthogonal matrix（正交矩阵），$|\det U|=|\det V|=1$。
+> 3. $\det\Sigma=\sigma_1\cdots\sigma_n$，于是 $|\det A|=\sigma_1\cdots\sigma_n$。
+>
+> **易错处**
+> 课堂说「orthogonal matrix（正交矩阵）的 determinant（行列式）是一」，严格说只对 rotation（旋转）成立。
+> 若发生 reflection（反射），determinant（行列式）是 $-1$；取绝对值后结论不变。
+> Example 1 里 $U$ 与 $V$ 的 determinant（行列式）都是 $-1$，两个负号相消，$\det A=15$。
+> 若 $A$ 是 rectangular（矩形），determinant（行列式）没有定义；
+> 当 $A$ 满列秩（$m\ge n$ 且 $r=n$）时，$\sqrt{\det(A^TA)}=\sigma_1\cdots\sigma_n$，也就是体积因子；不满列秩时 $\det(A^TA)=0$。
+>
+> **验算**
+> Example 1：$\det A=15$，$\sigma_1\sigma_2=3\sqrt5\cdot\sqrt5=15$，两边相等 ✓。
+>
+> 🎥 *Strang 在视频 7.7 的 00:40:19–00:40:45 说到：* "Then I take determinant of this product. I can take the separate determinants. That has determinant equal to one. An orthogonal matrix, the determinant is one. … So the product of the sigmas is also the determinant."（翻译：然后我对这个乘积取 determinant（行列式）。我可以分别取 determinant（行列式）。它的 determinant（行列式）等于一。orthogonal matrix（正交矩阵）的 determinant（行列式）是一。……所以各个 sigma 的乘积也就是 determinant（行列式）。）
 矩阵 $V$ 的列相互 orthogonal（正交），矩阵 $U$ 的列也相互 orthogonal（正交）。
 在除以 $\sigma_1$ 和 $\sigma_2$ 之后，这些列都成为 unit vectors（单位向量），于是 $V$ 与 $U$ 都是 orthogonal matrices（正交矩阵）：$V^T = V^{-1}$ 且 $U^T = U^{-1}$。
 
@@ -1060,6 +1276,25 @@ A = \sigma_1 u_1 v_1^T + \cdots + \sigma_r u_r v_r^T \tag{4}
 ```
 
 在这个 $2 \times 2$ 的例子中，第一个 piece（分量）比第二个 piece（分量）更重要，因为 $\sigma_1 = 3\sqrt{5}$ 大于 $\sigma_2 = \sqrt{5}$。
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：为什么「更重要」只能由 $\sigma$ 判断——视频 7.7 的 52:19–53:03）:</span>
+>
+> **一句话**
+> $u_i$、$v_i$ 都是 unit vector（单位向量），比不出大小；
+> 每个 rank-one（秩一）分量的大小正好就是 $\sigma_i$。
+>
+> **怎么算**
+> $\|\sigma_i u_i v_i^T\|_F=\sigma_i\|u_i\|\|v_i\|=\sigma_i$。
+> 所以按 $\sigma$ 降序，就是按分量大小降序。
+>
+> **易错处**
+> 说「第一个 piece（分量）重要」不是因为 $u_1$ 或 $v_1$ 特别大——
+> 它们的长度全是 $1$，没有任何一个比另一个更大。
+>
+> 🎥 *Strang 在视频 7.7 的 00:52:19–00:52:26 说到：* "Well, these are orthonormal. No one is bigger than another one."（翻译：嗯，这些是 orthonormal（标准正交）的。没有哪一个比另一个更重要。）
+> 🎥 *Strang 在视频 7.7 的 00:52:37–00:53:03 说到：* "So the part I pick out is this biggest number times it's row times it's column. So it's u 1 sigma 1 v1 transpose is the top principal part of the matrix A. It's the leading part of the matrix A. It's the biggest rank one part of the matrix is there."
+> （翻译：所以我要挑出的部分，就是这个最大的数乘以它对应的行，再乘以它对应的列。）
+> （翻译续：所以 u 1 sigma 1 v1 的转置就是矩阵 A 的 principal part（主部），也就是矩阵 A 的 leading part（主导部分）。矩阵中最大的 rank one（秩一）部分就在这里。）
 把这两个 piece（分量）$\sigma_1 u_1 v_1^T + \sigma_2 u_2 v_2^T$ 相加，我们就能恢复出 $A$：
 
 ```math
@@ -1260,6 +1495,33 @@ A_k = \sigma_1 u_1 v_1^T + \cdots + \sigma_k u_k v_k^T \qquad \text{Eckart-Young
 
 我们的首要任务是找出方程 (1) 中的 $v$ 与 $u$，从而得到 SVD。我们的目标是 $A = U\Sigma V^T$：要确定两组 singular vectors（奇异向量），即 $v$ 组与 $u$ 组。找出这些向量的一个方法，是利用 symmetric matrices（对称矩阵）$A^T A$ 与 $A A^T$：
 
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：$A^TA$ 是证明的心脏，不是计算的路线——视频 7.7 的 27:02–28:23）:</span>
+>
+> **一句话**
+> $A^TA$ 让 SVD（奇异值分解）的证明变得漂亮，但真正计算时不能先乘出它。
+>
+> **为什么**
+> 1. 尺寸：$A$ 为 $5000\times10000$ 时，$A^TA$ 是 $10000\times10000$。
+>    - 乘出它所需的代价与内存都很大。
+>    - 教授的原话是「very big, very expensive」。
+> 2. 精度：$\kappa_2(A^TA)=\kappa_2(A)^2$，condition number（条件数）被平方。
+>    - 对 round-off error（舍入误差）的敏感度也随之被平方。
+>    - 在 double precision（双精度）下，最小的特征值可能直接被舍掉。
+>
+> **验算**
+> 取 $Q$ 为 orthogonal matrix（正交矩阵），$B=Q\operatorname{diag}(1,10^{-4},10^{-8})Q^T$（`numpy` 真跑）：
+> - $\kappa_2(B)=1.0\times10^8$
+> - $\kappa_2(B^TB)=9.33\times10^{15}$
+> - `eigvalsh(B.T@B)` 返回 $[0,0,1]$，最小的两个特征值已被舍入吞掉
+>
+> **接回正文**
+> 在证明里 $A^TA$ 仍是心脏：注 7 讲了它为什么 symmetric（对称）、positive semidefinite（半正定）。
+> 这里的界线只有一条：**用来看，不用来算**。
+>
+> 🎥 *Strang 在视频 7.7 的 00:27:02–00:27:09 说到：* "What I most want to say is you would not go this A transpose A route."（翻译：我最想说的是，你不会走这条 A transpose A 的路线。）
+> 🎥 *Strang 在视频 7.7 的 00:27:57–00:28:07 说到：* "its vulnerability to round off errors is squared-- that's called its condition number-- gets squared. And you just don't go there."（翻译：它对 round off error（舍入误差）的敏感度被平方了——这就是它的 condition number（条件数）——被平方了。你根本不该那么做。）
+> 🎥 *Strang 在视频 7.7 的 00:28:14–00:28:23 说到：* "But the A transpose A, because it's symmetric positive definite, made the proof so nice."（翻译：但是 A transpose（转置）A，因为它是 symmetric positive definite（对称正定）的，使得证明变得非常漂亮。）
+
 ```math
 A^T A = (V\Sigma^T U^T)(U\Sigma V^T) = V\Sigma^T \Sigma V^T \tag{7}
 ```
@@ -1400,6 +1662,34 @@ A A^T = (U\Sigma V^T)(V\Sigma^T U^T) = U\Sigma \Sigma^T U^T \tag{8}
 
 出于这个原因，我们还没有完全结束：SVD 要求 $Av = \sigma u$。它把每个 right singular vector（右奇异向量）$v_i$ 连接到 left singular vector（左奇异向量）$u_i$（$i = 1, \ldots, r$）。当我选定 $v$ 时，这一选择将决定 $u$ 的 signs（符号）：如果 $Av = \sigma u$，那么 $A(-v) = \sigma(-u)$，因此我必须知道正确的符号。不仅如此，当 $\sigma^2$ 是 double eigenvalue（二重特征值）时，会存在一整个 plane of eigenvectors（特征向量平面）；当我在这个平面内选取两个 $v$ 时，$Av = \sigma u$ 会告诉我对应的两个 $u$。这一点正是方程 (9) 的内容。
 
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：重特征值时 $u$ 为什么必须用 $u_k=Av_k/\sigma_k$ 挑——视频 7.7 的 17:41–21:08）:</span>
+>
+> **一句话**
+> $A^TA$ 有 double eigenvalue（二重特征值）时，eigenvector（特征向量）是一整个 plane（平面）；
+> 方程 (9) 的 $u_k=Av_k/\sigma_k$ 是把 $u$ 与已选 $v$ 绑定起来的配对规则。
+>
+> **为什么**
+> 1. 若 $\sigma^2$ 是 repeated eigenvalue（重特征值），$A^TA$ 的 eigenspace（特征空间）是一整个 plane（平面），不是一条线。
+> 2. 平面内任取一组 orthonormal（标准正交）向量都可以当作 $v_1,v_2$。
+> 3. 但 SVD（奇异值分解）还要求 $Av_k=\sigma u_k$，且 $u_1,u_2$ 也 orthonormal（标准正交）。
+> 4. 若从 $AA^T$ 的 eigenvector（特征向量）里随手拿一组 $u$，未必与已选定的 $v$ 配对。
+>    - 例：$A=\begin{bmatrix}1&0\\0&1\\0&0\end{bmatrix}$，$v_1=(1,0)$ 给出 $Av_1=(1,0,0)$。
+>    - 随手取 $AA^T$ 的 eigenvector（特征向量）$u_1=(0,1,0)$（同为 $\lambda=1$），$Av_1\ne \sigma_1 u_1$。
+> 5. 按 $u_k=Av_k/\sigma_k$ 定义 $u$，配对就被强制成立。
+>
+> **验算**
+> 课堂的例子是 $S=\operatorname{diag}(1,1,5)$：
+> - $\lambda=1$ 对应整个 plane（平面）$\{(x,y,0)\}$，$\lambda=5$ 对应 $(0,0,1)$。
+> - 「一整个 plane of eigenvectors（特征向量平面）」就是这个意思。
+>
+> **接回正文**
+> 这正是方程 (9) 要这样写的原因。
+> 有了 $u_k=Av_k/\sigma_k$，下一步只需检查 $u$ 两两 orthogonal（正交）（见下一条注）。
+>
+> 🎥 *Strang 在视频 7.7 的 00:17:41–00:17:56 说到：* "It's just perfect as far as it goes, but it hasn't gone to the end yet because we could have double eigenvalues and triple eigenvalues, and all those horrible possibilities."（翻译：就目前而言已经完美了，但还没走到最后，因为我们可能会有 double eigenvalue（二重特征值）和 triple eigenvalue（三重特征值），以及所有那些糟糕的可能性。）
+> 🎥 *Strang 在视频 7.7 的 00:18:48–00:19:06 说到：* "Unfortunately, there was a whole plane of them. Any vector of the form x, y, 0. Any vector in the x, y plane would produce x, y, 0. So I have a whole plane of eigenvectors."（翻译：不巧的是，它们构成了整个平面。任何形如 x, y, 0 的向量。x, y 平面中的任何向量都会得到 x, y, 0。所以我有一整个由 eigenvector（特征向量）构成的平面。）
+> 🎥 *Strang 在视频 7.7 的 00:20:00–00:20:27 说到：* "So u1 is A v1 over sigma 1 ur is Avr over sigma r. You see what I'm doing here? I'm picking in a possible plane of things the one I want, the u's I want."（翻译：所以 u1 等于 A v1 除以 sigma 1，ur 等于 Avr 除以 sigma r。你看明白我在做什么了吗？我是在一个可能的平面里挑出我想要的那个，我想要的那些 u。）
+
 计划是从 $v$ 入手：选取 $A^T A$ 的标准正交特征向量 $v_1, \ldots, v_r$，然后选取 $u_1, \ldots, u_r$。为了确定这些 $u$，我们要求 $Av = \sigma u$：
 
 > ```math
@@ -1415,6 +1705,27 @@ A A^T = (U\Sigma V^T)(V\Sigma^T U^T) = U\Sigma \Sigma^T U^T \tag{8}
 这就是 SVD 的证明！让我核实一下：那些 $u$ 确实是 $A A^T$ 的特征向量。
 
 $v$ 已经被选成标准正交的了，我还必须检查 $u$ 也是标准正交的：
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：$u_j^Tu_k=0$ 的那一步：$A^TA$ 卡在中间怎么办——视频 7.7 的 24:25–25:45）:</span>
+>
+> **一句话**
+> 关键不是 $v_j\perp v_k$，而是 $v_k$ 同时是 $A^TA$ 的 eigenvector（特征向量）。
+> 这样夹在中间的 $A^TA$ 就变成数字 $\sigma_k^2$。
+>
+> **怎么做**
+> 1. 把 $u_k=Av_k/\sigma_k$ 代入：$u_j^Tu_k=\frac{v_j^TA^TAv_k}{\sigma_j\sigma_k}$。
+> 2. 用 $A^TAv_k=\sigma_k^2v_k$ 把分子换成 $\sigma_k^2\,v_j^Tv_k$。
+> 3. 由 orthonormal（标准正交）：$j\ne k$ 时 $v_j^Tv_k=0$，得 $0$；$j=k$ 时 $v_k^Tv_k=1$，得 $1$。
+>
+> **易错处**
+> 只背 $v_j\perp v_k$ 不够——中间还夹着一个 $A^TA$。
+> 是「$v_k$ 是 eigenvector（特征向量）」这一步让矩阵变成标量。
+> 用 Example 1 复核：$A^TAv_2=5v_2$，于是 $v_1^TA^TAv_2=5\,v_1^Tv_2=0$。
+>
+> 🎥 *Strang 在视频 7.7 的 00:24:25–00:24:28 说到：* "But I've got A transpose A stuck in the middle there."（翻译：但中间卡着一个 A transpose A。）
+> 🎥 *Strang 在视频 7.7 的 00:24:37–00:24:44 说到：* "v2 is an eigenvector of A transpose A. Terrific!"（翻译：v2 是 A transpose A 的 eigenvector（特征向量）。太棒了！）
+> 🎥 *Strang 在视频 7.7 的 00:25:00–00:25:07 说到：* "It's the eigenvector with eigenvalue sigma 2 squared times v2."（翻译：它是 eigenvalue（特征值）为 $\sigma_2^2$ 的 eigenvector（特征向量）乘以 $v_2$。）
+> 🎥 *Strang 在视频 7.7 的 00:25:40–00:25:45 说到：* "They're orthonormal. We got it. That's 0."（翻译：它们是 orthonormal（标准正交）的。我们得到了。那就是 0。）
 
 > ```math
 > u_j^T u_k = \frac{(A v_j)^T (A v_k)}{\sigma_j \sigma_k} = \frac{v_j^T (A^T A) v_k}{\sigma_j \sigma_k} = \begin{cases} 1 & \text{若 } j = k \\ 0 & \text{若 } j \neq k \end{cases}
@@ -2525,6 +2836,32 @@ The same bug appears in simple proofs of the spectral theorem $S = Q\Lambda Q^T$
 <span style="color:#2471a3;font-weight:bold;">[problem]</span> **Problem 14.**
 Figure I.10 showed how a 2 by 2 matrix with four entries $a, b, c, d$ produces an SVD with 4 parameters $\sigma_1, \sigma_2, \theta, \phi$.
 
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：SVD 的参数计数：$2\times2$ 的 $1+2+1$、$3\times3$ 的 $3+3+3$——视频 7.7 的 34:14–39:23）:</span>
+>
+> **一句话**
+> $n\times n$ 矩阵有 $n^2$ 个数据；SVD（奇异值分解）把这份预算分给 $U$、$\Sigma$、$V$。
+>
+> **怎么数**（Problem 14–17 的答案）
+> - $2\times2$：$4=1$（$U$ 的角）$+2$（$\sigma$）$+1$（$V$ 的角）。
+> - $3\times3$：$9=3+3+3$。
+> - $4\times4$：$16=6+4+6$。
+> - 一般地，$n$ 维 orthogonal matrix（正交矩阵）有 $n(n-1)/2$ 个参数。
+>
+> **为什么 3D rotation（旋转）要 3 个数**
+> 课堂里学生答出的三个词是 roll（滚转）、pitch（俯仰）、yaw（偏航）。
+> 它们各是一个 rotation angle（旋转角）；$n=3$ 时 $n(n-1)/2=3$，与上一行一致。
+> 4D 时 $4\cdot3/2=6$，所以 $U$ 与 $V$ 各占 6，$16-4=12$ 正好分完。
+>
+> **易错处**
+> symmetric matrix（对称矩阵）只有 3 个参数（$4\to3$），因为 $\theta=\varphi$。
+> 那是 p62 注 9 补二的内容，别和这里的一般计数混在一起。
+>
+> 🎥 *Strang 在视频 7.7 的 00:35:47–00:35:53 说到：* "How many parameters does a two by two rotation require? One."（翻译：一个二乘二的 rotation（旋转）需要多少个 parameters（参数）？一个。）
+> 🎥 *Strang 在视频 7.7 的 00:36:12–00:36:28 说到：* "So that's one guy to tell the rotation angle, two guys to tell the stretchings, and one more to tell the rotation from you, adding up to four."（翻译：所以用一个来表示 rotation angle（旋转角），用两个来表示 stretching（拉伸），再用一个来表示 rotation（旋转）从你算起，加起来一共是四个。）
+> 🎥 *Strang 在视频 7.7 的 00:37:45–00:37:53 说到：* "Yeah, it's going to be three, three, and three for the three dimensional world that we live in."（翻译：是的，将会是三、三、三，对应于这个三维的世界，也就是我们生活的世界。）
+> 🎥 *Strang 在视频 7.7 的 00:38:05–00:38:07 说到：* "Roll, pitch, and yaw. That sounds good."（翻译：Roll（滚转）、Pitch（俯仰）和 Yaw（偏航）。听起来不错。）
+> 🎥 *Strang 在视频 7.7 的 00:39:13–00:39:17 说到：* "six angles in four dimensions."（翻译：四维空间中的六个角。）
+
 <span style="color:#2471a3;font-weight:bold;">[problem]</span> **Problem 15.**
 Move to $A = U\Sigma V^T =$ 2 by 3 with six entries. How many $\sigma$'s for a 2 by 3 matrix? Then $U$ (2 by 2) only needs one angle. After recovering that, that leaves how many angles for the 3 by 3 orthogonal matrix $V$? The row space of $A$ is a plane in $\mathbb{R}^3$. It takes two angles for the position of that plane. Then one angle in the plane to find $v_1$ and $v_2$. A total of three angles for $V$.
 
@@ -2581,9 +2918,41 @@ $A_k$ 求解的是一个矩阵优化问题——我们就从这里开始。最�
 
 在那个世界里，PCA 是 unsupervised learning（无监督学习）。我们唯一的指导者是 linear algebra（线性代数）——SVD 告诉我们要选择 $A_k$。当学习是 supervised（有监督的）时，我们有一大组 training data（训练数据）。深度学习（Deep Learning，见 Section VII.I）构造一个（非线性的！）函数 $F$，它能正确分类大部分训练数据。然后我们把 $F$ 应用到新数据上，这一点你稍后就会看到。
 
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：为什么只取前 $k$ 个奇异值：要「重要事实」，不要复制全表）:</span>
+>
+> **一句话**
+> PCA（主成分分析）只保留前 $k$ 个 piece（块），因为它要学的是数据的「重要事实」，不是把整张表背下来。
+>
+> **课堂现场**
+> 🎥 *Strang 在视频 8.8 的 00:01:19–00:01:33 说到：* "And people say, in machine learning, if you've learned all the training data, you haven't learned anything, really. You've just copied it all in."（翻译：人们说，在 machine learning（机器学习）中，如果你把所有 training data（训练数据）都学完了，那你其实什么也没学到。你只是把它们全部复制了进去。）
+> 他接着把「重要事实」落到 matrix（矩阵）上：
+> 🎥 *Strang 在视频 8.8 的 00:01:50–00:02:02 说到：* "And I claim that the important facts about the matrix are in its largest k singular values-- the largest k pieces."（翻译：我要说明的是，矩阵的重要事实就包含在它最大的 $k$ 个 singular values（奇异值）中——也就是最大的 $k$ 个部分。）
+>
+> **边界**
+> 课堂也说了 PCA（主成分分析）的边界：
+> 🎥 *Strang 在视频 8.8 的 00:35:53–00:35:59 说到：* "Because PCA is limited. PCA isn't all of deep learning by any means."（翻译：因为 PCA（主成分分析）是有局限的。PCA（主成分分析）绝不是deep learning（深度学习）的全部。）
+> 🎥 *Strang 在视频 8.8 的 00:36:01–00:36:12 说到：* "was the final realization, after a bunch of years, that they had to have a nonlinear function in there to get to model serious data."（翻译：是在多年之后的最终领悟，即必须在其中加入nonlinear function（非线性函数）才能对严肃的数据建模。）
+> 课堂最后一句：
+> 🎥 *Strang 在视频 8.8 的 00:36:14–00:36:18 说到：* "But here's PCA as a linear business."（翻译：但这里的 PCA（主成分分析）是一种linear（线性）的方法。）
+>
+> **接回正文**
+> 所以正文的 $A_k=\sigma_1u_1v_1^T+\cdots+\sigma_ku_kv_k^T$ 就是「保留重要事实」的那一步。
+
 ---
 
 主成分分析（Principal Component Analysis）建立在用 $A_k$ 对矩阵作近似的基础上。$A_k$ 是最佳选择这一结论的证明始于 Schmidt（1907）。他的 theorem（定理）原本是为函数空间中的 operators（算子）写的，并且直接推广到向量空间中的矩阵。Eckart 与 Young 在 1936 年给出了一个新的证明（对矩阵使用 Frobenius norm（弗罗贝尼乌斯范数））。随后 Mirsky 在 1955 年找到了一个更一般的证明，它允许任何只依赖于奇异值的范数 $\|\cdot\|$——正如下面的定义 (2)、(3) 和 (4) 那样。
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：Eckart 与 Young 是「两位心理学家」）:</span>
+>
+> **一句话**
+> 课堂把 Eckart-Young（埃克特-扬）定理的两位作者称作「两位心理学家」。
+>
+> **课堂现场**
+> 🎥 *Strang 在视频 8.8 的 00:03:21–00:03:28 说到：* "And it goes back to people who discovered the SVD in the first place."（翻译：它可以追溯到最初发现 SVD（奇异值分解）的那些人。）
+> 🎥 *Strang 在视频 8.8 的 00:03:28–00:03:39 说到：* "But then a couple of psychologists gave a proof in a later paper-- and it's often called the Eckart-Young Theorem."（翻译：但后来有两位心理学家在随后的一篇论文中给出了一个证明——它通常被称为 Eckart-Young Theorem（Eckart-Young 定理）。）
+>
+> **接回正文**
+> 正文按年份列出 Schmidt 1907、Eckart–Young 1936、Mirsky 1955 三条来源；课堂这句话把第二条的两位作者的身份点了出来。
 
 下面是这个特殊的 rank $k$ matrix（秩 $k$ 矩阵）$A_k = \sigma_1 u_1 v_1^T + \cdots + \sigma_k u_k v_k^T$ 的关键性质：
 
@@ -2597,6 +2966,25 @@ $A_k$ 求解的是一个矩阵优化问题——我们就从这里开始。最�
 - **Spectral norm（谱范数）**：$\|A\|_2 = \max_{\|x\|=1}\|Ax\| = \sigma_1$（常称为 operator norm（算子范数））（2）
 - **Frobenius norm（弗罗贝尼乌斯范数）**：$\|A\|_F = \sqrt{\sigma_1^2 + \cdots + \sigma_n^2}$（前文 (12) 与 (13) 也定义了 $\|A\|_F$）（3）
 - **Nuclear norm（核范数）**：$\|A\|_* = \sigma_1 + \sigma_2 + \cdots + \sigma_n$（即 trace norm（迹范数））（4）
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：核范数在课堂上的两个例子：Netflix 与 MRI）:</span>
+>
+> **一句话**
+> 课堂上 nuclear norm（核范数）以「已知一部分、补全缺失项」的 example 出场，而不是以范数公理出场。
+>
+> **Netflix 竞赛**
+> 🎥 *Strang 在视频 8.8 的 00:16:12–00:16:18 说到：* "This was the right norm to win a zillion dollars in the Netflix competition."（翻译：这正是能在 Netflix 竞赛中赢得巨额奖金的正确 norm（范数）。）
+> 评分矩阵的行是订阅者、列是电影；每人只评过一小部分，矩阵有大量 missing entries（缺失条目）。
+> 要预测没看过的电影评分，就得给这个不完整的矩阵填数。
+> 🎥 *Strang 在视频 8.8 的 00:18:34–00:18:46 说到：* "to do a minimum problem, a best not least squares. These squares would look at some other norm, but a best nuclear norm completion of the matrix."（翻译：用来做 minimum problem（最小化问题），最好的不是 least squares（最小二乘）。这些 squares（平方）会考察另一种 norm（范数），而是对矩阵做最好的 nuclear norm completion（核范数补全）。）
+>
+> **MRI 的例子**
+> MRI（磁共振成像）扫描时间短就会缺数据；为了让小孩只待几分钟，矩阵里同样出现 missing data（缺失数据）。
+> 🎥 *Strang 在视频 8.8 的 00:20:18–00:20:25 说到：* "And again, a nuclear norm is a good one for that."（翻译：同样，nuclear norm（核范数）在这里是个好选择。）
+>
+> **接回正文**
+> 为什么选核范数而不是直接最小化 rank（秩）：见上方关于「核范数是秩的凸替代」的注。
+> 课堂的标准是「best nuclear norm completion（最佳核范数补全）」：不只补缺，还要让补出的矩阵尽量低秩。
 
 这些范数对 $2 \times 2$ 的 identity matrix（单位矩阵）就已经有不同的值：$\|I\|_2 = 1$、$\|I\|_F = \sqrt{2}$、$\|I\|_* = 2$。（5）
 
@@ -2629,6 +3017,30 @@ $A_k$ 求解的是一个矩阵优化问题——我们就从这里开始。最�
 奇异值在 $U$ 与 $V$ 分别变为 $Q_1U$ 和 $Q_2V$ 时保持不变。对复矩阵，orthogonal（正交）一词由 unitary（酉）取代，于是 $Q^TQ = I$。
 
 这三种范数——spectral norm（谱范数）、Frobenius norm（弗罗贝尼乌斯范数）与 nuclear norm（核范数）——都是 unitarily invariant（酉不变）的：$\|Q_1 A Q_2\| = \|A\|$。Mirsky 对公式 (1) 中 Eckart-Young（埃克特-扬）定理的证明适用于一切酉不变范数：$\|A\|$ 可以由奇异值 $\sigma_i$ 计算出来。
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：先在向量上验证：正交矩阵是旋转，斜边长度不变）:</span>
+>
+> **一句话**
+> 正交矩阵 $Q$ 保持长度：$\|Qv\|=\|v\|$，所以「乘正交矩阵不改变范数」可以先在 vector（向量）上验证。
+>
+> **课堂现场**
+> 🎥 *Strang 在视频 8.8 的 00:27:35–00:27:45 说到：* "If I multiply the matrix A by an orthogonal matrix U, it has all the same norms-- doesn't change the norm."（翻译：如果我用矩阵 $A$ 乘以一个 orthogonal（正交）矩阵 $U$，它具有完全相同的 norm（范数）——不改变 norm（范数）。）
+> 🎥 *Strang 在视频 8.8 的 00:28:31–00:28:38 说到：* "Orthogonal matrix-- you could think of it as just like rotating the triangle in space. The hypotenuse doesn't change."（翻译：orthogonal matrix（正交矩阵）——你可以把它想成就像是在空间中旋转这个三角形。hypotenuse（斜边）的长度不变。）
+>
+> **为什么**
+> 把 $v$ 想成三角形的斜边：$Q$ 只旋转、不拉伸，所以斜边长度不变。
+> 平方展开后只剩 $Q^TQ=I$，说明这条几何直觉的代数原因只是一个转置乘法。
+>
+> **验算**
+> $(Qv)^T(Qv)=v^TQ^TQv=v^Tv$，因为 $Q^TQ=I$。
+> 课堂的检查就是「取平方」：
+> 🎥 *Strang 在视频 8.8 的 00:28:42–00:28:44 说到：* "the check is to square it."（翻译：验证的方法就是取平方。）
+> 🎥 *Strang 在视频 8.8 的 00:28:44–00:28:53 说到：* "And then you're doing QV, transpose QV. And you simplify it the usual way."（翻译：然后你算的就是 $QV$，也就是 transpose（转置）之后乘上 $QV$。然后按通常的方式化简。）
+> 🎥 *Strang 在视频 8.8 的 00:28:53–00:28:59 说到：* "And then you have Q transpose Q equal the identity. And you're golden."（翻译：于是你就得到 $Q^TQ$ 等于 identity（单位矩阵）。那就万事大吉了！）
+>
+> **接回正文**
+> 矩阵版本把 $A$ 写成 $U\Sigma V^T$：左乘 $Q$ 只把 $U$ 换成 $QU$，$\Sigma$ 不动。
+> 这就是正文说的 unitarily invariant（酉不变）。
 
 三种范数对任意正交的 $Q_1$、$Q_2$ 都有 $\|Q_1 A Q_2^T\| = \|A\|$（7）。我们现在为 L2 范数和 Frobenius 范数给出公式 (1) 的更简单证明。
 
@@ -2667,6 +3079,32 @@ B_2 = \begin{pmatrix} 3.5&3.5&0&0\\ 3.5&3.5&0&0\\ 0&0&1.5&1.5\\ 0&0&1.5&1.5 \end
 ```
 
 在 $A - A_2$ 有误差 2 和 1 的地方，$A - B_2$ 在主对角线上的误差只有 0.5。当然，非对角线上的误差 3.5 和 1.5 会太大。
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：$B_2$ 输在哪里：对角更近，整体更远）:</span>
+>
+> **一句话**
+> 对角线上更接近 $A$ 的秩 2 矩阵 $B_2$，整体误差反而更大。
+>
+> **课堂现场**
+> 🎥 *Strang 在视频 8.8 的 00:22:28–00:22:32 说到：* "The matrices of rank 2 form a kind of crazy set."（翻译：Rank（秩）2 的 matrices（矩阵）构成一个相当古怪的 set（集合）。）
+> 🎥 *Strang 在视频 8.8 的 00:22:33–00:22:38 说到：* "If I add a rank 2 matrix to a rank 2 matrix, probably the rank is up to 4."（翻译：如果我把一个 rank（秩）2 的 matrix（矩阵）加到另一个 rank（秩）2 的 matrix（矩阵）上，rank（秩）很可能就变成 4 了。）
+> 🎥 *Strang 在视频 8.8 的 00:22:38–00:22:46 说到：* "So the rank 2 matrices are all kind of floating around in their own little corners."（翻译：所以这些 rank（秩）2 的 matrices（矩阵）都各自漂浮在自己的小角落里。）
+> 他也说了试探 $B_2$ 的代价：
+> 🎥 *Strang 在视频 8.8 的 00:24:14–00:24:22 说到：* "But I had to pay a price of these things off the diagonal to keep the rank low. And they kill me."（翻译：但我不得不为对角线之外的这些元素付出代价，才能保持 rank（秩）较低。而它们把我害惨了。）
+>
+> **验算**
+> $B_2$ 的秩确实是 2：它是两块秩 1 的 $2\times2$ 全 1 块分别乘 $3.5$ 与 $1.5$ 拼成的。
+> $A=\operatorname{diag}(4,3,2,1)$，$A_2=\operatorname{diag}(4,3,0,0)$。
+> - $A-B_2$ 的一个对角块为 $\begin{bmatrix}0.5&-3.5\\-3.5&-0.5\end{bmatrix}$，另一个为 $\begin{bmatrix}0.5&-1.5\\-1.5&-0.5\end{bmatrix}$；
+> - $\|A-B_2\|_F^2=2(0.5^2+3.5^2)+2(0.5^2+1.5^2)=30$，$\|A-B_2\|_F=\sqrt{30}\approx5.48$；
+> - 而 $\|A-A_2\|_F=\sqrt{2^2+1^2}=\sqrt{5}\approx2.24$；
+> - 谱范数：$\|A-B_2\|_2=\sqrt{12.5}\approx3.54$，而 $\|A-A_2\|_2=2$。
+>
+> **易错处**
+> 只盯对角元（$0.5<2$）会漏掉非对角元的 $3.5$ 与 $1.5$。
+> 课堂接着提醒：
+> 🎥 *Strang 在视频 8.8 的 00:24:50–00:25:00 说到：* "But it depends on the norm and so on. So it's not-- Eckart-Young had to think of a proof, and other people, too."（翻译：但这取决于 norm（范数）等等。所以这并不是——Eckart-Young 当年得想出一个证明，其他人也一样。）
+> 换到 Problem 4 的 $\|\cdot\|_\infty$（最大行和）范数，这个定理确实不成立。
 
 但也许还存在另一个比 $A_2$ 更好的选择？不，$A_2$ 是最佳的。
 
@@ -2972,6 +3410,26 @@ A^T A R^T = R^T D \qquad \text{（逐列：} A^T A\, r_j = d_j\, r_j \text{，} 
 
 随着样本儿童数 $n$ 增大，我们除以 $n-1$，使 $A_c A_c^T$ 获得统计学上正确的 scale（尺度）。
 
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：为什么叫「样本」协方差矩阵）:</span>
+>
+> **一句话**
+> 名字里的 sample（样本）表示这个 matrix（矩阵）是从数据算出来的，不是某个理论分布的理论方差。
+>
+> **课堂现场**
+> 🎥 *Strang 在视频 8.8 的 00:43:00–00:43:07 说到：* "when we see that word sample in the name, what is that telling us?"（翻译：当我们在名称中看到 sample（样本）这个词时，它在告诉我们什么？）
+> 🎥 *Strang 在视频 8.8 的 00:43:09–00:43:18 说到：* "It's telling us that this matrix is computed from the samples, not from a theoretical probability distribution."（翻译：它告诉我们，这个 matrix（矩阵）是由样本计算出来的，而不是来自一个 theoretical probability distribution（理论概率分布）。）
+> 他也给了另一个名字：
+> 🎥 *Strang 在视频 8.8 的 00:43:34–00:43:40 说到：* "We're doing sample variances, also called empirical covariance made."（翻译：我们做的是 sample variance（样本方差），也叫 empirical covariance（经验协方差）矩阵。）
+> 🎥 *Strang 在视频 8.8 的 00:43:40–00:43:45 说到：* "Empirical says-- empirical-- that word means, from the information, from the data."（翻译：empirical（经验的）这个词说的是——empirical（经验的）——这个词意思是，来自信息，来自数据。）
+>
+> **为什么**
+> 理论方差是分布的参数，要先假定一个 probability distribution（概率分布）。
+> 样本方差则用 $n$ 个观测的均值与平方和，直接把这组数据摊成公式。
+> 课堂用 empirical（经验的）与 theoretical（理论的）两个词做对照：前者来自数据，后者来自模型。
+>
+> **接回正文**
+> 所以 $S=A_cA_c^T/(n-1)$ 是 empirical（经验的）读数；要换成 theoretical（理论的）读数，得先假定一个 probability distribution（概率分布）。
+
 ---
 
 <span style="color:#2471a3;font-weight:bold;">[definition]</span> <span style="color:#00838f;">sample covariance matrix（样本协方差矩阵）定义为</span>
@@ -3060,6 +3518,41 @@ $S$ 的特征向量就是 $A_c$ 的 singular vectors（奇异向量）。
 它也叫做 orthogonal regression（正交回归），或 total least squares（总体最小二乘）。
 
 它与对数据点的标准最小二乘拟合不同，也与线性方程组 $Ax = b$ 的最小二乘解不同。
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：PCA（主成分分析）的「最佳直线」不是 §II.2 的 least squares（最小二乘）直线）:</span>
+>
+> **一句话**
+> PCA（主成分分析）找的「最佳直线」与 least squares（最小二乘）的直线，是两个不同的问题。
+>
+> **课堂现场**
+> 课堂上有人问：直接拿 least squares（最小二乘）找最佳直线不就行了？
+> 🎥 *Strang 在视频 8.8 的 00:36:28–00:36:34 说到：* "I know how to find the best line, just use least squares."（翻译：我知道怎么找最佳直线，直接用 least squares（最小二乘法）就行了。）
+> 教授说起在纽约做报告时，也有人说 PCA（主成分分析）的结果必须与 least squares（最小二乘）相同。
+> 🎥 *Strang 在视频 8.8 的 00:37:06–00:37:10 说到：* "can I remind you about least squares? Because this is not least squares."（翻译：我能提醒你一下 least squares（最小二乘法）吗？因为这不是 least squares（最小二乘法）。）
+> 他把两个问题并排对比：
+> - least squares（最小二乘）：最小化 $\|Ax-b\|^2$，量的是点到直线的竖直误差；
+> - PCA（主成分分析）：最小化点到直线的 perpendicular（垂直）距离平方和。
+> 🎥 *Strang 在视频 8.8 的 00:38:17–00:38:24 说到：* "The difference is, in PCA, you're measuring perpendicular to the line."（翻译：区别在于，PCA（主成分分析）中你是垂直于直线来度量的。）
+>
+> **怎么做**
+> 课堂让学生回忆 least squares（最小二乘）的方程：
+> 🎥 *Strang 在视频 8.8 的 00:39:31–00:39:37 说到：* "A transpose A x hat equal A transpose b."（翻译：方程是 $A^T A \hat{x} = A^T b$。）
+> 🎥 *Strang 在视频 8.8 的 00:39:40–00:39:42 说到：* "Called the normal equations."（翻译：这被称为 normal equations（正规方程）。）
+> 这个方程由目标函数 $E(x)=\|Ax-b\|^2$ 推出：
+> 1. 展开：$E(x)=x^T A^T A x-2x^T A^T b+b^T b$；
+> 2. 令梯度 $\nabla E=2A^T A x-2A^T b=0$；
+> 3. 得 normal equations（正规方程）$A^T A x=A^T b$。
+> 这一步 §I.9 未展开，完整推导见 Strang §II.2。
+>
+> **易错处**
+> 🎥 *Strang 在视频 8.8 的 00:40:06–00:40:16 说到：* "they both involve A transpose A. That's sort of interesting, because you have a rectangular matrix A, and then sooner or later, A transpose A is coming."（翻译：两者都涉及 $A^T A$。这挺有意思的，因为你有一个 rectangular matrix（长方形矩阵）$A$，然后迟早，$A^T A$ 就会出现。）
+> 但 PCA（主成分分析）要的是 $A_c$ 的奇异向量，不是 $A^T A x=A^T b$ 的解 $x$。
+> 两者共享的是 $A^T A$ 与 $A A^T$ 的非零特征值 $\sigma_i^2$。
+> 教授最后强调：
+> 🎥 *Strang 在视频 8.8 的 00:40:33–00:40:36 说到：* "But it's not the same as this one."（翻译：但这与这个并不相同。）
+>
+> 「为何最小化垂直距离 = 最大化投影方差」由下段的勾股恒等式给出。
+> 模型假设的差别（哪一维有噪声）见本页后文的注。
 
 第 II.2 节中那个经典问题最小化的是 $\|Ax - b\|^2$，它度量的是到最佳直线的上下竖直距离。
 
@@ -3381,9 +3874,71 @@ R(q_1) = \frac{q_1^T S q_1}{q_1^T q_1} = \frac{q_1^T \lambda_1 q_1}{q_1^T q_1} =
 
 类似地，$R(c)$ 的最小值等于 $S$ 的最小 eigenvalue（特征值）$\lambda_n$。该最小值在 "bottom eigenvector"（底部特征向量）$q_n$ 处达到。不仅如此，$S$ 对应介于 $\lambda_n$ 与 $\lambda_1$ 之间的特征值的一切 eigenvectors（特征向量）$c = q_k$，都是 $R(c)$ 的 saddle points（鞍点）。
 
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：鞍点的两个来源）:</span>
+>
+> **为什么**
+> - §I.10 的 saddle point（鞍点）只来自 Rayleigh quotient（瑞利商）。
+> - Strang 先给框架：saddle point（鞍点）主要有两个来源。
+> - 第一个来源是 constraint（约束），靠 Lagrange multiplier（拉格朗日乘子）。
+> - 第二个来源才是 Rayleigh quotient（瑞利商）。
+>
+> 🎥 *Strang 在视频 19.19 的 00:27:11–00:27:19 说到：* "I sort of realized that there are two main sources of saddle points."（翻译：我算是意识到，saddle point（鞍点）主要有两个来源。）
+>
+> **怎么做**
+> 把中间的 $\lambda_k$ 当成山路上的鞍部来读：
+>
+> 1. 沿 $q_1$ 方向微扰，$R(c)$ 升高，$q_k$ 在该方向是 minimum（极小值）。
+> 2. 沿 $q_n$ 方向微扰，$R(c)$ 降低，$q_k$ 在该方向是 maximum（极大值）。
+> 3. 两个方向一升一降，这个驻点只能是 saddle point（鞍点）。
+>
+> 🎥 *Strang 在视频 20.20 的 00:18:59–00:19:06 说到：* "Anyway, those highest points tend to be saddles."（翻译：总之，那些最高点往往是 saddle point（鞍点）。）
+>
+> **接回正文**
+> (3) 式的 $\partial R/\partial c=0$ 只是驻点条件；它既不是 maximum（极大值）也不是 minimum（极小值），靠的就是这两句。
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：课堂的 max-min 手算例子）:</span>
+>
+> **一句话**
+> 课堂用三阶 diagonal matrix（对角矩阵），把 $\lambda_2=\max_{\dim V=2}\min_{x\in V}R(x)$ 手算了一遍。
+>
+> **验算**
+> 取 $S=\operatorname{diag}(5,3,1)$，$x=(u,v,w)$：
+>
+> - $R(x)=\dfrac{5u^2+3v^2+w^2}{u^2+v^2+w^2}$。
+> - minimum（极小值）$1$ 在 $(0,0,1)$；maximum（极大值）$5$ 在 $(1,0,0)$。
+> - 中间值 $3$ 在 $(0,1,0)$，是 saddle point（鞍点）。
+>
+> **怎么做**
+> 🎥 *Strang 在视频 20.20 的 00:13:28–00:13:47 说到：* "The span of 1, 0, 0, and 0, 1, 0. In other words, all vectors u, v, 0."（翻译：取 $(1,0,0)$ 和 $(0,1,0)$ 的 span（张成）。换句话说，就是所有形如 $u,v,0$ 的向量。）
+>
+> 1. 在 $V=\operatorname{span}(e_1,e_2)$ 上，$w=0$，只剩 $R=\dfrac{5u^2+3v^2}{u^2+v^2}$。
+> 2. 把权重全压到 $v$ 上，得 $V$ 上的最小值 $3$。
+> 3. 换一个含 $w$ 的二维 subspace（子空间），最小值降到 $1$，被淘汰。
+>
+> 🎥 *Strang 在视频 20.20 的 00:16:14–00:16:21 说到：* "So it's a maximum over subspaces of a minimum of the Rayleigh quotient."（翻译：所以它是在所有 subspace（子空间）上取 Rayleigh quotient（瑞利商）的最小值，再取最大值。）
+>
+> **接回正文**
+> 这个 $3$ 就是 $\lambda_2$；它既是某些方向上的 maximum（极大值），也是另一些方向上的 minimum（极小值）。
+
 ### p81 <span style="color:#c0392b;">Saddle point（鞍点）</span>
 
 鞍点的 first derivatives（一阶导数）为零，但它们既不是 maxima（极大值）也不是 minima（极小值）：
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：中间特征值的双重难处）:</span>
+>
+> **一句话**
+> maximum（极大值）、minimum（极小值）两端容易确定；中间的 eigenvalue（特征值）难定位，也难快算。
+>
+> **为什么**
+> - 任取 $x$ 代入 Rayleigh quotient（瑞利商），只能得到夹逼 $\lambda_n \le R(x) \le \lambda_1$。
+> - 单次求值不给方向：不知道 $x$ 在 $\lambda_k$ 的哪一侧。
+>
+> 🎥 *Strang 在视频 19.19 的 00:46:57–00:47:10 说到：* "And if I put an x into r of x and look to see what happens, I have no idea whether I'm on this side, below it, or this side, above lambda i."（翻译：如果我把一个 $x$ 代入 $R(x)$ 看看会发生什么，我完全不知道自己是在这一边、低于它，还是在另一边、高于 $\lambda_i$。）
+>
+> **怎么做**
+> 🎥 *Strang 在视频 20.20 的 00:08:15–00:08:27 说到：* "computing eigenvectors, getting the largest one or the smallest one is a lot quicker in general than getting these ones in the middle."（翻译：计算 eigenvector（特征向量）时，求最大的或最小的那个，通常比求中间这些要快得多。）
+>
+> 🎥 *Strang 在视频 20.20 的 00:08:27–00:08:39 说到：* "You have to use good codes and pay attention to computing those saddle point values."（翻译：你必须使用好的代码，并且注意计算那些 saddle point（鞍点）值。）
 
 ```math
 \frac{\partial R}{\partial c} = 0 \ \text{at} \ c = q_k, \quad \text{then} \ R(q_k) = \frac{q_k^T S q_k}{q_k^T q_k} = \lambda_k \tag{3}
@@ -3623,6 +4178,36 @@ S-\lambda_2 M = \begin{bmatrix} 4-(3-\sqrt{3}) & -2 \\ -2 & 4-2(3-\sqrt{3}) \end
 
 在 statistics（统计学）中，$M$ 常常是一个 covariance matrix（协方差矩阵）。它的 diagonal entries（对角元）告诉我们两个或多个 measurements（测量）各自的 variance（方差）；它的 off-diagonal entries（非对角元）告诉我们"测量之间的 covariances（协方差）"。
 
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：covariance matrix 的两枚硬币）:</span>
+>
+> **一句话**
+> 正文说 $M$ 常常是 covariance matrix（协方差矩阵），却没给定义；课堂用两枚硬币把它写了出来。
+>
+> **为什么**
+> 把两个 experiment（实验）同时做，记下每一对结果 $(x_i,y_j)$ 的 joint probability（联合概率）$P_{ij}$：
+>
+> 🎥 *Strang 在视频 21.21 的 00:51:47–00:52:04 说到：* "So those subscripts are telling me that the sum of the P's, joint probabilities, times the distance of x from its means, the distance of y from its main, added up over all the possibilities."
+> （翻译：所以这些下标告诉我，要把各个 $P$ 也就是 joint probabilities（联合概率），乘以 $x$ 到它的 mean（均值）的距离，以及 $y$ 到它的均值的距离，然后把所有可能的情况加起来。）
+>
+> ```math
+> V_{12} = \sum_{i,j} P_{ij}\,(x_i-\mu_x)(y_j-\mu_y)
+> ```
+>
+> **怎么做**
+> - 对角元 $V_{11}$、$V_{22}$ 是两个实验各自的 variance（方差）。
+> - 非对角元 $V_{12}=V_{21}$ 是两者的 covariance（协方差），所以 $V$ 是对称的。
+>
+> 🎥 *Strang 在视频 21.21 的 00:50:26–00:50:55 说到：* "Up here, I get the variance of the x experiment. … But the novelty is the 1, 2, and it will be symmetric."（翻译：在上面这里，我得到的是 $x$ 实验的 variance（方差）。……但新颖之处在于 $(1,2)$ 位置，而且它将是对称的。）
+>
+> **边界**
+> - 两枚硬币 independent（独立）：非对角元为 $0$，$V$ 对角的、positive definite（正定）。
+> - 两枚硬币粘在一起：determinant（行列式）为 $0$，$V$ 是 singular（奇异）的、只 positive semidefinite（半正定）。
+> - 第二种正是正文 (10) 式里 $\lambda=\infty$ 的来处；正文下一句「精确重复同样的观测」就是硬币粘合。
+>
+> 🎥 *Strang 在视频 21.21 的 00:52:47–00:52:56 说到：* "This matrix will be singular. If the two coins were glued together, the determinant would be 0 here."（翻译：这个 matrix（矩阵）会是 singular（奇异）的。如果两枚硬币被粘在一起，这里的 determinant（行列式）就会是 0。）
+>
+> 🎥 *Strang 在视频 21.21 的 00:53:23–00:53:31 说到：* "This matrix is positive semidefinite always."（翻译：这个矩阵总是 positive semidefinite（半正定）的。）
+
 如果我们愚蠢地精确重复同样的观测——或者如果某个 experiment（实验）完全由另一个实验决定——那么协方差矩阵 $M$ 就是 singular（奇异）的。它的 determinant（行列式）为零，因而不可逆。Rayleigh quotient（瑞利商）（其中要除以 $c^T M c$）可能变成无穷大。
 
 从数学上看待这个问题的办法之一，是把 $Sc = \lambda M c$ 写成带 $\alpha$ 与 $\beta$ 的形式：
@@ -3842,6 +4427,26 @@ R_1(v) = \frac{v^T S v}{5a^2 + 8ab + 5b^2} \qquad \text{and} \qquad R_2(f) = \fr
 
 这三种范数正是下述 $p$ 范数（$p$-norm）取 $p = 2$、$p = 1$、$p = \infty$ 时的特例：
 
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：$p$ 范数外面的 $1/p$ 次方是为什么——视频 9.9 的 06:52–07:07）:</span>
+>
+> **一句话**
+> 外面的 $1/p$ 次方是为了 homogeneous（齐次性）：$\|cv\|_p=|c|\,\|v\|_p$。
+>
+> **为什么**
+> 缩放 $c$ 倍，第 $p$ 次幂贡献 $|c|^p$；再开 $p$ 次方，$(|c|^p)^{1/p}=|c|$。
+> 不开这个根号，缩放这条公理会立刻违规。
+>
+> **验算**（$v=(3,4)$，$c=2$，$p=2$）
+> - 只算平方和：$3^2+4^2=25$；换成 $2v$ 得 $4\times25=100$，变为 $4$ 倍。
+> - 开 $1/2$ 次方后：$\|v\|_2=5$，$\|2v\|_2=10$，恰好 $2$ 倍。
+>
+> 🎥 *Strang 在视频 9.9 的 00:06:52–00:06:54 说到：* "So maybe I should write it to the 1/p."（翻译：所以也许我应该把它写成 1/p。）
+>
+> 🎥 *Strang 在视频 9.9 的 00:06:57–00:07:07 说到：* "taking pth powers and pth roots, we do get the norm of 2v has a factor 2 compared to the norm of v."（翻译：取 p 次幂和 p 次方根后，我们确实得到 2v 的范数比 v 的范数多出一个因子 2。）
+>
+> **接回正文**
+> 正文开头的 rescaling（缩放）公理就是这一条。
+
 ```math
 \|v\|_p = (|v_1|^p + \cdots + |v_n|^p)^{1/p}
 ```
@@ -3980,6 +4585,36 @@ v \perp w \iff \cos\theta = 0 \iff (v, w) = 0 \tag{4}
 关于 vector norm（向量范数），第一个要问的问题是：$\|v\|_2$ 是唯一与 inner product（内积，即 dot product（点积））以及夹角相联系的范数吗？对 $\ell_1$ 和 $\ell_\infty$ 并不存在 dot product（点积）。但我们能找到与其它范数相匹配的其它 inner product（内积）：
 
 任选一个 symmetric positive definite matrix（对称正定矩阵）$S$：
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：S-norm（S 范数）的 unit ball（单位球）是 ellipse（椭圆），$v^TSv$ 叫 energy（能量）——视频 9.9 的 18:53–21:46）:</span>
+>
+> **一句话**
+> $\|v\|_S=\sqrt{v^T S v}$ 的 unit ball（单位球）是 ellipse（椭圆）：
+> $S=\operatorname{diag}(2,3)$ 时是 $2v_1^2+3v_2^2\le1$。
+>
+> **为什么**
+> - $v^T S v$ 是二次齐次：把 $v$ 换成 $cv$，它乘 $c^2$。
+> - 开平方后乘 $|c|$，恰好满足正文的 rescaling（缩放）公理 $\|cv\|=|c|\,\|v\|$。
+> - Strang 把 $v^T S v$ 叫 energy（能量）：那是向量 $v$ 的 energy（能量）。
+>
+> **验算**（$S=\operatorname{diag}(2,3)$，Strang 课上的例子）
+> - $v_2=0$：$2v_1^2\le1$，得半轴 $1/\sqrt2\approx0.707$
+> - $v_1=0$：$3v_2^2\le1$，得半轴 $1/\sqrt3\approx0.577$
+> - $S$ 里较大的数 3 管的那根轴反而短：「不能像 2 那样走那么远」
+>
+> **易错处**
+> $S$ 必须 symmetric positive definite（对称正定）。
+> 取 $S=\operatorname{diag}(1,-1)$：$\|(0,1)\|_S^2=-1$，开方没有实数，不成 norm（范数）。
+>
+> 🎥 *Strang 在视频 9.9 的 00:18:56–00:19:00 说到：* "The energy. That's the energy in the vector v."（翻译：能量。这就是向量 v 中的能量。）
+>
+> 🎥 *Strang 在视频 9.9 的 00:19:20–00:19:26 说到：* "I want the norm to grow linearly with the two or three or whatever I multiply by."（翻译：我希望范数随我乘上的 2 或 3 或任何数线性地增长。）
+>
+> 🎥 *Strang 在视频 9.9 的 00:21:21–00:21:26 说到：* "What shape is the unit ball in this S norm?"（翻译：在这种 S 范数下，单位球是什么形状？）
+>
+> 🎥 *Strang 在视频 9.9 的 00:21:32–00:21:39 说到：* "so the larger number, 3, will mean you can't go as far as the smaller number, 2."（翻译：所以较大的数字 3 意味着你不能像较小的数字 2 那样走那么远。）
+>
+> 正文接着用 $S=A^TA$ 把 S-norm（S 范数）写成 $\|Av\|_2$：椭圆正是单位圆被 $A$ 拉伸后的逆像。
 
 ```math
 \|v\|_S^2 = v^T S v \qquad \text{给出 } v \in \mathbb{R}^n \text{ 上的范数（称为 S-norm（S-范数））} \tag{6}
@@ -4285,6 +4920,41 @@ Frobenius norm（弗罗贝尼乌斯范数）的定义是
 
 本书一直强调 $\|A\|_2$ = 最大比值 $\|Ax\|_2/\|x\|_2 = \sigma_1$。这来自 $A = U\Sigma V^T$：orthogonal matrices（正交矩阵）$U$ 与 $V^T$ 对 $\|\cdot\|_2$ 范数毫无影响，于是只剩下 diagonal matrix（对角矩阵）$\Sigma$，它的范数恰为 $\sigma_1$。注意 $A^T$ 具有相同的 $\sigma_1$（再次强调，$U$ 与 $V^T$ 不产生影响）。
 
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：$\|A\|_2$ 的赢家为什么是第一个 right singular vector（右奇异向量）$v_1$，不是 eigenvector（特征向量）——视频 9.9 的 32:27–39:35）:</span>
+>
+> **一句话**
+> $\|A\|_2=\max_{\|x\|_2=1}\|Ax\|_2$ 在 $x=v_1$ 处取到最大；
+> $v_1$ 是第一个 right singular vector（右奇异向量）。
+>
+> **为什么**
+> - 若 $x$ 是 eigenvector（特征向量），$Ax=\lambda x$ 且 $\|x\|_2=1$，则比值就是 $|\lambda|$。
+> - 反例 $A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$：特征值全为 $0$，可 $\|A\|_2=1$。
+> - 矩阵是 normal（正规）时两者才相等（symmetric（对称）矩阵是特例）：那时 $|\lambda|_{\max}=\sigma_1$，两种向量重合。
+> - 记 $A=U\Sigma V^T$，展开 $x=\sum_i (v_i^T x)\,v_i$。
+> 1. 用 $Av_i=\sigma_i u_i$ 得 $Ax=\sum_i \sigma_i (v_i^T x)\,u_i$。
+> 2. $u_i$ 两两 orthogonal（正交）且为单位向量，故 $\|Ax\|_2^2=\sum_i \sigma_i^2 (v_i^T x)^2$。
+> 3. 每项 $\le \sigma_1^2 (v_i^T x)^2$，而 $\sum_i (v_i^T x)^2=\|x\|_2^2=1$。
+> 4. 所以 $\|Ax\|_2\le\sigma_1$；取 $x=v_1$ 时只剩第 1 项，等号成立。
+>
+> **验算**（$A=\begin{bmatrix}3&0\\0&1\\0&0\end{bmatrix}$）
+> - $x=v_1=(1,0)^T$：比值 $=3=\sigma_1$
+> - $x=(0,1)^T$：比值 $=1$
+> - 两个候选里 $v_1$ 胜出，$\|A\|_2=3$。
+>
+> 🎥 *Strang 在视频 9.9 的 00:33:43–00:33:49 说到：* "So in a way, to me, that ratio is like the blow-up factor."（翻译：所以在某种意义上，对我来说，这个比值就像一个放大因子。）
+>
+> 🎥 *Strang 在视频 9.9 的 00:36:42–00:36:44 说到：* "Not for an eigenvector."（翻译：对特征向量不成立。）
+>
+> 🎥 *Strang 在视频 9.9 的 00:37:06–00:37:10 说到：* "It's not an eigenvector, it is a singular vector."（翻译：它不是特征向量，而是奇异向量。）
+>
+> 🎥 *Strang 在视频 9.9 的 00:37:18–00:37:25 说到：* "So the winner of this competition is x equal v1, the first right singular vector."（翻译：所以这场竞赛的胜者是 x 等于 v1，也就是第一个右奇异向量。）
+>
+> 🎥 *Strang 在视频 9.9 的 00:39:13–00:39:18 说到：* "And of course, u1 is also a unit vector, so I just get sigma 1."（翻译：当然，u1 也是单位向量，所以我直接得到 sigma 1。）
+>
+> **接回正文**
+> 代回 $v_1$：$Av_1=\sigma_1 u_1$，且 $\|v_1\|_2=\|u_1\|_2=1$，比值恰为 $\sigma_1$。
+> 正文「$U$ 与 $V^T$ 不改变范数」只是省掉了这一步。
+
 这三种矩阵范数有两个尤其漂亮的 connections（联系）：
 
 ```math
@@ -4303,6 +4973,48 @@ Frobenius norm（弗罗贝尼乌斯范数）的定义是
 
 核范数（nuclear norm）$\|A\|_*$ 直接来自 $A$ 的 singular values（奇异值），它也被称为 trace norm（迹范数）。与 $\|A\|_2$（谱范数 spectral norm）和 Frobenius norm（弗罗贝尼乌斯范数）一样，$\|A\|_*$ 都以 $A = U\Sigma V^T$（奇异值分解 SVD）为起点。这三种范数都不受 $U$ 与 $V^T$ 的影响，这个性质称为"unitary invariance（酉不变性）"。我们只需取 $\Sigma$ 主对角线上奇异值向量 $\sigma = (\sigma_1, \sigma_2, \ldots, \sigma_r)$ 的 1 范数、2 范数与 ∞ 范数：
 
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：三种矩阵范数就是奇异值向量的三个范数——下标换位了——视频 9.9 的 46:58–47:35）:</span>
+>
+> **一句话**
+> $\|A\|_2$、$\|A\|_F$、$\|A\|_*$ 分别是奇异值向量 $\sigma$ 的 $\ell_\infty$、$\ell_2$、$\ell_1$ 范数。
+> - $\|A\|_2=\|\sigma\|_\infty=\sigma_1$（spectral norm（谱范数））
+> - $\|A\|_F=\|\sigma\|_2=(\sum_i\sigma_i^2)^{1/2}$
+> - $\|A\|_*=\|\sigma\|_1=\sum_i\sigma_i$
+>
+> **为什么**
+> 矩阵侧的 $\|A\|_p$ 是从向量的 $\ell_p$ norm（$\ell_p$ 范数）诱导来的（$\max\|Ax\|_p/\|x\|_p$）。
+> 可它给出的不是 $\sigma$ 的同名范数：$\|A\|_2$ 对应 $\sigma$ 的 $\ell_\infty$。
+> 所以「矩阵 2 范数」与「向量 2 范数」是两把不同的尺子，只是名字撞了。
+> 真正由 $\ell_1$、$\ell_\infty$ 诱导的是 $\|A\|_1$（最大列和）与 $\|A\|_\infty$（最大行和）。
+> 这两个不是 unitary invariant（酉不变）的，正文的三式里没有它们。
+>
+> **验算**（$A=\operatorname{diag}(3,4,0)$）
+> - $\sigma=(4,3,0)$：$\|A\|_2=4$，$\|A\|_F=5$，$\|A\|_*=7$。
+> - 同一矩阵 $\|A\|_1=4$、$\|A\|_\infty=4$：这回凑巧都等于 4，别当成 $\sigma$ 的范数。
+> - 换 $A=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$：$\sigma=(\sqrt2,\sqrt2)$，$\|A\|_1=\|A\|_\infty=2\ne\sqrt2$。
+>
+> 🎥 *Strang 在视频 9.9 的 00:47:14–00:47:21 说到：* "It's the l1 norm for that sigma vector. … This would be the l2 norm of the sigma vector. That would be the l infinity norm."（翻译：它就是那个 sigma 向量的 l1 范数。……这就相当于 sigma 向量的 l2 范数。那就相当于 l∞ 范数。）
+>
+> 🎥 *Strang 在视频 9.9 的 00:47:21–00:47:35 说到：* "Notice that the vector numbers, infinity, 2, and 1, get changed around when you look at the matrix guy."（翻译：注意，向量情形下用的那些数字——无穷、2 和 1——换到矩阵这边就变了位置。）
+>
+> **接回正文**
+> 这样三个公式不用背：全是 $\sigma$ 的三种范数，只是下标对调了位置。
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：trace norm（迹范数）这个名字的来历——视频 9.9 的 46:26–46:49）:</span>
+>
+> **一句话**
+> $\|A\|_*=\operatorname{tr}\big((A^TA)^{1/2}\big)$，当 $A$ 是 symmetric positive definite（对称正定）矩阵时就是 $\operatorname{tr}(A)$，所以叫 trace norm（迹范数）。
+>
+> **验算**
+> - $A=\operatorname{diag}(3,4)$：奇异值 $(3,4)$，核范数 $7$，$\operatorname{tr}(A)=7$。
+> - $A=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$：奇异值 $(1,1)$，核范数 $2$，$\operatorname{tr}(A)=0$。
+> - 所以「$=\operatorname{tr}A$」只在正定时成立；一般情形要先用 $(A^TA)^{1/2}$。
+>
+> 🎥 *Strang 在视频 9.9 的 00:46:37–00:46:47 说到：* "Other people call it the trace norm. But I think this N kind of gives it a notation you can remember."（翻译：其他人把它称为迹范数。但我觉得这个 N 这种记法比较容易让人记住。）
+>
+> **接回正文**
+> 正文把核范数与 $\|A\|_2$、Frobenius norm（弗罗贝尼乌斯范数）并列；三者都只由奇异值决定。
+
 ```math
 \|A\|_2 = \sigma_1 \qquad \text{（最大奇异值）}
 ```
@@ -4316,6 +5028,30 @@ Frobenius norm（弗罗贝尼乌斯范数）的定义是
 ```
 
 在 III.4 节，核范数是 matrix completion（矩阵补全）的关键——用于 missing data（数据缺失）的情形。
+
+> <span style="color:#1e8449;font-weight:bold;">[note]</span> <span style="color:#1e8449;">Note（译者注：核范数在 deep learning（深度学习）中的一个 conjecture（猜想）——视频 9.9 的 44:46–47:42）:</span>
+>
+> **一句话**
+> Strang 课上转述芝加哥 Srebro 教授的 conjecture（猜想）：gradient descent（梯度下降）在参数远多于样本时，可能挑出 nuclear norm（核范数）最小的那组 weights（权重）。
+>
+> **为什么有人这样猜**
+> - 参数远多于样本 $\Rightarrow$ 达到最小 loss（损失）的 weights（权重）有很多组。
+> - 优化只需在众多极小点里挑一个，挑法也许有偏好。
+> - 猜想说：偏好落在核范数小的一侧。$\ell_1$ norm（$\ell_1$ 范数）挑稀疏，核范数挑低秩，是同一个思路。
+>
+> **易错处**
+> 这是 conjecture（猜想），不是定理。
+> Strang 自己说「还有待证明」（00:47:35–00:47:42）；教材 §I.11 没提这条。
+> 本注只转述课堂说法，未另行核实（未经检验）。
+>
+> 🎥 *Strang 在视频 9.9 的 00:44:55–00:45:03 说到：* "So this was Professor Srebro who's in Chicago."（翻译：这是来自芝加哥的 Srebro 教授。）
+>
+> 🎥 *Strang 在视频 9.9 的 00:45:48–00:46:06 说到：* "And he believes that in a model situation, that optimization by gradient descent picks out the weights that minimize the nuclear norm."（翻译：而且他相信，在一个模型化的情形中，用梯度下降进行的优化会挑选出使核范数最小的那些权重。）
+>
+> 🎥 *Strang 在视频 9.9 的 00:47:35–00:47:42 说到：* "So that's an exciting idea and it remains to be proved."（翻译：所以这是个令人兴奋的想法，还有待证明。）
+>
+> **接回正文**
+> 正文只把核范数接到 matrix completion（矩阵补全）；这里是同一条「用范数挑解」思路在神经网络 weights（权重）上的版本。
 
 > <span style="color:#1e8449;">**译者注**</span>：正文此处引用 "III.4"，但按本书目录，矩阵补全的完整讨论位于 III.5（Compressed Sensing and Matrix Completion，第 195 页），III.4 则是 "Split Algorithms for ℓ2 + ℓ1"。此为书中的引用笔误，译文保留原文编号。
 
